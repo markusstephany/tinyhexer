@@ -1,0 +1,102 @@
+option title, "STL model (.stl)"
+=
+=	Tiny Hexer script for STL models
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "3D printing"
+= no signature: the size has to fit to the number of triangles
+option detect, "80: SIZE=84+50*N"
+option detect, "0: 'solid' 09/0A/0D/20"
+require 'structview.ths'
+
+= so many triangles are shown
+def MAXSHOWN 200
+
+call sv_open
+
+var cnt sigqword n sigqword head text
+var x single y single z single
+var ok byte
+ok = 0
+if (start + 84) <= avail
+  call sv_need, 84
+  fileseek editor, (start + 80)
+  fileread editor sv_d
+  cnt = sv_d
+  if (start + 84 + (cnt * 50)) == avail: ok = 1: endif
+  fileseek editor, start
+endif
+if ok == 0
+  = the text form begins with this word, the binary one can do so too
+  call sv_has, 6
+  if sv_v == 0
+    error 'This is no STL model (it is too short)'
+  endif
+  fileread editor head 6
+  if textcopy(head, 1, 5) == 'solid'
+    fileseek editor, start
+    call sv_browser, 'STL model, text form'
+    call sv_has, 80
+    n = 80
+    if sv_v == 0: n = loaded - start: endif
+    call sv_text, 'Begins with', n
+    call sv_line, 'Content', 'text, to be read in the text column or a text editor'
+    call sv_close
+    end
+  endif
+  if (start + 84) > avail
+    error 'This is no STL model (it is too short)'
+  endif
+  if (start + 84 + (cnt * 50)) > avail
+    error 'This is no STL model, or it is not complete (the size does not fit to the number of triangles)'
+  endif
+endif
+
+fileseek editor, start
+call sv_browser, 'STL model'
+call sv_text, 'Header', 80
+call sv_long, 'Triangles'
+if ok == 0
+  call sv_link, 'Data behind the model', (start + 84 + (cnt * 50)), (avail - (start + 84 + (cnt * 50)))
+endif
+
+n = 0
+while (n < cnt) and (n < MAXSHOWN)
+  call sv_has, 50
+  if sv_v == 0
+    filewrite browser "\nThe drive window holds too few sectors\n"
+    call sv_close
+    end
+  endif
+  sv_o = 'Triangle ' + dec(n + 1)
+  tagvar sv_o, (filepos(editor)), 50
+  filewrite browser "\n",sv_o,"\n"
+  call point, 'Normal'
+  call point, 'Corner 1'
+  call point, 'Corner 2'
+  call point, 'Corner 3'
+  call sv_word, 'Attribute'
+  n = n + 1
+endwhile
+if n < cnt
+  filewrite browser "\n"
+  call sv_link, (dec(cnt - n) + ' more triangles'), filepos(editor), ((cnt - n) * 50)
+endif
+call sv_close
+end
+
+@@point
+call sv_name
+fileread editor x
+fileread editor y
+fileread editor z
+sv_o = data2value(data2text(x), FLOAT32_VALUE) + '  ' + data2value(data2text(y), FLOAT32_VALUE) + '  ' + data2value(data2text(z), FLOAT32_VALUE)
+tagvar sv_o, (filepos(editor) - 12), 12
+filewrite browser sv_o,"\n"
+return

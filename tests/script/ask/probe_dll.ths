@@ -1,0 +1,41 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= DLLFUNC (CALLDLL): functions of windows with fixed results, with the 64 bit
+= calling convention (values in registers, 64 bit results)
+var o file
+o = fileopen(envparse('%TH_OUT%'),'c')
+DLLFUNC muldiv kernel32.dll name MulDiv out dword in dword dword dword
+DLLFUNC slen kernel32.dll name lstrlenA out dword in text
+DLLFUNC scmpi kernel32.dll name lstrcmpiA out siglongword in text text
+DLLFUNC upbuf user32.dll name CharUpperBuffA out dword in @text dword
+DLLFUNC movemem kernel32.dll name RtlMoveMemory in @sigqword @sigqword dword
+DLLFUNC upchar user32.dll name CharUpperA out dword in dword
+DLLFUNC upstr user32.dll name CharUpperA out text in text
+DLLFUNC dl1 gibtsnicht_xyz.dll name Foo in LONGWORD out LONGWORD
+var t text n dword q sigqword q2 sigqword t2 text t3 text
+fileWrite o, 'muldiv='+dec(muldiv(1000, 7, 3))+"\r\n"
+fileWrite o, 'muldivneg='+dec(muldiv(10, 3, 0))+"\r\n"
+fileWrite o, 'len='+dec(slen('Tiny Hexer'))+"\r\n"
+fileWrite o, 'cmpi='+dec(scmpi('abc', 'ABC'))+' '+dec(scmpi('abc', 'abd'))+"\r\n"
+t = 'hello world'
+n = upbuf(@t, 5)
+fileWrite o, 'upper='+t+' '+dec(n)+"\r\n"
+q = 0x0102030405060708
+q2 = 0
+movemem(@q2, @q, 8)
+fileWrite o, 'move64='+hex(q2)+"\r\n"
+fileWrite o, 'upchar='+hex(upchar(0x61))+"\r\n"
+t2 = 'shared text'
+t3 = t2
+fileWrite o, 'upstr='+upstr(t3)+' '+t2+' '+t3+"\r\n"
+fileWrite o, 'upconst='+upstr('constant')+"\r\n"
+errorhandler nodll
+n = dl1(1)
+@@nodll
+fileWrite o, 'missing='+dec(errornumber)+"\r\n"
+fileWrite o, "END\r\n"
+fileclose o
+end

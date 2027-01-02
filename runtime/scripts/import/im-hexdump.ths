@@ -1,0 +1,268 @@
+option title "Hex dump"
+option group "Hex dump"
+option opt2 'dump'
+option target, import
+
+=	import a hex dump: of Tiny Hexer, xxd, hexdump -C or od -t x1
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= a row: address, bytes in hexadecimal digits, characters. the lines before the first row
+= are skipped (ruler). the first address is the virtual offset of a new window, missing
+= rows are filled, * repeats the row before it
+
+require 'importer.ths'
+
+DEF MAX_SIZE 0x10000000
+
+= the row: its address as text, one that is added to it, its bytes
+var addr text add text row text hexa text ok byte plain byte own byte rows longword p longword n longword
+= the first row: length, address
+var first text firstadd text firstlen longword radix byte base sigqword
+var pos sigqword next sigqword star byte pattern text last text amount sigqword missing sigqword fillbyte text
+= digits of the last row that was checked character by character, and its length
+var digits longword checked longword group text i longword
+= an address as a number
+var num text val sigqword valradix byte neg byte bad byte at longword digit byte
+
+fillbyte = char(255)
+call im_open
+if im_target != '::new'
+  im_out = fileopen(im_target)
+  fillbyte = char(byte(filegetprop(im_out, 'FillByte')))
+  fileclose im_out
+endif
+
+while not im_end
+  call im_line
+  call readline
+endwhile
+if rows == 0:error 'No hex dump found':endif
+if star:call im_error, 'no address after *':endif
+im_offset = base
+if radix == 0
+  = one row only
+  call firstradix, ''
+  im_offset = base
+endif
+call im_write
+end
+
+@@readline
+im_text = textchop(im_text)
+if im_text == '':return:endif
+if im_text == '*'
+  if rows > 0:star = 1:endif
+  return
+endif
+call split
+if not ok
+  if rows > 0:call im_error, 'no row of a hex dump: '+textcopy(im_text, 1, 40):endif
+  if textcopy(im_text, 1, 4) == '----':own = 1:endif
+  return
+endif
+if rows == 0
+  if row == '':return:endif
+  first = addr
+  firstadd = add
+  firstlen = textlen(row)
+else
+  if radix == 0:call firstradix, addr:endif
+  call value, addr, radix
+  next = val
+  if add != ''
+    call value, add, radix
+    next = next+val
+  endif
+  next = next-base
+  if next < pos:call im_error, 'the address is before the end of the last row':endif
+  if next > MAX_SIZE:call im_error, 'more than 256 MB':endif
+  missing = next-pos
+  if missing > 0
+    if star:pattern = last:else:pattern = fillbyte:endif
+    amount = missing
+    while textlen(pattern) < amount
+      concat pattern, pattern
+    endwhile
+    call im_add, textcopy(pattern, 1, amount)
+    pos = next
+  endif
+  star = 0
+endif
+if row != ''
+  call im_add, row
+  inc pos, textlen(row)
+  last = row
+  inc rows
+endif
+return
+
+= addr, add and row from im_text, ok = 0 if this is no row
+@@split
+ok = 0
+row = ''
+add = ''
+hexa = im_text
+call word
+= memory: 0x1000+ 0x00:
+if (textlen(addr) > 1) and (textcopy(addr, textlen(addr)) == '+')
+  add = textcopy(addr, 1, textlen(addr)-1)
+  call word
+endif
+plain = textcopy(addr, textlen(addr)) != ':'
+if not plain
+  addr = textcopy(addr, 1, textlen(addr)-1)
+  p = textpos('(', addr)
+  if p > 0:addr = textcopy(addr, p+1, textlen(addr)-p-1):endif
+  if textcopy(addr, 1, 1) == '[':addr = textcopy(addr, 2, textlen(addr)-2):endif
+  if rows == 0
+    = xxd has at least 8 digits
+    if textlen(addr) < 8:own = 1:endif
+    if textlower(textcopy(addr, 1, 2)) == '0x':own = 1:endif
+  endif
+  = behind the bytes: " - " and the characters, or two spaces
+  if own:p = textpos(' - ', hexa+' '):else:p = textpos('  ', hexa):endif
+  if p > 0:hexa = textcopy(hexa, 1, p-1):endif
+else
+  if textlen(addr) < 4:return:endif
+  if hexa == '':ok = rows > 0:return:endif
+  p = textpos('|', hexa)
+  i = textpos('>', hexa)
+  if (i > 0) and ((p == 0) or (i < p)):p = i:endif
+  if p > 0:hexa = textcopy(hexa, 1, p-1):else:call cutchars:endif
+endif
+hexa = textchop(hexa)
+= a row as long as the one before has as many digits
+n = textlen(hexa)
+if n != checked:call check:if not ok:return:endif:endif
+row = hex2bin(hexa+hexa)
+if textlen(row) != digits
+  call check
+  if not ok:return:endif
+  row = hex2bin(hexa+hexa)
+endif
+row = textcopy(row, 1, digits / 2)
+ok = 1
+return
+
+= characters without | or > (Tiny Hexer's read_bytes): they stand behind two spaces. a gap
+= with only bytes behind it (hexdump -C) stays
+@@cutchars
+at = 0
+@@nextgap
+p = textpos('  ', textcopy(hexa, at+1))
+if p == 0:return:endif
+inc at, p
+num = textchop(textcopy(hexa, at), 'p')
+@@nextbyte
+if num == '':goto nextgap:endif
+n = textpos(' ', num)
+if n == 0:n = textlen(num)+1:endif
+if n != 3:goto charsfound:endif
+if textlen(hex2bin(textcopy(num, 1, 2)+textcopy(num, 1, 2))) != 2:goto charsfound:endif
+num = textchop(textcopy(num, n), 'p')
+goto nextbyte
+@@charsfound
+hexa = textcopy(hexa, 1, at-1)
+return
+
+= the next word of hexa in addr, the rest without spaces before it stays in hexa
+@@word
+p = textpos(' ', hexa)
+if p == 0
+  addr = hexa
+  hexa = ''
+  return
+endif
+addr = textcopy(hexa, 1, p-1)
+hexa = textchop(textcopy(hexa, p+1), 'p')
+return
+
+= groups of whole bytes in hexa; without a colon behind the address (hexdump -C, od)
+= only single bytes: others stand there as numbers, with their bytes swapped
+@@check
+ok = 0
+digits = 0
+checked = textlen(hexa)
+group = hexa
+@@checkgroup
+group = textchop(group, 'p')
+if group != ''
+  p = textpos(' ', group)
+  if p == 0:p = textlen(group)+1:endif
+  n = p-1
+  if (plain and (n != 2)) or (n mod 2 != 0):goto nocheck:endif
+  if textlen(hex2bin(textcopy(group, 1, n)+textcopy(group, 1, n))) != n:goto nocheck:endif
+  inc digits, n
+  group = textcopy(group, p)
+  goto checkgroup
+endif
+ok = digits > 0
+if ok:return:endif
+@@nocheck
+checked = 0xFFFFFFFF
+return
+
+= the base of the addresses: the one with which the second row follows the first one
+@@firstradix
+pop group
+radix = 16
+if textlower(textcopy(first, 1, 2)) == '0x':goto radixfound:endif
+if textlower(textcopy(first, 1, 1)) == 'o':radix = 8:goto radixfound:endif
+if group != ''
+  i = 16
+  @@tryradix
+  call number, first, i
+  pos = val
+  n = bad
+  call number, group, i
+  if (not n) and (not bad) and (val-pos == firstlen):radix = i:goto radixfound:endif
+  if i == 16:i = 10:goto tryradix:endif
+  if i == 10:i = 8:goto tryradix:endif
+endif
+@@radixfound
+call value, first, radix
+base = val
+if firstadd != ''
+  call value, firstadd, radix
+  base = base+val
+endif
+pos = firstlen
+return
+
+= a number: text, base
+@@value
+pop valradix
+pop num
+call number, num, valradix
+if bad:call im_error, 'no address: '+num:endif
+return
+
+= the same, bad = 1 if it is none
+@@number
+pop valradix
+pop num
+bad = 1
+neg = textcopy(num, 1, 1) == '-'
+if neg:num = textcopy(num, 2):endif
+if textlower(textcopy(num, 1, 2)) == '0x':num = textcopy(num, 3):endif
+if textlower(textcopy(num, 1, 1)) == 'o':num = textcopy(num, 2):endif
+val = 0
+if valradix == 16
+  if not isnumber('0x'+num):return:endif
+  val = sigqword('0x'+num)
+else
+  if num == '':return:endif
+  at = 1
+  while at <= textlen(num)
+    digit = byte(char(textcopy(num, at, 1)))
+    if (digit < 48) or (digit >= 48+valradix):return:endif
+    val = val*valradix+(digit-48)
+    inc at
+  endwhile
+endif
+if neg:val = -val:endif
+bad = 0
+return

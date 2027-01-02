@@ -1,0 +1,24 @@
+Tiny Hexer Structure
+
+NTFS directory block:
+
+File: 'ntfs files.block.bin'
+Position: 0x00000000
+
+Directory block
+  Signature                    'INDX'
+  Offset of the check values   0x0028  (40)
+  Number of check values       0x0009  (9)
+  Log file number              0x0000000000000055  (85)
+  Number of the block          0x0000000000000004  (4)
+  Offset of the first name     0x00000028  (40)
+  Bytes used                   0x000003C8  (968)
+  Bytes reserved               0x00000FE8  (4072)
+  Flags (1 = has more blocks)  0x00000000  (0)
+Names in this part
+  füller00.txt                 entry 9, 0 bytes, 2026-12-30 03:06:40 UTC
+  füller01.txt                 entry 9, 1 bytes, 2026-12-30 03:06:40 UTC
+  füller02.txt                 entry 9, 2 bytes, 2026-12-30 03:06:40 UTC
+  Ein sehr langer Name über das Ende des Sektors hinaus, damit die Prüfwerte zählen.txt entry 9, 3000 bytes, 2026-12-30 03:06:40 UTC
+  lücke.dat                    entry 11, 9000 bytes, 2026-12-30 03:06:40 UTC
+  notiz.txt                    entry 8, 22 bytes, 2026-12-30 03:06:40 UTC

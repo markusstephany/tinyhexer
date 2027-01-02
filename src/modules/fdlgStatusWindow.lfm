@@ -1,0 +1,108 @@
+object dlgStatusWindow: TdlgStatusWindow
+  Position = poMainFormCenter
+  Left = 675
+  Top = 626
+  BorderStyle = bsSizeToolWin
+  Caption = 'Status window'
+  ClientHeight = 282
+  ClientWidth = 336
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  ScreenSnap = True
+  OnCreate = FormCreate
+  OnHide = FormHide
+  OnShow = FormShow
+  PixelsPerInch = 96
+  object lvData: TTHListView
+    Left = 0
+    Top = 0
+    Width = 336
+    Height = 282
+    Align = alClient
+    Columns = <
+      item
+        Caption = 'Type of information'
+        Autosize = True
+      end
+      item
+        Caption = 'Current value'
+        Autosize = True
+      end>
+    ColumnClick = False
+    HideSelection = False
+    ReadOnly = True
+    RowSelect = True
+    PopupMenu = PopupMenu1
+    SmallImages = ImageList1
+    TabOrder = 0
+    ViewStyle = vsReport
+    OnDblClick = Manageinfos1Click
+  end
+  object PopupMenu1: TPopupMenu
+    OnPopup = PopupMenu1Popup
+    Left = 128
+    Top = 80
+    object BigEndian1: TMenuItem
+      Caption = 'Big endian'
+      OnClick = BigEndian1Click
+    end
+    object CopyAll1: TMenuItem
+      Caption = 'Copy All'
+      OnClick = CopyAll1Click
+    end
+    object Copycurrentvalue1: TMenuItem
+      Caption = 'Copy current value'
+      OnClick = Copycurrentvalue1Click
+    end
+    object N3: TMenuItem
+      Caption = '-'
+    end
+    object Manageinfos1: TMenuItem
+      Caption = 'Manage infos'
+      OnClick = Manageinfos1Click
+    end
+    object N1: TMenuItem
+      Caption = '-'
+    end
+    object Numberformat1: TMenuItem
+      Caption = 'Number format'
+      object Hexadecimal1: TMenuItem
+        Caption = 'Hexadecimal'
+        GroupIndex = 1
+        RadioItem = True
+        OnClick = Hexadecimal1Click
+      end
+      object Decimal1: TMenuItem
+        Caption = 'Decimal'
+        GroupIndex = 1
+        RadioItem = True
+        OnClick = Hexadecimal1Click
+      end
+      object Octal1: TMenuItem
+        Caption = 'Octal'
+        GroupIndex = 1
+        RadioItem = True
+        OnClick = Hexadecimal1Click
+      end
+      object N2: TMenuItem
+        Caption = '-'
+        GroupIndex = 1
+      end
+      object Auto1: TMenuItem
+        Caption = 'Auto'
+        Checked = True
+        GroupIndex = 1
+        RadioItem = True
+        OnClick = Hexadecimal1Click
+      end
+    end
+  end
+  object ImageList1: TImageList
+    Left = 104
+    Top = 132
+  end
+end

@@ -1,0 +1,40 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+option globalvars, 1
+var o file
+var h longword
+var t text
+DLLFUNC gwt user32.dll name GetWindowTextLengthA in LONGWORD out LONGWORD
+o = fileopen(envparse('%TH_OUT%'),'c')
+errorhandler e0
+h = GuiCreate('FORM', 'f1', 'Caption', 'Größe €', 'ClientWidth', 300, 'ClientHeight', 200)
+fileWrite o, '1 '+text(GuiGetProp('f1', 'caption'))+'|'+dec(gwt(h))+"\r\n"
+h = GuiCreate('EDIT', 'f1.ed1', 'Text', 'äöü€ß')
+fileWrite o, '2 '+text(GuiGetProp('f1.ed1', 'text'))+'|'+dec(gwt(h))+"\r\n"
+GuiSetProp('f1.ed1', 'text', 'Ä€x')
+fileWrite o, '3 '+text(GuiGetProp('f1.ed1', 'text'))+'|'+dec(gwt(h))+"\r\n"
+h = GuiCreate('CHECKBOX', 'f1.cb1', 'Caption', 'Übernehmen')
+fileWrite o, '4 '+text(GuiGetProp('f1.cb1', 'caption'))+'|'+dec(gwt(h))+"\r\n"
+h = GuiCreate('STATIC', 'f1.l1', 'Caption', 'Maß: 5 €')
+fileWrite o, '5 '+text(GuiGetProp('f1.l1', 'caption'))+"\r\n"
+h = GuiCreate('COMBOBOX', 'f1.co1')
+GuiAddItem('f1.co1', 'eins ä')
+GuiAddItem('f1.co1', 'zwei €')
+fileWrite o, '6 '+text(GuiGetItemCount('f1.co1'))+'|'+text(GuiGetItem('f1.co1', 0))+'|'+text(GuiGetItem('f1.co1', 1))+"\r\n"
+GuiSetProp('f1.co1', 'itemindex', 1)
+fileWrite o, '7 '+text(GuiGetProp('f1.co1', 'text'))+"\r\n"
+h = GuiCreate('LISTBOX', 'f1.lb1')
+GuiAddItem('f1.lb1', 'Öl')
+fileWrite o, '9 '+text(GuiGetItem('f1.lb1', 0))+"\r\n"
+t = textupper('äöü€ß') 
+fileWrite o, '10 '+t+'|'+textlower('ÄÖÜ€')+"\r\n"
+GuiDestroy('f1')
+fileWrite o, 'END'+"\r\n"
+goto n0
+@@e0
+fileWrite o, 'ERR '+dec(errornumber)+' '+errormessage+' END'+"\r\n"
+@@n0
+fileclose o

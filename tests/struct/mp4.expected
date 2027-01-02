@@ -1,0 +1,100 @@
+Tiny Hexer Structure
+
+MP4 or QuickTime file:
+
+File: 'mp4.bin'
+Position: 0x00000000
+
+Box 'ftyp'
+  Size                         0x00000018  (24)
+  Type                         'ftyp'
+  Data                         16 bytes at 0x00000008
+  Brand                        'isom'
+  Version                      0x00000200  (512)
+  Compatible with              'isom'
+  Compatible with              'mp42'
+
+Box 'moov'
+  Size                         0x00000162  (354)
+  Type                         'moov'
+    contents                   boxes, they follow
+
+Box 'mvhd'
+  Size                         0x0000006C  (108)
+  Type                         'mvhd'
+  Data                         100 bytes at 0x00000028
+  Version                      0x00  (0)
+  Flags                        000000
+  Created (seconds from 1904)  0xE1786900  (3782764800)
+  Changed (seconds from 1904)  0xE1786900  (3782764800)
+  Units per second             0x000003E8  (1000)
+  Duration in units            0x000009C4  (2500)
+
+Box 'trak'
+  Size                         0x000000EE  (238)
+  Type                         'trak'
+    contents                   boxes, they follow
+
+Box 'tkhd'
+  Size                         0x0000005C  (92)
+  Type                         'tkhd'
+  Data                         84 bytes at 0x0000009C
+  Version                      0x00  (0)
+  Flags                        000007
+  Track                        0x00000001  (1)
+  Width                        0x0280  (640)
+  Height                       0x0168  (360)
+
+Box 'mdia'
+  Size                         0x0000008A  (138)
+  Type                         'mdia'
+    contents                   boxes, they follow
+
+Box 'mdhd'
+  Size                         0x0000002C  (44)
+  Type                         'mdhd'
+  Data                         36 bytes at 0x00000100
+  Version                      0x01  (1)
+  Flags                        000000
+  Created (seconds from 1904)  0x0000000000000000  (0)
+  Changed (seconds from 1904)  0x0000000000000000  (0)
+  Units per second             0x00015F90  (90000)
+  Duration in units            0x0000000000036EE8  (225000)
+
+Box 'hdlr'
+  Size                         0x00000026  (38)
+  Type                         'hdlr'
+  Data                         30 bytes at 0x0000012C
+  Handler                      'vide'
+    meaning                    video
+
+Box 'minf'
+  Size                         0x00000030  (48)
+  Type                         'minf'
+    contents                   boxes, they follow
+
+Box 'stbl'
+  Size                         0x00000028  (40)
+  Type                         'stbl'
+    contents                   boxes, they follow
+
+Box 'stsd'
+  Size                         0x00000020  (32)
+  Type                         'stsd'
+  Data                         24 bytes at 0x00000162
+  Formats                      0x00000001  (1)
+  Size of the first format     0x00000010  (16)
+  Format                       'avc1'
+
+Box 'mdat'
+  Size                         0x00000001  (1)
+  Type                         'mdat'
+  Size, 64 bit                 0x0000000000000018  (24)
+  Data                         8 bytes at 0x0000018A
+
+Box 'free'
+  Size                         0x00000000  (0)
+  Type                         'free'
+  Data                         4 bytes at 0x0000019A
+
+13 boxes

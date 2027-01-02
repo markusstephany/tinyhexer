@@ -1,0 +1,92 @@
+object ShortcutSettings: TShortcutSettings
+  Left = 0
+  Height = 520
+  Top = 0
+  Width = 660
+  ClientHeight = 520
+  ClientWidth = 660
+  Color = clBtnFace
+  ParentColor = False
+  TabOrder = 0
+  object lbSearch: TLabel
+    Left = 24
+    Top = 8
+    Caption = 'Search for a command, menu or shortcut'
+    FocusControl = edSearch
+  end
+  object edSearch: TTHEdit
+    Left = 24
+    Top = 28
+    Width = 612
+    Height = 23
+    Anchors = [akTop, akLeft, akRight]
+    TabOrder = 0
+    OnChange = edSearchChange
+  end
+  object lvCommands: TTHListView
+    Left = 24
+    Top = 64
+    Width = 612
+    Height = 334
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    Columns = <    
+      item
+        Caption = 'Command'
+        Width = 270
+      end    
+      item
+        Caption = 'Menu'
+        Width = 170
+      end    
+      item
+        Caption = 'Shortcut'
+        Width = 145
+      end>
+    ColumnClick = False
+    HideSelection = False
+    ReadOnly = True
+    RowSelect = True
+    TabOrder = 1
+    ViewStyle = vsReport
+    OnDblClick = lvCommandsDblClick
+    OnSelectItem = lvCommandsSelectItem
+    OnWarnRow = lvCommandsWarnRow
+  end
+  object lbShortcut: TLabel
+    Height = 15
+    Width = 240
+    Left = 24
+    Top = 420
+    Anchors = [akLeft, akBottom]
+    Caption = 'Shortcut'
+    FocusControl = edShortcut
+  end
+  object edShortcut: TTHShortcutEdit
+    Left = 24
+    Top = 440
+    Width = 240
+    Height = 23
+    Anchors = [akLeft, akBottom]
+    TabOrder = 2
+    OnHotKey = edShortcutHotKey
+  end
+  object btnReset: TTHButton
+    Left = 276
+    Top = 436
+    Width = 88
+    Height = 32
+    Anchors = [akLeft, akBottom]
+    Caption = 'Reset'
+    TabOrder = 3
+    OnClick = btnResetClick
+  end
+  object lbHint: TLabel
+    Left = 24
+    Top = 474
+    Width = 612
+    Height = 34
+    Anchors = [akLeft, akRight, akBottom]
+    AutoSize = False
+    WordWrap = True
+  end
+end

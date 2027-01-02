@@ -1,0 +1,88 @@
+object dlgSettings: TdlgSettings
+  Left = 175
+  Top = 234
+  BorderIcons = [biSystemMenu]
+  Caption = 'Settings'
+  ClientHeight = 640
+  ClientWidth = 860
+  Color = clBtnFace
+  Constraints.MinHeight = 400
+  Constraints.MinWidth = 640
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Position = poMainFormCenter
+  PixelsPerInch = 96
+  object lbNav: TTHNavList
+    Left = 0
+    Top = 0
+    Width = 200
+    Height = 576
+    Align = alLeft
+    TabOrder = 0
+    OnChange = lbNavChange
+  end
+  object pnRight: TPanel
+    Left = 200
+    Top = 0
+    Width = 660
+    Height = 576
+    Align = alClient
+    BevelOuter = bvNone
+    Color = clBtnFace
+    ParentColor = False
+    TabOrder = 1
+    object pnTitle: TPanel
+      Left = 0
+      Top = 0
+      Width = 660
+      Height = 56
+      Align = alTop
+      BevelOuter = bvNone
+      Color = clBtnFace
+      ParentColor = False
+      TabOrder = 0
+      object lbTitle: TLabel
+        Left = 24
+        Top = 16
+        Font.Color = clWindowText
+        Font.Height = -20
+        Font.Name = 'Segoe UI Semibold'
+        Font.Style = []
+        ParentFont = False
+      end
+    end
+    object pnPages: TPanel
+      Left = 0
+      Top = 56
+      Width = 660
+      Height = 520
+      Align = alClient
+      BevelOuter = bvNone
+      Color = clBtnFace
+      ParentColor = False
+      TabOrder = 1
+    end
+  end
+  object pnFooter: TTHFooter
+    Left = 0
+    Top = 576
+    Width = 860
+    Height = 64
+    TabOrder = 2
+    object btnOK: TTHButton
+      Default = True
+      TabOrder = 0
+      OnClick = btnOKClick
+    end
+    object btnCancel: TTHButton
+      Cancel = True
+      ModalResult = 2
+      TabOrder = 1
+    end
+    object btnHelp: TTHButton
+      TabOrder = 2
+      Tag = 1
+    end
+  end
+end

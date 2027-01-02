@@ -1,0 +1,11 @@
+muldiv=2333
+muldivneg=4294967295
+len=10
+cmpi=0 -1
+upper=HELLO world 5
+move64=0102030405060708
+upchar=00000041
+upstr=SHARED TEXT shared text shared text
+upconst=CONSTANT
+missing=1
+END

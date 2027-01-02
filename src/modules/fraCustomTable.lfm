@@ -1,0 +1,96 @@
+object CustomTableSettings: TCustomTableSettings
+  Left = 0
+  Height = 520
+  Top = 0
+  Width = 660
+  ClientHeight = 520
+  ClientWidth = 660
+  Color = clBtnFace
+  ParentColor = False
+  TabOrder = 0
+  object btnLoad: TTHButton
+    Left = 24
+    Top = 8
+    Width = 88
+    Height = 32
+    Hint = 'Load translation table'
+    Caption = 'Open...'
+    ShowHint = True
+    OnClick = btnLoadClick
+    TabOrder = 0
+  end
+  object btnSave: TTHButton
+    Left = 118
+    Top = 8
+    Width = 88
+    Height = 32
+    Hint = 'Save translation table'
+    Caption = 'Save...'
+    ShowHint = True
+    OnClick = btnSaveClick
+    TabOrder = 1
+  end
+  object btnReset: TTHButton
+    Left = 212
+    Top = 8
+    Width = 88
+    Height = 32
+    Hint = 'The characters of the Windows code page'
+    Caption = 'Reset'
+    ShowHint = True
+    OnClick = btnResetClick
+    TabOrder = 2
+  end
+  object btnCopy: TTHButton
+    Left = 306
+    Top = 8
+    Width = 132
+    Height = 32
+    Hint = 'Copy from one of the predefined tables'
+    Caption = 'Copy from...'
+    ShowHint = True
+    OnClick = btnCopyClick
+    TabOrder = 3
+  end
+  object pnTable: TPanel
+    Left = 24
+    Top = 56
+    Width = 612
+    Height = 392
+    Anchors = [akTop, akLeft, akBottom]
+    BevelOuter = bvNone
+    TabOrder = 4
+  end
+  object lbPos: TLabel
+    Left = 24
+    Top = 458
+    Anchors = [akLeft, akBottom]
+    Width = 200
+    Height = 15
+    Caption = ' '
+  end
+  object lbTwice: TLabel
+    Left = 24
+    Top = 482
+    Anchors = [akLeft, akBottom]
+    Width = 612
+    Height = 15
+    Caption = ' '
+  end
+  object PopupMenu1: TPopupMenu
+    Left = 180
+    Top = 184
+    object Macintoshtable1: TMenuItem
+      Caption = 'Macintosh table'
+      OnClick = Macintoshtable1Click
+    end
+    object EBCDICCP38table1: TMenuItem
+      Caption = 'EBCDIC CP38 table'
+      OnClick = EBCDICCP38table1Click
+    end
+    object OEMcharsettable1: TMenuItem
+      Caption = 'OEM (DOS) table'
+      OnClick = OEMcharsettable1Click
+    end
+  end
+end

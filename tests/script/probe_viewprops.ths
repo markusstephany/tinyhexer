@@ -1,0 +1,42 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= bookmarks, scrolling, place of the window, pinned
+var f file
+var o file
+var r text
+!CMD.FileNew
+f = fileopen('::current','w')
+filesetprop f 'Size' 100000
+filesetprop f 'WindowPlace' '30,40,500,300'
+filesetprop f 'BytesPerRow' 16
+r = filegetprop(f,'WindowPlace')+"\r\n"
+r = r+'['+filegetprop(f,'Bookmarks')+"]\r\n"
+filesetprop f 'Bookmarks' '7:99, 0:16C'
+r = r+filegetprop(f,'Bookmarks')+"\r\n"
+filesetprop f 'TopPosition' 50007
+r = r+dec(filegetprop(f,'TopPosition'))+' '+dec(filegetprop(f,'CursorPos'))+"\r\n"
+filesetprop f 'Pinned' 1
+r = r+dec(filegetprop(f,'Pinned'))
+filesetprop f 'Pinned' 0
+r = r+dec(filegetprop(f,'Pinned'))+"\r\n"
+filesetprop f 'Maximized' 1
+r = r+dec(filegetprop(f,'Maximized'))+' '+filegetprop(f,'WindowPlace')+"\r\n"
+filesetprop f 'Maximized' 0
+r = r+dec(filegetprop(f,'Maximized'))+' '+filegetprop(f,'WindowPlace')+"\r\n"
+errorhandler e1
+filesetprop f 'WindowPlace' '1,2,0,4'
+@@e1
+r = r+errormessage+"\r\n"
+errorhandler e2
+filesetprop f 'Bookmarks' '10:5'
+@@e2
+r = r+errormessage+"\r\n"
+o = fileopen(envparse('%TH_OUT%'),'c')
+filewrite o, r
+fileclose o
+filesetprop f 'Modified' 0
+fileclose f
+!CMD.FileClose

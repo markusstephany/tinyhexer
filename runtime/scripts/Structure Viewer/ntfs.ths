@@ -1,0 +1,193 @@
+option title, "NTFS boot sector"
+=
+=
+=	Tiny Hexer script for the boot sector of NTFS volumes
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+
+option GlobalVars, 1
+option ReadTags, 1
+option target, structureviewer
+option group, "Drives and file systems"
+option detect, "3: 'NTFS    '; 11: 00 02/04/08/10; 510: 55 AA"
+
+= open active editor and goto current position/0
+var editor file
+editor = fileopen('::current')
+if ((param_count > 0) and (dword(params(0))==1))
+  fileseek editor, 0
+else
+  fileseek editor, filegetprop(editor, 'selstart')
+endif
+var start sigqword
+start = filegetprop(editor, 'position')
+= bytes from the first loaded one to the end of the file or drive
+var avail sigqword
+avail = filegetprop(editor, 'absolutesize') - filegetprop(editor, 'absoluteoffset')
+
+var _byte byte _sbyte sigbyte _word word _dword dword _qword sigqword _text text
+var bps word spc byte clus sigqword mft sigqword mftmirr sigqword
+var recsize sigbyte idxsize sigbyte
+
+if filesize(editor)-start < 512
+  error 'The data ends too early, or the drive window holds too few sectors'
+endif
+
+= read jump instruction and oem name, refuse other file systems
+var jmp1 byte jmp2 byte jmp3 byte oem text
+fileread editor jmp1
+fileread editor jmp2
+fileread editor jmp3
+fileread editor oem 8
+if oem != "NTFS    "
+  error 'This is no NTFS boot sector (the OEM name is not "NTFS")'
+endif
+
+= open browser window
+var browser file
+browser = fileopen('::browser', 'c')
+
+filesetprop browser, 'accepttags', 1
+filewrite browser "<font color=",'"',"blue",'"',"><b><u>NTFS boot sector:</u></b></font>\n\n"
+filesetprop browser, 'accepttags', 0
+
+filewrite browser "File: '",filegetprop(editor, 'caption'),"'\nPosition: 0x",hex(start, 0, 8),"\n\n"
+
+filewrite browser "Boot sector and BPB {\n"
+filewrite browser "  BYTE   Jump[3]\t\t",jmp1," ",jmp2," ",jmp3,";\n"
+filewrite browser "  CHAR   OemId[8]\t\t'",oem,"';\n"
+fileread editor bps
+filewrite browser "  WORD   BytesPerSector\t\t",bps,"\t("
+call DECOUT @bps
+filewrite browser ");\n"
+fileread editor spc
+filewrite browser "  BYTE   SectorsPerCluster\t",spc,"\t("
+call DECOUT @spc
+filewrite browser ");\n"
+fileread editor _word
+filewrite browser "  WORD   ReservedSectors\t",_word,";\t(always 0)\n"
+fileseek editor, (filepos(editor) + 5)
+filewrite browser "  BYTE   Unused[5];\t\t(always 0)\n"
+fileread editor _byte
+filewrite browser "  BYTE   MediaDescriptor\t",_byte,";\n"
+fileread editor _word
+filewrite browser "  WORD   Unused2;\t\t(always 0)\n"
+fileread editor _word
+filewrite browser "  WORD   SectorsPerTrack\t",_word,"\t("
+call DECOUT @_word
+filewrite browser ");\n"
+fileread editor _word
+filewrite browser "  WORD   NumberOfHeads\t\t",_word,"\t("
+call DECOUT @_word
+filewrite browser ");\n"
+fileread editor _dword
+filewrite browser "  DWORD  HiddenSectors\t\t",_dword,"\t("
+call DECOUT @_dword
+filewrite browser ");\n"
+fileread editor _dword
+filewrite browser "  DWORD  Unused3;\t\t(always 0)\n"
+fileread editor _dword
+filewrite browser "  DWORD  Unused4\t\t",_dword,";\n"
+fileread editor _qword
+filewrite browser "  QWORD  TotalSectors\t\t",_qword,"\t("
+call DECOUT @_qword
+filewrite browser ");\n"
+fileread editor mft
+filewrite browser "  QWORD  MftClusterNumber\t",mft,"\t("
+call DECOUT @mft
+filewrite browser ");\n"
+fileread editor mftmirr
+filewrite browser "  QWORD  MftMirrClusterNumber\t",mftmirr,"\t("
+call DECOUT @mftmirr
+filewrite browser ");\n"
+fileread editor recsize
+fileseek editor, (filepos(editor) + 3)
+filewrite browser "  CHAR   ClustersPerFileRecord\t"
+call SIZEOUT @recsize
+filewrite browser ";\n"
+fileread editor idxsize
+fileseek editor, (filepos(editor) + 3)
+filewrite browser "  CHAR   ClustersPerIndexBuffer\t"
+call SIZEOUT @idxsize
+filewrite browser ";\n"
+fileread editor _qword
+filewrite browser "  QWORD  VolumeSerialNumber\t",_qword,";\n"
+fileread editor _dword
+filewrite browser "  DWORD  Checksum\t\t",_dword,";\n"
+filewrite browser "}\n\n"
+
+fileseek editor, (start + 510)
+fileread editor _word
+filewrite browser "Signature\t\t\t",_word
+if _word != 0xAA55
+  filewrite browser "\t(should be 0xAA55)"
+endif
+filewrite browser "\n\n"
+
+= where the master file table and its mirror are
+if (bps != 0) and (spc != 0)
+  clus = bps
+  clus = clus * spc
+  filewrite browser "Volume layout {\n"
+  filewrite browser "  Bytes per cluster\t\t"
+  call DECOUT @clus
+  filewrite browser "\n"
+  _text = "  Master file table ($MFT)"
+  = a link only if the target exists (on a drive the link loads its sectors)
+  if ((mft >= 0) and (mft < (avail / clus))) and (((start + (mft * clus)) + (1024)) <= avail)
+    tagvar _text, (start + (mft * clus)), (1024)
+  endif
+  filewrite browser _text,"\tbyte offset "
+  _qword = mft * clus
+  call DECOUT @_qword
+  filewrite browser "\n"
+  _text = "  Mirror ($MFTMirr)"
+  = a link only if the target exists (on a drive the link loads its sectors)
+  if ((mftmirr >= 0) and (mftmirr < (avail / clus))) and (((start + (mftmirr * clus)) + (1024)) <= avail)
+    tagvar _text, (start + (mftmirr * clus)), (1024)
+  endif
+  filewrite browser _text,"\t\tbyte offset "
+  _qword = mftmirr * clus
+  call DECOUT @_qword
+  filewrite browser "\n"
+  filewrite browser "}\n"
+endif
+
+fileclose browser
+fileclose editor
+end
+
+= decimal output
+@@DECOUT
+number_radix = 10
+number_prefix = ''
+var _r1 varref
+pop _r1
+filewrite browser deref(_r1)
+number_prefix = '0x'
+number_radix = 16
+return
+
+= a size in clusters, or, if negative, 2 ** -value bytes
+@@SIZEOUT
+var _r2 varref _s sigbyte _n sigqword
+pop _r2
+_s = deref(_r2)
+number_radix = 10
+number_prefix = ''
+filewrite browser _s,"\t("
+if _s < 0
+  _n = 1 << (0 - _s)
+  filewrite browser _n," bytes)"
+else
+  _n = _s
+  filewrite browser _n," cluster(s))"
+endif
+number_prefix = '0x'
+number_radix = 16
+return

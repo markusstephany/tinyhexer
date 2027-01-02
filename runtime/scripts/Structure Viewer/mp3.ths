@@ -1,0 +1,233 @@
+option title, "MP3 audio (.mp3)"
+=
+=	Tiny Hexer script for MP3 files
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Audio and video"
+option detect, "0: 'ID3' 02-04"
+option detect, "0: FF E2/E3/F2/F3/FA/FB 10-EF"
+require 'structview.ths'
+
+call sv_open
+
+var n text ver byte fl byte p sigqword q sigqword last sigqword siz sigqword more byte enc byte hd longword
+var b byte v byte lay byte br longword sr longword k longword pic text
+call sv_need, 10
+fileread editor n 3
+p = start
+if n != 'ID3'
+  = without a tag it has to begin with a frame
+  call frame
+  if k == 0
+    error 'This is no MP3 file (it begins neither with ID3 nor with a frame)'
+  endif
+endif
+call sv_browser, 'MP3 file'
+if n == 'ID3'
+  fileseek editor, start
+  call tag
+endif
+fileseek editor, p
+call sv_has, 4
+if sv_v == 0
+  filewrite browser "\nThe sound data is not loaded\n"
+else
+  call sound
+endif
+= the old tag is in the last 128 bytes
+if (loaded == avail) and ((loaded - 128) >= p)
+  fileseek editor, (loaded - 128)
+  fileread editor pic 3
+  if pic == 'TAG'
+    fileseek editor, (loaded - 128)
+    filewrite browser "\nID3v1 tag\n"
+    call sv_text, 'Signature', 3
+    call sv_text, 'Title', 30
+    call sv_text, 'Artist', 30
+    call sv_text, 'Album', 30
+    call sv_text, 'Year', 4
+    call sv_text, 'Comment', 30
+    call sv_byte, 'Genre'
+  endif
+endif
+call sv_close
+end
+
+= a size with 7 bits per byte: siz
+@@size7
+siz = 0
+k = 0
+while k < 4
+  fileread editor b
+  siz = (siz * 128) + (b and 127)
+  k = k + 1
+endwhile
+return
+
+@@tag
+filewrite browser "ID3v2 tag\n"
+call sv_text, 'Signature', 3
+call sv_byte, 'Version 2.x'
+ver = byte(sv_v)
+call sv_byte, 'Revision'
+call sv_byte, 'Flags'
+fl = byte(sv_v)
+q = filepos(editor)
+call size7
+fileseek editor, q
+call sv_hex, 'Size, 7 bits per byte', 4
+call sv_line, '  decimal', dec(siz)
+last = start + 10 + siz
+p = last
+= a footer of version 2.4
+if (fl and 16) != 0: p = p + 10: endif
+q = start + 10
+if (fl and 64) != 0
+  = the extended header; its size counts itself only in version 2.4
+  if ver == 4
+    call size7
+  else
+    filereadbe editor hd
+    siz = hd + 4
+  endif
+  call sv_link, 'Extended header', q, siz
+  q = q + siz
+endif
+if (ver < 3) or (ver > 4)
+  call sv_link, 'Frames, not shown', q, (last - q)
+  return
+endif
+more = 1
+while more
+  if ((q + 10) > last) or ((q + 10) > loaded)
+    more = 0
+  else
+    fileseek editor, q
+    fileread editor b
+    if b == 0
+      filewrite browser "\n"
+      call sv_link, 'Padding', q, (last - q)
+      more = 0
+    else
+      call tagframe
+    endif
+  endif
+endwhile
+if last > loaded: filewrite browser "\nThe tag is longer than the loaded data\n": endif
+return
+
+@@tagframe
+fileseek editor, (q + 4)
+if ver == 4
+  call size7
+else
+  filereadbe editor hd
+  siz = hd
+endif
+fileseek editor, q
+filewrite browser "\nFrame\n"
+call sv_text, 'Id', 4
+n = sv_t
+call sv_hex, 'Size', 4
+call sv_line, '  decimal', dec(siz)
+call sv_hex, 'Flags', 2
+q = q + 10
+if (q + siz) > last
+  filewrite browser "  The frame is longer than the tag\n"
+  more = 0
+  return
+endif
+if ((textcopy(n, 1, 1) == 'T') and (n != 'TXXX')) and (((siz > 1) and (siz < 4096)) and ((q + siz) <= loaded))
+  fileseek editor, q
+  call sv_byte, 'Encoding'
+  enc = byte(sv_v)
+  if (enc == 0) or (enc == 3)
+    call sv_text, 'Text', (siz - 1)
+  else
+    if (enc == 1) and (siz > 3)
+      call sv_hex, 'Byte order mark', 2
+      if sv_o == 'FEFF': sv_be = 1: endif
+      call sv_wide, 'Text', ((siz - 3) / 2)
+    endif
+    if enc == 2
+      sv_be = 1
+      call sv_wide, 'Text', ((siz - 1) / 2)
+    endif
+    sv_be = 0
+  endif
+endif
+if siz > 0: call sv_link, 'Data', q, siz: endif
+q = q + siz
+return
+
+= looks for a frame header at p. k = length of the frame, 0 if there is none
+@@frame
+k = 0
+if (p + 4) > loaded: return: endif
+fileseek editor, p
+filereadbe editor hd
+if (hd >> 21) != 0x7FF: return: endif
+v = byte((hd >> 19) and 3)
+lay = byte((hd >> 17) and 3)
+br = (hd >> 12) and 15
+sr = (hd >> 10) and 3
+if (v == 1) or (((lay != 1) or (sr == 3)) or ((br == 0) or (br == 15))): return: endif
+if v == 3
+  br = longword(textcopy('032040048056064080096112128160192224256320', ((br - 1) * 3) + 1, 3))
+else
+  br = longword(textcopy('008016024032040048056064080096112128144160', ((br - 1) * 3) + 1, 3))
+endif
+sr = longword(textcopy('441004800032000', (sr * 5) + 1, 5))
+if v == 2: sr = sr / 2: endif
+if v == 0: sr = sr / 4: endif
+k = 72000
+if v == 3: k = 144000: endif
+k = ((k * br) / sr) + ((hd >> 9) and 1)
+return
+
+@@sound
+call frame
+filewrite browser "\nSound data\n"
+if k == 0
+  call sv_link, 'No layer 3 frame', p, 4
+  return
+endif
+fileseek editor, p
+call sv_hex, 'First frame header', 4
+n = 'MPEG 1'
+if v == 2: n = 'MPEG 2': endif
+if v == 0: n = 'MPEG 2.5': endif
+call sv_line, '  version', (n + ', layer 3')
+call sv_line, '  bit rate', (dec(br) + ' kbit/s')
+call sv_line, '  sample rate', (dec(sr) + ' Hz')
+b = byte((hd >> 6) and 3)
+n = 'stereo'
+if b == 1: n = 'joint stereo': endif
+if b == 2: n = 'two channels': endif
+if b == 3: n = 'mono': endif
+call sv_line, '  channels', n
+call sv_link, 'First frame', p, k
+= a variable bit rate is told in the first frame, behind the side information
+q = p + 36
+if (v == 3) and (b == 3): q = p + 21: endif
+if (v != 3) and (b != 3): q = p + 21: endif
+if (v != 3) and (b == 3): q = p + 13: endif
+if (q + 12) <= loaded
+  fileseek editor, q
+  fileread editor pic 4
+  if (pic == 'Xing') or (pic == 'Info')
+    sv_be = 1
+    fileseek editor, q
+    call sv_text, 'Information', 4
+    call sv_long, '  flags'
+    if (sv_v and 1) != 0: call sv_long, '  frames': endif
+    sv_be = 0
+  endif
+endif
+return

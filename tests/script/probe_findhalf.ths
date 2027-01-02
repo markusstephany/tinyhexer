@@ -1,0 +1,48 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= find and replace from scripts: an odd number of hex digits is reported
+option globalvars, 1
+var o file f file name text what text with text data text all byte
+o = fileopen(envparse('%TH_OUT%'), 'c')
+f = fileopen('::new', 'c')
+filewrite f, hex2bin('01020103')
+fileclose f
+
+name = 'find':what = '010':call find
+name = 'find a byte':what = '0 1':call find
+name = 'store':what = '010':call store
+name = 'store a byte':what = '01':call store
+name = 'replace':what = '010':with = 'FF':all = 0:call replace
+name = 'replace all':all = 1:call replace
+name = 'replacement':what = '01':with = 'FF F':call replace
+name = 'replace with nothing':what = '02':with = '':call replace
+name = 'replace a byte':what = '01':with = 'F F':call replace
+filewrite o, "END\r\n"
+fileclose o
+end
+
+@@find
+errorhandler refused
+!CMD.EditFindReplace what, 0, 0
+goto result
+@@store
+errorhandler refused
+!CMD.EditFindStore what, 0, 0, '', 0, 1
+goto result
+@@replace
+errorhandler refused
+!CMD.EditFindReplace what, 0, 0, '', with, 0, all
+@@result
+errorhandler none
+f = fileopen('::current')
+fileread f, data, filesize(f)
+fileclose f
+filewrite o, name+': '+bin2hex(data)+"\r\n"
+return
+@@refused
+errorhandler none
+filewrite o, name+': '+errormessage+"\r\n"
+goto result

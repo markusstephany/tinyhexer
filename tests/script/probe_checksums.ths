@@ -1,0 +1,29 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= checksums with FILECHECKSUM
+= of the whole file and of a part
+var o file
+o = fileopen(envparse('%TH_OUT%'),'c')
+VAR r TEXT f TEXT s DWORD c QWORD n DWORD
+f = envparse('%TH_IN%')
+s = 0
+c = -1
+r = FILECHECKSUM('CRC16', f, s, c)
+fileWrite o, 'crc16='+r+"\r\n"
+r = FILECHECKSUM('CRC32', f, s, c)
+fileWrite o, 'crc32='+r+"\r\n"
+r = FILECHECKSUM('MD5', f, s, c)
+fileWrite o, 'md5='+r+"\r\n"
+s = 3
+c = 10
+n = dword('0x'+FILECHECKSUM('CRC16', f, s, c))
+fileWrite o, 'teil crc16='+hex(n)+"\r\n"
+n = dword('0x'+FILECHECKSUM('CRC32', f, s, c))
+fileWrite o, 'teil crc32='+hex(n)+"\r\n"
+r = FILECHECKSUM('MD5', f, s, c)
+fileWrite o, 'teil md5='+r+"\r\n"
+fileclose o
+end

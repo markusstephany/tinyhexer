@@ -1,0 +1,422 @@
+=	import a file in motorola srecord format
+=	importer script for Tiny Hexer
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+REQUIRE 'def.ths'
+REQUIRE 'gui.ths'
+
+option globalvars, 1
+option target, import
+
+var line text lines dword infilen text infile file outfile file cmd text cur dword bytes word curpos word
+var nfilename text
+var firstaddr dword:= first address in the file to be imported
+var lastaddr dword:= highest used address in the file to be imported
+firstaddr = -1
+var fillbyte byte:= fill byte for unoccupied space
+fillbyte = 255:= for eproms, may be changed in the dialog
+var desc text:= description of the motorola file
+
+var voffset dword:= virtual offset, depending on the range of the input file (and the range of the output file, if 
+                  = importing to an existing file             
+
+var f_new byte:= importing to a new file?
+option title "Motorola S-record"
+option group "Firmware"
+option opt2 'srec mot mhx'
+
+DEF __STR1__ 'Choose file to import'
+DEF __STR2__ 'All files (*.*)|*.*'
+DEF __STR3__ 'Invalid number'
+DEF __STR3a__ 'Invalid value'
+DEF __STR4__ 'Unexpected end of block marker "S7", expected "'
+DEF __STR5__ '". Continue anyway?'
+DEF __STR6__ 'Unexpected end of block marker "S8", expected "'
+DEF __STR7__ 'Unexpected end of block marker "S9", expected "'
+DEF __STR8__ 'Missing block separator "'
+DEF __STR9__ ': invalid command (expected "S1" or "S9")'
+DEF __STR10__ ': invalid command (expected "S2" or "S8")'
+DEF __STR11__ ': invalid command (expected "S3" or "S7")'
+DEF __STR12__ ': unknown command'
+DEF __STR13__ ': incorrect amount of data'
+DEF __STR14__ ': checksum error'
+DEF __STR15__ 'No data found'
+
+goto __lng_end
+
+
+
+@@create_form_1
+
+GuiCreate('FORM', 'dlgImportMotorola', 'BorderStyle', GUI_BORDER_DIALOG, 'Caption', 'Import Motorola S-Record format', 'Position', GUI_FORMPOS_SCREENCENTER, 'ClientHeight', 217, 'ClientWidth', 261)
+GuiCreate('STATIC', 'dlgImportMotorola.s1', 'Left', 12, 'Top', 16, 'Caption', 'Description:')
+GuiCreate('STATIC', 'dlgImportMotorola.s2', 'Left', 12, 'Top', 48, 'Caption', 'Virtual offset (i.e. Editor file starts at this position):')
+GuiCreate('STATIC', 'dlgImportMotorola.s3', 'Left', 12, 'Top', 108, 'Caption', 'Import range:')
+GuiCreate('STATIC', 'dlgImportMotorola.s4', 'Left', 160, 'Top', 108, 'Caption', '-')
+GuiCreate('STATIC', 'dlgImportMotorola.s5', 'Left', 12, 'Top', 144, 'Caption', 'Fill byte for unoccupied space:')
+GuiCreate('EDIT', 'dlgImportMotorola.edDesc', 'Left', 80, 'Top', 12, 'Width', 161, 'Text', desc)
+GuiCreate('EDIT', 'dlgImportMotorola.edOffs', 'Left', 16, 'Top', 68, 'Width', 225, 'Text', Text(voffset), 'ReadOnly', True, 'ParentColor', True)
+GuiCreate('EDIT', 'dlgImportMotorola.edFrom', 'Left', 80, 'Top', 104, 'Width', 69, 'Text', Text(firstaddr))
+GuiCreate('EDIT', 'dlgImportMotorola.edTo', 'Left', 172, 'Top', 104, 'Width', 69, 'Text', Text(lastaddr))
+GuiCreate('EDIT', 'dlgImportMotorola.edFill', 'Left', 172, 'Top', 140, 'Width', 69, 'Text', Text(FillByte), 'ReadOnly', True, 'ParentColor', True)
+GuiCreate('BUTTON', 'dlgImportMotorola.btnImport', 'Left', 12, 'Top', 180, 'Width', 75, 'Height', 25, 'Caption', 'Import', 'Default', True, 'ModalResult', IDOK, 'OnClick', 'check_dialog')
+GuiCreate('BUTTON', 'dlgImportMotorola.btnCancel', 'Left', 168, 'Top', 180, 'Width', 75, 'Height', 25, 'Caption', 'Cancel', 'Cancel', True, 'ModalResult', IDCANCEL)
+
+return
+
+@@create_form_2
+
+GuiCreate('FORM', 'dlgImportMotorola', 'BorderStyle', GUI_BORDER_DIALOG, 'Caption', 'Import Motorola S-Record format', 'Position', GUI_FORMPOS_SCREENCENTER, 'ClientHeight', 217, 'ClientWidth', 261)
+GuiCreate('STATIC', 'dlgImportMotorola.s1', 'Left', 12, 'Top', 16, 'Caption', 'Description:')
+GuiCreate('STATIC', 'dlgImportMotorola.s2', 'Left', 12, 'Top', 48, 'Caption', 'Virtual offset (i.e. Editor file starts at this position):')
+GuiCreate('STATIC', 'dlgImportMotorola.s3', 'Left', 12, 'Top', 108, 'Caption', 'Import range:')
+GuiCreate('STATIC', 'dlgImportMotorola.s4', 'Left', 160, 'Top', 108, 'Caption', '-')
+GuiCreate('STATIC', 'dlgImportMotorola.s5', 'Left', 12, 'Top', 144, 'Caption', 'Fill byte for unoccupied space:')
+GuiCreate('EDIT', 'dlgImportMotorola.edDesc', 'Left', 80, 'Top', 12, 'Width', 161, 'Text', desc)
+GuiCreate('EDIT', 'dlgImportMotorola.edOffs', 'Left', 16, 'Top', 68, 'Width', 225, 'Text', Text(firstaddr))
+GuiCreate('EDIT', 'dlgImportMotorola.edFrom', 'Left', 80, 'Top', 104, 'Width', 69, 'Text', Text(firstaddr))
+GuiCreate('EDIT', 'dlgImportMotorola.edTo', 'Left', 172, 'Top', 104, 'Width', 69, 'Text', Text(lastaddr))
+GuiCreate('EDIT', 'dlgImportMotorola.edFill', 'Left', 172, 'Top', 140, 'Width', 69, 'Text', Text(255))
+GuiCreate('BUTTON', 'dlgImportMotorola.btnImport', 'Left', 12, 'Top', 180, 'Width', 75, 'Height', 25, 'Caption', 'Import', 'Default', True, 'ModalResult', IDOK, 'OnClick', 'check_dialog')
+GuiCreate('BUTTON', 'dlgImportMotorola.btnCancel', 'Left', 168, 'Top', 180, 'Width', 75, 'Height', 25, 'Caption', 'Cancel', 'Cancel', True, 'ModalResult', IDCANCEL)
+
+return
+
+@@__lng_end
+
+= get the import file name
+nfilename = '::new'
+if param_count > 0
+  infilen = params(0)
+  if param_count > 1
+    nfilename = params(1)
+  endif
+else
+  infilen = askopenfilename(__STR1__, __STR2__)
+endif
+
+= open the import file
+infile = fileopen(infilen)
+
+f_new = textupper(nfilename) == '::NEW'
+
+call check_infile 
+
+
+= now fork depending on the f_new flag
+if f_new:goto importtonew:endif
+
+= import to current file (voffset and fillbyte are disabled)
+
+outfile = fileopen(nfilename, 'rw')
+errorhandler ex_1
+voffset = 0
+desc=''
+FillByte = 0xff
+voffset = filegetprop(outfile, '!Offset')
+desc = filegetprop(outfile, '!Description')
+FillByte = filegetprop(outfile, 'FillByte')
+@@ex_1:errorhandler none
+
+= get file options thru a dialog
+if GuiExists('dlgImportMotorola'):GuiDestroy('dlgImportMotorola'):endif
+
+call create_form_1
+
+var b_ok byte
+= show dialog
+b_ok = GuiShowModal('dlgImportMotorola') == IDOK
+GuiDestroy('dlgImportMotorola'):= destroy dialog
+if b_ok
+  if desc != '':filesetprop outfile, '!Description', desc:endif
+
+  = set filesize (lastaddr - voffset +1) if currently smaller
+  if (FileGetProp(outfile, 'Size') <= (lastaddr - voffset))
+    filesetprop outfile, 'Size', lastaddr - voffset +1
+  endif
+  filesetprop outfile, 'InsertMode', False:= force overwrite mode
+  call write_infile:= write the input file
+  fileclose infile
+  showprogress 100
+endif
+
+fileclose outfile
+
+end
+
+@@importtonew:= import to a new file
+
+= get file options thru a dialog
+if GuiExists('dlgImportMotorola'):GuiDestroy('dlgImportMotorola'):endif
+
+call create_form_2
+
+= show dialog
+b_ok = GuiShowModal('dlgImportMotorola') == IDOK
+GuiDestroy('dlgImportMotorola'):= destroy dialog
+if b_ok
+  outfile = fileopen(nfilename, 'c')
+  if desc != '':filesetprop outfile, '!Description', desc:endif
+  filesetprop outfile, '!Offset', voffset
+  filesetprop outfile, 'FillByte', FillByte
+
+  = set filesize (lastaddr - voffset +1)
+  filesetprop outfile, 'Size', lastaddr - voffset +1
+  filesetprop outfile, 'InsertMode', False:= force overwrite mode
+  call write_infile:= write the input file
+  fileclose infile
+  fileclose outfile
+  showprogress 100
+endif
+
+
+end
+
+@@check_dialog:= check dialog values
+var cdt text c_offs dword c_from dword c_to dword c_fill byte
+
+GuiSetProp('dlgImportMotorola.edOffs', 'Focused', True)
+cdt = GuiGetProp('dlgImportMotorola.edoffs', 'Text')
+if (not IsNumber(cdt)):goto check_dialog_num_error:endif
+c_offs = dword(cdt)
+
+GuiSetProp('dlgImportMotorola.edFrom', 'Focused', True)
+cdt = GuiGetProp('dlgImportMotorola.edFrom', 'Text')
+if (not IsNumber(cdt)):goto check_dialog_num_error:endif
+if (dword(cdt) < c_offs):goto check_dialog_number_error:endif
+c_from = dword(cdt)
+
+GuiSetProp('dlgImportMotorola.edTo', 'Focused', True)
+cdt = GuiGetProp('dlgImportMotorola.edTo', 'Text')
+if (not IsNumber(cdt)):goto check_dialog_num_error:endif
+c_To = dword(cdt)
+
+GuiSetProp('dlgImportMotorola.edFill', 'Focused', True)
+cdt = GuiGetProp('dlgImportMotorola.edFill', 'Text')
+if (not IsNumber(cdt)):goto check_dialog_num_error:endif
+c_fill = byte(cdt)
+
+= assure to is smaller than from
+GuiSetProp('dlgImportMotorola.edTo', 'Focused', True)
+if (c_to < c_from):goto check_dialog_number_error:endif
+GuiSetProp('dlgImportMotorola.edOffs', 'Focused', True)
+if (c_offs > lastaddr):goto check_dialog_number_error:endif
+
+voffset = c_offs
+firstaddr = c_from
+lastaddr = c_to
+desc = GuiGetProp('dlgImportMotorola.edDesc', 'Text')
+fillbyte = c_fill
+
+return
+
+@@check_dialog_num_error
+msgbox __STR3__, MB_ICONSTOP
+GuiSetProp('dlgImportMotorola', 'ModalResult', 0)
+return
+
+@@check_dialog_number_error
+msgbox __STR3a__, MB_ICONSTOP
+GuiSetProp('dlgImportMotorola', 'ModalResult', 0)
+return
+
+@@check_infile:= check input file integrity and collect positions and description
+
+= get the number of lines in the input file
+lines = 0
+
+var fsz dword
+fsz = filegetprop(infile, 'size') 
+
+repeat
+  filereadtextline infile line 1
+  inc lines 1
+until (filegetprop(infile, 'position') >= fsz)
+inc lines, -1
+
+var lines_d dword
+lines_d = lines * 2
+
+var cur_addr dword cur_data text cur_datalen word
+
+var exp_end text:= expected block end marker
+
+cur=0
+fileseek infile FILE_BEGIN
+repeat
+  = read a line of text from the file
+  showprogress lines_d cur
+  filereadtextline infile line 1
+  inc cur 1
+  line = textchop(line, 't')
+  if line == '':goto ch_next:endif
+  call getlinedata
+  ifgoto cmd, 'S1', ch_s1, 'S2', ch_s2, 'S3', ch_s3, 'S5', ch_next, 'S7', ch_s7, 'S8', ch_s8, 'S9', ch_s9
+  = S0 command
+  desc=cur_data:goto ch_next
+@@ch_s1
+  = S1 command
+  if ((exp_end != ''  ) and (exp_end != 'S9')):goto wrong_command:endif
+  call ch_range
+  exp_end = 'S9':goto ch_next
+
+@@ch_s2
+  = S2 command
+  if ((exp_end != ''  ) and (exp_end != 'S8')):goto wrong_command:endif
+  call ch_range
+  exp_end = 'S8':goto ch_next
+
+@@ch_s3
+  = S3 command
+  if ((exp_end != ''  ) and (exp_end != 'S7')):goto wrong_command:endif
+  call ch_range
+  exp_end = 'S7':goto ch_next
+
+@@ch_s7
+  = S7 command
+  if (exp_end != 'S7') and (firstaddr <= lastaddr)
+    if (MsgBox(__STR4__+exp_end+__STR5__, MB_ICONWARNING or MB_OKCANCEL) == IDCANCEL)
+      end
+    endif
+  endif
+  exp_end = '': goto ch_next
+
+@@ch_s8
+  = S8 command
+  if (exp_end != 'S8') and (firstaddr <= lastaddr)
+    if (MsgBox(__STR6__+exp_end+__STR5__, MB_ICONWARNING or MB_OKCANCEL) == IDCANCEL)
+      end
+    endif
+  endif
+  exp_end = '': goto ch_next
+
+@@ch_s9
+  = S9 command
+  if (exp_end != 'S9') and (firstaddr <= lastaddr)
+    if (MsgBox(__STR7__+exp_end+__STR5__, MB_ICONWARNING or MB_OKCANCEL) == IDCANCEL)
+      end
+    endif
+  endif
+  exp_end = ''
+
+@@ch_next
+until cur > lines
+if exp_end != ''
+  if (MsgBox(__STR8__+exp_end+__STR5__, MB_OKCANCEL or MB_ICONHAND) == IDCANCEL):END:ENDIF
+endif
+if firstaddr > lastaddr:error __STR15__:endif
+return
+
+@@ch_range:= the addresses used, none without data
+if cur_datalen == 0:return:endif
+if (firstaddr > cur_addr): firstaddr = cur_addr:endif
+if ((cur_addr + cur_datalen-1) > lastaddr): lastaddr = cur_addr + cur_datalen-1:endif
+return
+
+@@wrong_command
+if (exp_end == 'S9'):error line+__STR9__:endif
+if (exp_end == 'S8'):error line+__STR10__:endif
+if (exp_end == 'S7'):error line+__STR11__:endif
+error line+': invalid command'
+
+
+
+@@write_infile:= write the input file
+
+cur=0
+fileseek infile FILE_BEGIN
+repeat
+  = read a line of text from the file
+  showprogress lines_d cur+lines
+  filereadtextline infile line 1
+  inc cur 1
+  line = textchop(line, 't')
+  if line == '':goto wi_next:endif
+  call getlinedata
+  ifgoto cmd, 'S0', wi_next, 'S5', wi_next, 'S7', wi_next, 'S8', wi_next, 'S9', wi_next
+
+  if cur_datalen == 0:goto wi_next:endif
+  = nothing of this record is wanted
+  if cur_addr > lastaddr:goto wi_next:endif
+
+  = check if address+length matches the editor file window
+  var l_pos dword
+  l_pos = cur_addr + cur_datalen -1
+  if l_pos > lastaddr
+    = strip end
+    cur_data = textcopy(cur_data, 1, cur_datalen-(l_pos - lastaddr))
+    cur_datalen = textlen(cur_data)
+  endif
+  if cur_addr < firstaddr
+    = strip beginning
+    cur_data = textcopy(cur_data, firstaddr - cur_addr+1)
+    cur_addr = firstaddr
+    cur_datalen = textlen(cur_data)
+  endif 
+  fileseek outfile, (cur_addr - voffset)
+  filewrite outfile cur_data
+
+@@wi_next
+until cur > lines
+return
+
+
+@@getlinedata:= parse a line
+var gl_line text
+cmd = textcopy(line, 1, 2)
+ifgoto cmd, 'S0', gl_weiter, 'S1', gl_weiter, 'S2', gl_weiter, 'S3', gl_weiter, 'S5', gl_weiter, 'S7', gl_weiter, 'S8', gl_weiter, 'S9', gl_weiter
+error line+__STR12__
+@@gl_weiter
+= the amount, the address and the checksum
+gl_line = textcopy(line, 3)
+= twice the text has as many bytes as the text has digits
+if textlen(hex2bin(gl_line+gl_line)) mod 2 != 0:error line+__STR13__:endif
+gl_line = hex2bin(gl_line)
+if textlen(gl_line) < 4:error line+__STR13__:endif
+
+var chsum byte
+var al word
+al = textlen(gl_line)-2
+
+
+= calculate checksum
+chsum = 0
+curpos = 0
+repeat
+  inc chsum, text2databe(gl_line, curpos, -BYTE_DATA)
+  inc curpos
+until curpos > al
+
+
+
+bytes = text2databe(textcut(@gl_line,1,1)):= amount of bytes
+if (textlen(line) != ((bytes*2)+4)):error line+__STR13__:endif
+
+= depending on the record type, get the address
+if ((cmd == 'S3') or (cmd == 'S7'))
+  cur_addr=text2databe(textcut(@gl_line, 1, 4))
+else
+  if ((cmd == 'S2') or (cmd == 'S8'))
+    cur_addr=text2databe(textcut(@gl_line, 1, 3))
+  else
+    cur_addr=text2databe(textcut(@gl_line, 1, 2))
+  endif
+endif
+
+
+var b1 byte
+b1 = 255
+inc b1, -text2databe(textcut(@gl_line, TextLen(gl_line),1))
+
+cur_data = gl_line
+cur_datalen = textlen(cur_data)
+
+if (chsum != b1)
+  error line+__STR14__
+endif
+return
+

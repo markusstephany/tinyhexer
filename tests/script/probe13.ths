@@ -1,0 +1,26 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+var o file
+var f file
+var t text
+!CMD.FileOpen envparse('%PROBE_DIR%')+'\target13.bin'
+!CMD.MacroRecordStart
+!CMD.EditFindReplace 'abc', 0, 1
+!CMD.EditFindReplace 'abc', 1, 1
+!CMD.EditFindReplace '61 62 63', 0, 0, '', 'XY', 1, 0
+!CMD.EditFindReplace 'a?c', 0, 1, "'?"
+!CMD.EditFindReplace '41 3F 43', 1, 0, '3F', '5A 5A', 0, 0
+!CMD.EditFindStore 'abc', 1, 1, '', 0, 1
+!CMD.EditFindStore '61', 0, 0, '', 0, 0
+!CMD.FileSave
+!CMD.MacroRecordStop envparse('%TH_OUT%')+'.mac'
+f = fileopen(envparse('%TH_OUT%')+'.mac','r')
+fileread f, t, filesize(f)
+fileclose f
+o = fileopen(envparse('%TH_OUT%'),'c')
+fileWrite o, t
+fileWrite o, "END\r\n"
+fileclose o

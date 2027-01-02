@@ -1,0 +1,151 @@
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+option title, "Fill file with calculated data"
+
+DEF __FF1__ "Fill file"
+DEF __FF2__ "Enter start position"
+DEF __FF3__ "Enter value size (1,2,4 or 8 bytes)"
+DEF __FF4__ "Enter count"
+DEF __FF5__ "Enter start value"
+DEF __FF6__ "Enter increment"
+= fill with calculated data
+
+option globalvars 1
+var start sigqword count sigqword increment sigqword editorf file bufferf file size byte
+var val1 byte val2 word val4 dword val8 sigqword
+
+if currentfile == ""
+  editorf = fileopen('::new','c')
+else
+  editorf = fileopen('::current', 'rw')
+endif
+
+number_radix = 10
+number_prefix = ''
+number_suffix = ''
+start = sigqword(input(__FF1__,__FF2__,text(filegetprop(editorf, 'selstart'))))
+if filegetprop(editorf, 'selcount') == 0
+  count = filesize(editorf) - start
+else
+  count = filegetprop(editorf, 'selcount')
+endif
+size = byte(bytestring(input(__FF1__, __FF3__, "1")))
+count = sigqword(bytestring(input(__FF1__, __FF4__, Text(count/size))))
+val8 = sigqword(bytestring(input(__FF1__,__FF5__,'0')))
+increment = sigqword(bytestring(input(__FF1__,__FF6__,'1')))
+val1=val8:val2=val8:val4=val8
+var cnt sigqword pc sigqword
+
+pc = 0
+
+bufferf=fileopen('::buffer','c')
+
+if size==8
+  cnt = (count *8)
+  fileseek bufferf cnt
+  fileseek bufferf 0
+  if increment == 1
+    loop schleife81 count
+  else
+    loop schleife8 count
+  endif
+else
+  if size==4
+    cnt = (count *4)
+    fileseek bufferf cnt
+    fileseek bufferf 0
+    if increment == 1
+      loop schleife41 count
+    else
+      loop schleife4 count
+    endif
+  else
+    if size==2
+      cnt = (count *2)
+      fileseek bufferf cnt
+      fileseek bufferf 0
+      if increment == 1
+        loop schleife21 count
+      else
+        loop schleife2 count
+      endif
+    else
+      cnt = count
+      fileseek bufferf cnt
+      fileseek bufferf 0
+      if increment == 1
+        loop schleife11 count
+      else
+        loop schleife1 count
+      endif
+    endif
+  endif
+endif
+fileseek editorf start
+filewrite editorf bufferf
+showprogress 100, 100
+fileclose editorf
+fileclose bufferf
+end
+
+
+@@schleife1
+filewrite bufferf val1
+inc val1, increment
+showprogress cnt, pc
+inc pc
+return
+
+@@schleife2
+filewrite bufferf val2
+inc val2, increment
+showprogress cnt, pc
+inc pc, 2
+return
+
+@@schleife4
+filewrite bufferf val4
+inc val4, increment
+showprogress cnt, pc
+inc pc,4
+return
+
+@@schleife8
+filewrite bufferf val8
+inc val8, increment
+showprogress cnt, pc
+inc pc,8
+return
+
+@@schleife11
+filewrite bufferf val1
+inc val1
+showprogress cnt, pc
+inc pc
+return
+
+@@schleife21
+filewrite bufferf val2
+inc val2
+showprogress cnt, pc
+inc pc, 2
+return
+
+@@schleife41
+filewrite bufferf val4
+inc val4
+showprogress cnt, pc
+inc pc,4
+return
+
+@@schleife81
+filewrite bufferf val8
+inc val8
+showprogress cnt, pc
+inc pc,8
+return
+
+

@@ -1,0 +1,500 @@
+option title, "7z archive (.7z)"
+=
+=	Tiny Hexer script for 7z archives
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Archives"
+option detect, "0: 37 7A BC AF 27 1C"
+require 'structview.ths'
+
+call sv_open
+
+var ofs sigqword siz sigqword id byte n text a longword b word
+var last sigqword v sigqword t text q sigqword mask byte i sigqword j sigqword k sigqword m sigqword c sigqword limit sigqword base sigqword
+= bits: a text of 0 and 1. foldersizes: the unpacked size of each folder;
+= filesizes: of each file with data, known: so many of them
+var bits text foldersizes file filesizes file known sigqword folders sigqword packs sigqword crcs text counts file outs file
+var nfiles sigqword emptystream text emptyfile text timebits text attrbits text names sigqword times sigqword attrs sigqword empties sigqword p sigqword b1 byte
+limit = 1000
+folders = 0
+known = 0
+foldersizes = fileopen('::buffer', 'c')
+filesizes = fileopen('::buffer', 'c')
+counts = fileopen('::buffer', 'c')
+outs = fileopen('::buffer', 'c')
+call sv_need, 32
+fileread editor a
+fileread editor b
+if (a != 0xAFBC7A37) or (b != 0x1C27)
+  error 'This is no 7z archive (the signature is missing)'
+endif
+fileseek editor, start
+call sv_browser, '7z archive'
+filewrite browser "Signature header\n"
+call sv_hex, 'Signature', 6
+call sv_byte, 'Major version'
+call sv_byte, 'Minor version'
+call sv_long, 'StartHeaderCRC'
+call sv_quad, 'NextHeaderOffset'
+ofs = sv_v
+call sv_quad, 'NextHeaderSize'
+siz = sv_v
+call sv_long, 'NextHeaderCRC'
+filewrite browser "\nLayout\n"
+if siz == 0
+  filewrite browser "  The archive is empty\n"
+else
+  call sv_link, 'Packed streams', (start + 32), ofs
+  call sv_link, 'Next header', ((start + 32) + ofs), siz
+  if ((ofs < 0) or (siz < 0)) or ((ofs > loaded) or (siz > (loaded - (start + 32 + ofs))))
+    filewrite browser "  The next header is behind the end, the archive is incomplete\n"
+  else
+    fileseek editor, (start + 32 + ofs)
+    fileread editor id
+    n = 'unknown'
+    if id == 1: n = 'header': endif
+    if id == 23: n = 'encoded header (the list of the files is compressed or encrypted)': endif
+    call sv_line, 'Kind of the next header', n
+    base = start + 32
+    last = base + ofs + siz
+    if id == 23
+      filewrite browser "\nHow to unpack the header\n"
+      call streams
+    endif
+    if id == 1: call header: endif
+  endif
+endif
+call sv_close
+end
+
+@@broken
+filewrite browser "\n  The header is damaged or has an unknown part\n"
+call sv_close
+end
+
+= v = a number: the ones at the top of the first byte count the bytes that follow
+@@number
+q = filepos(editor)
+if q >= last: goto broken: endif
+fileread editor sv_b
+mask = 0x80
+v = 0
+k = 0
+while (mask != 0) and ((sv_b and mask) != 0)
+  call sv_need, 1
+  fileread editor sv_ch
+  v = v or (sigqword(sv_ch) << (8 * k))
+  k = k + 1
+  mask = mask >> 1
+endwhile
+if mask != 0: v = v or (sigqword(sv_b and (mask - 1)) << (8 * k)): endif
+if v < 0: goto broken: endif
+return
+
+= name: a line with a number
+@@numline
+pop t
+call number
+sv_o = dec(v)
+tagvar sv_o, q, (filepos(editor) - q)
+call sv_line, t, sv_o
+return
+
+= id = the kind of the part that follows
+@@kind
+if filepos(editor) >= last: goto broken: endif
+fileread editor id
+return
+
+= so many bits, the highest of a byte first
+@@bitlist
+pop m
+if ((m + 7) / 8) > (last - filepos(editor)): goto broken: endif
+bits = ''
+mask = 0
+while m > 0
+  if mask == 0
+    fileread editor sv_b
+    mask = 0x80
+  endif
+  if (sv_b and mask) != 0: bits = bits + '1': else: bits = bits + '0': endif
+  mask = mask >> 1
+  m = m - 1
+endwhile
+return
+
+= the same; a byte in front tells that all are set
+@@somebits
+pop m
+if m > (8 * loaded): goto broken: endif
+call sv_need, 1
+fileread editor sv_b
+if sv_b == 0
+  call bitlist, m
+else
+  bits = ''
+  while m > 0
+    bits = bits + '1'
+    m = m - 1
+  endwhile
+endif
+return
+
+= checksums of so many streams
+@@digests
+pop m
+call somebits, m
+i = 1
+while i <= textlen(bits)
+  if textcopy(bits, i, 1) == '1': call sv_skip, 4: endif
+  i = i + 1
+endwhile
+return
+
+= the packed streams and how to unpack them
+@@streams
+folders = 0
+known = 0
+foldersizes = fileopen('::buffer', 'c')
+filesizes = fileopen('::buffer', 'c')
+counts = fileopen('::buffer', 'c')
+outs = fileopen('::buffer', 'c')
+call kind
+if id == 6
+  call number
+  j = base + v
+  call numline, 'Packed streams'
+  packs = v
+  call kind
+  if id == 9
+    i = 1
+    while i <= packs
+      call number
+      if i <= limit: call sv_link, '  stream ' + dec(i), j, v: endif
+      j = j + v
+      i = i + 1
+    endwhile
+    call kind
+  endif
+  if id == 10
+    call digests, packs
+    call kind
+  endif
+  if id != 0: goto broken: endif
+  call kind
+endif
+if id == 7
+  call kind
+  if id != 11: goto broken: endif
+  call numline, 'Folders (packed together)'
+  folders = v
+  call sv_need, 1
+  fileread editor sv_b
+  if (sv_b != 0) or (folders > loaded): goto broken: endif
+  j = 1
+  while j <= folders
+    call folder
+    j = j + 1
+  endwhile
+  call kind
+  if id != 12: goto broken: endif
+  j = 1
+  while j <= folders
+    fileseek outs, ((j - 1) * 16)
+    fileread outs c
+    fileread outs m
+    i = 0
+    while i < c
+      call number
+      if i == m
+        filewrite foldersizes v
+        if j <= limit
+          sv_o = dec(v)
+          tagvar sv_o, q, (filepos(editor) - q)
+          call sv_line, 'Folder ' + dec(j) + ', unpacked size', sv_o
+        endif
+      endif
+      i = i + 1
+    endwhile
+    j = j + 1
+  endwhile
+  crcs = ''
+  call kind
+  if id == 10
+    call digests, folders
+    crcs = bits
+    call kind
+  endif
+  if id != 0: goto broken: endif
+  call kind
+endif
+if id == 8
+  call substreams
+  if id != 0: goto broken: endif
+  call kind
+else
+  = one file in each folder
+  j = 0
+  while j < folders
+    fileseek foldersizes, (j * 8)
+    fileread foldersizes v
+    filewrite filesizes v
+    known = known + 1
+    j = j + 1
+  endwhile
+endif
+if id != 0: goto broken: endif
+return
+
+= how one folder is packed: a chain of methods
+@@folder
+var methods sigqword inputs sigqword outputs sigqword bound text
+call number
+methods = v
+if (methods == 0) or (methods > 32): goto broken: endif
+inputs = 0
+outputs = 0
+c = 1
+while c <= methods
+  p = filepos(editor)
+  call sv_need, 1
+  fileread editor b1
+  sv_c = b1 and 15
+  if sv_c > 8: goto broken: endif
+  call sv_need, sv_c
+  n = ''
+  sv_i = 0
+  while sv_i < sv_c
+    fileread editor sv_b
+    n = n + hex(sv_b, 0, 2)
+    sv_i = sv_i + 1
+  endwhile
+  call methodname
+  if (b1 and 0x10) != 0
+    call number
+    inputs = inputs + v
+    call number
+    outputs = outputs + v
+    if (inputs > 64) or (outputs > 64): goto broken: endif
+  else
+    inputs = inputs + 1
+    outputs = outputs + 1
+  endif
+  if (b1 and 0x20) != 0
+    call number
+    call sv_skip, v
+  endif
+  if j <= limit
+    tagvar n, p, (filepos(editor) - p)
+    call sv_line, 'Folder ' + dec(j) + ', method', n
+  endif
+  c = c + 1
+endwhile
+= the outputs that go into another method; the one that is left is the data
+bound = '|'
+c = 1
+while c < outputs
+  call number
+  call number
+  bound = bound + dec(v) + '|'
+  c = c + 1
+endwhile
+c = (inputs - outputs) + 1
+if c > 1
+  while c > 0
+    call number
+    c = c - 1
+  endwhile
+endif
+v = 0
+while (v < outputs) and (textpos('|' + dec(v) + '|', bound) != 0)
+  v = v + 1
+endwhile
+filewrite outs outputs
+filewrite outs v
+return
+
+@@methodname
+if n == '00': n = 'Copy (not packed)': endif
+if n == '21': n = 'LZMA2': endif
+if n == '03': n = 'Delta': endif
+if n == '04': n = 'BCJ (x86)': endif
+if n == '0A': n = 'ARM64': endif
+if n == '030101': n = 'LZMA': endif
+if n == '03030103': n = 'BCJ (x86)': endif
+if n == '0303011B': n = 'BCJ2 (x86)': endif
+if n == '030401': n = 'PPMd': endif
+if n == '040108': n = 'Deflate': endif
+if n == '040109': n = 'Deflate64': endif
+if n == '040202': n = 'BZip2': endif
+if n == '06F10701': n = 'AES-256 and SHA-256 (encrypted)': endif
+return
+
+= the files in the folders
+@@substreams
+call kind
+j = 0
+while j < folders
+  v = 1
+  if id == 13: call number: endif
+  filewrite counts v
+  j = j + 1
+endwhile
+if id == 13: call kind: endif
+= the last size of a folder is what is left
+var nsizes sigqword left sigqword nocrc sigqword
+nocrc = 0
+j = 0
+while j < folders
+  fileseek counts, (j * 8)
+  fileread counts nsizes
+  fileseek foldersizes, (j * 8)
+  fileread foldersizes left
+  if (nsizes != 1) or (textcopy(crcs, j + 1, 1) != '1'): nocrc = nocrc + nsizes: endif
+  if nsizes > loaded: goto broken: endif
+  while nsizes > 0
+    v = left
+    if nsizes > 1
+      if id != 9: goto broken: endif
+      call number
+      left = left - v
+    endif
+    filewrite filesizes v
+    known = known + 1
+    nsizes = nsizes - 1
+  endwhile
+  j = j + 1
+endwhile
+if id == 9: call kind: endif
+if id == 10
+  call digests, nocrc
+  call kind
+endif
+return
+
+@@header
+filewrite browser "\nHeader\n"
+call kind
+if id == 2
+  repeat
+    call number
+    j = v
+    if j != 0
+      call number
+      call sv_skip, v
+    endif
+  until j == 0
+  call kind
+endif
+if id == 3
+  call streams
+  call kind
+endif
+if id == 4
+  call streams
+  call kind
+endif
+if id == 0
+  filewrite browser "  There are no files\n"
+  return
+endif
+if id != 5: goto broken: endif
+call numline, 'Files and folders'
+nfiles = v
+if nfiles > loaded: goto broken: endif
+emptystream = ''
+emptyfile = ''
+names = 0
+times = 0
+attrs = 0
+empties = 0
+repeat
+  call number
+  j = v
+  if j != 0
+    call number
+    p = filepos(editor) + v
+    if p > last: goto broken: endif
+    if j == 14
+      call bitlist, nfiles
+      emptystream = bits
+      i = 1
+      while i <= nfiles
+        if textcopy(bits, i, 1) == '1': empties = empties + 1: endif
+        i = i + 1
+      endwhile
+    endif
+    if j == 15
+      call bitlist, empties
+      emptyfile = bits
+    endif
+    if j == 17: names = filepos(editor) + 1: endif
+    if j == 20
+      call somebits, nfiles
+      timebits = bits
+      times = filepos(editor) + 1
+    endif
+    if j == 21
+      call somebits, nfiles
+      attrbits = bits
+      attrs = filepos(editor) + 1
+    endif
+    fileseek editor, p
+  endif
+until j == 0
+empties = 0
+fileseek filesizes, 0
+i = 1
+while (i <= nfiles) and (i <= limit)
+  call entry
+  i = i + 1
+endwhile
+if i <= nfiles: filewrite browser "\nMore files are not shown\n": endif
+return
+
+@@entry
+filewrite browser "\nFile ",dec(i),"\n"
+if names != 0
+  fileseek editor, names
+  k = 0
+  repeat
+    if filepos(editor) >= last: goto broken: endif
+    fileread editor sv_w
+    k = k + 1
+  until sv_w == 0
+  fileseek editor, names
+  call sv_wide, 'Name', k
+  names = filepos(editor)
+endif
+if textcopy(emptystream, i, 1) == '1'
+  empties = empties + 1
+  if textcopy(emptyfile, empties, 1) == '1'
+    call sv_line, 'Size', '0'
+  else
+    call sv_line, 'Kind', 'folder'
+  endif
+else
+  if known > 0
+    fileread filesizes v
+    known = known - 1
+    call sv_line, 'Size', dec(v)
+  endif
+endif
+if (times != 0) and (textcopy(timebits, i, 1) == '1')
+  fileseek editor, times
+  call sv_quad, 'Changed'
+  times = times + 8
+  call sv_time, FILETIME_VALUE
+endif
+if (attrs != 0) and (textcopy(attrbits, i, 1) == '1')
+  fileseek editor, attrs
+  call sv_long, 'Attributes'
+  attrs = attrs + 4
+endif
+return

@@ -1,0 +1,55 @@
+Tiny Hexer Structure
+
+GIF image:
+
+File: 'gif.bin'
+Position: 0x00000000
+
+  Signature                    'GIF89a'
+  Width                        0x0002  (2)
+  Height                       0x0002  (2)
+  Flags                        0x80  (128)
+  Background colour            0x00  (0)
+  Aspect ratio                 0x00  (0)
+  Global colour table          6 bytes at 0x0000000D
+
+Application
+  Label                        0xFF  (255)
+  Identifier                   'NETSCAPE2.0'
+  Data                         17 bytes at 0x00000015
+
+Comment
+  Label                        0xFE  (254)
+  Text, first block            'a comment'
+  Data                         11 bytes at 0x00000028
+
+Graphic control
+  Label                        0xF9  (249)
+  Flags                        0x01  (1)
+  Delay in 1/100 s             0x000A  (10)
+  Transparent colour           0x00  (0)
+  Data                         6 bytes at 0x00000035
+
+Image
+  Left                         0x0000  (0)
+  Top                          0x0000  (0)
+  Width                        0x0002  (2)
+  Height                       0x0002  (2)
+  Flags                        0x00  (0)
+  LZW minimum code size        0x02  (2)
+  Compressed data              4 bytes at 0x00000046
+
+Image
+  Left                         0x0000  (0)
+  Top                          0x0000  (0)
+  Width                        0x0002  (2)
+  Height                       0x0002  (2)
+  Flags                        0x80  (128)
+  Local colour table           6 bytes at 0x00000054
+  LZW minimum code size        0x02  (2)
+  Compressed data              4 bytes at 0x0000005B
+
+  Trailer, end of the image    1 bytes at 0x0000005F
+
+2 image(s)
+  Data behind the image        4 bytes at 0x00000060

@@ -1,0 +1,43 @@
+option title "Base64"
+option group "Text encodings"
+option OPT1 "Base64 files (*.b64)|*.b64|Text files (*.txt)|*.txt|All files (*.*)|*.*"
+option OPT2 "b64"
+option setting, "line, choice 76|64|None, 76: Line length"
+option setting, "alphabet, choice Standard|URL-safe, Standard: Alphabet"
+option setting, "dataurl, yesno, no: As data URL"
+option target, export
+
+=	export data as base64 text
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+require 'convert.ths'
+
+var row longword safe byte url byte done sigqword size longword bytes text
+
+call cv_open, 'Base64 files (*.b64)|*.b64|Text files (*.txt)|*.txt', 'b64'
+row = 76
+if param_count > 5
+  if params(3) == '64':row = 64:endif
+  if params(3) == 'None':row = 0:endif
+  safe = params(4) == 'URL-safe'
+  url = params(5) == '1'
+endif
+if url:row = 0:endif
+call cv_create
+if url:filewrite cv_out, 'data:application/octet-stream;base64,':endif
+
+= three bytes are four characters
+size = 0xC000
+if row > 0:size = row / 4 * 3:endif
+while done < cv_count
+  if done+size > cv_count:size = cv_count-done:endif
+  fileread cv_in, bytes, size
+  inc done, size
+  filewrite cv_out, base64encode(bytes, safe)
+  if row > 0:filewrite cv_out, "\r\n":endif
+  showprogress cv_count, done
+endwhile
+call cv_close

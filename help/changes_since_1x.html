@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tiny Hexer - Differences to 1.x</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1>Differences to Tiny Hexer 1.x</h1>
+
+  <p><b>Tiny Hexer 2.0 builds on version 1.9, but it is not compatible with it in every respect. This page lists what is
+  new, what works differently and what is gone.</b></p>
+
+  <p>See also: <a href="#new">New</a> | <a href="#changed">Changed</a> | <a href="#scripts">Scripts</a> |
+  <a href="#removed">Removed</a> | <a href="#upgrade">Coming from 1.9</a></p>
+
+  <h2><a name="new" id="new"></a>New</h2>
+
+  <p>Tiny Hexer is a 64-bit program. It can edit files of more than 4 GB, as far as the memory of the computer allows.</p>
+
+  <ul>
+    <li><b><a href="view_menu.html">Dark design</a></b>: View/Theme follows Windows or is always light or dark. The editor has its own colors for each.</li>
+    <li><b><a href="main_window.html">Tool windows</a></b> dock at the edges of the main window, share a place as tabs and can hide at the edge.</li>
+    <li><b><a href="workspaces.html">Workspaces</a></b> keep the open files, their view and the tool windows, to open them together later.</li>
+    <li><b><a href="command_palette.html">Command palette</a></b> (Ctrl+Shift+P): finds commands, scripts, settings and open files by a few letters.</li>
+    <li><b><a href="file_map.html">File map</a></b>: the data as a picture, colored by the kind of the bytes, their entropy or their value.</li>
+    <li><b><a href="strings.html">Strings</a></b>: lists the texts in the data. Checksums is a tool window, too.</li>
+    <li><b><a href="ai_tools.html">AI tools</a></b> can read and edit the open files over the Model Context Protocol. This is switched off at first, and the page Permissions of the <a href="settings.html">settings</a> says what they may do.</li>
+    <li><b><a href="view_menu.html#charactertranslation">UTF-8</a></b> as character translation, and in Find and Replace, Convert and Strings.</li>
+    <li><b><a href="find_replace.html">Find and Replace</a></b> searches backwards, only in the selection, and for values such as numbers, dates and GUIDs.</li>
+    <li><b><a href="value_editor.html">More data types</a></b> in the value editor, the status window and the statistics: unsigned 64 bits, 128 bits, half and quad floating point, Decimal, BCD, dates and GUIDs.</li>
+    <li><b><a href="structure_viewer.html">Structure viewer</a></b>: many more formats, among them RAR, Mach-O, Java classes, UDF and files for 3D printing. It can list only the types that fit the data.</li>
+    <li><b><a href="statistics.html">Statistics</a></b>: sum, minimum, maximum, entropy, median, quartiles and chi-square, and much faster.</li>
+    <li><b><a href="export.html">Import and export</a></b> of Base64 and import of hex dumps (Tiny Hexer, xxd, hexdump, od).</li>
+    <li><b><a href="file_menu.html">Save copy as</a></b> writes the data to another file, the window stays as it is.</li>
+  </ul>
+
+  <h2><a name="changed" id="changed"></a>Changed</h2>
+
+  <ul>
+    <li>The program is called <b>tinyhexer.exe</b> instead of mpth.exe.</li>
+    <li>The menu Options is gone. All global <a href="settings.html">settings</a> are in one dialog, <b>Tools/Settings</b>; the editor settings are in the menu Tools, too.</li>
+    <li>What used to be plugins (status window, editor finder, checksums, file groups, the HTML export and others) is part of the program or a script that comes with it. Almost everything that needed a plugin before can be done with a <a href="#scripts">script</a> now.</li>
+    <li>Position lists, highlighted values, character tables, file groups and lists of infos are saved as readable text (JSON). File groups have the extension .thgroup, lists of infos .thinfos.</li>
+    <li>Two-byte text is called <b>UTF-16</b> everywhere, no longer Unicode.</li>
+    <li><a href="regular_expressions.html">Regular expressions</a> follow the usual rules: a*b+ finds only "ab" in "abab", ^ is the start of the data and $ their end.</li>
+    <li>An import of Base64, a hex dump or hex text into the current file replaces all its data, after a question.</li>
+    <li>Only Esc cancels "Paste over file", not Alt.</li>
+    <li><b>/nosettings</b> always starts an instance of its own (see <a href="command_line.html">command line</a>).</li>
+    <li><a href="print.html">Print setup</a> is part of the print dialog. Only the editor prints; the position list and the output of the structure viewer are saved as HTML and printed from the browser.</li>
+  </ul>
+
+  <h2><a name="scripts" id="scripts"></a>Scripts</h2>
+
+  <p>Scripts of version 1.x have to be adapted. The most important points:</p>
+
+  <ul>
+    <li>The extension is <b>.ths</b> instead of .mps, also in INCLUDE and REQUIRE.</li>
+    <li>Write !CMD.Name ... instead of !CMD.Name, ...: a comma right after the name is an empty first parameter now.</li>
+    <li>Some commands have new names, for example CMD.ToolsSettings (CMD.OptionsGlobalSettings), CMD.ToolsEditorSettings (CMD.OptionsEditorSettings), CMD.EditFindEditor (CMD.ToolsFindEditor) and CMD.ViewTranslationUTF16LE.</li>
+    <li>QWORD has no sign any more; use SIGQWORD for negative numbers. SIGDWORD is called SIGLONGWORD, and the type COMP is gone.</li>
+    <li>HKEY_SETTINGS has values of its own for each script and no longer reaches the settings of the program. HKEY_SHARED_SETTINGS is for values that scripts share. INIREAD() and INIWRITE are gone.</li>
+    <li>Import and export scripts give their title, filter and extension with OPTION TITLE, OPT1 and OPT2, not in comments.</li>
+    <li>Instead of a startup and an exit script, any script can run at the start, at the end and on other <a href="script_directives.html">events</a> (OPTION EVENT).</li>
+    <li><b><a href="script_language.html">Scripts instead of plugins</a></b>: a script can do almost everything now that plugins were made for. It can have a <a href="script_directives.html">tool window</a> of its own that docks like the others, an entry in the Tools menu or the context menu of the editor and a shortcut, run on events, color parts of the data, add formats for import, export and the structure viewer, call functions of DLLs and be a tool for AI tools. The checksums window and the workspaces are such scripts; they are in the scripts folder and can serve as examples.</li>
+    <li>Scripts ask before they write to the folders of Tiny Hexer or call functions of a DLL. The page Permissions of the settings changes this.</li>
+  </ul>
+
+  <h2><a name="removed" id="removed"></a>Removed</h2>
+
+  <ul>
+    <li>Plugins (.thp), the plugin SDK, the script command !PLUGIN and the switch /NOPLUGINS. <a href="#scripts">Scripts</a> take their place; with DLLFUNC they can still call functions of DLLs.</li>
+    <li>Loading and saving the settings by menu. To keep them, copy the file settings.json while Tiny Hexer is closed.</li>
+    <li>The data type COMP ("± Quad WORD" has the same bytes).</li>
+    <li>The 32-bit version. Version 1.9 is still available as <a href="https://github.com/markusstephany/tinyhexer-v1">tinyhexer-v1</a>.</li>
+  </ul>
+
+  <h2><a name="upgrade" id="upgrade"></a>Coming from 1.9</h2>
+
+  <p>The installer of 2.0 replaces an installed version 1.9. Both versions use the same file for their settings, but 2.0 does
+  not take over all of it. These have to be set again:</p>
+
+  <ul>
+    <li>the entries of the Tools menu and the list of the recent files</li>
+    <li>the colors of the editor and the highlighted values</li>
+    <li>the startup and the exit script (see <a href="#scripts">Scripts</a>)</li>
+    <li>shortcuts and toolbar buttons of commands that have a new name</li>
+    <li>the custom character table</li>
+    <li>the choice of infos in the status window; the status window and the editor finder are closed at first</li>
+  </ul>
+  <p>Position lists, highlighted values, character tables, file groups and lists of infos that were saved with 1.x cannot be
+  loaded.</p>
+
+  <p>The installer always adds "Open with Tiny Hexer" to the Explorer; it can be switched off in the settings. If 1.9 added it for all
+  users (as administrator), switch it off there before you install 2.0.</p>
+</main>
+</body>
+</html>

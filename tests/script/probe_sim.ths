@@ -1,0 +1,1219 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= similarity comparison of each type with several deviations
+= without an overflow at 32 bits; NaN counts as different
+= the result is written at the end: the file is now and then locked for a moment by
+= another program (error 5, "Cannot open file")
+var o file
+var r text
+var n longword
+var k longword
+!CMD.FileOpen envparse('%PROBE_DIR%')+'\sim_a.bin'
+!CMD.FileOpen envparse('%PROBE_DIR%')+'\sim_b.bin'
+r = ''
+r = r+'t2 b1.5 e0 '
+errorhandler f1
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 2, 1.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g1
+@@f1
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g1
+r = r+"\r\n"
+r = r+'t3 b1.5 e0 '
+errorhandler f2
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 3, 1.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g2
+@@f2
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g2
+r = r+"\r\n"
+r = r+'t4 b1.5 e0 '
+errorhandler f3
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 4, 1.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g3
+@@f3
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g3
+r = r+"\r\n"
+r = r+'t5 b1.5 e0 '
+errorhandler f4
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 5, 1.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g4
+@@f4
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g4
+r = r+"\r\n"
+r = r+'t10 b1.5 e0 '
+errorhandler f5
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 10, 1.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g5
+@@f5
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g5
+r = r+"\r\n"
+r = r+'t9 b1.5 e0 '
+errorhandler f6
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 9, 1.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g6
+@@f6
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g6
+r = r+"\r\n"
+r = r+'t11 b1.5 e0 '
+errorhandler f7
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 11, 1.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g7
+@@f7
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g7
+r = r+"\r\n"
+r = r+'t13 b1.5 e0 '
+errorhandler f9
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 13, 1.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g9
+@@f9
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g9
+r = r+"\r\n"
+r = r+'t14 b1.5 e0 '
+errorhandler f10
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 14, 1.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g10
+@@f10
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g10
+r = r+"\r\n"
+r = r+'t15 b1.5 e0 '
+errorhandler f11
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 15, 1.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g11
+@@f11
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g11
+r = r+"\r\n"
+r = r+'t2 b0.5 e0 '
+errorhandler f12
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 2, 0.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g12
+@@f12
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g12
+r = r+"\r\n"
+r = r+'t3 b0.5 e0 '
+errorhandler f13
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 3, 0.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g13
+@@f13
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g13
+r = r+"\r\n"
+r = r+'t4 b0.5 e0 '
+errorhandler f14
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 4, 0.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g14
+@@f14
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g14
+r = r+"\r\n"
+r = r+'t5 b0.5 e0 '
+errorhandler f15
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 5, 0.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g15
+@@f15
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g15
+r = r+"\r\n"
+r = r+'t10 b0.5 e0 '
+errorhandler f16
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 10, 0.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g16
+@@f16
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g16
+r = r+"\r\n"
+r = r+'t9 b0.5 e0 '
+errorhandler f17
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 9, 0.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g17
+@@f17
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g17
+r = r+"\r\n"
+r = r+'t11 b0.5 e0 '
+errorhandler f18
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 11, 0.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g18
+@@f18
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g18
+r = r+"\r\n"
+r = r+'t13 b0.5 e0 '
+errorhandler f20
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 13, 0.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g20
+@@f20
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g20
+r = r+"\r\n"
+r = r+'t14 b0.5 e0 '
+errorhandler f21
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 14, 0.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g21
+@@f21
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g21
+r = r+"\r\n"
+r = r+'t15 b0.5 e0 '
+errorhandler f22
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 15, 0.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g22
+@@f22
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g22
+r = r+"\r\n"
+r = r+'t2 b0.0000002 e0 '
+errorhandler f23
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 2, 0.0000002, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g23
+@@f23
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g23
+r = r+"\r\n"
+r = r+'t3 b0.0000002 e0 '
+errorhandler f24
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 3, 0.0000002, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g24
+@@f24
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g24
+r = r+"\r\n"
+r = r+'t4 b0.0000002 e0 '
+errorhandler f25
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 4, 0.0000002, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g25
+@@f25
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g25
+r = r+"\r\n"
+r = r+'t5 b0.0000002 e0 '
+errorhandler f26
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 5, 0.0000002, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g26
+@@f26
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g26
+r = r+"\r\n"
+r = r+'t10 b0.0000002 e0 '
+errorhandler f27
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 10, 0.0000002, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g27
+@@f27
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g27
+r = r+"\r\n"
+r = r+'t9 b0.0000002 e0 '
+errorhandler f28
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 9, 0.0000002, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g28
+@@f28
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g28
+r = r+"\r\n"
+r = r+'t11 b0.0000002 e0 '
+errorhandler f29
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 11, 0.0000002, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g29
+@@f29
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g29
+r = r+"\r\n"
+r = r+'t13 b0.0000002 e0 '
+errorhandler f31
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 13, 0.0000002, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g31
+@@f31
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g31
+r = r+"\r\n"
+r = r+'t14 b0.0000002 e0 '
+errorhandler f32
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 14, 0.0000002, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g32
+@@f32
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g32
+r = r+"\r\n"
+r = r+'t15 b0.0000002 e0 '
+errorhandler f33
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 15, 0.0000002, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g33
+@@f33
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g33
+r = r+"\r\n"
+r = r+'t2 b3.5 e0 '
+errorhandler f34
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 2, 3.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g34
+@@f34
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g34
+r = r+"\r\n"
+r = r+'t3 b3.5 e0 '
+errorhandler f35
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 3, 3.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g35
+@@f35
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g35
+r = r+"\r\n"
+r = r+'t4 b3.5 e0 '
+errorhandler f36
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 4, 3.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g36
+@@f36
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g36
+r = r+"\r\n"
+r = r+'t5 b3.5 e0 '
+errorhandler f37
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 5, 3.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g37
+@@f37
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g37
+r = r+"\r\n"
+r = r+'t10 b3.5 e0 '
+errorhandler f38
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 10, 3.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g38
+@@f38
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g38
+r = r+"\r\n"
+r = r+'t9 b3.5 e0 '
+errorhandler f39
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 9, 3.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g39
+@@f39
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g39
+r = r+"\r\n"
+r = r+'t11 b3.5 e0 '
+errorhandler f40
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 11, 3.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g40
+@@f40
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g40
+r = r+"\r\n"
+r = r+'t13 b3.5 e0 '
+errorhandler f42
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 13, 3.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g42
+@@f42
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g42
+r = r+"\r\n"
+r = r+'t14 b3.5 e0 '
+errorhandler f43
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 14, 3.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g43
+@@f43
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g43
+r = r+"\r\n"
+r = r+'t15 b3.5 e0 '
+errorhandler f44
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 15, 3.5, 0, 0
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g44
+@@f44
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g44
+r = r+"\r\n"
+r = r+'t2 b1.5 e1 '
+errorhandler f45
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 2, 1.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g45
+@@f45
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g45
+r = r+"\r\n"
+r = r+'t3 b1.5 e1 '
+errorhandler f46
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 3, 1.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g46
+@@f46
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g46
+r = r+"\r\n"
+r = r+'t4 b1.5 e1 '
+errorhandler f47
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 4, 1.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g47
+@@f47
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g47
+r = r+"\r\n"
+r = r+'t5 b1.5 e1 '
+errorhandler f48
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 5, 1.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g48
+@@f48
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g48
+r = r+"\r\n"
+r = r+'t10 b1.5 e1 '
+errorhandler f49
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 10, 1.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g49
+@@f49
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g49
+r = r+"\r\n"
+r = r+'t9 b1.5 e1 '
+errorhandler f50
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 9, 1.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g50
+@@f50
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g50
+r = r+"\r\n"
+r = r+'t11 b1.5 e1 '
+errorhandler f51
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 11, 1.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g51
+@@f51
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g51
+r = r+"\r\n"
+r = r+'t13 b1.5 e1 '
+errorhandler f53
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 13, 1.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g53
+@@f53
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g53
+r = r+"\r\n"
+r = r+'t14 b1.5 e1 '
+errorhandler f54
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 14, 1.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g54
+@@f54
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g54
+r = r+"\r\n"
+r = r+'t15 b1.5 e1 '
+errorhandler f55
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 15, 1.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g55
+@@f55
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g55
+r = r+"\r\n"
+r = r+'t2 b0.5 e1 '
+errorhandler f56
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 2, 0.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g56
+@@f56
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g56
+r = r+"\r\n"
+r = r+'t3 b0.5 e1 '
+errorhandler f57
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 3, 0.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g57
+@@f57
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g57
+r = r+"\r\n"
+r = r+'t4 b0.5 e1 '
+errorhandler f58
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 4, 0.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g58
+@@f58
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g58
+r = r+"\r\n"
+r = r+'t5 b0.5 e1 '
+errorhandler f59
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 5, 0.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g59
+@@f59
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g59
+r = r+"\r\n"
+r = r+'t10 b0.5 e1 '
+errorhandler f60
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 10, 0.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g60
+@@f60
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g60
+r = r+"\r\n"
+r = r+'t9 b0.5 e1 '
+errorhandler f61
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 9, 0.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g61
+@@f61
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g61
+r = r+"\r\n"
+r = r+'t11 b0.5 e1 '
+errorhandler f62
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 11, 0.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g62
+@@f62
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g62
+r = r+"\r\n"
+r = r+'t13 b0.5 e1 '
+errorhandler f64
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 13, 0.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g64
+@@f64
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g64
+r = r+"\r\n"
+r = r+'t14 b0.5 e1 '
+errorhandler f65
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 14, 0.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g65
+@@f65
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g65
+r = r+"\r\n"
+r = r+'t15 b0.5 e1 '
+errorhandler f66
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 15, 0.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g66
+@@f66
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g66
+r = r+"\r\n"
+r = r+'t2 b0.0000002 e1 '
+errorhandler f67
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 2, 0.0000002, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g67
+@@f67
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g67
+r = r+"\r\n"
+r = r+'t3 b0.0000002 e1 '
+errorhandler f68
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 3, 0.0000002, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g68
+@@f68
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g68
+r = r+"\r\n"
+r = r+'t4 b0.0000002 e1 '
+errorhandler f69
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 4, 0.0000002, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g69
+@@f69
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g69
+r = r+"\r\n"
+r = r+'t5 b0.0000002 e1 '
+errorhandler f70
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 5, 0.0000002, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g70
+@@f70
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g70
+r = r+"\r\n"
+r = r+'t10 b0.0000002 e1 '
+errorhandler f71
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 10, 0.0000002, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g71
+@@f71
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g71
+r = r+"\r\n"
+r = r+'t9 b0.0000002 e1 '
+errorhandler f72
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 9, 0.0000002, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g72
+@@f72
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g72
+r = r+"\r\n"
+r = r+'t11 b0.0000002 e1 '
+errorhandler f73
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 11, 0.0000002, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g73
+@@f73
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g73
+r = r+"\r\n"
+r = r+'t13 b0.0000002 e1 '
+errorhandler f75
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 13, 0.0000002, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g75
+@@f75
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g75
+r = r+"\r\n"
+r = r+'t14 b0.0000002 e1 '
+errorhandler f76
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 14, 0.0000002, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g76
+@@f76
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g76
+r = r+"\r\n"
+r = r+'t15 b0.0000002 e1 '
+errorhandler f77
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 15, 0.0000002, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g77
+@@f77
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g77
+r = r+"\r\n"
+r = r+'t2 b3.5 e1 '
+errorhandler f78
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 2, 3.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g78
+@@f78
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g78
+r = r+"\r\n"
+r = r+'t3 b3.5 e1 '
+errorhandler f79
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 3, 3.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g79
+@@f79
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g79
+r = r+"\r\n"
+r = r+'t4 b3.5 e1 '
+errorhandler f80
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 4, 3.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g80
+@@f80
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g80
+r = r+"\r\n"
+r = r+'t5 b3.5 e1 '
+errorhandler f81
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 5, 3.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g81
+@@f81
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g81
+r = r+"\r\n"
+r = r+'t10 b3.5 e1 '
+errorhandler f82
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 10, 3.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g82
+@@f82
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g82
+r = r+"\r\n"
+r = r+'t9 b3.5 e1 '
+errorhandler f83
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 9, 3.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g83
+@@f83
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g83
+r = r+"\r\n"
+r = r+'t11 b3.5 e1 '
+errorhandler f84
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 11, 3.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g84
+@@f84
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g84
+r = r+"\r\n"
+r = r+'t13 b3.5 e1 '
+errorhandler f86
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 13, 3.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g86
+@@f86
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g86
+r = r+"\r\n"
+r = r+'t14 b3.5 e1 '
+errorhandler f87
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 14, 3.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g87
+@@f87
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g87
+r = r+"\r\n"
+r = r+'t15 b3.5 e1 '
+errorhandler f88
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\sim_a.bin', 15, 3.5, 0, 1
+n = compare_count
+r = r+'n='+dec(n)+':'
+k = 0
+while k < n
+  r = r+' '+dec(compare_start(k))+'-'+dec(compare_end(k))
+  inc k, 1
+endwhile
+goto g88
+@@f88
+r = r+'ERR '+dec(errornumber)+' '+errormessage
+@@g88
+r = r+"\r\n"
+o = fileopen(envparse('%TH_OUT%'),'c')
+fileWrite o, r+"END\r\n"
+fileclose o

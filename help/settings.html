@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Settings</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Settings</h1>
+
+  <p><b>Tools/Settings... (Ctrl+Shift+O) has the settings of Tiny Hexer. Those of the hex view are in <a
+  href="editor_settings.html">Tools/Editor settings...</a></b></p>
+
+  <p><img alt="" border="0" src="data/settings.png" /></p>
+
+  <h2><a name="general1" id="general1"></a>General</h2>
+
+  <ul>
+    <li><a name="newwin" id="newwin"></a><b>Open a new editor window at startup</b>: if no file is given</li>
+
+    <li><a name="multi" id="multi"></a><b>Allow multiple instances</b>: otherwise a second start brings the running Tiny
+    Hexer to the front. Instances share the settings: "Permissions" and "AI tools" count at once in all of them, the others
+    from their next start.</li>
+
+    <li><a name="explorerintegration" id="explorerintegration"></a><b>Explorer integration</b>: "Open with Tiny Hexer" in
+    the context menu of files, and scripts (.ths) run on a double-click. For the current user only.</li>
+
+    <li><b>Maximize new editor windows</b></li>
+
+    <li><b>Tile windows vertically when syncing views</b>: for <a href="view_menu.html#synchronize">View/Synchronize...</a>
+    and Tools/Compare</li>
+
+    <li><b>Use the mouse wheel for zooming</b>: Ctrl and the wheel change the bytes per row</li>
+
+    <li><a name="notify" id="notify"></a><b>Notify me when a dialog waits and Tiny Hexer is in the background</b>: shows a
+    Windows notification, a click on it brings the dialog to the front</li>
+
+    <li><a name="floats" id="floats"></a><b>Floating point numbers</b>: "Exact" shows up to 18 digits of the stored number
+    (2.79999995231628418), "Short" only as many as needed (2.8). For value editor, status window, scripts and AI tools</li>
+  </ul>
+
+  <h2><a name="files" id="files"></a>Files</h2>
+
+  <ul>
+    <li><b>Create backups</b>: keeps the old file when saving</li>
+
+    <li><b>File extension</b>: added to the name of the backup, at first .bak</li>
+
+    <li><a name="extchwatch" id="extchwatch"></a><b>Watch external file changes</b>: asks whether to load a file again when
+    another program has changed it. At first it is off</li>
+
+    <li><a name="custom" id="custom"></a><b>Keep custom editor properties</b>: saves the <a
+    href="script_file_properties.html#custom">custom properties</a> of scripts</li>
+
+    <li><b>Allow invalid (ADS) names in the open and save dialogs</b>: takes <code>file:stream</code> for <a
+    href="alternate_data_streams.html">alternate data streams</a></li>
+
+    <li><a name="temp" id="temp"></a><b>Temporary files</b>: the folder, normally %temp%</li>
+  </ul>
+
+  <h2><a name="editing" id="editing"></a>Editing</h2>
+
+  <ul>
+    <li><a name="definsert" id="definsert"></a><b>Insert mode when a file is opened</b>: otherwise overwrite mode. New files
+    always begin in insert mode.</li>
+
+    <li><b>Show hex digits in lower case</b></li>
+
+    <li><b>Support OLE drag and drop</b>: drag data between editor windows and to other programs</li>
+
+    <li><a name="undoaftersave" id="undoaftersave"></a><b>Undo after saving</b>: changes can be undone after saving, too</li>
+
+    <li><b>Maximum size of the undo buffer in KB</b>: if it is full, the oldest changes can no longer be undone. 0: no
+    limit</li>
+
+    <li><b>Replacement for white space characters</b>: shown in the character field for the bytes 0 to 31</li>
+
+    <li><a name="clipboard" id="clipboard"></a><b>Text in the clipboard is in hex text format</b>: pasted text is read as
+    bytes ("00 01 02")</li>
+
+    <li><b>Keep the clipboard contents on exit</b></li>
+  </ul>
+
+  <h2><a name="chartable" id="chartable"></a>Character table</h2>
+
+  <p>See <a href="character_table.html">Character table</a>.</p>
+
+  <h2><a name="toolbar" id="toolbar"></a>Toolbar</h2>
+
+  <p>See <a href="toolbar.html">Toolbar</a>.</p>
+
+  <h2><a name="menuspage" id="menuspage"></a>Menus and tools</h2>
+
+  <a name="menus" id="menus"></a>
+
+  <p>Recent files, external tools, Tools/Scripts, see <a href="menus_and_tools.html">Menus and tools</a>.</p>
+
+  <h2><a name="shortcuts" id="shortcuts"></a>Shortcuts</h2>
+
+  <ul>
+    <li>Select a command, click the field below the list (or double-click the command) and press the keys.</li>
+
+    <li><b>Backspace</b>: no shortcut. <b>Reset</b>: the original one</li>
+
+    <li>The search field takes a command, a menu or a shortcut ("ctrl+n").</li>
+
+    <li>Two commands with the same shortcut have a warning sign.</li>
+  </ul>
+
+  <h2><a name="keymap" id="keymap"></a>Keyboard mapping</h2>
+
+  <p><img alt="" border="0" src="data/keymap.png" /></p>
+
+  <p>Replaces typed characters in the editor, separately for hexadecimal and character field. Example: q types 0.</p>
+
+  <ul>
+    <li><b>Character typed</b>, <b>Maps to</b>: a character or its number ("0x20AC"). "Maps to" empty: the key does
+    nothing</li>
+
+    <li><b>Add</b>: makes a new entry, then type both characters into the fields. They change the selected entry, too.
+    <b>Remove</b>, <b>Remove all</b>: takes entries out</li>
+  </ul>
+
+  <h2><a name="scripts" id="scripts"></a>Scripts</h2>
+
+  <p><b>Run automatically on events</b>: scripts of the scripts folder that run at start or end, when a window is opened or
+  data change (<a href="script_directives.html#event">OPTION EVENT</a>), or that have a tool window (<a
+  href="script_directives.html#window">OPTION WINDOW</a>). Only those you tick run.</p>
+
+  <ul>
+    <li><b>Checksums</b>: tool window with Sum, CRC16, CRC32, MD5 and SHA-256</li>
+
+    <li><b>Workspaces...</b>, <b>Workspace list</b>: see <a href="workspaces.html">Workspaces</a></li>
+
+    <li><b>Color file structure</b>, <b>Arrange the view by file type</b>: examples for RIFF and EXE files, the
+    colors also for BMP images</li>
+  </ul>
+
+  <p>They never ask: what would need a question is denied and logged. A script that fails does not run again until you
+  change it or restart Tiny Hexer.</p>
+
+  <h2><a name="aitools" id="aitools"></a>AI tools</h2>
+
+  <p>See <a href="ai_tools.html">AI tools</a>.</p>
+
+  <h2><a name="permissions" id="permissions"></a>Permissions</h2>
+
+  <p>What scripts and AI tools may do. Neither can open or change this page.</p>
+
+  <ul>
+    <li><b>Read only</b>: nothing is changed. AI tools still ask before they read files.</li>
+
+    <li><b>Ask</b>: every change asks. At first the setting for AI tools</li>
+
+    <li><b>Standard</b> (own scripts only): only functions of DLLs and changes to the files of Tiny Hexer ask</li>
+
+    <li><b>Allow everything</b>: no questions</li>
+
+    <li><b>Custom</b>: single rows changed. Select a row and choose <b>Allow</b>, <b>Ask</b> or <b>Deny</b>.</li>
+  </ul>
+
+  <p><i class="red">With "Allow" for programs, DLLs or the files of Tiny Hexer an AI tool can do everything in the
+  end.</i></p>
+
+  <p><b>Exceptions</b>:</p>
+
+  <ul>
+    <li><b>Add folder...</b>: AI tools read the files in it and below without a question, even if "Read files" is "Deny".
+    Add only folders without secrets.</li>
+
+    <li><b>Add server...</b>: AI tools may use \\server\share, written as in the path</li>
+
+    <li><b>Add script...</b>: a script outside the scripts folder that counts as an own one. AI tools cannot change it, but
+    files it includes are not protected.</li>
+
+    <li><b>Remove</b>: deletes the selected exception</li>
+  </ul>
+
+  <p>With /batch nobody can answer: "Ask" means "Deny". Scripts from outside (/s or double-click) follow the column of the
+  own scripts, but not where you have relaxed it, and never change the files of Tiny Hexer.</p>
+</main>
+</body>
+</html>

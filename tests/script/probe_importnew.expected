@@ -1,0 +1,118 @@
+|QQ==|QUI=|QUJD|+//+|-__-
+AB|AB|FBFFFE
+||3
+||6
+||4
+Character 3 is not valid Base64
+--- export 76
+AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dzj6vH4/wYNFBsiKTA3PkVMU1phaG92fYSL
+kpmgp661vMPK0djf5u30+wIJEBceJSwzOkFIT1ZdZGtyeYCHjpWco6qxuL/GzdTb4unw9/4FDBMa
+ISgvNj1ES1JZYGdudXyDipGYn6attLvCydDX3uXs8/oBCA8WHSQrMjlAR05VXGNqcXh/ho2Um6Kp
+sLe+xczT2uHo7/b9BAsSGSAnLjU8Q0pRWF9mbXR7gomQl56lrLO6wcjP1t3k6/L5AAcOFRwjKjE4
+P0ZNVFtiaXB3foWMk5qhqK+2vcTL0tng5+71/AMKERgfJi00O0JJUFdeZWxzeoGIj5adpKuyucDH
+ztXc4+rx+P8GDRQbIikw
+
+the same
+--- export 64
+AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dzj6vH4_wYNFBsiKTA3PkVM
+U1phaG92fYSLkpmgp661vMPK0djf5u30-wIJEBceJSwzOkFIT1ZdZGtyeYCHjpWc
+o6qxuL_GzdTb4unw9_4FDBMaISgvNj1ES1JZYGdudXyDipGYn6attLvCydDX3uXs
+8_oBCA8WHSQrMjlAR05VXGNqcXh_ho2Um6KpsLe-xczT2uHo7_b9BAsSGSAnLjU8
+Q0pRWF9mbXR7gomQl56lrLO6wcjP1t3k6_L5AAcOFRwjKjE4P0ZNVFtiaXB3foWM
+k5qhqK-2vcTL0tng5-71_AMKERgfJi00O0JJUFdeZWxzeoGIj5adpKuyucDHztXc
+4-rx-P8GDRQbIikw
+
+the same
+--- export none
+AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dzj6vH4/wYNFBsiKTA3PkVMU1phaG92fYSLkpmgp661vMPK0djf5u30+wIJEBceJSwzOkFIT1ZdZGtyeYCHjpWco6qxuL/GzdTb4unw9/4FDBMaISgvNj1ES1JZYGdudXyDipGYn6attLvCydDX3uXs8/oBCA8WHSQrMjlAR05VXGNqcXh/ho2Um6KpsLe+xczT2uHo7/b9BAsSGSAnLjU8Q0pRWF9mbXR7gomQl56lrLO6wcjP1t3k6/L5AAcOFRwjKjE4P0ZNVFtiaXB3foWMk5qhqK+2vcTL0tng5+71/AMKERgfJi00O0JJUFdeZWxzeoGIj5adpKuyucDHztXc4+rx+P8GDRQbIikw
+the same
+--- export data url
+data:application/octet-stream;base64,AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dzj6vH4/wYNFBsiKTA3PkVMU1phaG92fYSLkpmgp661vMPK0djf5u30+wIJEBceJSwzOkFIT1ZdZGtyeYCHjpWco6qxuL/GzdTb4unw9/4FDBMaISgvNj1ES1JZYGdudXyDipGYn6attLvCydDX3uXs8/oBCA8WHSQrMjlAR05VXGNqcXh/ho2Um6KpsLe+xczT2uHo7/b9BAsSGSAnLjU8Q0pRWF9mbXR7gomQl56lrLO6wcjP1t3k6/L5AAcOFRwjKjE4P0ZNVFtiaXB3foWMk5qhqK+2vcTL0tng5+71/AMKERgfJi00O0JJUFdeZWxzeoGIj5adpKuyucDHztXc4+rx+P8GDRQbIikw
+the same
+--- export one byte
+Aw==
+
+--- lines
+41424344454647
+offset 0000000000000000
+--- pem
+414243
+offset 0000000000000000
+--- data url
+414243
+offset 0000000000000000
+--- data url without base64
+Error: Line 1: the data URL has no Base64 data
+--- wrong character
+Error: Line 2: no Base64 character: ?
+--- one is missing
+Error: Line 2: the last character is missing
+--- pem, wrong character
+Error: Line 3: no Base64 character: Q
+--- empty
+Error: There are no data to import
+--- xxd
+030A11181F262D343B424950575E656C737A81888F969DA4ABB2B9C0C7CED5DCE3EAF1F8FF060D1400000000000000000000000000000000000000000000000000000000000000000000000000000000000102030405060708090A0B0C0D0E0F10111213
+offset 0000000000000000
+--- hexdump -C
+030A11181F262D343B424950575E656C737A81888F969DA4ABB2B9C0C7CED5DCE3EAF1F8FF060D1400000000000000000000000000000000000000000000000000000000000000000000000000000000000102030405060708090A0B0C0D0E0F10111213
+offset 0000000000000000
+--- read_bytes of an ai tool
+48616C6C6F2057656C74000102030405414243
+offset 0000000000000000
+--- od, decimal
+030A11181F262D343B424950575E656C737A81888F969DA4ABB2B9C0C7CED5DCE3EAF1F8FF060D1400000000000000000000000000000000000000000000000000000000000000000000000000000000000102030405060708090A0B0C0D0E0F10111213
+offset 0000000000000000
+--- od, octal
+030A11181F262D343B424950575E656C737A81888F969DA4ABB2B9C0C7CED5DCE3EAF1F8FF060D1400000000000000000000000000000000000000000000000000000000000000000000000000000000000102030405060708090A0B0C0D0E0F10111213
+offset 0000000000000000
+--- hexdump, far
+030A11181F262D343B424950575E656C737A8188
+offset 0000000000401000
+--- xxd, a line that looks like our own
+61202D206162
+offset 0000000000000000
+--- xxd, 5 bytes in a row
+61202D20616263
+offset 0000000000000000
+--- own
+0102030405
+offset 0000000000000000
+--- own, blocks and offset
+0102030405
+offset 0000000000001003
+--- own, decimal
+0102030405060708090A0B0C
+offset 0000000000000000
+--- own, octal
+01020304050607080B0C
+offset 0000000000000000
+--- memory
+01020304
+offset 0000000000004000
+--- gap
+0102FFFF0304
+offset 0000000000000010
+--- no dump
+Error: No hex dump found
+--- wrong line
+Error: Line 2: no row of a hex dump: 00000002: 01x2  ..
+--- half byte
+Error: Line 2: no row of a hex dump: 00000002: 010  ..
+--- backwards
+Error: Line 2: the address is before the end of the last row
+--- too far
+Error: Line 2: more than 256 MB
+--- words
+Error: No hex dump found
+--- star at the end
+Error: Line 2: no address after *
+--- own dump: the same, offset 0000000000000000
+--- without a ruler: the same, offset 0000000000000000
+--- with an offset: the same, offset 0000000000012345
+--- decimal: the same, offset 0000000000012345
+--- octal: the same, offset 0000000000012345
+010220200304
+Error: Nobody can answer here whether all data of the current window may be replaced. Use "1" as the last parameter of the import to replace them. Nothing was changed
+41
+END

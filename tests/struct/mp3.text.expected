@@ -1,0 +1,72 @@
+Tiny Hexer Structure
+
+MP3 file:
+
+File: 'mp3.text.bin'
+Position: 0x00000000
+
+ID3v2 tag
+  Signature                    'ID3'
+  Version 2.x                  0x03  (3)
+  Revision                     0x00  (0)
+  Flags                        0x00  (0)
+  Size, 7 bits per byte        00000250
+    decimal                    336
+
+Frame
+  Id                           'TIT2'
+  Size                         0000000C
+    decimal                    12
+  Flags                        0000
+  Encoding                     0x03  (3)
+  Text                         'Größe €'
+  Data                         12 bytes at 0x00000014
+
+Frame
+  Id                           'TPE1'
+  Size                         00000013
+    decimal                    19
+  Flags                        0000
+  Encoding                     0x01  (1)
+  Byte order mark              FEFF
+  Text                         'Künstler'
+  Data                         19 bytes at 0x0000002A
+
+Frame
+  Id                           'TALB'
+  Size                         0000000D
+    decimal                    13
+  Flags                        0000
+  Encoding                     0x02  (2)
+  Text                         'Альбом'
+  Data                         13 bytes at 0x00000047
+
+Frame
+  Id                           'TCOM'
+  Size                         00000007
+    decimal                    7
+  Flags                        0000
+  Encoding                     0x01  (1)
+  Byte order mark              FFFE
+  Text                         '東京'
+  Data                         7 bytes at 0x0000005E
+
+Frame
+  Id                           'TIT3'
+  Size                         000000DC
+    decimal                    220
+  Flags                        0000
+  Encoding                     0x03  (3)
+  Text                         'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaü'...
+  Data                         220 bytes at 0x0000006F
+
+Frame
+  Id                           'TYER'
+  Size                         00000005
+    decimal                    5
+  Flags                        0000
+  Encoding                     0x00  (0)
+  Text                         'März'
+  Data                         5 bytes at 0x00000155
+
+The sound data is not loaded

@@ -1,0 +1,204 @@
+object fmPosList: TfmPosList
+  Left = 906
+  Top = 223
+  Position = poDefaultPosOnly
+  WindowWidth = 188
+  WindowHeight = 290
+  BorderStyle = bsSizeToolWin
+  Caption = 'Position list'
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  ScreenSnap = True
+  OnActivate = FormActivate
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  PixelsPerInch = 96
+  object ToolBar1: TToolBar
+    Indent = 0
+    Left = 0
+    Top = 0
+    Width = 180
+    Height = 29
+    AutoSize = True
+    ButtonHeight = 25
+    Caption = 'ToolBar1'
+    EdgeBorders = [ebTop, ebBottom]
+    Flat = True
+    ParentShowHint = False
+    ShowHint = False
+    TabOrder = 0
+    object ToolButton1: TToolButton
+      Left = 0
+      Top = 0
+      Action = acPosListLoad
+    end
+    object ToolButton2: TToolButton
+      Left = 23
+      Top = 0
+      Action = acPosListSave
+    end
+    object ToolButton4: TToolButton
+      Left = 69
+      Top = 0
+      Width = 8
+      Caption = 'ToolButton4'
+      ImageIndex = 13
+      Style = tbsSeparator
+    end
+  end
+  object lvPositions: TTHListView
+    Left = 0
+    Top = 53
+    Width = 180
+    Height = 188
+    Align = alClient
+    BorderStyle = bsNone
+    Columns = <
+      item
+      end>
+    HideSelection = False
+    MultiSelect = True
+    OwnerData = True
+    ReadOnly = True
+    RowSelect = True
+    PopupMenu = PopupMenu1
+    ShowColumnHeaders = False
+    TabOrder = 1
+    ViewStyle = vsReport
+    OnData = lvPositionsData
+    OnDataFind = lvPositionsDataFind
+    OnDblClick = lvPositionsDblClick
+    OnKeyDown = lvPositionsKeyDown
+    OnKeyPress = lvPositionsKeyPress
+    OnResize = lvPositionsResize
+  end
+  object Panel1: TPanel
+    Left = 0
+    Top = 29
+    Width = 180
+    Height = 34
+    Align = alTop
+    BevelOuter = bvNone
+    BorderWidth = 4
+    ParentColor = True
+    TabOrder = 2
+    object lbDescription: TLabel
+      Left = 4
+      Top = 4
+      Width = 62
+      Height = 26
+      Align = alLeft
+      BorderSpacing.Right = 6
+      Caption = 'Description'
+      FocusControl = meDescription
+      Layout = tlCenter
+    end
+    object meDescription: TTHMemo
+      Left = 72
+      Top = 4
+      Width = 104
+      Height = 26
+      Hint = 'Enter a list description'
+      Align = alClient
+      Color = clWindow
+      TabOrder = 0
+      WantReturns = False
+    end
+  end
+  object ibFailure: TTHInfoBar
+    Left = 0
+    Top = 214
+    Width = 180
+    Align = alBottom
+    BorderSpacing.Left = 8
+    BorderSpacing.Right = 8
+    BorderSpacing.Top = 6
+    Kind = ikWarning
+    Visible = False
+  end
+  object lbCount: TLabel
+    Left = 0
+    Top = 240
+    Width = 180
+    Height = 20
+    Align = alBottom
+    BorderSpacing.Left = 8
+    BorderSpacing.Bottom = 2
+    Caption = '0 items'
+    Font.Color = $00707070
+    Layout = tlCenter
+    ParentFont = False
+  end
+  object PopupMenu1: TPopupMenu
+    Left = 88
+    Top = 76
+    object Delete1: TMenuItem
+      Action = acPosListDeleteSelected
+    end
+    object Shift1: TMenuItem
+      Action = acPosListShiftSelected
+    end
+    object Copy1: TMenuItem
+      Action = acPosListCopy
+    end
+    object N1: TMenuItem
+      Caption = '-'
+    end
+    object SelectAll1: TMenuItem
+      Action = acPosListSelectAll
+    end
+  end
+  object ActionList1: TActionList
+    Left = 48
+    Top = 156
+    object acPosListLoad: TAction
+      Category = 'PosList'
+      Caption = 'Load...'
+      Hint = 'Load list from file'
+      ImageIndex = 6
+      OnExecute = acPosListLoadExecute
+    end
+    object acPosListSave: TAction
+      Category = 'PosList'
+      Caption = 'Save...'
+      Hint = 'Save list to file'
+      ImageIndex = 15
+      OnExecute = acPosListSaveExecute
+      OnUpdate = acPosListSaveUpdate
+    end
+    object acPosListSelectAll: TAction
+      Category = 'PosList'
+      Caption = 'Select all'
+      Hint = 'Select all items'
+      OnExecute = acPosListSelectAllExecute
+      OnUpdate = acPosListSelectAllUpdate
+    end
+    object acPosListDeleteSelected: TAction
+      Category = 'PosList'
+      Caption = 'Delete'
+      Hint = 'Delete selected items'
+      ImageIndex = 39
+      OnExecute = acPosListDeleteSelectedExecute
+      OnUpdate = acPosListDeleteSelectedUpdate
+    end
+    object acPosListShiftSelected: TAction
+      Category = 'PosList'
+      Caption = 'Shift...'
+      Hint = 'Shift selected position values'
+      OnExecute = acPosListShiftSelectedExecute
+      OnUpdate = acPosListShiftSelectedUpdate
+    end
+    object acPosListCopy: TAction
+      Category = 'PosList'
+      Caption = 'Copy'
+      Hint = 'Copy selected items to clipboard'
+      ImageIndex = 1
+      OnExecute = acPosListCopyExecute
+      OnUpdate = acPosListCopyUpdate
+    end
+  end
+end

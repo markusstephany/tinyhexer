@@ -1,0 +1,124 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= windows by number, commands that give the number back, and macros with several windows
+OPTION GLOBALVARS, 1
+var o file f file
+var t text n text a text b text
+var path text i sigqword
+var w1 longword w2 longword w3 longword x longword
+o = fileopen(envparse('%TH_OUT%'),'c')
+n = envparse('%TH_OUT%')+'.mac'
+a = envparse('%TH_OUT%')+'.a.bin'
+b = envparse('%TH_OUT%')+'.b.bin'
+f = fileopen(a, 'c')
+filewrite f, 'aaaa'
+fileclose f
+
+filewrite o, 'none: ' + dec(currentwindow) + ' ' + dec(windows(0)) + ' [' + windowtitle(1) + "]\r\n"
+w1 = extern('CMD.FileNew')
+w2 = extern('CMD.FileNew')
+w3 = extern('CMD.FileOpen', a)
+filewrite o, 'different: ' + dec((w1 != 0) and (w2 > w1) and (w3 > w2)) + "\r\n"
+filewrite o, 'order: ' + dec((windows(0) == w1) and (windows(1) == w2) and (windows(2) == w3)) + "\r\n"
+filewrite o, 'current: ' + dec(currentwindow == w3) + "\r\n"
+filewrite o, 'title: ' + dec(windowtitle(w3) == currentfile) + "\r\n"
+currentwindow = w1
+filewrite o, 'switched: ' + dec(currentwindow == w1) + "\r\n"
+filewrite o, 'open already: ' + dec((extern('CMD.FileOpen', a) == w3) and (currentwindow == w3)) + "\r\n"
+filewrite o, 'no window: ' + dec(extern('CMD.EditSelectAll')) + "\r\n"
+currentwindow = w1
+f = fileopen('::window:' + dec(w2), 'rw')
+filewrite f, 'second'
+fileclose f
+filewrite o, 'written, not in front: ' + dec(currentwindow == w1) + "\r\n"
+currentwindow = w2
+f = fileopen('::current', 'r')
+fileread f, t, filesize(f)
+fileclose f
+filewrite o, 'content: ' + t + "\r\n"
+!CMD.FileSaveAs b
+filewrite o, 'saved: ' + dec(currentwindow == w2) + ' ' + dec(windowtitle(w2) == currentfile) + "\r\n"
+!CMD.FileClose
+filewrite o, 'closed: [' + windowtitle(w2) + "]\r\n"
+errorhandler gone
+currentwindow = w2
+filewrite o, "no error\r\n"
+@@gone
+errorhandler none
+filewrite o, 'gone: ' + dec(errornumber != 0) + "\r\n"
+errorhandler gone2
+f = fileopen('::window:' + dec(w2), 'r')
+filewrite o, "no error\r\n"
+@@gone2
+errorhandler none
+filewrite o, 'gone: ' + dec(errornumber != 0) + "\r\n"
+x = extern('CMD.FileNew')
+filewrite o, 'not used again: ' + dec(x > w3) + "\r\n"
+
+= every process has this address. a process, two new windows, back and forth, saved under a name in between
+currentwindow = w3
+!CMD.MacroRecordStart
+!CMD.ProcessReadMemory 'tinyhexer.exe', 0x7FFE0000, 16
+x = currentwindow
+!CMD.FileNew
+w2 = currentwindow
+!CMD.EditInsertNibble
+currentwindow = w3
+!CMD.EditSelectAll
+currentwindow = w2
+!CMD.FileSaveAs b
+currentwindow = x
+!CMD.EditSelectAll
+currentwindow = w2
+!CMD.EditSelectAll
+currentwindow = w3
+!CMD.EditSelectAll
+!CMD.MacroRecordStop n
+call show
+
+= nothing to remember: as it always was
+!CMD.MacroRecordStart
+!CMD.FileNew
+!CMD.MacroRecordStop n
+call show
+
+= relative
+currentwindow = w1
+!CMD.MacroRecordRelative
+!CMD.EditInsertNibble
+!CMD.MacroRecordStop n
+call show
+currentwindow = w1
+!CMD.MacroRecordRelative
+!CMD.FileNew
+currentwindow = w1
+!CMD.EditSelectAll
+!CMD.MacroRecordStop n
+call show
+fileclose o
+return
+
+@@show
+f = fileopen(n,'r')
+fileread f, t, filesize(f)
+fileclose f
+= the folder, as the macro writes it
+path = ''
+i = 1
+while i <= textlen(envparse('%TH_OUT%'))
+  path = path + textcopy(envparse('%TH_OUT%'), i, 1)
+  if textcopy(envparse('%TH_OUT%'), i, 1) == '\'
+    path = path + '\'
+  endif
+  inc i, 1
+endwhile
+i = textpos(path, t)
+while i > 0
+  t = textcopy(t, 1, i - 1) + 'OUT' + textcopy(t, i + textlen(path), textlen(t))
+  i = textpos(path, t)
+endwhile
+filewrite o, "---\r\n" + t
+return

@@ -1,0 +1,67 @@
+object dlgExport: TdlgExport
+  Left = 450
+  Top = 322
+  ActiveControl = cbFormat
+  BorderStyle = bsDialog
+  Caption = 'Export'
+  ClientHeight = 202
+  ClientWidth = 420
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Position = poOwnerFormCenter
+  PixelsPerInch = 96
+  object lbFormat: TLabel
+    Left = 20
+    Top = 18
+    Caption = 'Format'
+    FocusControl = cbFormat
+  end
+  object cbFormat: TTHGroupComboBox
+    Left = 20
+    Top = 38
+    Width = 380
+    Height = 23
+    DropDownCount = 24
+    ItemHeight = 17
+    Style = csOwnerDrawFixed
+    TabOrder = 0
+    OnSelect = cbFormatSelect
+  end
+  object cbSelection: TCheckBox
+    Left = 20
+    Top = 76
+    Caption = 'Selection only'
+    TabOrder = 1
+  end
+  object cbClip: TCheckBox
+    Left = 20
+    Top = 104
+    Caption = 'Copy to the clipboard instead of a file'
+    TabOrder = 2
+  end
+  object pnFooter: TTHFooter
+    Left = 0
+    Top = 138
+    Width = 420
+    Height = 64
+    TabOrder = 3
+    object btnOK: TTHButton
+      Caption = 'Export'
+      Default = True
+      ModalResult = 1
+      TabOrder = 0
+      OnClick = btnOKClick
+    end
+    object btnCancel: TTHButton
+      Cancel = True
+      ModalResult = 2
+      TabOrder = 1
+    end
+    object btnHelp: TTHButton
+      TabOrder = 2
+      Tag = 1
+    end
+  end
+end

@@ -1,0 +1,32 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+var o file
+o = fileopen(envparse('%TH_OUT%'),'c')
+var t text b byte sb sigbyte w word lw longword q qword d double s single e extended c char
+fileWrite o, 'radix='+dec(number_radix)+' prefix=['+number_prefix+'] suffix=['+number_suffix+"]\r\n"
+fileWrite o, 'text255='+text(255)+' textneg='+text(-5)+' typeof5='+dec(typeof(5))+' typeof300='+dec(typeof(300))+' typeofneg='+dec(typeof(-5))+"\r\n"
+fileWrite o, 'typeofsum='+dec(typeof(b+w))+' typeofcmp='+dec(typeof(1<2))+' typeofstr='+dec(typeof('a'))+' typeofflt='+dec(typeof(1.5))+' typeofdivf='+dec(typeof(8//3))+"\r\n"
+fileWrite o, 'b0=['+dec(b)+'] t0=['+t+'] d0='+text(d)+"\r\n"
+b = 258
+sb = 200
+w = -1
+fileWrite o, 'b258='+dec(b)+' sb200='+dec(sb)+' wneg='+dec(w)+' hexw='+hex(w)+' hexsb='+hex(sb)+"\r\n"
+lw = -1
+q = -1
+fileWrite o, 'lwneg='+dec(lw)+' textqneg='+text(q)+' hexq='+hex(q)+' hexlw='+hex(lw)+"\r\n"
+d = 8//3
+s = 1.5
+e = 2
+fileWrite o, 'd='+text(d)+' s='+text(s)+' e='+text(e)+' big='+text(1234E16)+' small='+text(-667.8885e-9)+' pi='+text(pi)+"\r\n"
+fileWrite o, 'div='+dec(-7/2)+' mod='+dec(-7 mod 2)+' shr='+dec(-8>>1)+' pow='+dec(3**4)+' powf='+text(2**0.5)+' notx='+dec(not 7)+"\r\n"
+fileWrite o, 'mul='+('ab'*3)+' cmp1='+dec('abc'<'abd')+' cmpcase='+dec('A'=='a')+' prec='+dec(4+3*7)+' prec2='+dec(1+2<<3)+' and='+dec(%1100 and %0101)+"\r\n"
+c = 'A'
+fileWrite o, 'c='+c+' cnum='+dec(c+1)+' ctext='+text(c)+' cplus='+(c+'x')+' typeofc='+dec(typeof(c+1))+"\r\n"
+fileWrite o, 'octlit='+dec(0755o)+' binlit='+dec(%101)+' hexlit='+dec(0xff)+' bin='+bin(5)+' oct='+oct(8)+' hexsmall='+hex(10)+"\r\n"
+fileWrite o, 'esc=['+"a\tb\0X41"+'] sq=['+'a\tb'+'] len='+dec(textlen("\r\n"))+"\r\n"
+fileWrite o, 'sizeof='+dec(!w)+' '+dec(!extended)+"\r\n"
+fileclose o
+end

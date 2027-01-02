@@ -1,0 +1,61 @@
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+option title, "XOR file data"
+
+DEF __XD1__ "XOR file"
+DEF __XD2__ "Enter start position"
+DEF __XD3__  "Enter count"
+DEF __XD4__ "Enter XOR value"
+= xor a file's contents
+
+option globalvars 1
+var start sigqword count sigqword xval sigqword editorf file val sigqword oldpos sigqword rest dword
+
+editorf = fileopen('::current', 'rw')
+number_radix = 10
+number_prefix = ''
+number_suffix = ''
+start = sigqword(input(__XD1__,__XD2__,text(filegetprop(editorf, 'selstart'))))
+if filegetprop(editorf, 'selcount') == 0
+  count = filesize(editorf) - start
+else
+  count = filegetprop(editorf, 'selcount')
+endif
+count = sigqword(input(__XD1__, __XD3__, Text(count)))
+xval = sigqword(input(__XD1__,__XD4__,'255'))
+if xval > 0:= the value is signed
+  if xval < 256:inc xval, (xval << 8):endif
+  if xval < 0x10000:inc xval, (xval << 16):endif
+  if xval < 0x100000000:inc xval, (xval << 32):endif
+endif
+
+fileseek editorf start
+loop schleife, (count / 8)
+rest = count mod 8
+if rest != 0
+  val = 0
+  oldpos = filepos(editorf)
+  count=fileread(editorf, @val):= use in function context to avoid short read error
+  fileseek editorf oldpos
+  filewrite editorf textcopy(data2text(sigqword(val xor xval)),1, rest)
+endif
+showprogress 100, 100
+fileclose editorf
+end
+
+@@schleife
+oldpos = filepos(editorf)
+fileread editorf val
+fileseek editorf oldpos
+val = val xor xval
+filewrite editorf val
+showprogress count+start, filepos(editorf)-start
+return
+
+
+
+
+

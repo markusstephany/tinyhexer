@@ -1,0 +1,326 @@
+object dlgFileProperties: TdlgFileProperties
+  Left = 644
+  Top = 161
+  BorderStyle = bsDialog
+  Caption = 'File properties'
+  ClientHeight = 542
+  ClientWidth = 440
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Position = poOwnerFormCenter
+  OnCreate = FormCreate
+  PixelsPerInch = 96
+  object Image1: TImage
+    Left = 12
+    Top = 12
+    Width = 32
+    Height = 32
+    AutoSize = True
+  end
+  object edFileName: TTHEdit
+    Left = 64
+    Top = 20
+    Width = 333
+    Height = 21
+    TabOrder = 0
+    OnChange = ChangesMade
+  end
+  object Label1: TLabel
+    Left = 12
+    Top = 68
+    Width = 42
+    Height = 13
+    Caption = 'File type:'
+    Transparent = True
+  end
+  object edFileType: TEdit
+    Left = 92
+    Top = 68
+    Width = 305
+    Height = 21
+    TabStop = False
+    BorderStyle = bsNone
+    ParentColor = True
+    ReadOnly = True
+    TabOrder = 1
+  end
+  object Label2: TLabel
+    Left = 12
+    Top = 92
+    Width = 44
+    Height = 13
+    Caption = 'Location:'
+    Transparent = True
+  end
+  object edLocation: TEdit
+    Left = 92
+    Top = 92
+    Width = 305
+    Height = 21
+    TabStop = False
+    BorderStyle = bsNone
+    ParentColor = True
+    ReadOnly = True
+    TabOrder = 2
+  end
+  object Label3: TLabel
+    Left = 12
+    Top = 116
+    Width = 57
+    Height = 13
+    Caption = 'Short name:'
+    Transparent = True
+  end
+  object edShortName: TEdit
+    Left = 92
+    Top = 116
+    Width = 305
+    Height = 21
+    BorderStyle = bsNone
+    ParentColor = True
+    ReadOnly = True
+    TabOrder = 3
+  end
+  object Label4: TLabel
+    Left = 12
+    Top = 156
+    Width = 51
+    Height = 13
+    Caption = 'Editor size:'
+    Transparent = True
+  end
+  object edEditorSize: TTHEdit
+    Left = 92
+    Top = 152
+    Width = 305
+    Height = 21
+    TabOrder = 4
+    OnChange = ChangesMade
+  end
+  object Label5: TLabel
+    Left = 12
+    Top = 184
+    Width = 40
+    Height = 13
+    Caption = 'File size:'
+    Transparent = True
+  end
+  object edFileSize: TTHEdit
+    Left = 92
+    Top = 180
+    Width = 305
+    Height = 21
+    TabOrder = 5
+    OnChange = ChangesMade
+  end
+  object Label6: TLabel
+    Left = 12
+    Top = 220
+    Width = 40
+    Height = 13
+    Caption = 'Created:'
+    Transparent = True
+  end
+  object dtCreated: TTHEdit
+    Left = 92
+    Top = 216
+    Width = 305
+    Height = 21
+    TabOrder = 6
+    OnChange = ChangesMade
+  end
+  object Label7: TLabel
+    Left = 12
+    Top = 248
+    Width = 43
+    Height = 13
+    Caption = 'Modified:'
+    Transparent = True
+  end
+  object dtModified: TTHEdit
+    Left = 92
+    Top = 244
+    Width = 305
+    Height = 21
+    TabOrder = 7
+    OnChange = ChangesMade
+  end
+  object Label8: TLabel
+    Left = 12
+    Top = 276
+    Width = 60
+    Height = 13
+    Caption = 'Last access:'
+    Transparent = True
+  end
+  object dtLastAccess: TTHEdit
+    Left = 92
+    Top = 272
+    Width = 305
+    Height = 21
+    TabOrder = 8
+    OnChange = ChangesMade
+  end
+  object Label9: TLabel
+    Left = 12
+    Top = 308
+    Width = 65
+    Height = 13
+    Caption = 'File attributes:'
+  end
+  object cbArchive: TCheckBox
+    AutoSize = False
+    Left = 20
+    Top = 328
+    Width = 120
+    Height = 17
+    Caption = 'Archive'
+    TabOrder = 9
+    OnClick = ChangesMade
+  end
+  object cbSystem: TCheckBox
+    AutoSize = False
+    Left = 144
+    Top = 328
+    Width = 120
+    Height = 17
+    Caption = 'System'
+    TabOrder = 13
+    OnClick = ChangesMade
+  end
+  object cbReparsePoint: TCheckBox
+    AutoSize = False
+    Left = 268
+    Top = 328
+    Width = 121
+    Height = 17
+    TabStop = False
+    Caption = 'Reparse point'
+    Enabled = False
+    TabOrder = 20
+  end
+  object cbHidden: TCheckBox
+    AutoSize = False
+    Left = 20
+    Top = 348
+    Width = 120
+    Height = 17
+    Caption = 'Hidden'
+    TabOrder = 10
+    OnClick = ChangesMade
+  end
+  object cbReadOnly: TCheckBox
+    AutoSize = False
+    Left = 144
+    Top = 348
+    Width = 120
+    Height = 17
+    Caption = 'Read only'
+    TabOrder = 14
+    OnClick = ChangesMade
+  end
+  object cbSparse: TCheckBox
+    AutoSize = False
+    Left = 268
+    Top = 348
+    Width = 121
+    Height = 17
+    TabStop = False
+    Caption = 'Sparse'
+    Enabled = False
+    TabOrder = 19
+  end
+  object cbNotIndexed: TCheckBox
+    AutoSize = False
+    Left = 20
+    Top = 368
+    Width = 120
+    Height = 17
+    Caption = 'Not indexed'
+    TabOrder = 11
+    OnClick = ChangesMade
+  end
+  object cbTemporary: TCheckBox
+    AutoSize = False
+    Left = 144
+    Top = 368
+    Width = 120
+    Height = 17
+    Caption = 'Temporary'
+    TabOrder = 15
+    OnClick = ChangesMade
+  end
+  object cbCompressed: TCheckBox
+    AutoSize = False
+    Left = 268
+    Top = 368
+    Width = 121
+    Height = 17
+    TabStop = False
+    Caption = 'Compressed'
+    Enabled = False
+    TabOrder = 16
+  end
+  object cbOffline: TCheckBox
+    AutoSize = False
+    Left = 20
+    Top = 388
+    Width = 120
+    Height = 17
+    Caption = 'Offline'
+    TabOrder = 12
+    OnClick = ChangesMade
+  end
+  object cbEncrypted: TCheckBox
+    AutoSize = False
+    Left = 144
+    Top = 388
+    Width = 120
+    Height = 17
+    TabStop = False
+    Caption = 'Encrypted'
+    Enabled = False
+    TabOrder = 18
+  end
+  object cbDirectory: TCheckBox
+    AutoSize = False
+    Left = 268
+    Top = 388
+    Width = 121
+    Height = 17
+    TabStop = False
+    Caption = 'Directory'
+    Enabled = False
+    TabOrder = 17
+  end
+  object pnFooter: TTHFooter
+    Left = 0
+    Top = 478
+    Width = 440
+    Height = 64
+    TabOrder = 1
+    object btnOK: TTHButton
+      Default = True
+      ModalResult = 1
+      OnClick = btnOKClick
+      TabOrder = 0
+    end
+    object btnApply: TTHButton
+      Caption = 'Apply'
+      Enabled = False
+      OnClick = btnApplyClick
+      TabOrder = 1
+    end
+    object btnCancel: TTHButton
+      Cancel = True
+      ModalResult = 2
+      TabOrder = 2
+    end
+    object btnHelp: TTHButton
+      TabOrder = 3
+      Tag = 1
+    end
+  end
+end

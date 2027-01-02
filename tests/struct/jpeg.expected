@@ -1,0 +1,74 @@
+Tiny Hexer Structure
+
+JPEG image:
+
+File: 'jpeg.bin'
+Position: 0x00000000
+
+  SOI, start of the image      2 bytes at 0x00000000
+
+FFE0  APP0, application data
+  Length                       0x0010  (16)
+  Identifier                   'JFIF.'
+  Version                      0x0102  (258)
+  Density unit (1 = dpi)       0x01  (1)
+  Density x                    0x0060  (96)
+  Density y                    0x0060  (96)
+  Segment data                 14 bytes at 0x00000006
+
+FFE1  APP1, application data
+  Length                       0x0012  (18)
+  Identifier                   'Exif.'
+  Segment data                 16 bytes at 0x00000018
+  Byte order                   'MM'
+  Magic number                 0x002A  (42)
+  First directory              0x00000008  (8)
+
+Directory 1
+  Entries                      0x0000  (0)
+
+Directory 2
+  The directory is outside of the loaded data
+
+FFFE  COM, comment
+  Length                       0x000B  (11)
+  Comment                      'a comment'
+  Segment data                 9 bytes at 0x0000002C
+
+FFDB  DQT, quantization tables
+  Length                       0x0043  (67)
+  Segment data                 65 bytes at 0x00000039
+
+FFC2  SOF2, frame (progressive)
+  Length                       0x000B  (11)
+  Bits per sample              0x08  (8)
+  Height                       0x0010  (16)
+  Width                        0x0018  (24)
+  Components                   0x01  (1)
+  Segment data                 9 bytes at 0x0000007E
+
+FFDD  DRI, restart interval
+  Length                       0x0004  (4)
+  Restart interval             0x0004  (4)
+  Segment data                 2 bytes at 0x0000008B
+
+FFC4  DHT, Huffman tables
+  Length                       0x0013  (19)
+  Segment data                 17 bytes at 0x00000091
+
+FFDA  SOS, start of a scan
+  Length                       0x0008  (8)
+  Segment data                 6 bytes at 0x000000A6
+  Compressed data              32 bytes at 0x000000AC
+
+FFC4  DHT, Huffman tables
+  Length                       0x0013  (19)
+  Segment data                 17 bytes at 0x000000D0
+
+FFDA  SOS, start of a scan
+  Length                       0x0008  (8)
+  Segment data                 6 bytes at 0x000000E5
+  Compressed data              20 bytes at 0x000000EB
+
+  EOI, end of the image        2 bytes at 0x000000FF
+  Data behind the image        4 bytes at 0x00000101

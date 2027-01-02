@@ -1,0 +1,115 @@
+option title, "Cabinet archive (.cab)"
+=
+=	Tiny Hexer script for Windows cabinet files
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Archives"
+option detect, "0: 'MSCF' 00 00 00 00"
+require 'structview.ths'
+
+call sv_open
+
+var fl word folders word nfiles word i longword p sigqword rf word rd word a longword n text dt word tm word v word
+= long lists: at most so many files
+var limit longword
+limit = 1000
+call sv_need, 36
+fileread editor a
+if a != 0x4643534D
+  error 'This is no cabinet (it does not begin with MSCF)'
+endif
+fileseek editor, start
+call sv_browser, 'Windows cabinet'
+call sv_text, 'Signature', 4
+call sv_long, 'Reserved'
+call sv_long, 'Size of the cabinet'
+call sv_long, 'Reserved'
+call sv_long, 'Offset of the first file'
+p = start + sv_v
+call sv_long, 'Reserved'
+call sv_byte, 'Version, minor'
+call sv_byte, 'Version, major'
+call sv_word, 'Folders'
+folders = word(sv_v)
+call sv_word, 'Files'
+nfiles = word(sv_v)
+call sv_word, 'Flags'
+fl = word(sv_v)
+if (fl and 1) != 0: call sv_line, '', '01  continues a cabinet': endif
+if (fl and 2) != 0: call sv_line, '', '02  another cabinet follows': endif
+if (fl and 4) != 0: call sv_line, '', '04  reserved areas': endif
+call sv_word, 'Set id'
+call sv_word, 'Number in the set'
+rf = 0
+if (fl and 4) != 0
+  call sv_word, 'Reserved in the header'
+  rd = word(sv_v)
+  call sv_byte, 'Reserved per folder'
+  rf = word(sv_v)
+  call sv_byte, 'Reserved per data block'
+  if rd > 0
+    call sv_link, 'Reserved area', filepos(editor), rd
+    call sv_skip, rd
+  endif
+endif
+if (fl and 1) != 0
+  call sv_zero, 'Previous cabinet'
+  call sv_zero, 'Previous disk'
+endif
+if (fl and 2) != 0
+  call sv_zero, 'Next cabinet'
+  call sv_zero, 'Next disk'
+endif
+i = 1
+while i <= folders
+  filewrite browser "\nFolder ",dec(i),"\n"
+  call sv_long, 'Offset of the data'
+  a = longword(sv_v)
+  call sv_word, 'Data blocks'
+  call sv_word, 'Compression'
+  n = 'unknown'
+  v = word(sv_v) and 15
+  if v == 0: n = 'none': endif
+  if v == 1: n = 'MSZIP': endif
+  if v == 2: n = 'Quantum': endif
+  if v == 3: n = 'LZX': endif
+  call sv_line, '  meaning', n
+  call sv_link, 'First data block', (start + a), 0
+  if rf > 0: call sv_skip, rf: endif
+  i = i + 1
+endwhile
+if p > loaded
+  filewrite browser "\nThe list of files is not loaded\n"
+  call sv_close
+  end
+endif
+fileseek editor, p
+i = 1
+while (i <= nfiles) and (i <= limit)
+  filewrite browser "\nFile ",dec(i),"\n"
+  call sv_long, 'Size'
+  call sv_long, 'Offset in the folder'
+  call sv_word, 'Folder'
+  n = ''
+  if sv_v == 0xFFFD: n = 'continued from the previous cabinet': endif
+  if sv_v == 0xFFFE: n = 'continues in the next cabinet': endif
+  if sv_v == 0xFFFF: n = 'continued from the previous and in the next cabinet': endif
+  if n != '': call sv_line, '  meaning', n: endif
+  call sv_word, 'Date'
+  dt = word(sv_v)
+  call sv_word, 'Time'
+  tm = word(sv_v)
+  call sv_line, '  date and time', data2value(data2text(word(tm)) + data2text(word(dt)), DOSTIME_VALUE, 'invalid')
+  call sv_word, 'Attributes'
+  call sv_zero, 'Name'
+  i = i + 1
+endwhile
+if nfiles > limit: filewrite browser "\n",dec(nfiles - limit)," more files\n": endif
+call sv_close
+end

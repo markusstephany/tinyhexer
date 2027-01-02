@@ -1,0 +1,74 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= FILEDETECT: content, place, origin; with it the event script that arranges the view
+option globalvars 1
+var o file
+var f file
+var r text
+var fn text
+var ex text
+fn = gettempfilename
+= RIFF, WAVE, a chunk of 3 bytes (with a fill byte), then data
+o = fileopen(fn,'c')
+filewrite o, 'RIFF----WAVEfmt '
+filewrite o, longword(3)
+filewrite o, '1234data'
+filewrite o, longword(4)
+filewrite o, 'abcd'
+fileclose o
+r = 'Datei: '+dec(FILEDETECT("0: 'RIFF'; 8: 'WAVE'", fn))+' '+dec(FILEDETECT("0: 'RIFX'", fn))+"\r\n"
+r = r+'ab 8: '+dec(FILEDETECT("0: 'WAVE'", fn, 8))+' '+dec(FILEDETECT("0: 'WAVE'", fn))+"\r\n"
+r = r+'hinter dem Ende: '+dec(FILEDETECT("0: 00", fn, 36))+"\r\n"
+r = r+'Herkunft Datei: '+dec(FILEDETECT("SOURCE=file", fn))+' '+dec(FILEDETECT("SOURCE=disk/image/process", fn))+"\r\n"
+!CMD.FileNew
+r = r+'neues Fenster: '+dec(FILEDETECT("SOURCE=file/disk/image/process", '::current'))+"\r\n"
+!CMD.FileClose
+!CMD.FileOpen fn
+r = r+'Fenster: '+dec(FILEDETECT("SOURCE=file; 0: 'RIFF'", '::current'))+"\r\n"
+ex = extractpath(scriptfilename)+'\..\events\Arrange view by file type.ths'
+!CMD.ToolsExecuteScript ex
+call where
+f = fileopen('::current','w')
+filesetprop f,'Modified',0
+fileclose f
+!CMD.FileClose
+!CMD.DiskOpenFileAsDrive fn 2 0 16 1
+r = r+'Abbild: '+dec(FILEDETECT("SOURCE=image; 0: 'RIFF'", '::current'))+' '+dec(FILEDETECT("SOURCE=file/disk", '::current'))+"\r\n"
+!CMD.FileClose
+= MZ, at 0x3C is 64
+o = fileopen(fn,'c')
+filewrite o, 'MZ'
+loop fill 58
+filewrite o, longword(64)
+filewrite o, 'PE--'
+fileclose o
+!CMD.FileOpen fn
+!CMD.ToolsExecuteScript ex
+call where
+!CMD.FileClose
+errorhandler e1
+r = r+dec(FILEDETECT("RIFF", fn))
+@@e1
+r = r+errormessage+"\r\n"
+errorhandler e2
+r = r+dec(FILEDETECT("0: 00", fn, 1000))
+@@e2
+r = r+errormessage+"\r\n"
+o = fileopen(envparse('%TH_OUT%'),'c')
+filewrite o, r
+fileclose o
+filedelete fn
+end
+
+@@fill
+filewrite o, '-'
+return
+
+@@where
+f = fileopen('::current')
+r = r+'angeordnet: '+dec(filegetprop(f,'BytesPerColumn'))+' '+dec(filegetprop(f,'CursorPos'))+"\r\n"
+fileclose f
+return

@@ -1,0 +1,46 @@
+Tiny Hexer Structure
+
+SQLite database:
+
+File: 'sqlite.bin'
+Position: 0x00000000
+
+  Signature                    'SQLite format 3'
+  Page size (1 = 65536)        0x0200  (512)
+  Format for writing           0x01  (1)
+    meaning                    rollback journal
+  Format for reading           0x01  (1)
+    meaning                    rollback journal
+  Reserved per page            0x00  (0)
+  Largest payload in a page    0x40  (64)
+  Smallest payload in a page   0x20  (32)
+  Payload in a leaf            0x20  (32)
+  Change counter               0x00000004  (4)
+  Pages                        0x00000003  (3)
+  First free page              0x00000000  (0)
+  Free pages                   0x00000000  (0)
+  Schema version               0x00000002  (2)
+  Schema format                0x00000004  (4)
+  Cache size                   0x00000000  (0)
+  Largest root page (vacuum)   0x00000000  (0)
+  Text encoding                0x00000001  (1)
+    meaning                    UTF-8
+  User version                 0x00000007  (7)
+  Incremental vacuum           0x00000000  (0)
+  Application id               0x00000000  (0)
+  Reserved                     0000000000000000000000000000000000000000
+  Change counter of the version 0x00000004  (4)
+  SQLite version               0x002E7689  (3045001)
+    meaning                    3.45.1
+
+First page, root of the schema table
+  Page type                    0x0D  (13)
+    meaning                    leaf of a table
+  First free block             0x0000  (0)
+  Cells                        0x0002  (2)
+  Start of the cells           0x01B7  (439)
+  Free bytes in fragments      0x00  (0)
+  Offset of cell 1             0x01DD  (477)
+    cell                       at 0x000001DD
+  Offset of cell 2             0x01B7  (439)
+    cell                       at 0x000001B7

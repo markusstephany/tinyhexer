@@ -1,0 +1,33 @@
+option title "Hex text"
+option group "Text encodings"
+option OPT1 "Text files (*.txt)|*.txt|All files (*.*)|*.*"
+option OPT2 "txt"
+option target, export
+
+=	export data as hexadecimal text
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+require 'convert.ths'
+
+var row longword done sigqword c_data byte
+
+call cv_open, 'Text files (*.txt)|*.txt', 'txt'
+call cv_create
+= the size at once
+fileseek cv_out, 3*cv_count
+fileseek cv_out, 0
+
+row = filegetprop(cv_in, 'BytesPerRow')
+while done < cv_count
+  fileread cv_in, c_data
+  filewrite cv_out, hex(c_data), " "
+  inc done
+  if (not (done mod row))
+    filewrite cv_out, "\r\n"
+    showprogress cv_count, done
+  endif
+endwhile
+call cv_close

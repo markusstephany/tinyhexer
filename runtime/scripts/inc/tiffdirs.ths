@@ -1,0 +1,292 @@
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= shows the directories of a tiff file, also of the exif data in a jpeg image.
+= needs structview.ths before it. usage:
+=   call tif_show, position of the byte order mark
+
+var tif_base sigqword tif_o sigqword tif_next sigqword tif_exif sigqword tif_gps sigqword tif_inter sigqword
+var tif_i longword tif_cnt longword tif_dirs longword tif_p sigqword tif_q sigqword tif_len sigqword tif_num longword
+var tif_tag word tif_type word tif_w word tif_d longword tif_sd siglongword tif_n text tif_s text tif_title text
+var tif_isgps byte tif_k longword
+goto tif_begin
+
+@@tif_show
+pop tif_base
+call sv_seek, tif_base
+call sv_need, 8
+fileread editor tif_w
+sv_be = 0
+if tif_w == 0x4D4D: sv_be = 1: endif
+if (tif_w != 0x4D4D) and (tif_w != 0x4949)
+  filewrite browser "  No byte order mark (II or MM)\n"
+  return
+endif
+fileseek editor, tif_base
+call sv_text, 'Byte order', 2
+call sv_word, 'Magic number'
+if sv_v != 42
+  filewrite browser "  This is not 42, the directories are not shown\n"
+  return
+endif
+call sv_long, 'First directory'
+tif_o = sv_v
+tif_exif = 0
+tif_gps = 0
+tif_inter = 0
+tif_isgps = 0
+tif_dirs = 0
+= at most 50, a broken file could go in circles
+while (tif_o != 0) and (tif_dirs < 50)
+  tif_dirs = tif_dirs + 1
+  tif_title = 'Directory ' + dec(tif_dirs)
+  call tif_dir
+  tif_o = tif_next
+endwhile
+if tif_o != 0: filewrite browser "\nMore directories are not shown\n": endif
+if tif_exif != 0
+  tif_o = tif_exif
+  tif_title = 'Exif directory'
+  call tif_dir
+endif
+if tif_gps != 0
+  tif_o = tif_gps
+  tif_title = 'GPS directory'
+  tif_isgps = 1
+  call tif_dir
+  tif_isgps = 0
+endif
+if tif_inter != 0
+  tif_o = tif_inter
+  tif_title = 'Interoperability directory'
+  call tif_dir
+endif
+return
+
+= tif_d, tif_w: read in the byte order of the file
+@@tif_long
+if sv_be: filereadbe editor tif_d: else: fileread editor tif_d: endif
+return
+
+@@tif_word
+if sv_be: filereadbe editor tif_w: else: fileread editor tif_w: endif
+return
+
+= one directory at tif_o; tif_next = the next one
+@@tif_dir
+tif_next = 0
+filewrite browser "\n",tif_title,"\n"
+tif_o = tif_base + tif_o
+if (tif_o + 2) > loaded
+  filewrite browser "  The directory is outside of the loaded data\n"
+  return
+endif
+fileseek editor, tif_o
+call sv_word, 'Entries'
+tif_cnt = sv_v
+tif_p = tif_o + 2
+tif_i = 1
+while tif_i <= tif_cnt
+  if (tif_p + 12) > loaded
+    filewrite browser "  The directory ends too early\n"
+    return
+  endif
+  call tif_entry
+  tif_p = tif_p + 12
+  tif_i = tif_i + 1
+endwhile
+if (tif_p + 4) <= loaded
+  fileseek editor, tif_p
+  call tif_long
+  tif_next = tif_d
+endif
+return
+
+@@tif_entry
+fileseek editor, tif_p
+call tif_word
+tif_tag = tif_w
+call tif_word
+tif_type = tif_w
+call tif_long
+tif_num = tif_d
+call tif_long
+tif_n = 'Tag 0x' + hex(tif_tag, 0, 4)
+if tif_isgps
+  call tif_gpsname
+else
+  call tif_name
+  if tif_tag == 0x8769: tif_exif = tif_d: endif
+  if tif_tag == 0x8825: tif_gps = tif_d: endif
+  if tif_tag == 0xA005: tif_inter = tif_d: endif
+endif
+tif_len = 1
+if (tif_type == 3) or (tif_type == 8): tif_len = 2: endif
+if ((tif_type == 4) or (tif_type == 9)) or ((tif_type == 11) or (tif_type == 13)): tif_len = 4: endif
+if ((tif_type == 5) or (tif_type == 10)) or (tif_type == 12): tif_len = 8: endif
+tif_len = tif_len * tif_num
+= up to four bytes are in the entry itself
+if tif_len <= 4: tif_q = tif_p + 8: else: tif_q = tif_base + tif_d: endif
+if (tif_q + tif_len) > loaded
+  call sv_link, tif_n, tif_q, tif_len
+  return
+endif
+fileseek editor, tif_q
+if (tif_type == 2) and (tif_len <= 4096)
+  call sv_text, tif_n, tif_len
+  return
+endif
+if ((tif_tag == 0x9000) or (tif_tag == 0xA000)) and (tif_len == 4)
+  call sv_text, tif_n, 4
+  return
+endif
+if tif_num == 1
+  if tif_type == 1: call sv_byte, tif_n: return: endif
+  if tif_type == 3: call sv_word, tif_n: return: endif
+  if (tif_type == 4) or (tif_type == 13): call sv_long, tif_n: return: endif
+endif
+if ((tif_type == 5) or (tif_type == 10)) and ((tif_num > 0) and (tif_num <= 3))
+  call tif_ratio
+  return
+endif
+if (tif_type == 3) and ((tif_num > 0) and (tif_num <= 4))
+  tif_s = ''
+  tif_k = 0
+  while tif_k < tif_num
+    call tif_word
+    tif_s = tif_s + dec(tif_w) + ' '
+    tif_k = tif_k + 1
+  endwhile
+  call tif_value
+  return
+endif
+call sv_link, tif_n, tif_q, tif_len
+return
+
+= fractions as numerator/denominator
+@@tif_ratio
+tif_s = ''
+tif_k = 0
+while tif_k < (tif_num * 2)
+  if tif_type == 5
+    call tif_long
+    tif_s = tif_s + dec(tif_d)
+  else
+    if sv_be: filereadbe editor tif_sd: else: fileread editor tif_sd: endif
+    tif_s = tif_s + dec(tif_sd)
+  endif
+  if (tif_k and 1) == 0: tif_s = tif_s + '/': else: tif_s = tif_s + ' ': endif
+  tif_k = tif_k + 1
+endwhile
+call tif_value
+return
+
+= tif_s as the value of the line, a link to its place
+@@tif_value
+call sv_name, tif_n
+sv_o = textchop(tif_s, 't')
+tagvar sv_o, tif_q, tif_len
+filewrite browser sv_o,"\n"
+return
+
+@@tif_name
+if tif_tag < 0x0200
+  if tif_tag == 0x0001: tif_n = 'Interoperability index': endif
+  if tif_tag == 0x0002: tif_n = 'Interoperability version': endif
+  if tif_tag == 0x00FE: tif_n = 'Kind of image': endif
+  if tif_tag == 0x0100: tif_n = 'Width': endif
+  if tif_tag == 0x0101: tif_n = 'Height': endif
+  if tif_tag == 0x0102: tif_n = 'Bits per sample': endif
+  if tif_tag == 0x0103: tif_n = 'Compression': endif
+  if tif_tag == 0x0106: tif_n = 'Colour model': endif
+  if tif_tag == 0x010E: tif_n = 'Description': endif
+  if tif_tag == 0x010F: tif_n = 'Maker': endif
+  if tif_tag == 0x0110: tif_n = 'Model': endif
+  if tif_tag == 0x0111: tif_n = 'Offsets of the strips': endif
+  if tif_tag == 0x0112: tif_n = 'Orientation': endif
+  if tif_tag == 0x0115: tif_n = 'Samples per pixel': endif
+  if tif_tag == 0x0116: tif_n = 'Rows per strip': endif
+  if tif_tag == 0x0117: tif_n = 'Sizes of the strips': endif
+  if tif_tag == 0x011A: tif_n = 'Resolution x': endif
+  if tif_tag == 0x011B: tif_n = 'Resolution y': endif
+  if tif_tag == 0x011C: tif_n = 'Planes': endif
+  if tif_tag == 0x0128: tif_n = 'Resolution unit (2 = inch)': endif
+  if tif_tag == 0x0131: tif_n = 'Software': endif
+  if tif_tag == 0x0132: tif_n = 'Date and time': endif
+  if tif_tag == 0x013B: tif_n = 'Artist': endif
+  if tif_tag == 0x013D: tif_n = 'Predictor': endif
+  if tif_tag == 0x0140: tif_n = 'Colour table': endif
+  if tif_tag == 0x0142: tif_n = 'Tile width': endif
+  if tif_tag == 0x0143: tif_n = 'Tile height': endif
+  if tif_tag == 0x0144: tif_n = 'Offsets of the tiles': endif
+  if tif_tag == 0x0145: tif_n = 'Sizes of the tiles': endif
+  if tif_tag == 0x014A: tif_n = 'Inner directories': endif
+  if tif_tag == 0x0152: tif_n = 'Extra samples': endif
+  if tif_tag == 0x0153: tif_n = 'Sample format': endif
+  return
+endif
+if tif_tag < 0x9000
+  if tif_tag == 0x0201: tif_n = 'Preview, offset': endif
+  if tif_tag == 0x0202: tif_n = 'Preview, size': endif
+  if tif_tag == 0x0213: tif_n = 'YCbCr positioning': endif
+  if tif_tag == 0x02BC: tif_n = 'XMP': endif
+  if tif_tag == 0x8298: tif_n = 'Copyright': endif
+  if tif_tag == 0x829A: tif_n = 'Exposure time in s': endif
+  if tif_tag == 0x829D: tif_n = 'F number': endif
+  if tif_tag == 0x83BB: tif_n = 'IPTC': endif
+  if tif_tag == 0x8649: tif_n = 'Photoshop': endif
+  if tif_tag == 0x8769: tif_n = 'Exif directory': endif
+  if tif_tag == 0x8773: tif_n = 'ICC profile': endif
+  if tif_tag == 0x8822: tif_n = 'Exposure program': endif
+  if tif_tag == 0x8825: tif_n = 'GPS directory': endif
+  if tif_tag == 0x8827: tif_n = 'ISO speed': endif
+  return
+endif
+if tif_tag == 0x9000: tif_n = 'Exif version': endif
+if tif_tag == 0x9003: tif_n = 'Taken': endif
+if tif_tag == 0x9004: tif_n = 'Digitized': endif
+if tif_tag == 0x9010: tif_n = 'Time zone': endif
+if tif_tag == 0x9101: tif_n = 'Components': endif
+if tif_tag == 0x9201: tif_n = 'Shutter speed (APEX)': endif
+if tif_tag == 0x9202: tif_n = 'Aperture (APEX)': endif
+if tif_tag == 0x9204: tif_n = 'Exposure bias': endif
+if tif_tag == 0x9205: tif_n = 'Largest aperture (APEX)': endif
+if tif_tag == 0x9207: tif_n = 'Metering mode': endif
+if tif_tag == 0x9208: tif_n = 'Light source': endif
+if tif_tag == 0x9209: tif_n = 'Flash': endif
+if tif_tag == 0x920A: tif_n = 'Focal length in mm': endif
+if tif_tag == 0x927C: tif_n = 'Data of the maker': endif
+if tif_tag == 0x9286: tif_n = 'Comment': endif
+if tif_tag == 0x9290: tif_n = 'Part of a second': endif
+if tif_tag == 0xA000: tif_n = 'Flashpix version': endif
+if tif_tag == 0xA001: tif_n = 'Colour space': endif
+if tif_tag == 0xA002: tif_n = 'Width': endif
+if tif_tag == 0xA003: tif_n = 'Height': endif
+if tif_tag == 0xA005: tif_n = 'Interoperability directory': endif
+if tif_tag == 0xA402: tif_n = 'Exposure mode': endif
+if tif_tag == 0xA403: tif_n = 'White balance': endif
+if tif_tag == 0xA405: tif_n = 'Focal length (35 mm film)': endif
+if tif_tag == 0xA406: tif_n = 'Scene type': endif
+if tif_tag == 0xA431: tif_n = 'Serial number': endif
+if tif_tag == 0xA433: tif_n = 'Lens maker': endif
+if tif_tag == 0xA434: tif_n = 'Lens model': endif
+return
+
+@@tif_gpsname
+if tif_tag == 0x0000: tif_n = 'GPS version': endif
+if tif_tag == 0x0001: tif_n = 'North or south': endif
+if tif_tag == 0x0002: tif_n = 'Latitude': endif
+if tif_tag == 0x0003: tif_n = 'East or west': endif
+if tif_tag == 0x0004: tif_n = 'Longitude': endif
+if tif_tag == 0x0005: tif_n = 'Below sea level': endif
+if tif_tag == 0x0006: tif_n = 'Altitude in m': endif
+if tif_tag == 0x0007: tif_n = 'Time (UTC)': endif
+if tif_tag == 0x0010: tif_n = 'Direction, reference': endif
+if tif_tag == 0x0011: tif_n = 'Direction': endif
+if tif_tag == 0x0012: tif_n = 'Map datum': endif
+if tif_tag == 0x001D: tif_n = 'Date': endif
+return
+
+@@tif_begin

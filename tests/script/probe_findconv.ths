@@ -1,0 +1,158 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+var o file
+var ed file
+var s longword
+var t text
+o = fileopen(envparse('%TH_OUT%'),'c')
+!CMD.FileNewAdvanced 0, 0, 1, 1, 0
+ed = fileopen('::editor','rw')
+= 'A', ä ansi, 'B', ä dos, 'C', ä unicode, 'D'
+filewrite ed, hex2bin('41E4428443E40044')
+errorhandler e1
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'ä', 0, 1
+s = filegetprop(ed,'SelStart')
+fileWrite o, '1 '+dec(s)+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+goto n1
+@@e1
+fileWrite o, '1 ERR '+errormessage+"\r\n"
+@@n1
+errorhandler e2
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'ä', 0, 1, , , , , 1
+s = filegetprop(ed,'SelStart')
+fileWrite o, '2 '+dec(s)+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+goto n2
+@@e2
+fileWrite o, '2 ERR '+errormessage+"\r\n"
+@@n2
+errorhandler e3
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'ä', 0, 1, , , , , 'DOS'
+s = filegetprop(ed,'SelStart')
+fileWrite o, '3 '+dec(s)+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+goto n3
+@@e3
+fileWrite o, '3 ERR '+errormessage+"\r\n"
+@@n3
+errorhandler e4
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'ä', 0, 1, , , , , 2
+s = filegetprop(ed,'SelStart')
+fileWrite o, '4 '+dec(s)+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+goto n4
+@@e4
+fileWrite o, '4 ERR '+errormessage+"\r\n"
+@@n4
+errorhandler e5
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'ä', 0, 1,,,,, 'Dos 8 bits'
+s = filegetprop(ed,'SelStart')
+fileWrite o, '5 '+dec(s)+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+goto n5
+@@e5
+fileWrite o, '5 ERR '+errormessage+"\r\n"
+@@n5
+errorhandler e6
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'ä', 0, 1, , , , , 6
+s = filegetprop(ed,'SelStart')
+fileWrite o, '6 '+dec(s)+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+goto n6
+@@e6
+fileWrite o, '6 ERR '+errormessage+"\r\n"
+@@n6
+errorhandler e7
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'ä', 0, 1, , , , , 'UTF-16 (little endian)'
+s = filegetprop(ed,'SelStart')
+fileWrite o, '7 '+dec(s)+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+goto n7
+@@e7
+fileWrite o, '7 ERR '+errormessage+"\r\n"
+@@n7
+errorhandler e8
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'ä', 0, 1, , , 1, 1
+s = filegetprop(ed,'SelStart')
+fileWrite o, '8 '+dec(s)+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+fileseek ed, 0
+fileread ed, t, filesize(ed)
+fileWrite o, '8 '+bin2hex(t)+"\r\n"
+goto n8
+@@e8
+fileWrite o, '8 ERR '+errormessage+"\r\n"
+@@n8
+errorhandler e9
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'ä', 0, 1, , , , , 'XYZ'
+s = filegetprop(ed,'SelStart')
+fileWrite o, '9 '+dec(s)+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+goto n9
+@@e9
+fileWrite o, '9 ERR '+errormessage+"\r\n"
+@@n9
+errorhandler e10
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'ä', 0, 1, , , , , 9
+s = filegetprop(ed,'SelStart')
+fileWrite o, '10 '+dec(s)+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+goto n10
+@@e10
+fileWrite o, '10 ERR '+errormessage+"\r\n"
+@@n10
+errorhandler e11
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'ä', 0, 1, , "", 1, 0, 'DOS'
+s = filegetprop(ed,'SelStart')
+fileWrite o, '11 '+dec(s)+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+fileseek ed, 0
+fileread ed, t, filesize(ed)
+fileWrite o, '11 '+bin2hex(t)+"\r\n"
+goto n11
+@@e11
+fileWrite o, '11 ERR '+errormessage+"\r\n"
+@@n11
+errorhandler e12
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'ä', 0, 1, , 'ö', 1, 1, 'WIN', 'DOS'
+s = filegetprop(ed,'SelStart')
+fileWrite o, '12 '+dec(s)+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+fileseek ed, 0
+fileread ed, t, filesize(ed)
+fileWrite o, '12 '+bin2hex(t)+"\r\n"
+goto n12
+@@e12
+fileWrite o, '12 ERR '+errormessage+"\r\n"
+@@n12
+errorhandler e13
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'B', 0, 1, , 'ü', 1, 1, , 6
+s = filegetprop(ed,'SelStart')
+fileWrite o, '13 '+dec(s)+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+fileseek ed, 0
+fileread ed, t, filesize(ed)
+fileWrite o, '13 '+bin2hex(t)+"\r\n"
+goto n13
+@@e13
+fileWrite o, '13 ERR '+errormessage+"\r\n"
+@@n13
+fileclose ed
+fileclose o

@@ -1,0 +1,32 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+option readtags, 1
+var o file
+var f file
+var t text
+o = fileopen(envparse('%TH_OUT%'),'c')
+f = fileopen(envparse('%TH_DAT%'))
+errorhandler e1
+filereadtextline f, t
+fileWrite o, 'q1 t=['+t+'] tp='+dec(tag_pos(@t))+' tl='+dec(tag_len(@t))+"\r\n"
+goto n1
+@@e1
+fileWrite o, 'q1 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n1
+errorhandler e2
+fileseek f, 0
+fileread f, t, -1
+fileWrite o, 'q2 t=['+t+'] tl='+dec(tag_len(@t))+"\r\n"
+goto n2
+@@e2
+fileWrite o, 'q2 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n2
+fileseek f, 1
+fileread f, t, 4
+fileWrite o, 'q3 t=['+t+'] tp='+dec(tag_pos(@t))+' tl='+dec(tag_len(@t))+"\r\n"
+fileclose f
+fileWrite o, "END\r\n"
+fileclose o

@@ -1,0 +1,135 @@
+object dlgNewFileAdvanced: TdlgNewFileAdvanced
+  Left = 415
+  Top = 117
+  BorderStyle = bsDialog
+  Caption = 'New file properties'
+  ClientHeight = 265
+  ClientWidth = 380
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Position = poOwnerFormCenter
+  OnShow = FormShow
+  PixelsPerInch = 96
+  object Label1: TLabel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Owner
+    Left = 20
+    Top = 18
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 18
+    Caption = 'File size'
+    FocusControl = edFileSize
+  end
+  object edFileSize: TCalcEditWithButton
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Label1
+    AnchorSideTop.Side = asrBottom
+    Left = 20
+    Top = 40
+    Width = 200
+    Height = 23
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 4
+    TabOrder = 0
+    AllowByteSuffixes = True
+  end
+  object Label2: TLabel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = edFileSize
+    AnchorSideTop.Side = asrBottom
+    Left = 20
+    Top = 18
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 12
+    Caption = 'Fill byte'
+    FocusControl = edFillByte
+  end
+  object edFillByte: TCalcEditWithButton
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Label2
+    AnchorSideTop.Side = asrBottom
+    Left = 20
+    Top = 40
+    Width = 200
+    Height = 23
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 4
+    TabOrder = 1
+  end
+  object Label3: TLabel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = edFillByte
+    AnchorSideTop.Side = asrBottom
+    Left = 20
+    Top = 18
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 12
+    Caption = 'Character mode'
+    FocusControl = cbMode
+  end
+  object cbMode: TTHComboBox
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Label3
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 20
+    Top = 40
+    Width = 200
+    Anchors = [akTop, akLeft, akRight]
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 4
+    BorderSpacing.Right = 20
+    TabOrder = 2
+    Style = csDropDownList
+  end
+  object cbFixedSize: TCheckBox
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = cbMode
+    AnchorSideTop.Side = asrBottom
+    Left = 20
+    Top = 40
+    Width = 200
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 16
+    TabOrder = 3
+    Caption = 'Fixed file size'
+  end
+  object cbSwapNibbles: TCheckBox
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = cbFixedSize
+    AnchorSideTop.Side = asrBottom
+    Left = 20
+    Top = 40
+    Width = 200
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 8
+    TabOrder = 4
+    Caption = 'Swap half bytes (nibbles)'
+  end
+  object pnFooter: TTHFooter
+    Left = 0
+    Top = 201
+    Width = 380
+    Height = 64
+    TabOrder = 8
+    object btnOK: TTHButton
+      Caption = 'Create'
+      Default = True
+      ModalResult = 1
+      OnClick = btnOKClick
+      TabOrder = 0
+    end
+    object btnCancel: TTHButton
+      Cancel = True
+      ModalResult = 2
+      TabOrder = 1
+    end
+    object btnHelp: TTHButton
+      TabOrder = 2
+      Tag = 1
+    end
+  end
+end

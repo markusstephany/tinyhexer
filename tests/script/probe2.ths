@@ -1,0 +1,69 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+var o file
+o = fileopen(envparse('%TH_OUT%'),'c')
+var a byte r text
+DEF X 1+2
+fileWrite o, 'def='+dec(X*3)+"\r\n"
+a = 5
+call sub1
+fileWrite o, 'after sub1 a='+dec(a)+' radix='+dec(number_radix)+"\r\n"
+loop sub2, 3
+fileWrite o, 'after loop a='+dec(a)+"\r\n"
+r = call('sub3','x','y')
+fileWrite o, 'call()='+r+"\r\n"
+fileWrite o, 'd2t='+data2text(word(0x4142))+' d2tbe='+data2textbe(word(0x4142))+' t2d='+hex(text2data('ABCD',1,-3))+"\r\n"
+fileWrite o, 'textpos='+dec(textpos('c','abc'))+' textcopy='+textcopy('abcdef',2,3)+' textpos0='+dec(textpos('z','abc'))+"\r\n"
+fileWrite o, 'textline='+textline("l0\r\nl1\nl2",1)+' count='+dec(textlinecount("l0\r\nl1\nl2"))+"\r\n"
+fileWrite o, 'upper='+textupper('aäb')+' chop=['+textchop('  x  ')+'] textc='+textc("ab\0X00cd")+"\r\n"
+fileWrite o, 'bin2hex='+bin2hex('AB')+' hex2bin='+hex2bin('4142')+' hex2num='+dec(hex2num('ff'))+' bytestring='+dec(bytestring('0x10'))+"\r\n"
+fileWrite o, 'isnum='+dec(isnumber('0x10'))+dec(isnumber('12h'))+dec(isnumber('abc'))+dec(isnumber('755o'))+' isfloat='+dec(isfloat('1.5'))+' ishex='+dec(ishex('fg'))+"\r\n"
+fileWrite o, 'byte()='+dec(byte('0x200'))+' lw()='+dec(longword('-345'))+"\r\n"
+= round, trunc, floor, ceil, max, min, sign, abs, odd: see probe_math.ths (uMathFuncs)
+fileWrite o, 'escapehtml='+escapehtml('<a&"b">')+' extractname='+extractname('c:\x\y.txt')+' extractpath='+extractpath('c:\x\y.txt')+"\r\n"
+errorhandler eh1
+a = a/(a-a)
+fileWrite o, 'not reached'+"\r\n"
+@@eh1
+fileWrite o, 'err='+dec(errornumber)+' line='+dec(errorline)+' msg='+errormessage+"\r\n"
+errorhandler eh2
+a = byte('notanumber')
+@@eh2
+fileWrite o, 'err2='+dec(errornumber)+' msg='+errormessage+"\r\n"
+var i byte
+i = 0
+while i < 3
+  inc i
+endwhile
+repeat
+  inc i, 2
+until i > 6
+fileWrite o, 'i='+dec(i)+"\r\n"
+if 0 : fileWrite o, 'no' : else : fileWrite o, "else\r\n" : endif
+push 1, 'two'
+fileWrite o, 'tos='+dec(typeofstack)+"\r\n"
+var p text : pop p : fileWrite o, 'pop='+p+"\r\n"
+ifgoto 3, 1, l1, 3, l3
+@@l1:fileWrite o, "l1\r\n"
+@@l3:fileWrite o, "l3\r\n"
+fileclose o
+end
+@@sub1
+fileWrite o, 'in sub1 a='+dec(a)+"\r\n"
+a = 9
+number_radix = 10
+var subv byte
+subv = subv + 1
+fileWrite o, 'subv='+dec(subv)+"\r\n"
+return
+@@sub2
+fileWrite o, 'loop='+dec(loop)+' a='+dec(a)+"\r\n"
+inc a
+return
+@@sub3
+var p1 text p2 text
+pop p1 : pop p2
+return p1+p2+dec(argc)

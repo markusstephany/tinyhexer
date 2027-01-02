@@ -1,0 +1,756 @@
+option title, "NTFS file table and directories"
+=
+=	Tiny Hexer script for file entries (MFT) and directories of NTFS volumes
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Drives and file systems"
+option detect, "0: 'FILE'"
+option detect, "0: 'INDX'"
+option detect, "3: 'NTFS    '"
+require 'structview.ths'
+
+call sv_open
+
+= vol = position of the volume, -1: unknown. clus, recsize, idxsize in bytes
+var vol sigqword clus sigqword recsize sigqword idxsize sigqword
+var disk file block file keep sigqword base sigqword blen sigqword magic text n text
+var i sigqword j sigqword k sigqword p sigqword q sigqword v sigqword limit sigqword ok byte
+var spc sigbyte bps word rs sigbyte usa sigqword usn word old word cnt sigqword
+= mft and index: parts of the mft and of the index of a directory: length and
+= position in clusters
+var mftruns file nmft sigqword idxruns file nidx sigqword target file ntarget sigqword
+var typ longword alen sigqword aofs sigqword nonres byte anlen byte anofs word vlen sigqword vofs word aname text
+var used sigqword verbose byte rec sigqword isdir byte runsat sigqword bstart longword pos sigqword
+var fname text fspace byte fsize sigqword fflags longword ftime sigqword fref sigqword
+limit = 1000
+vol = 0 - 1
+nmft = 0
+nidx = 0
+clus = 0
+mftruns = fileopen('::buffer', 'c')
+idxruns = fileopen('::buffer', 'c')
+block = fileopen('::buffer', 'c')
+disk = editor
+call sv_need, 512
+fileread editor magic 4
+if magic == 'FILE'
+  fileseek editor, (start + 28)
+  fileread editor bstart
+  recsize = bstart
+  if (recsize < 512) or (recsize > 65536): recsize = 1024: endif
+  call sv_browser, 'NTFS file entry'
+  verbose = 1
+  call load, start, recsize
+  call entry
+  call unload
+  call following
+  call sv_close
+  end
+endif
+if magic == 'INDX'
+  fileseek editor, (start + 28)
+  call sv_need, 4
+  fileread editor bstart
+  idxsize = bstart
+  idxsize = idxsize + 24
+  call sv_browser, 'NTFS directory block'
+  if (idxsize < 512) or (idxsize > 65536): idxsize = 4096: endif
+  call load, start, idxsize
+  verbose = 1
+  call indexblock
+  call unload
+  call sv_close
+  end
+endif
+fileseek editor, (start + 3)
+fileread editor magic 4
+if magic != 'NTFS'
+  error 'Here is no entry of the file table (FILE), no directory block (INDX) and no NTFS boot sector'
+endif
+call volume
+call sv_close
+end
+
+= position, length: puts a block without the check values at the ends of its
+= sectors into editor. ok = 0: it is not loaded
+@@load
+pop blen
+pop base
+ok = 0
+keep = loaded
+if (base < 0) or (base > (loaded - blen)): return: endif
+fileseek disk, base
+fileread disk n longword(blen)
+block = fileopen('::buffer', 'c')
+filewrite block n
+fileseek block, 4
+fileread block sv_w
+usa = sv_w
+fileread block sv_w
+cnt = sv_w
+ok = 2
+if ((usa + (cnt * 2)) <= blen) and (cnt > 1)
+  fileseek block, usa
+  fileread block usn
+  ok = 1
+  i = 1
+  while (i < cnt) and ((i * 512) <= blen)
+    fileseek block, ((i * 512) - 2)
+    fileread block old
+    if old != usn: ok = 2: endif
+    fileseek block, (usa + (i * 2))
+    fileread block old
+    fileseek block, ((i * 512) - 2)
+    filewrite block old
+    i = i + 1
+  endwhile
+endif
+editor = block
+sv_shift = base
+loaded = blen
+return
+
+@@unload
+editor = disk
+sv_shift = 0
+loaded = keep
+return
+
+@@checkvalues
+if ok == 2: filewrite browser "  The check values at the ends of the sectors are wrong, the block is damaged\n": endif
+return
+
+@@typename
+n = 'unknown'
+if typ == 0x10: n = '$STANDARD_INFORMATION': endif
+if typ == 0x20: n = '$ATTRIBUTE_LIST': endif
+if typ == 0x30: n = '$FILE_NAME': endif
+if typ == 0x40: n = '$OBJECT_ID': endif
+if typ == 0x50: n = '$SECURITY_DESCRIPTOR': endif
+if typ == 0x60: n = '$VOLUME_NAME': endif
+if typ == 0x70: n = '$VOLUME_INFORMATION': endif
+if typ == 0x80: n = '$DATA': endif
+if typ == 0x90: n = '$INDEX_ROOT': endif
+if typ == 0xA0: n = '$INDEX_ALLOCATION': endif
+if typ == 0xB0: n = '$BITMAP': endif
+if typ == 0xC0: n = '$REPARSE_POINT': endif
+if typ == 0xD0: n = '$EA_INFORMATION': endif
+if typ == 0xE0: n = '$EA': endif
+if typ == 0x100: n = '$LOGGED_UTILITY_STREAM': endif
+return
+
+= the header of an entry in detail, then its attributes
+@@entry
+fileseek editor, 0
+filewrite browser "File entry\n"
+call sv_text, 'Signature', 4
+call checkvalues
+call sv_word, 'Offset of the check values'
+call sv_word, 'Number of check values'
+call sv_quad, 'Log file number'
+call sv_word, 'Sequence number'
+call sv_word, 'Number of names'
+call sv_word, 'Offset of the attributes'
+aofs = sv_v
+call sv_word, 'Flags'
+n = 'deleted'
+if (sv_v and 1) != 0: n = 'in use': endif
+if (sv_v and 2) != 0: n = n + ', directory': endif
+call sv_line, '  meaning', n
+call sv_long, 'Bytes used'
+used = sv_v
+call sv_long, 'Bytes reserved'
+call reference, 'Base entry'
+call sv_word, 'Next attribute number'
+call sv_skip, 2
+if aofs >= 48: call sv_long, 'Entry number': endif
+call attributes
+return
+
+= name: the number of an entry and its sequence number
+@@reference
+call sv_quad
+sv_q = sv_v and 0xFFFFFFFFFFFF
+call sv_line, '  entry', dec(sv_q)
+return
+
+= from aofs on. verbose = 1: all of them are written; else only the names, size
+= and parts of the index are read
+@@attributes
+if used > blen: used = blen: endif
+while (aofs + 16) <= used
+  fileseek editor, aofs
+  fileread editor typ
+  if typ == 0xFFFFFFFF: return: endif
+  fileread editor sv_d
+  alen = sv_d
+  if (alen < 16) or ((aofs + alen) > used)
+    if verbose: filewrite browser "\n  The attributes are damaged\n": endif
+    return
+  endif
+  fileread editor nonres
+  fileread editor anlen
+  fileread editor anofs
+  aname = ''
+  if (anlen > 0) and ((anofs + (anlen * 2)) <= alen)
+    fileseek editor, (aofs + anofs)
+    fileread editor aname, (anlen * 2)
+    aname = textconvert(aname, TEXTCONVERT_UTF16LE, TEXTCONVERT_UTF8)
+  endif
+  vlen = 0
+  vofs = 0
+  if nonres == 0
+    fileseek editor, (aofs + 16)
+    fileread editor sv_d
+    vlen = sv_d
+    fileread editor vofs
+    if (vofs + vlen) > alen: vlen = 0: endif
+  endif
+  if verbose: call show: else: call quiet: endif
+  aofs = aofs + alen
+endwhile
+return
+
+@@quiet
+if (typ == 0x30) and (vlen >= 66)
+  = the long name counts, not the one for dos
+  p = aofs + vofs
+  fileseek editor, (p + 65)
+  fileread editor sv_b
+  if (fname == '') or (sv_b != 2): call filename: endif
+endif
+if (typ == 0x80) and (aname == '')
+  fsize = vlen
+  if nonres
+    fileseek editor, (aofs + 48)
+    fileread editor fsize
+  endif
+endif
+return
+
+= fname, fspace and so on from the content of a $FILE_NAME at p
+@@filename
+fileseek editor, p
+fileread editor fref
+fileseek editor, (p + 16)
+fileread editor ftime
+fileseek editor, (p + 48)
+fileread editor fsize
+fileread editor fflags
+fileseek editor, (p + 64)
+fileread editor sv_b
+fileread editor fspace
+fname = ''
+if (sv_b > 0) and (((p + 66) + (sv_b * 2)) <= loaded)
+  fileread editor fname, (sv_b * 2)
+  fname = textconvert(fname, TEXTCONVERT_UTF16LE, TEXTCONVERT_UTF8)
+endif
+return
+
+= name: a time of ntfs
+@@time
+call sv_quad
+call sv_time, FILETIME_VALUE
+return
+
+@@fileflags
+n = ''
+if (sv_v and 1) != 0: n = n + 'read only, ': endif
+if (sv_v and 2) != 0: n = n + 'hidden, ': endif
+if (sv_v and 4) != 0: n = n + 'system, ': endif
+if (sv_v and 0x20) != 0: n = n + 'archive, ': endif
+if (sv_v and 0x200) != 0: n = n + 'sparse, ': endif
+if (sv_v and 0x400) != 0: n = n + 'link, ': endif
+if (sv_v and 0x800) != 0: n = n + 'compressed, ': endif
+if (sv_v and 0x4000) != 0: n = n + 'encrypted, ': endif
+if (sv_v and 0x10000000) != 0: n = n + 'directory, ': endif
+if textlen(n) > 2: call sv_line, '  meaning', textcopy(n, 1, (textlen(n) - 2)): endif
+return
+
+= one attribute with all fields
+@@show
+call typename
+filewrite browser "\nAttribute ",n
+if aname != ''
+  sv_t = aname
+  call sv_print
+  filewrite browser " ",sv_o
+endif
+filewrite browser "\n"
+fileseek editor, aofs
+call sv_long, 'Type'
+call sv_long, 'Length'
+call sv_byte, 'Outside of the entry'
+call sv_byte, 'Length of the name'
+call sv_word, 'Offset of the name'
+call sv_word, 'Flags'
+n = ''
+if (sv_v and 0xFF) != 0: n = n + 'compressed ': endif
+if (sv_v and 0x4000) != 0: n = n + 'encrypted ': endif
+if (sv_v and 0x8000) != 0: n = n + 'sparse ': endif
+if n != '': call sv_line, '  meaning', textchop(n, 't'): endif
+call sv_word, 'Number'
+if nonres
+  if alen < 64: return: endif
+  call sv_quad, 'First cluster of the part'
+  call sv_quad, 'Last cluster of the part'
+  call sv_word, 'Offset of the cluster list'
+  runsat = aofs + sv_v
+  call sv_word, 'Clusters packed together'
+  call sv_skip, 4
+  call sv_quad, 'Reserved size'
+  call sv_quad, 'Size'
+  call sv_quad, 'Written size'
+  target = fileopen('::buffer', 'c')
+  call runlist
+  call showruns
+  if typ == 0xA0
+    idxruns = target
+    nidx = ntarget
+  endif
+  return
+endif
+call sv_long, 'Length of the value'
+call sv_word, 'Offset of the value'
+call sv_word, 'Indexed'
+p = aofs + vofs
+fileseek editor, p
+if vlen == 0: return: endif
+if (typ == 0x10) and (vlen >= 48)
+  call time, 'Created'
+  call time, 'Changed'
+  call time, 'Entry changed'
+  call time, 'Read'
+  call sv_long, 'File attributes'
+  call fileflags
+  call sv_long, 'Highest version'
+  call sv_long, 'Version'
+  call sv_long, 'Class'
+  if vlen >= 72
+    call sv_long, 'Owner'
+    call sv_long, 'Security number'
+    call sv_quad, 'Quota used'
+    call sv_quad, 'Change journal number'
+  endif
+  return
+endif
+if (typ == 0x30) and (vlen >= 66)
+  call reference, 'Directory'
+  call time, 'Created'
+  call time, 'Changed'
+  call time, 'Entry changed'
+  call time, 'Read'
+  call sv_quad, 'Reserved size'
+  call sv_quad, 'Size'
+  call sv_long, 'File attributes'
+  call fileflags
+  call sv_long, 'Kind of link'
+  call sv_byte, 'Length of the name'
+  k = sv_v
+  call sv_byte, 'Kind of name'
+  n = 'POSIX'
+  if sv_v == 1: n = 'Windows': endif
+  if sv_v == 2: n = 'DOS (8.3)': endif
+  if sv_v == 3: n = 'Windows and DOS': endif
+  call sv_line, '  meaning', n
+  if (66 + (k * 2)) <= vlen: call sv_wide, 'Name', k: endif
+  return
+endif
+if (typ == 0x40) and (vlen >= 16): call sv_guid, 'Object': return: endif
+if typ == 0x60: call sv_wide, 'Volume name', (vlen / 2): return: endif
+if (typ == 0x70) and (vlen >= 12)
+  call sv_skip, 8
+  call sv_byte, 'Major version'
+  call sv_byte, 'Minor version'
+  call sv_word, 'Flags (1 = must be checked)'
+  return
+endif
+if (typ == 0x90) and (vlen >= 32)
+  call sv_long, 'Indexed attribute'
+  v = sv_v
+  call sv_long, 'Order'
+  call sv_long, 'Size of a directory block'
+  idxsize = sv_v
+  call sv_byte, 'Clusters of a block'
+  call sv_skip, 3
+  if v == 0x30: call index: endif
+  return
+endif
+call sv_link, 'Value', (base + p), vlen
+return
+
+= the parts of an attribute from runsat to its end into target: clusters, first
+= cluster or -1 (nothing on the disk)
+@@runlist
+var rl_l sigqword rl_o sigqword rl_c sigqword rl_i sigqword rl_v sigqword rl_e sigqword
+ntarget = 0
+rl_c = 0
+rl_e = aofs + alen
+while (runsat < rl_e) and (ntarget < limit)
+  fileseek editor, runsat
+  fileread editor sv_ch
+  if sv_ch == 0: return: endif
+  rl_l = sv_ch and 15
+  rl_o = sv_ch >> 4
+  runsat = ((runsat + 1) + rl_l) + rl_o
+  if ((runsat > rl_e) or (rl_l > 8)) or (rl_o > 8): return: endif
+  call runnumber, rl_l
+  filewrite target rl_v
+  if rl_o == 0
+    rl_v = 0 - 1
+  else
+    call runnumber, rl_o
+    = a distance from the last one, it can be negative
+    if (rl_o < 8) and ((rl_v >> ((rl_o * 8) - 1)) != 0): rl_v = rl_v - (1 << (rl_o * 8)): endif
+    rl_c = rl_c + rl_v
+    rl_v = rl_c
+  endif
+  filewrite target rl_v
+  ntarget = ntarget + 1
+endwhile
+return
+
+= so many bytes: rl_v
+@@runnumber
+pop sv_c
+rl_v = 0
+rl_i = 0
+while rl_i < sv_c
+  fileread editor sv_b
+  sv_q = sv_b
+  rl_v = rl_v + (sv_q << (rl_i * 8))
+  rl_i = rl_i + 1
+endwhile
+return
+
+@@showruns
+fileseek target, 0
+j = 0
+while j < ntarget
+  fileread target v
+  fileread target q
+  n = '  ' + dec(v) + ' clusters'
+  if q < 0
+    call sv_line, n, 'nothing on the disk'
+  else
+    if vol >= 0
+      call sv_link, n, (vol + (q * clus)), (v * clus)
+    else
+      call sv_line, n, ('from cluster ' + dec(q))
+    endif
+  endif
+  j = j + 1
+endwhile
+return
+
+= the header of an index at the current position and its entries
+@@index
+var ix_p sigqword ix_e sigqword ix_l sigqword ix_c sigqword ix_f word
+ix_p = filepos(editor)
+if verbose
+  call sv_long, 'Offset of the first name'
+  j = sv_v
+  call sv_long, 'Bytes used'
+  ix_e = ix_p + sv_v
+  call sv_long, 'Bytes reserved'
+  call sv_long, 'Flags (1 = has more blocks)'
+  filewrite browser "Names in this part\n"
+else
+  fileread editor sv_d
+  j = sv_d
+  fileread editor sv_d
+  ix_e = ix_p + sv_d
+endif
+if ix_e > loaded: ix_e = loaded: endif
+ix_p = ix_p + j
+while (ix_p + 16) <= ix_e
+  if k >= limit
+    filewrite browser "  ... more names are not shown\n"
+    return
+  endif
+  fileseek editor, ix_p
+  fileread editor rec
+  rec = rec and 0xFFFFFFFFFFFF
+  fileread editor sv_w
+  ix_l = sv_w
+  fileread editor sv_w
+  ix_c = sv_w
+  fileread editor ix_f
+  if ((ix_f and 2) != 0) or (ix_l < 16): return: endif
+  if ix_c >= 66
+    p = ix_p + 16
+    call filename
+    if fspace != 2: call nameline: endif
+  endif
+  ix_p = ix_p + ix_l
+  k = k + 1
+endwhile
+return
+
+= fname with its number, size and time; a link to the entry, if its place is known
+@@nameline
+sv_t = fname
+call sv_print
+n = textcopy(sv_o, 2, textlen(sv_o) - 2)
+if (fflags and 0x10000000) != 0: n = n + '/': endif
+sv_o = n
+if nmft > 0
+  call recordpos, rec
+  if pos >= 0: tagvar sv_o, pos, recsize: endif
+endif
+sv_n = n
+call sv_pad
+filewrite browser '  ',sv_o,sv_l2,' entry ',dec(rec)
+if (fflags and 0x10000000) == 0: filewrite browser ', ',dec(fsize),' bytes': endif
+filewrite browser ', ',data2value(data2text(ftime), FILETIME_VALUE, 'invalid time'),"\n"
+return
+
+@@indexblock
+fileseek editor, 0
+if verbose
+  filewrite browser "Directory block\n"
+  call sv_text, 'Signature', 4
+  call checkvalues
+  call sv_word, 'Offset of the check values'
+  call sv_word, 'Number of check values'
+  call sv_quad, 'Log file number'
+  call sv_quad, 'Number of the block'
+endif
+fileseek editor, 24
+k = 0
+call index
+return
+
+= number of an entry: pos = its position, -1: unknown
+@@recordpos
+pop sv_c
+target = mftruns
+ntarget = nmft
+call runpos, (sv_c * recsize)
+if (pos >= 0) and (pos > (avail - recsize)): pos = 0 - 1: endif
+return
+
+= bytes from the begin of target: pos = the position
+@@runpos
+pop sv_q
+pos = 0 - 1
+fileseek target, 0
+rl_i = 0
+while rl_i < ntarget
+  fileread target rl_v
+  fileread target rl_c
+  if sv_q < (rl_v * clus)
+    if rl_c >= 0: pos = (vol + (rl_c * clus)) + sv_q: endif
+    return
+  endif
+  sv_q = sv_q - (rl_v * clus)
+  rl_i = rl_i + 1
+endwhile
+return
+
+= the entries behind the first one, as long as there are any
+@@following
+base = start + recsize
+rec = 0
+verbose = 0
+while (base <= (loaded - recsize)) and (rec < limit)
+  fileseek editor, base
+  fileread editor magic 4
+  if magic != 'FILE': return: endif
+  if rec == 0: filewrite browser "\nFollowing entries\n": endif
+  call entryline
+  base = base + recsize
+  rec = rec + 1
+endwhile
+return
+
+= one line for the entry at base
+@@entryline
+call load, base, recsize
+fileseek editor, 20
+fileread editor sv_w
+aofs = sv_w
+fileread editor sv_w
+v = sv_w
+fileread editor sv_d
+used = sv_d
+fname = ''
+fsize = 0
+call attributes
+call unload
+sv_t = fname
+call sv_print
+n = textcopy(sv_o, 2, textlen(sv_o) - 2)
+if (v and 2) != 0: n = n + '/': endif
+if fname == '': n = '(no name)': endif
+if (v and 1) == 0: n = n + '  (deleted)': endif
+call sv_link, n, base, recsize
+return
+
+= from the boot sector on: the file table and the root directory
+@@volume
+vol = start
+fileseek editor, (start + 11)
+fileread editor bps
+fileread editor spc
+if spc < 0
+  clus = 1 << (0 - spc)
+else
+  clus = spc
+endif
+clus = clus * bps
+fileseek editor, (start + 48)
+fileread editor v
+fileseek editor, (start + 64)
+fileread editor rs
+call size
+recsize = q
+fileseek editor, (start + 68)
+fileread editor rs
+call size
+idxsize = q
+if ((clus == 0) or ((recsize < 512) or (recsize > 65536))) or ((idxsize < 512) or (idxsize > 65536))
+  error 'The sizes in this NTFS boot sector are invalid'
+endif
+call sv_browser, 'NTFS files'
+call sv_line, 'Bytes per cluster', dec(clus)
+call sv_line, 'Bytes per file entry', dec(recsize)
+call sv_line, 'Bytes per directory block', dec(idxsize)
+call sv_link, 'File table ($MFT)', (vol + (v * clus)), recsize
+call load, (vol + (v * clus)), recsize
+if ok == 0
+  filewrite browser "\nThe file table is not loaded, go to it and run the script there\n"
+  return
+endif
+= its first entry describes the table itself
+fileseek editor, 0
+fileread editor magic 4
+if magic == 'FILE': call tableruns: endif
+call unload
+if nmft == 0
+  filewrite browser "\nThe file table is damaged\n"
+  return
+endif
+filewrite browser "\nEntries of the file table\n"
+i = 0
+verbose = 0
+cnt = 0
+j = 0
+var rows sigqword
+rows = 0
+while rows < limit
+  call recordpos, rows
+  base = pos
+  if (base < 0) or (base > (loaded - recsize)): goto volume1: endif
+  fileseek editor, base
+  fileread editor magic 4
+  if magic == 'FILE': call entryline: endif
+  rows = rows + 1
+endwhile
+@@volume1
+if rows == limit: filewrite browser "  ... more entries are not shown\n": endif
+call root
+return
+
+= rs = clusters or, if negative, a power of 2: q
+@@size
+q = rs
+if rs < 0
+  q = 1 << (0 - rs)
+else
+  q = q * clus
+endif
+return
+
+= the list of clusters of $DATA in the first entry
+@@tableruns
+fileseek editor, 20
+fileread editor sv_w
+aofs = sv_w
+while (aofs + 64) <= blen
+  fileseek editor, aofs
+  fileread editor typ
+  fileread editor sv_d
+  alen = sv_d
+  fileread editor nonres
+  if (typ == 0xFFFFFFFF) or (alen < 16): return: endif
+  if (typ == 0x80) and (nonres != 0)
+    fileseek editor, (aofs + 32)
+    fileread editor sv_w
+    runsat = aofs + sv_w
+    target = mftruns
+    call runlist
+    nmft = ntarget
+    return
+  endif
+  aofs = aofs + alen
+endwhile
+return
+
+= entry 5 is the root directory: its names are in $INDEX_ROOT and in blocks
+@@root
+var nb sigqword blocks sigqword
+call recordpos, 5
+if (pos < 0) or (pos > (loaded - recsize)): return: endif
+filewrite browser "\nRoot directory\n"
+call load, pos, recsize
+fileseek editor, 20
+fileread editor sv_w
+aofs = sv_w
+blocks = 0
+k = 0
+while (aofs + 32) <= blen
+  fileseek editor, aofs
+  fileread editor typ
+  fileread editor sv_d
+  alen = sv_d
+  fileread editor nonres
+  if (typ == 0xFFFFFFFF) or (alen < 16): goto root1: endif
+  if (typ == 0x90) and (nonres == 0)
+    fileseek editor, (aofs + 20)
+    fileread editor vofs
+    fileseek editor, ((aofs + vofs) + 16)
+    call index
+  endif
+  if (typ == 0xA0) and (nonres != 0)
+    fileseek editor, (aofs + 32)
+    fileread editor sv_w
+    runsat = aofs + sv_w
+    fileseek editor, (aofs + 48)
+    fileread editor blocks
+    blocks = blocks / idxsize
+    target = idxruns
+    call runlist
+    nidx = ntarget
+  endif
+  aofs = aofs + alen
+endwhile
+@@root1
+call unload
+nb = 0
+while (nb < blocks) and (k < limit)
+  target = idxruns
+  ntarget = nidx
+  call runpos, (nb * idxsize)
+  if pos >= 0
+    call load, pos, idxsize
+    if ok == 0
+      filewrite browser "  A block of the directory is not loaded\n"
+      nb = blocks
+    else
+      fileseek editor, 0
+      fileread editor magic 4
+      fileseek editor, 24
+      if magic == 'INDX': call index: endif
+      call unload
+    endif
+  endif
+  nb = nb + 1
+endwhile
+return

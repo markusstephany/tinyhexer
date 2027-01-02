@@ -1,0 +1,34 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+var o file
+var r text
+var t text
+t = "a\n\rb"
+r = 'l1 '+dec(textlinecount(t))+' ['+textline(t,1)+']['+textline(t,2)+']['+textline(t,3)+"]\r\n"
+t = "a\0X00b\r\nc"
+r = r+'l2 '+dec(textlinecount(t))+' ['+textline(t,0)+"]\r\n"
+t = "x\r\n"
+r = r+'l3 '+dec(textlinecount(t))+' '+dec(textlinecount(''))+"\r\n"
+t = "p\r\rq\n"
+r = r+'l4 '+dec(textlinecount(t))+' ['+textline(t,-1)+']['+textline(t,1)+"]\r\n"
+r = r+'pc '+dec(position_count)+"\r\n"
+errorhandler e1
+r = r+'p0 '+dec(positions(0))+"\r\n"
+goto n1
+@@e1
+r = r+'p0 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n1
+r = r+'pm '+dec(positions(-1))+"\r\n"
+r = r+'pa '+dec(position_add(16, 4))+' '+dec(position_add(5))+' '+dec(position_add(16,2))+"\r\n"
+r = r+'pc '+dec(position_count)+' p0 '+dec(positions(0))+' p1 '+dec(positions(1))+"\r\n"
+r = r+'ps '+dec(position_selected(1))+' '+dec(position_selected(1,1))+' '+dec(position_selected(1))+' '+dec(position_selected(-1))+"\r\n"
+r = r+'pm '+dec(positions(-1))+"\r\n"
+r = r+'pf '+dec(position_selected(2,0,1))+' '+dec(positions(-1))+' '+dec(position_selected(-1))+"\r\n"
+position_desc = 'Hallo'
+r = r+'pd '+position_desc+"\r\n"
+o = fileopen(envparse('%TH_OUT%'),'c')
+fileWrite o, r+"END\r\n"
+fileclose o

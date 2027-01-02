@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Strings</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Strings</h1>
+
+  <a name="strings" id="strings"></a>
+
+  <p><b>Edit/Search tools/Extract strings lists the texts in the data of the current window. In scripts:
+  CMD.EditExtractStrings.</b></p>
+
+  <p><img alt="" border="0" src="data/strings.png" /></p>
+
+  <ul>
+    <li><b>Character set</b>: "ASCII + UTF-16" finds both at once. UTF-16 is found in both byte orders and also at odd
+    positions.</li>
+
+    <li><b>Minimum length</b>: shorter texts are left out</li>
+
+    <li><b>Search in</b>: whole file, from the cursor on, or selection</li>
+
+    <li><b>Search</b>: also Enter. Esc cancels.</li>
+
+    <li><b>More options</b>: <b>Accepted characters</b>, and the <b>First character</b> a text may begin with (empty: any
+    accepted one), with the escapes of <a
+    href="script_functions.html#extractstrings">EXTRACTSTRINGS()</a></li>
+
+    <li><b>Filter</b>: shows only texts that contain this, case is ignored</li>
+  </ul>
+
+  <p>In the list a click selects the text in the editor, a double-click or Enter goes there. A click on a column sorts.
+  After 100000 texts the search stops, <b>Continue</b> goes on.</p>
+
+  <h2><a name="stringsmenu" id="stringsmenu"></a>Context menu of the list</h2>
+
+  <ul>
+    <li><b>Copy text</b>, <b>Copy rows</b> (with position and length)</li>
+
+    <li><b>Save list as text file...</b>: all rows shown</li>
+
+    <li><b>Add to position list</b>: the selected texts, see <a href="position_list.html">Position list</a></li>
+  </ul>
+</main>
+</body>
+</html>

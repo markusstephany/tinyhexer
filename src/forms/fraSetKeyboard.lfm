@@ -1,0 +1,201 @@
+object KeyboardSettings: TKeyboardSettings
+  Left = 0
+  Height = 328
+  Top = 0
+  Width = 660
+  ClientHeight = 328
+  ClientWidth = 660
+  Color = clBtnFace
+  ParentColor = False
+  TabOrder = 0
+  object Label9: TLabel
+    Left = 24
+    Top = 8
+    Caption = 'Hexadecimal field'
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    Font.Style = []
+    ParentFont = False
+    FocusControl = lvKeyHex
+  end
+  object lvKeyHex: TTHListView
+    Left = 24
+    Top = 36
+    Width = 352
+    Height = 112
+    TabOrder = 0
+    Columns = <
+      item
+        Width = -2
+      end>
+    HideSelection = False
+    ReadOnly = True
+    RowSelect = True
+    ShowColumnHeaders = False
+    ViewStyle = vsReport
+    OnSelectItem = lvKeyHexSelectItem
+  end
+  object Label11: TLabel
+    Left = 396
+    Top = 36
+    Caption = 'Character typed'
+    FocusControl = edKeyHexFrom
+  end
+  object edKeyHexFrom: TTHEdit
+    Left = 396
+    Top = 56
+    Width = 110
+    Height = 23
+    TabOrder = 1
+    MaxLength = 6
+    OnChange = edKeyHexFromChange
+    Font.Color = clWindowText
+    Font.Height = -12
+    Font.Name = 'Consolas'
+    Font.Style = []
+    ParentFont = False
+  end
+  object Label12: TLabel
+    Left = 396
+    Top = 88
+    Caption = 'Maps to'
+    FocusControl = edKeyHexTo
+  end
+  object edKeyHexTo: TTHEdit
+    Left = 396
+    Top = 108
+    Width = 110
+    Height = 23
+    TabOrder = 2
+    MaxLength = 6
+    OnChange = edKeyHexToChange
+    Font.Color = clWindowText
+    Font.Height = -12
+    Font.Name = 'Consolas'
+    Font.Style = []
+    ParentFont = False
+  end
+  object sbKeyHexNew: TTHButton
+    Left = 526
+    Top = 34
+    Width = 110
+    Height = 32
+    Caption = 'Add'
+    TabOrder = 3
+    OnClick = sbKeyHexNewClick
+  end
+  object sbKeyHexDel: TTHButton
+    Left = 526
+    Top = 72
+    Width = 110
+    Height = 32
+    Caption = 'Remove'
+    TabOrder = 4
+    OnClick = sbKeyHexDelClick
+  end
+  object sbKeyHexClear: TTHButton
+    Left = 526
+    Top = 110
+    Width = 110
+    Height = 32
+    Caption = 'Remove all'
+    TabOrder = 5
+    OnClick = sbKeyHexClearClick
+  end
+  object Label10: TLabel
+    Left = 24
+    Top = 164
+    Caption = 'Character field'
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    Font.Style = []
+    ParentFont = False
+    FocusControl = lvKeyChar
+  end
+  object lvKeyChar: TTHListView
+    Left = 24
+    Top = 192
+    Width = 352
+    Height = 112
+    TabOrder = 6
+    Columns = <
+      item
+        Width = -2
+      end>
+    HideSelection = False
+    ReadOnly = True
+    RowSelect = True
+    ShowColumnHeaders = False
+    ViewStyle = vsReport
+    OnSelectItem = lvKeyCharSelectItem
+  end
+  object Label13: TLabel
+    Left = 396
+    Top = 192
+    Caption = 'Character typed'
+    FocusControl = edKeyCharFrom
+  end
+  object edKeyCharFrom: TTHEdit
+    Left = 396
+    Top = 212
+    Width = 110
+    Height = 23
+    TabOrder = 7
+    MaxLength = 6
+    OnChange = edKeyCharFromChange
+    Font.Color = clWindowText
+    Font.Height = -12
+    Font.Name = 'Consolas'
+    Font.Style = []
+    ParentFont = False
+  end
+  object Label14: TLabel
+    Left = 396
+    Top = 244
+    Caption = 'Maps to'
+    FocusControl = edKeyCharTo
+  end
+  object edKeyCharTo: TTHEdit
+    Left = 396
+    Top = 264
+    Width = 110
+    Height = 23
+    TabOrder = 8
+    MaxLength = 6
+    OnChange = edKeyCharToChange
+    Font.Color = clWindowText
+    Font.Height = -12
+    Font.Name = 'Consolas'
+    Font.Style = []
+    ParentFont = False
+  end
+  object sbKeyCharNew: TTHButton
+    Left = 526
+    Top = 190
+    Width = 110
+    Height = 32
+    Caption = 'Add'
+    TabOrder = 9
+    OnClick = sbKeyCharNewClick
+  end
+  object sbKeyCharDel: TTHButton
+    Left = 526
+    Top = 228
+    Width = 110
+    Height = 32
+    Caption = 'Remove'
+    TabOrder = 10
+    OnClick = sbKeyCharDelClick
+  end
+  object sbKeyCharClear: TTHButton
+    Left = 526
+    Top = 266
+    Width = 110
+    Height = 32
+    Caption = 'Remove all'
+    TabOrder = 11
+    OnClick = sbKeyCharClearClick
+  end
+end

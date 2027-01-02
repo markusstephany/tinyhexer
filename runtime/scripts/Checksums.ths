@@ -1,0 +1,71 @@
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= A tool window with the checksums of the selection, or of all data if nothing
+= is selected. Switch it on in the settings, page "Scripts". It is in the
+= "Tools" menu and can be docked. It is also an example of a script with a tool
+= window of its own (OPTION WINDOW).
+
+option title, "Checksums"
+option window, "Checksums"
+option event, "open, switch, selection, change"
+
+= the event "window" comes when the window is shown for the first time
+if PARAMS(0) == "window"
+  GUICREATE("BUTTON", "window.all", "CAPTION", "Select &all", "ALIGN", 2, "ONCLICK", "selectall")
+  GUICREATE("MEMO", "window.list", "ALIGN", 5, "READONLY", 1, "WORDWRAP", 0, "SCROLLBARS", 1)
+  = remembers which window the sums of the whole file belong to, empty: none shown
+  GUICREATE("STATIC", "window.shown", "VISIBLE", 0, "CAPTION", "")
+endif
+
+= the other events may come before that, or while no file is open
+if GUIEXISTS("window")
+  call showsums
+endif
+end
+
+@@showsums
+var f file first sigqword count sigqword s text key text
+if currentfile == ""
+  GUISETPROP("window.list", "TEXT", "No file is open.")
+  GUISETPROP("window.shown", "CAPTION", "")
+  return
+endif
+f = FILEOPEN("::current")
+first = FILEGETPROP(f, "SelStart")
+count = FILEGETPROP(f, "SelCount")
+if count == 0
+  first = 0
+  count = FILESIZE(f)
+  s = "Whole file"
+else
+  s = "Selection"
+endif
+FILECLOSE f
+= only the cursor has moved: the sums of the whole file are still right, which
+= saves reading a large file again at each step
+key = dec(CURRENTWINDOW) + "|" + currentfile
+if s == "Whole file"
+  if (PARAMS(0) == "selection") and (GUIGETPROP("window.shown", "CAPTION") == key)
+    return
+  endif
+  GUISETPROP("window.shown", "CAPTION", key)
+else
+  GUISETPROP("window.shown", "CAPTION", "")
+endif
+s = s + ": " + dec(count) + " bytes\r\n\r\n"
+if count > 0
+  s = s + "Sum (8 bit): " + FILECHECKSUM("SUM8", "::current", first, count) + "\r\n"
+  s = s + "CRC16: " + FILECHECKSUM("CRC16", "::current", first, count) + "\r\n"
+  s = s + "CRC32: " + FILECHECKSUM("CRC32", "::current", first, count) + "\r\n"
+  s = s + "MD5: " + FILECHECKSUM("MD5", "::current", first, count) + "\r\n"
+  s = s + "SHA-256: " + FILECHECKSUM("SHA256", "::current", first, count)
+endif
+GUISETPROP("window.list", "TEXT", s)
+return
+
+@@selectall
+!CMD.EditSelectAll
+return

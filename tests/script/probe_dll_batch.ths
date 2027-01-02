@@ -1,0 +1,16 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= DLLFUNC in /BATCH: nobody can allow it, the script ends there (no ERRORHANDLER)
+var o file n dword
+o = fileopen(envparse('%TH_OUT%'),'c')
+DLLFUNC muldiv kernel32.dll name MulDiv out dword in dword dword dword
+errorhandler caught
+fileWrite o, "before\r\n"
+n = muldiv(6, 7, 1)
+fileWrite o, "called\r\n"
+@@caught
+fileWrite o, "went on\r\n"
+fileclose o

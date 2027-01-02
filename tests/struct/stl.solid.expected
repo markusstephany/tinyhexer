@@ -1,0 +1,23 @@
+Tiny Hexer Structure
+
+STL model:
+
+File: 'stl.solid.bin'
+Position: 0x00000000
+
+  Header                       'solid cube, binary'
+  Triangles                    0x00000002  (2)
+
+Triangle 1
+  Normal                       0  0  1
+  Corner 1                     0  0  0
+  Corner 2                     1  0  0
+  Corner 3                     0  1  0
+  Attribute                    0x0000  (0)
+
+Triangle 2
+  Normal                       0  0  1
+  Corner 1                     1  0  0
+  Corner 2                     1  1  0
+  Corner 3                     0  1  0
+  Attribute                    0x7C1F  (31775)

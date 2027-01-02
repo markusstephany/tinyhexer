@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tiny Hexer Script: Operators</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Tiny Hexer Script: Operators</h1>
+
+  <p><b>Operators in Tiny Hexer Script are used to construct
+  expressions.</b></p>
+
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+
+    <li><a href="#numeric">Numeric</a> operators</li>
+
+    <li><a href="#text">TEXT</a> operators</li>
+
+    <li><a href="#relational">Relational</a> operators</li>
+
+    <li><a href="#ref">Reference</a> operator @</li>
+
+    <li><a href="#sizeof">sizeof</a> operator !</li>
+
+    <li><a href="#precedence">Operator precedence</a></li>
+  </ul><a id="overview" name="overview"></a>
+
+  <h2>Overview</h2>
+
+  <p>Operators are used to build <a href="script_expressions.html">expressions</a> by
+  taking an action on one or two parameters. Those parameters are called
+  operands. Operators taking one operand are <i>unary</i> operators,
+  operators taking two operands are called <i>binary</i>.<br />
+  <br />
+  Unary operators (like <b class="op">@</b>, <b class="op">-</b> and
+  <b class="op">not</b>) always precede their operand (e.g. <b class=
+  "op">-</b>3).<br />
+  <br />
+  Binary operators (like <b class="op">*</b>, <b class="op">mod</b> or
+  <b class="op">!=</b>) are always placed between their operands (e.g. 3
+  <b class="op">*</b> 4).<br />
+  <br />
+  The operators <b class="op">+</b> and <b class="op">-</b> can be either
+  unary (e.g. <b class="op">-</b>3) or binary (e.g. 4 <b class="op">-</b>
+  3).<br />
+  <br />
+  The behaviour of some of the operators depends on the <a href=
+  "script_types.html">data types</a> of their operands (e.g. "ab" <b class=
+  "op">*</b> 3 results in "ababab", 4 <b class="op">*</b> 3 results in
+  12).</p><br /><a id="numeric" name="numeric"></a>
+
+  <h2>Numeric operators</h2>
+
+  <p>Numeric operators are used to do numeric calculations.</p>
+
+  <p>The following binary numeric operators exist in Tiny Hexer Script:</p>
+
+  <ul>
+    <li><a name="pl_num" id="pl_num"></a><b class="op">+</b>: calculate the
+    sum of the operands (<b class="op">3 + 4</b> &rarr; 7)</li>
+
+    <li><b class="op">-</b>: calculate the difference of the operands
+    (<b class="op">4 - 3</b> &rarr; 1)</li>
+
+    <li><b class="op">*</b>: calculate the product of the operands (<b class=
+    "op">3 * 4</b> &rarr; 12)</li>
+
+    <li><b class="op">**</b>: calculate the power of the operands (<b class=
+    "op">3 ** 4</b> &rarr; 81). A result outside 64 bits is an error; if a QWORD takes part, its lower 64 bits are
+    returned, as for <b class="op">*</b>. Operators of the same rank go from left to right, this one too:
+    <b class="op">2 ** 3 ** 2</b> &rarr; 64.</li>
+
+    <li><b class="op">/</b>: calculate the <b>integral</b> quotient of the
+    operands (<b class="op">8 / 3</b> &rarr; 2); the fraction is cut off, also for negative numbers: -7 / 2 &rarr; -3</li>
+
+    <li><b class="op">//</b>: calculate the <b>floating point</b> quotient of
+    the operands (<b class="op">8 // 3</b> &rarr; 2.66666...)</li>
+
+    <li><b class="op">MOD</b>: calculate the remainder (modulo) of the integral
+    quotient of the operands (<b class="op">8 MOD 3</b> &rarr; 2); it has the sign of the first operand: -7 MOD 2 &rarr; -1. % is no operator, it begins a
+    binary number.</li>
+  </ul>
+
+  <ul>
+    <li><b class="op">AND</b>: bitwise and of the operands (<b class=
+    "op">%1100 AND %0101</b> &rarr; %0100)</li>
+
+    <li><b class="op">OR</b>: bitwise or of the operands (<b class="op">%1100
+    OR %0101</b> &rarr; %1101). AND and OR always calculate both operands.</li>
+
+    <li><b class="op">XOR</b>: bitwise exclusive or of the operands
+    (<b class="op">%1100 XOR %0101</b> &rarr; %1001)</li>
+
+    <li><b class="op">&lt;&lt;</b>: shift operand1 operand2 bits to the left
+    (<b class="op">%0011 &lt;&lt; 2</b> &rarr; %1100)</li>
+
+    <li><b class="op">&gt;&gt;</b>: shift operand1 operand2 bits to the right
+    (<b class="op">%1100 &gt;&gt; 2</b> &rarr; %0011). Zeros come in from the left, so a negative number becomes a large
+    positive one; to halve signed numbers use <b class="op">/</b>.</li>
+  </ul>
+
+  <p>The following unary numeric operators exist in Tiny Hexer Script:</p>
+
+  <ul>
+    <li><b class="op">+</b>: returns the value (<b class="op">+4</b> &rarr;
+    4)</li>
+
+    <li><b class="op">-</b>: negates the sign of the value (x=-4:<b class=
+    "op">-x</b> &rarr; 4)</li>
+  </ul>
+
+  <ul>
+    <li><b class="op">NOT</b>: returns TRUE (=1) if the operand equals to 0,
+    FALSE (=0) otherwise (<b class="op">NOT 0</b> &rarr; 1, <b class="op">NOT
+    7</b> &rarr; 0)</li>
+  </ul><a id="text" name="text"></a>
+
+  <h2>TEXT operators</h2>
+
+  <p>TEXT operators are used to modify TEXT string values.</p>
+
+  <p>The following binary TEXT operators exist in Tiny Hexer Script:</p>
+
+  <ul>
+    <li><a name="pl_text" id="pl_text"></a><b class="op">+</b>: concats both
+    TEXT operands and returns the resulting TEXT (<b class="op">"foo" +
+    "bar"</b> &rarr; "foobar")</li>
+
+    <li><b class="op">*</b>: concats the TEXT operator1 operator2 times
+    (<b class="op">"foo" * 4</b> &rarr; "foofoofoofoo"). A single character in quotes times a fixed number is a TEXT too (<b
+    class="op">'-' * 3</b> &rarr; "---"). If one of them is a variable, a single character counts as a number; use <b
+    class="op">text('-') * n</b> then.</li>
+  </ul><a id="relational" name="relational"></a>
+
+  <h2>Relational operators</h2>
+
+  <p>Relational operators are used to compare their two operands. Both
+  operands must be of <a href="script_types.html#compat">compatible data
+  types</a>, but <a href="script_types.html#file">FILE</a> and <a href=
+  "script_types.html#varref">VARREF</a> types cannot be compared.<br />
+  <br />
+  If comparison succeeds, TRUE (=1) is returned, FALSE (=0) otherwise.<br />
+  <br />
+  Texts are compared byte by byte: case matters, and binary data with zero bytes can be compared as well.</p>
+
+  <p>The following binary relational operators exist in Tiny Hexer
+  Script:</p>
+
+  <ul>
+    <li><b class="op">==</b>: equals operand1 to operand2? (<b class="op">4
+    == 3</b> &rarr; 0)</li>
+
+    <li><b class="op">!=</b>: do operand1 and operand2 differ? (<b class=
+    "op">"foo" != "bar"</b> &rarr; 1)</li>
+
+    <li><b class="op">&lt;=</b>: is operand1 less than or equal to operand2?
+    (<b class="op">4 &lt;= 3</b> &rarr; 0)</li>
+
+    <li><b class="op">&gt;=</b>: is operand1 greater than or equal to
+    operand2? (<b class="op">4 &gt;= 3</b> &rarr; 1)</li>
+
+    <li><b class="op">&lt;</b>: is operand1 less than operand2? (<b class=
+    "op">4 &lt; 3</b> &rarr; 0)</li>
+
+    <li><b class="op">&gt;</b>: is operand1 greater than operand2? (<b class=
+    "op">4 &gt; 3</b> &rarr; 1)</li>
+  </ul><a id="ref" name="ref"></a>
+
+  <h2>The reference operator @</h2>
+
+  <p>The unary <b class="op">@</b> operator returns an expression of type
+  <a href="script_types.html#varref">VARREF</a>. Its operand must be a <a href=
+  "script_variables.html">variable</a>. This operator is used to store not only the
+  value of a variable, but a reference to the variable itself. To retrieve
+  the variable that is referenced by a VARREF expression, use the <a href=
+  "script_functions.html#deref">DEREF()</a> function.<br />
+  <br />
+  Some functions (like <a href="script_functions.html#fileread">FILEREAD()</a>) need
+  VARREF parameters to be able to get directaccess to the variable (e.g. for
+  <a href="script_variables.html#tag">variable tagging</a>).<br />
+  <br />
+  If you change the value of the variable that is referenced by a VARREF
+  expression, a DEREF() call always returns the actual value of that
+  variable, not the value that was stored at the time the assignment has been
+  made:</p>
+
+  <div class="scriptsmplh">
+    @ sample:
+  </div>
+
+  <div class="scriptsmpl">
+    <pre class="scriptsmpl">
+VAR a TEXT b TEXT r VARREF
+
+= assign a value to a
+a="foo"
+
+= store the value in b
+b=a
+
+= store the variable itself in r
+r=@a
+
+= now change the value of a
+a="bar"
+
+= b still contains "foo"
+MSGBOX b
+
+= r points to a, so the current value of a is shown
+MSGBOX DEREF(r)
+</pre>
+  </div><a id="sizeof" name="sizeof"></a>
+
+  <h2>The sizeof operator !</h2>
+
+  <p>The unary <b class="op">!</b> operator returns the size of the given
+  <a href="script_commands.html#var">variable</a>, <a href=
+  "script_commands.html#structure">structure</a>, <a href=
+  "script_commands.html#structure">structure member</a> or <a href=
+  "script_types.html">data type</a> as an expression of type <a href=
+  "script_types.html#longword">LONGWORD</a>. It only works for types of a fixed size; use
+  <a href="script_functions.html#textlen">TEXTLEN()</a> for a TEXT.</p>
+
+  <div class="scriptsmplh">
+    ! sample:
+  </div>
+
+  <div class="scriptsmpl">
+    <pre class="scriptsmpl">
+STRUCTURE MYSTRUCT a1 BYTE a2 WORD
+VAR ext EXTENDED by BYTE wo WORD my MYSTRUCT
+
+IF !ext != !EXTENDED
+  ERROR "What's going on???"
+ENDIF
+
+IF !by == !wo
+  ERROR "What's going on???"
+ENDIF
+
+IF !by != !my~a1
+  ERROR "What's going on???"
+ENDIF
+
+IF !MYSTRUCT != (!my~a1 + !my~a2)
+  ERROR "What's going on???"
+ENDIF
+
+</pre>
+  </div><a id="precedence" name="precedence"></a>
+
+  <h2>Operator precedence</h2>
+
+  <p>In expressions containing multiple operators, the order of operator
+  computation depends on precedence rules. Operators with higher precedence
+  are evaluated before operators with lower precedence. To break those
+  precedence rules, you can use parenthesis:<br />
+  <br />
+  <b class="op">4 + 3 * 7</b> &rarr; 25. The multiplication (<b class="op">3
+  * 7</b>) is calculated before the sum (<b class="op">4 + 21</b>), because
+  the <b class="op">*</b> operator has a higher precedence than the <b class=
+  "op">+</b> operator.<br />
+  <br />
+  <b class="op">(4 + 3) * 7</b> &rarr; 49 breaks this rule because the sum is
+  calculated before the product.</p>
+
+  <p>Other than in C, AND and OR are calculated before comparisons, so these need parenthesis:
+  <b class="op">(a &lt; b) AND (c &lt; d)</b>. There is no &amp;&amp; and no ||.</p>
+
+  <p>Precedences (in descending order, the first operator has the highest
+  precedence):</p>
+
+  <ul>
+    <li><b class="op">!</b></li>
+
+    <li><b class="op">@</b></li>
+
+    <li>unary <b class="op">+</b>, unary <b class="op">-</b>, <b class=
+    "op">NOT</b></li>
+
+    <li><b class="op">**</b></li>
+
+    <li><b class="op">AND</b>, <b class="op">*</b>, <b class="op">MOD</b>,
+    <b class="op">&lt;&lt;</b>, <b class="op">&gt;&gt;</b>, <b class=
+    "op">/</b>, <b class="op">//</b></li>
+
+    <li><b class="op">OR</b>, <b class="op">XOR</b>, <b class="op">+</b>,
+    <b class="op">-</b></li>
+
+    <li><b class="op">==</b>, <b class="op">!=</b>, <b class="op">&lt;=</b>,
+    <b class="op">&gt;=</b>, <b class="op">&lt;</b>, <b class=
+    "op">&gt;</b></li>
+  </ul></main>
+</body>
+</html>

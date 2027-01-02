@@ -1,0 +1,169 @@
+object dlgConvert: TdlgConvert
+  Left = 304
+  Top = 501
+  BorderStyle = bsDialog
+  Caption = 'Convert'
+  ClientHeight = 289
+  ClientWidth = 400
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Position = poOwnerFormCenter
+  OnShow = FormShow
+  PixelsPerInch = 96
+  object rbConvert: TRadioButton
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Owner
+    Left = 20
+    Top = 40
+    Width = 200
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 18
+    TabOrder = 0
+    Caption = 'Convert characters'
+    Checked = True
+    TabStop = True
+    OnClick = rbConvertClick
+  end
+  object Label1: TLabel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = rbConvert
+    AnchorSideTop.Side = asrBottom
+    Left = 44
+    Top = 40
+    Width = 200
+    BorderSpacing.Left = 44
+    BorderSpacing.Top = 8
+    Caption = 'Source'
+    FocusControl = cbFrom
+  end
+  object cbFrom: TTHComboBox
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Label1
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 44
+    Top = 40
+    Width = 200
+    Anchors = [akTop, akLeft, akRight]
+    BorderSpacing.Left = 44
+    BorderSpacing.Top = 4
+    BorderSpacing.Right = 20
+    TabOrder = 1
+    Style = csDropDownList
+    OnChange = cbFromChange
+  end
+  object Label2: TLabel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = cbFrom
+    AnchorSideTop.Side = asrBottom
+    Left = 44
+    Top = 40
+    Width = 200
+    BorderSpacing.Left = 44
+    BorderSpacing.Top = 8
+    Caption = 'Target'
+    FocusControl = cbTo
+  end
+  object cbTo: TTHComboBox
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Label2
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 44
+    Top = 40
+    Width = 200
+    Anchors = [akTop, akLeft, akRight]
+    BorderSpacing.Left = 44
+    BorderSpacing.Top = 4
+    BorderSpacing.Right = 20
+    TabOrder = 2
+    Style = csDropDownList
+    OnChange = cbFromChange
+  end
+  object rbSwap: TRadioButton
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = cbTo
+    AnchorSideTop.Side = asrBottom
+    Left = 20
+    Top = 40
+    Width = 200
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 20
+    TabOrder = 3
+    Caption = 'Swap byte order (little endian <-> big endian)'
+    OnClick = rbSwapClick
+  end
+  object Label3: TLabel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = rbSwap
+    AnchorSideTop.Side = asrBottom
+    Left = 44
+    Top = 40
+    Width = 200
+    BorderSpacing.Left = 44
+    BorderSpacing.Top = 8
+    Caption = 'Data type'
+    FocusControl = cbDataSize
+  end
+  object cbDataSize: TTHComboBox
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Label3
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 44
+    Top = 40
+    Width = 200
+    Anchors = [akTop, akLeft, akRight]
+    BorderSpacing.Left = 44
+    BorderSpacing.Top = 4
+    BorderSpacing.Right = 20
+    TabOrder = 4
+    Style = csDropDownList
+    ItemIndex = 0
+    Text = '+ WORD (16 bits)'
+    OnChange = cbFromChange
+    Items.Strings = (
+      '+ WORD (16 bits)'
+      '+ Long WORD (32 bits)'
+      '± Quad WORD (64 bits)')
+  end
+  object cbSelOnly: TCheckBox
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = cbDataSize
+    AnchorSideTop.Side = asrBottom
+    Left = 20
+    Top = 40
+    Width = 200
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 20
+    TabOrder = 5
+    Caption = 'Selection only'
+  end
+  object pnFooter: TTHFooter
+    Left = 0
+    Top = 225
+    Width = 400
+    Height = 64
+    TabOrder = 3
+    object btnOK: TTHButton
+      Default = True
+      Enabled = False
+      ModalResult = 1
+      TabOrder = 0
+    end
+    object btnCancel: TTHButton
+      Cancel = True
+      ModalResult = 2
+      TabOrder = 1
+    end
+    object btnHelp: TTHButton
+      TabOrder = 2
+      Tag = 1
+    end
+  end
+end

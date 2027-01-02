@@ -1,0 +1,24 @@
+def=7
+in sub1 a=5
+subv=1
+after sub1 a=5 radix=10
+loop=0 a=5
+loop=1 a=6
+loop=2 a=7
+after loop a=5
+call()=yx2
+d2t=BA d2tbe=AB t2d=4443
+textpos=3 textcopy=bcd textpos0=0
+textline=l1 count=3
+upper=AÄB chop=[x] textc=ab
+bin2hex=4142 hex2bin=AB hex2num=255 bytestring=16
+isnum=1101 isfloat=1 ishex=0
+byte()=0 lw()=4294966951
+escapehtml=&lt;a&amp;&quot;b&quot;&gt; extractname=y.txt extractpath=c:\x\
+err=1 line=28 msg=Division by zero
+err2=7 msg=Type mismatch
+i=7
+else
+tos=6
+pop=two
+l3

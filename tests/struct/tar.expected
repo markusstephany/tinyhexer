@@ -1,0 +1,74 @@
+Tiny Hexer Structure
+
+tar archive:
+
+File: 'tar.bin'
+Position: 0x00000000
+
+Entry 1
+  Name                         'dir/'
+  Mode (octal)                 '0000644'
+  User (octal)                 '0001750'
+  Group (octal)                '0001750'
+  Size (octal)                 '00000000000'
+    decimal                    0
+  Time (octal, since 1970)     '14524770400'
+  Checksum (octal)             '010570'
+  Type                         '5'
+    meaning                    folder
+  Format                       'ustar.00'
+  User name                    'user'
+  Group name                   'group'
+
+Entry 2
+  Name                         'dir/hello.txt'
+  Mode (octal)                 '0000644'
+  User (octal)                 '0001750'
+  Group (octal)                '0001750'
+  Size (octal)                 '00000000015'
+    decimal                    13
+  Time (octal, since 1970)     '14524770400'
+  Checksum (octal)             '012433'
+  Type                         '0'
+    meaning                    file
+  Format                       'ustar.00'
+  User name                    'user'
+  Group name                   'group'
+  Data                         13 bytes at 0x00000400
+
+Entry 3
+  Name                         'link'
+  Mode (octal)                 '0000644'
+  User (octal)                 '0001750'
+  Group (octal)                '0001750'
+  Size (octal)                 '00000000000'
+    decimal                    0
+  Time (octal, since 1970)     '14524770400'
+  Checksum (octal)             '013305'
+  Type                         '2'
+    meaning                    symbolic link
+  Link to                      'dir/hello.txt'
+  Format                       'ustar.00'
+  User name                    'user'
+  Group name                   'group'
+
+Entry 4
+  Name                         'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'
+  Mode (octal)                 '0000644'
+  User (octal)                 '0001750'
+  Group (octal)                '0001750'
+  Size (octal)                 '00000001130'
+    decimal                    600
+  Time (octal, since 1970)     '14524770400'
+  Checksum (octal)             '044434'
+  Type                         '0'
+    meaning                    file
+  Format                       'ustar.00'
+  User name                    'user'
+  Group name                   'group'
+  Folder before the name       'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+  Data                         600 bytes at 0x00000A00
+
+  End of the archive           512 bytes at 0x00000E00
+
+4 entries

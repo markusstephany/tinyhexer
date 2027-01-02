@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tiny Hexer Script: Graphical user interfaces</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Tiny Hexer Script: Graphical user
+  interfaces</h1>
+
+  <p>As of version 1.6.0.2 of Tiny Hexer, you can use custom dialogs in
+  scripts to interact with the user. The gui related constants are defined
+  in the include file <i>gui.ths</i>.</p>
+
+  <ul>
+    <li><a href="#functions">GUI functions</a></li>
+
+    <li><a href="#types">GUI control types</a></li>
+
+    <li><a href="#properties">GUI control properties</a></li>
+
+    <li><a href="#events">Event handlers</a></li>
+  </ul><a name="functions" id="functions"></a>
+
+  <h2 class="gui">GUI functions</h2>
+
+  <div class="guifuncbox">
+    <a href="#guiadditem">GUIADDITEM()</a>, <a href=
+    "#guicreate">GUICREATE()</a>, <a href=
+    "#guideleteitem">GUIDELETEITEM()</a>, <a href=
+    "#guidestroy">GUIDESTROY()</a>, <a href="#guiexists">GUIEXISTS()</a>,
+    <a href="#guigetitem">GUIGETITEM()</a>, <a href=
+    "#guigetitemcount">GUIGETITEMCOUNT()</a>, <a href=
+    "#guigetprop">GUIGETPROP()</a>, <a href=
+    "#guiitemselected">GUIITEMSELECTED()</a>, <a href=
+    "#guiprocessmessages">GUIPROCESSMESSAGES()</a>, <a href=
+    "#guiselectitem">GUISELECTITEM()</a>, <a href=
+    "#guisetitem">GUISETITEM()</a>, <a href="#guisetprop">GUISETPROP()</a>,
+    <a href="#guishowmodal">GUISHOWMODAL()</a>
+  </div><br />
+  <br />
+  <a name="guiadditem" id="guiadditem"></a>
+
+  <p>Use the <span class="guifunc"><a name="k1E9CA4Akw2" id="k1E9CA4Akw2"></a>GUIADDITEM()</span> function to add an item to the
+  <a href="#prop_items">ITEMS</a> list of a <i>'<a href=
+  "#t_combobox">COMBOBOX</a>'</i>, <i>'<a href="#t_listbox">LISTBOX</a>'</i>,
+  <i>'<a href="#t_memo">MEMO</a>'</i> or <i>'<a href=
+  "#t_radiogroup">RADIOGROUP</a>'</i> control.<br />
+  <br />
+  <i><u>Parameters</u></i>:</p>
+
+  <ul>
+    <li><b>PATHANDNAME</b> (TEXT): Name of the control which must have an
+    ITEMS list to be queried (alphanumeric characters and underscore). When
+    querying a control owned by a FORM, precede the control name with the
+    name of the FORM and a dot character (e.g. 'FORM1.MEMO1').</li>
+
+    <li><b>VALUE</b> (TEXT): The data to be added to the items list.</li>
+
+    <li><b>INDEX</b> (NUMBER, optional): If this value is omitted, the new
+    data is added to the end of the items list. If this value is given, the
+    new data is inserted at the specified position (e.g. to insert an item as
+    the first entry, use the index value <b>0</b>)</li>
+  </ul>
+
+  <p><i><u>Return value</u></i>:<br />
+  <br />
+  This function returns a (pointless) numeric value different from 0. If an
+  error occurs while the function is executed, the script is terminated
+  unless the <a href="script_commands.html#errorhandler">ERRORHANDLER</a>
+  command is used.</p>
+  <a name="guicreate" id="guicreate"></a>
+
+  <p>Use the <span class="guifunc"><a name="k1E9CA4Akw3" id="k1E9CA4Akw3"></a>GUICREATE()</span> function to create a dialog or a
+  control on a dialog.<br />
+  <br />
+  <i><u>Parameters</u></i>:</p>
+
+  <ul>
+    <li><b>TYPE</b> (TEXT): Type of the control to create. Currently the
+    following control types are supported: <i>'<a href=
+    "#t_button">BUTTON</a>'</i>, <i>'<a href="#t_checkbox">CHECKBOX</a>'</i>,
+    <i>'<a href="#t_combobox">COMBOBOX</a>'</i>, <i>'<a href=
+    "#t_edit">EDIT</a>'</i>, <i>'<a href="#t_form">FORM</a>'</i>,
+    <i>'<a href="#t_groupbox">GROUPBOX</a>'</i>, <i>'<a href=
+    "#t_listbox">LISTBOX</a>'</i>, <i>'<a href="#t_memo">MEMO</a>'</i>,
+    <i>'<a href="#t_radiobutton">RADIOBUTTON</a>'</i>, <i>'<a href=
+    "#t_radiogroup">RADIOGROUP</a>'</i>, <i>'<a href=
+    "#t_static">STATIC</a>'</i>.</li>
+
+    <li><b>PATHANDNAME</b> (TEXT): Name of the control to create
+    (alphanumeric characters and underscore). Names of FORMs are case sensitive, those of other controls are not. When creating a control on an
+    already created FORM, precede the control name with the name of the FORM
+    and a dot character (e.g. 'FORM1.BUTTON1'). When creating a control to be
+    owned by an already created form, but to be put on another control (like
+    a GROUPBOX), precede the control name with the name of the form, a dot
+    character, the name of the "parent" control and another dot character
+    (e.g. 'FORM1.GROUPBOX1.BUTTON1').</li>
+
+    <li><b>PROPNAME</b> (TEXT, optional): Name of a <a href=
+    "#properties">control property</a> to be set at creation time of the
+    control<br />
+    <i class="red"><b>Note</b>: If the <a href=
+    "#prop_borderstyle">BORDERSTYLE</a> property is to be set, it should be
+    the first property in the list to avoid non-responding forms!</i></li>
+
+    <li><b>PROPVALUE</b> (TEXT/NUMBER, optional): Value of the <a href=
+    "#properties">control property</a> PROPNAME to be set at creation time of
+    the control</li>
+  </ul>
+
+  <p><i><u>Return value</u></i>:<br />
+  <br />
+  This function returns a (pointless) numeric value different from 0. If an
+  error occurs while the function is executed, the script is terminated
+  unless the <a href="script_commands.html#errorhandler">ERRORHANDLER</a>
+  command is used.</p>
+
+  <p><i><u>Notes</u></i>:</p>
+
+  <ul>
+    <li>Multiple (or no) PROPNAME/PROPVALUE pairs may occur in a GUICREATE()
+    call.</li>
+
+    <li>If a FORM is created, it is not automatically made visible. Use the
+    VISIBLE <a href="#properties">control property</a> or the <a href=
+    "#guishowmodal">GUISHOWMODAL()</a> function to show a form after creating
+    all subordinate controls.</li>
+  </ul>
+  <a name="guideleteitem" id="guideleteitem"></a>
+
+  <p>Use the <span class="guifunc"><a name="k1E9CA4Akw4" id="k1E9CA4Akw4"></a>GUIDELETEITEM()</span> function to remove an item from the
+  <a href="#prop_items">ITEMS</a> list of a <i>'<a href=
+  "#t_combobox">COMBOBOX</a>'</i>, <i>'<a href="#t_listbox">LISTBOX</a>'</i>,
+  <i>'<a href="#t_memo">MEMO</a>'</i> or <i>'<a href=
+  "#t_radiogroup">RADIOGROUP</a>'</i> control.<br />
+  <br />
+  <i><u>Parameters</u></i>:</p>
+
+  <ul>
+    <li><b>PATHANDNAME</b> (TEXT): Name of the control which must have an
+    ITEMS list to be queried (alphanumeric characters and underscore). When
+    querying a control owned by a FORM, precede the control name with the
+    name of the FORM and a dot character (e.g. 'FORM1.MEMO1').</li>
+
+    <li><b>INDEX</b> (NUMBER): Index of the item to be removed (first item is
+    at index <b>0</b>; an index outside the list is an error)</li>
+  </ul>
+
+  <p><i><u>Return value</u></i>:<br />
+  <br />
+  This function returns a (pointless) numeric value different from 0. If an
+  error occurs while the function is executed, the script is terminated
+  unless the <a href="script_commands.html#errorhandler">ERRORHANDLER</a>
+  command is used.</p>
+  <a name="guidestroy" id="guidestroy"></a>
+
+  <p>Use the <span class="guifunc"><a name="k1E9CA4Akw5" id="k1E9CA4Akw5"></a>GUIDESTROY()</span> function to remove a previously
+  created dialog or control chain permanently from memory. A FORM stays until then or until Tiny Hexer ends, also
+  after the end of the script; its events do nothing then, and the next run cannot create a FORM of the same name.<br />
+  <br />
+  <i><u>Parameters</u></i>:</p>
+
+  <ul>
+    <li><b>PATHANDNAME</b> (TEXT): Name of the control to remove
+    (alphanumeric characters and underscore). When removing a control
+    previously created on an already existing FORM, precede the control name
+    with the name of the FORM and a dot character (e.g. 'FORM1.BUTTON1'). If
+    a FORM is to be destroyed, all subordinate controls are automatically
+    destroyed, too.</li>
+  </ul>
+
+  <p><i><u>Return value</u></i>:<br />
+  <br />
+  This function returns a (pointless) numeric value different from 0. If an
+  error occurs while the function is executed, the script is terminated
+  unless the <a href="script_commands.html#errorhandler">ERRORHANDLER</a>
+  command is used.</p>
+
+  <p><i><u>Notes</u></i>:</p>
+
+  <ul>
+    <li>Never call this function in an <a href="#events">event
+    handler</a>.</li>
+  </ul>
+  <a name="guiexists" id="guiexists"></a>
+
+  <p>Use the <span class="guifunc"><a name="k1E9CA4Akw6" id="k1E9CA4Akw6"></a>GUIEXISTS()</span> function to determine whether a control
+  or dialog has already been created.<br />
+  <br />
+  <i><u>Parameters</u></i>:</p>
+
+  <ul>
+    <li><b>PATHANDNAME</b> (TEXT): Name of the control to be queried
+    (alphanumeric characters and underscore). When querying a control owned
+    by a FORM, precede the control name with the name of the FORM and a dot
+    character (e.g. 'FORM1.BUTTON1').</li>
+  </ul>
+
+  <p><i><u>Return value</u></i>:<br />
+  <br />
+  This function returns <b>0</b> if the control does <b>not</b> exist and a
+  value other than 0 if the control exists.</p>
+  <a name="guigetitem" id="guigetitem"></a>
+
+  <p>Use the <span class="guifunc"><a name="k1E9CA4Akw7" id="k1E9CA4Akw7"></a>GUIGETITEM()</span> function to retrieve a value of the
+  <a href="#prop_items">ITEMS</a> list of a <i>'<a href=
+  "#t_combobox">COMBOBOX</a>'</i>, <i>'<a href="#t_listbox">LISTBOX</a>'</i>,
+  <i>'<a href="#t_memo">MEMO</a>'</i> or <i>'<a href=
+  "#t_radiogroup">RADIOGROUP</a>'</i> control.<br />
+  <br />
+  <i><u>Parameters</u></i>:</p>
+
+  <ul>
+    <li><b>PATHANDNAME</b> (TEXT): Name of the control which must have an
+    ITEMS list to be queried (alphanumeric characters and underscore). When
+    querying a control owned by a FORM, precede the control name with the
+    name of the FORM and a dot character (e.g. 'FORM1.MEMO1').</li>
+
+    <li><b>INDEX</b> (NUMBER): Index of the item to retrieve (first item is
+    at index <b>0</b>; an index outside the list is an error)</li>
+  </ul>
+
+  <p><i><u>Return value</u></i>:<br />
+  <br />
+  This function returns the textual value of the entry in the control's ITEMS
+  list at the specified index.</p>
+  <a name="guigetitemcount" id="guigetitemcount"></a>
+
+  <p>Use the <span class="guifunc"><a name="k1E9CA4Akw8" id="k1E9CA4Akw8"></a>GUIGETITEMCOUNT()</span> function to retrieve the number
+  of entries of the <a href="#prop_items">ITEMS</a> list of a <i>'<a href=
+  "#t_combobox">COMBOBOX</a>'</i>, <i>'<a href="#t_listbox">LISTBOX</a>'</i>,
+  <i>'<a href="#t_memo">MEMO</a>'</i> or <i>'<a href=
+  "#t_radiogroup">RADIOGROUP</a>'</i> control.<br />
+  <br />
+  <i><u>Parameters</u></i>:</p>
+
+  <ul>
+    <li><b>PATHANDNAME</b> (TEXT): Name of the control which must have an
+    ITEMS list to be queried (alphanumeric characters and underscore). When
+    querying a control owned by a FORM, precede the control name with the
+    name of the FORM and a dot character (e.g. 'FORM1.MEMO1').</li>
+  </ul>
+
+  <p><i><u>Return value</u></i>:<br />
+  <br />
+  This function returns the number of entries in the control's ITEMS
+  list.</p>
+  <a name="guigetprop" id="guigetprop"></a>
+
+  <p>Use the <span class="guifunc"><a name="k1E9CA4Akw9" id="k1E9CA4Akw9"></a>GUIGETPROP()</span> function to retrieve the value of a
+  <a href="#properties">control property</a>.<br />
+  <br />
+  <i><u>Parameters</u></i>:</p>
+
+  <ul>
+    <li><b>PATHANDNAME</b> (TEXT): Name of the control to be queried
+    (alphanumeric characters and underscore). When querying a control owned
+    by a FORM, precede the control name with the name of the FORM and a dot
+    character (e.g. 'FORM1.BUTTON1').</li>
+
+    <li><b>PROPNAME</b> (TEXT): Name of the <a href="#properties">control
+    property</a> to query.</li>
+  </ul>
+
+  <p><i><u>Return value</u></i>:<br />
+  <br />
+  This function returns the value (either a numeric or textual value) of the
+  queried <a href="#properties">control property</a>.</p>
+  <a name="guiitemselected" id="guiitemselected"></a>
+
+  <p>Use the <span class="guifunc"><a name="k1E9CA4AkwA" id="k1E9CA4AkwA"></a>GUIITEMSELECTED()</span> function to check whether an item
+  in a <i>'<a href="#t_listbox">LISTBOX</a>'</i> control is currently
+  selected.<br />
+  <br />
+  <i><u>Parameters</u></i>:</p>
+
+  <ul>
+    <li><b>PATHANDNAME</b> (TEXT): Name of the LISTBOX control to be queried
+    (alphanumeric characters and underscore). Precede the control name with
+    the name of the parent FORM and a dot character (e.g.
+    'FORM1.LISTBOX1').</li>
+
+    <li><b>INDEX</b> (NUMBER): Index of the item whose state is to retrieve
+    (first item is at index <b>0</b>)</li>
+  </ul>
+
+  <p><i><u>Return value</u></i>:<br />
+  <br />
+  If the item at INDEX is currently selected, the function returns a value
+  different from 0, otherwise 0 is returned. If an error occurs while the
+  function is executed, the script is terminated unless the <a href=
+  "script_commands.html#errorhandler">ERRORHANDLER</a> command is used.</p>
+
+  <p><i><u>Notes</u></i>:</p>
+
+  <ul>
+    <li>Multiple LISTBOX items can be selected only if its <a href=
+    "#prop_multiselect">MULTISELECT</a> property is set to TRUE. When not in
+    multiselect mode, use the <a href="#prop_itemindex">ITEMINDEX</a>
+    property to get the index of the currently selected item.</li>
+  </ul>
+  <a name="guiprocessmessages" id="guiprocessmessages"></a>
+
+  <p>Call the <span class="guifunc"><a name="k1E9CA4AkwB" id="k1E9CA4AkwB"></a>GUIPROCESSMESSAGES()</span> function periodically to let
+  the gui engine process user input in non-modal dialogs.<br />
+  <br />
+  <i><u>Parameters</u></i>:<br />
+  <br />
+  This function has no parameters.</p>
+
+  <p><i><u>Return value</u></i>:<br />
+  <br />
+  This function returns a (pointless) numeric value different from 0.</p>
+
+  <p><i><u>Notes</u></i>:</p>
+
+  <ul>
+    <li>If a FORM is displayed using the <a href=
+    "#guishowmodal">GUISHOWMODAL()</a> function, the script is suspended and
+    will resume after the FORM has been closed. In this case user input
+    processing is done automatically. But if a FORM is displayed by setting
+    its <a href="#prop_visible">VISIBLE</a> <a href="#properties">control
+    property</a>, the script immediately continues at the next command and
+    thus prevents the gui engine from being executed. In this case you have
+    to execute the gui processing engine manually by calling this function
+    periodically.</li>
+  </ul>
+  <a name="guiselectitem" id="guiselectitem"></a>
+
+  <p>Use the <span class="guifunc"><a name="k1E9CA4AkwC" id="k1E9CA4AkwC"></a>GUISELECTITEM()</span> function to change the selected
+  state of an item in a <i>'<a href="#t_listbox">LISTBOX</a>'</i>
+  control.<br />
+  <br />
+  <i><u>Parameters</u></i>:</p>
+
+  <ul>
+    <li><b>PATHANDNAME</b> (TEXT): Name of the LISTBOX control to be queried
+    (alphanumeric characters and underscore). Precede the control name with
+    the name of the parent FORM and a dot character (e.g.
+    'FORM1.LISTBOX1').</li>
+
+    <li><b>INDEX</b> (NUMBER): Index of the item whose state is to be changed
+    (first item is at index <b>0</b>)</li>
+
+    <li><b>VALUE</b> (NUMBER): Use <b>0</b> to de-select an item, any other
+    value to select an item</li>
+  </ul>
+
+  <p><i><u>Return value</u></i>:<br />
+  <br />
+  This function returns a (pointless) numeric value different from 0. If an
+  error occurs while the function is executed, the script is terminated
+  unless the <a href="script_commands.html#errorhandler">ERRORHANDLER</a>
+  command is used.</p>
+
+  <p><i><u>Notes</u></i>:</p>
+
+  <ul>
+    <li>Multiple LISTBOX items can be selected only if its <a href=
+    "#prop_multiselect">MULTISELECT</a> property is set to TRUE. When not in
+    multiselect mode, use the <a href="#prop_itemindex">ITEMINDEX</a>
+    property to change the selected item.</li>
+  </ul>
+  <a name="guisetitem" id="guisetitem"></a>
+
+  <p>Use the <span class="guifunc"><a name="k1E9CA4AkwD" id="k1E9CA4AkwD"></a>GUISETITEM()</span> function to change the value of an
+  entry in the <a href="#prop_items">ITEMS</a> list of a <i>'<a href=
+  "#t_combobox">COMBOBOX</a>'</i>, <i>'<a href="#t_listbox">LISTBOX</a>'</i>,
+  <i>'<a href="#t_memo">MEMO</a>'</i> or <i>'<a href=
+  "#t_radiogroup">RADIOGROUP</a>'</i> control.<br />
+  <br />
+  <i><u>Parameters</u></i>:</p>
+
+  <ul>
+    <li><b>PATHANDNAME</b> (TEXT): Name of the control which must have an
+    ITEMS list to be queried (alphanumeric characters and underscore). When
+    querying a control owned by a FORM, precede the control name with the
+    name of the FORM and a dot character (e.g. 'FORM1.MEMO1').</li>
+
+    <li><b>INDEX</b> (NUMBER): Index of the item to change (first item is at
+    index <b>0</b>; an index outside the list is an error)</li>
+
+    <li><b>VALUE</b> (TEXT): The new value of the ITEMS' entry at the
+    specified index.</li>
+  </ul>
+
+  <p><i><u>Return value</u></i>:<br />
+  <br />
+  This function returns a (pointless) numeric value different from 0. If an
+  error occurs while the function is executed, the script is terminated
+  unless the <a href="script_commands.html#errorhandler">ERRORHANDLER</a>
+  command is used.</p>
+  <a name="guisetprop" id="guisetprop"></a>
+
+  <p>Use the <span class="guifunc"><a name="k1E9CA4AkwE" id="k1E9CA4AkwE"></a>GUISETPROP()</span> function to change the value of a
+  <a href="#properties">control property</a>.<br />
+  <br />
+  <i><u>Parameters</u></i>:</p>
+
+  <ul>
+    <li><b>PATHANDNAME</b> (TEXT): Name of the control to be queried
+    (alphanumeric characters and underscore). When querying a control owned
+    by a FORM, precede the control name with the name of the FORM and a dot
+    character (e.g. 'FORM1.BUTTON1').</li>
+
+    <li><b>PROPNAME</b> (TEXT): Name of the <a href="#properties">control
+    property</a> to change.</li>
+
+    <li><b>PROPVAL</b> (TEXT/NUMBER): New value of the <a href=
+    "#properties">control property</a> PROPNAME.</li>
+  </ul>
+
+  <p><i><u>Return value</u></i>:<br />
+  <br />
+  This function returns a (pointless) numeric value different from 0. If an
+  error occurs while the function is executed, the script is terminated
+  unless the <a href="script_commands.html#errorhandler">ERRORHANDLER</a>
+  command is used.</p>
+  <a name="guishowmodal" id="guishowmodal"></a>
+
+  <p>Use the <span class="guifunc"><a name="k1E9CA4AkwF" id="k1E9CA4AkwF"></a>GUISHOWMODAL()</span> function to display a FORM
+  modally.<br />
+  <br />
+  <i><u>Parameters</u></i>:</p>
+
+  <ul>
+    <li><b>PATHANDNAME</b> (TEXT): Name of the FORM to be displayed
+    (alphanumeric characters and underscore).</li>
+  </ul>
+
+  <p><i><u>Return value</u></i>:<br />
+  <br />
+  This function returns the numeric value of the FORM'S <a href=
+  "#prop_modalresult">MODALRESULT</a> <a href="#properties">control
+  property</a>.</p>
+
+  <p><i><u>Notes</u></i>:</p>
+
+  <ul>
+    <li>If a FORM is displayed using this function, the script is suspended
+    and will resume after the FORM has been closed. The FORM can be closed by
+    pressing ALT+F4 or clicking a (previously created) BUTTON whose <a href=
+    "#prop_modalresult">MODALRESULT</a> <a href="#properties">control
+    property</a> is set to a value different from <b>0</b>. The function
+    returns the value of this MODALRESULT control property.</li>
+  </ul>
+  <a name="types" id="types"></a>
+
+  <h2 class="gui">GUI control types</h2>
+
+  <div class="guifuncbox">
+    <a href="#t_button">BUTTON</a>, <a href="#t_checkbox">CHECKBOX</a>,
+    <a href="#t_combobox">COMBOBOX</a>, <a href="#t_edit">EDIT</a>, <a href=
+    "#t_form">FORM</a>, <a href="#t_groupbox">GROUPBOX</a>, <a href=
+    "#t_listbox">LISTBOX</a>, <a href="#t_memo">MEMO</a>, <a href=
+    "#t_radiobutton">RADIOBUTTON</a>, <a href="#t_radiogroup">RADIOGROUP</a>,
+    <a href="#t_static">STATIC</a>
+  </div><br />
+  <br />
+  <a name="t_button" id="t_button"></a>
+
+  <table summary="" class="gui_t">
+    <tr>
+      <td class="gui_t"><img align="middle" vspace="8" hspace="8" src=
+      "data/scr_gui/BUTTON.png" width="145" height="85" border="0" alt=
+      "" /></td>
+
+      <td><span class="guifunc">BUTTON</span>: a push-button which displays a
+      text and can be clicked by the user.</td>
+    </tr>
+  </table>
+
+  <p><i><a href="#properties">Special properties</a></i>: <a href=
+  "#prop_cancel">CANCEL</a>, <a href="#prop_caption">CAPTION</a>, <a href=
+  "#prop_default">DEFAULT</a>, <a href=
+  "#prop_modalresult">MODALRESULT</a></p><br />
+  <a name="t_checkbox" id="t_checkbox"></a>
+
+  <table summary="" class="gui_t">
+    <tr>
+      <td class="gui_t"><img align="middle" vspace="8" hspace="8" src=
+      "data/scr_gui/CHECKBOX.png" width="145" height="85" border="0" alt=
+      "" /></td>
+
+      <td><span class="guifunc">CHECKBOX</span>: a control which displays a
+      text and lets the user toggle its state</td>
+    </tr>
+  </table>
+
+  <p><i><a href="#properties">Special properties</a></i>: <a href=
+  "#prop_allowgrayed">ALLOWGRAYED</a>, <a href="#prop_caption">CAPTION</a>,
+  <a href="#prop_checked">CHECKED</a>, <a href=
+  "#prop_state">STATE</a></p><br />
+  <a name="t_combobox" id="t_combobox"></a>
+
+  <table summary="" class="gui_t">
+    <tr>
+      <td class="gui_t"><img align="middle" vspace="8" hspace="8" src=
+      "data/scr_gui/COMBOBOX.png" width="145" height="85" border="0" alt=
+      "" /></td>
+
+      <td><span class="guifunc">COMBOBOX</span>: a combination of an <a href=
+      "#t_edit">EDIT</a> control and a <a href="#t_listbox">LISTBOX</a>
+      control.</td>
+    </tr>
+  </table>
+
+  <p><i><a href="#properties">Special properties</a></i>: <a href=
+  "#prop_style">STYLE</a>, <a href="#prop_itemindex">ITEMINDEX</a>, <a href="#prop_items">ITEMS</a>, <a href="#prop_maxlength">MAXLENGTH</a>,
+  <a href="#prop_sellength">SELLENGTH</a>, <a href="#prop_selstart">SELSTART</a>, <a href="#prop_seltext">SELTEXT</a>,
+  <a href="#prop_text">TEXT</a><br />
+  <i><a href="#events">Special event handlers</a></i>: <a href=
+  "#ev_onselect">ONSELECT</a> (see also special event handlers of
+  EDIT)</p><br />
+  <a name="t_edit" id="t_edit"></a>
+
+  <table summary="" class="gui_t">
+    <tr>
+      <td class="gui_t"><img align="middle" vspace="8" hspace="8" src=
+      "data/scr_gui/EDIT.png" width="145" height="85" border="0" alt=
+      "" /></td>
+
+      <td><span class="guifunc">EDIT</span>: lets the user enter text via the
+      keyboard</td>
+    </tr>
+  </table>
+
+  <p><i><a href="#properties">Special properties</a></i>: <a href=
+  "#prop_autoselect">AUTOSELECT</a>, <a href="#prop_autosize">AUTOSIZE</a>,
+  <a href="#prop_hideselection">HIDESELECTION</a>, <a href=
+  "#prop_maxlength">MAXLENGTH</a>, <a href=
+  "#prop_passwordchar">PASSWORDCHAR</a>, <a href=
+  "#prop_readonly">READONLY</a>, <a href="#prop_sellength">SELLENGTH</a>,
+  <a href="#prop_selstart">SELSTART</a>, <a href="#prop_seltext">SELTEXT</a>,
+  <a href="#prop_text">TEXT</a><br />
+  <i><a href="#events">Special event handlers</a></i>: <a href=
+  "#ev_onchange">ONCHANGE</a></p><br />
+  <a name="t_form" id="t_form"></a>
+
+  <table summary="" class="gui_t">
+    <tr>
+      <td class="gui_t"><img align="middle" vspace="8" hspace="8" src=
+      "data/scr_gui/FORM.png" width="242" height="117" border="0" alt=
+      "" /></td>
+
+      <td><span class="guifunc">FORM</span>: a root control (i.e. a dialog)
+      that contains other controls.</td>
+    </tr>
+  </table>
+
+  <p><i><a href="#properties">Special properties</a></i>: <a href=
+  "#prop_bordericons">BORDERICONS</a>, <a href=
+  "#prop_borderstyle">BORDERSTYLE</a>, <a href="#prop_caption">CAPTION</a>,
+  <a href="#prop_clientheight">CLIENTHEIGHT</a>, <a href=
+  "#prop_clientwidth">CLIENTWIDTH</a>, <a href=
+  "#prop_modalresult">MODALRESULT</a>, <a href="#prop_position">POSITION</a>,
+  <a href="#prop_windowstate">WINDOWSTATE</a><br />
+  <i><a href="#events">Special event handlers</a></i>: <a href=
+  "#ev_onclose">ONCLOSE</a>, <a href="#ev_oncreate">ONCREATE</a>, <a href=
+  "#ev_ondestroy">ONDESTROY</a>, <a href="#ev_onhide">ONHIDE</a>, <a href=
+  "#ev_onshow">ONSHOW</a></p><br />
+  <a name="t_groupbox" id="t_groupbox"></a>
+
+  <table summary="" class="gui_t">
+    <tr>
+      <td class="gui_t"><img align="middle" vspace="8" hspace="8" src=
+      "data/scr_gui/GROUPBOX.png" width="145" height="85" border="0" alt=
+      "" /></td>
+
+      <td><span class="guifunc">GROUPBOX</span>: a control that can contain
+      other controls to group them. It shows its caption as a heading, without a frame.</td>
+    </tr>
+  </table>
+
+  <p><i><a href="#properties">Special properties</a></i>: <a href=
+  "#prop_caption">CAPTION</a></p><br />
+  <a name="t_listbox" id="t_listbox"></a>
+
+  <table summary="" class="gui_t">
+    <tr>
+      <td class="gui_t"><img align="middle" vspace="8" hspace="8" src=
+      "data/scr_gui/LISTBOX.png" width="145" height="85" border="0" alt=
+      "" /></td>
+
+      <td><span class="guifunc">LISTBOX</span>: a control which contains a
+      list of entries that can be clicked (and thus selected) by the
+      user.</td>
+    </tr>
+  </table>
+
+  <p><i><a href="#properties">Special properties</a></i>: <a href=
+  "#prop_itemindex">ITEMINDEX</a>, <a href="#prop_items">ITEMS</a>, <a href=
+  "#prop_multiselect">MULTISELECT</a>, <a href=
+  "#prop_selcount">SELCOUNT</a></p><br />
+  <a name="t_memo" id="t_memo"></a>
+
+  <table summary="" class="gui_t">
+    <tr>
+      <td class="gui_t"><img align="middle" vspace="8" hspace="8" src=
+      "data/scr_gui/MEMO.png" width="145" height="85" border="0" alt=
+      "" /></td>
+
+      <td><span class="guifunc">MEMO</span>: lets the user enter text via the
+      keyboard (similar to the <a href="#t_edit">EDIT</a> control, but MEMO
+      can handle multiple lines via its <a href="#prop_items">ITEMS</a>
+      property)</td>
+    </tr>
+  </table>
+
+  <p><i><a href="#properties">Special properties</a></i>: <a href=
+  "#prop_hideselection">HIDESELECTION</a>, <a href="#prop_items">ITEMS</a>,
+  <a href="#prop_maxlength">MAXLENGTH</a>, <a href=
+  "#prop_readonly">READONLY</a>, <a href="#prop_scrollbars">SCROLLBARS</a>,
+  <a href="#prop_sellength">SELLENGTH</a>, <a href=
+  "#prop_selstart">SELSTART</a>, <a href="#prop_seltext">SELTEXT</a>,
+  <a href="#prop_text">TEXT</a><br />
+  <i><a href="#events">Special event handlers</a></i>: <a href=
+  "#ev_onchange">ONCHANGE</a></p><br />
+  <a name="t_radiobutton" id="t_radiobutton"></a>
+
+  <table summary="" class="gui_t">
+    <tr>
+      <td class="gui_t"><img align="middle" vspace="8" hspace="8" src=
+      "data/scr_gui/RADIOBUTTON.png" width="145" height="85" border="0" alt=
+      "" /></td>
+
+      <td><span class="guifunc">RADIOBUTTON</span>: a control which displays
+      a text and lets the user toggle its state. The RADIOBUTTON control is
+      similar to the <a href="#t_checkbox">CHECKBOX</a> control, but just one
+      radio button in a group can be checked at once. All radio buttons which
+      share the same parent control (a <a href="#t_form">FORM</a> or <a href=
+      "#t_groupbox">GROUPBOX</a> control) belong to the same group.</td>
+    </tr>
+  </table>
+
+  <p><i><a href="#properties">Special properties</a></i>: <a href=
+  "#prop_caption">CAPTION</a>, <a href="#prop_checked">CHECKED</a></p><br />
+  <a name="t_radiogroup" id="t_radiogroup"></a>
+
+  <table summary="" class="gui_t">
+    <tr>
+      <td class="gui_t"><img align="middle" vspace="8" hspace="8" src=
+      "data/scr_gui/RADIOGROUP.png" width="145" height="85" border="0" alt=
+      "" /></td>
+
+      <td><span class="guifunc">RADIOGROUP</span>: a combination of a
+      <a href="#t_groupbox">GROUPBOX</a> control and a group of two ore more
+      <a href="#t_radiobutton">RADIOBUTTON</a> controls. The RADIOBUTTONs on
+      this control are managed via the <a href="#prop_items">ITEMS</a> and
+      <a href="#prop_itemindex">ITEMINDEX</a> properties.</td>
+    </tr>
+  </table>
+
+  <p><i><a href="#properties">Special properties</a></i>: <a href=
+  "#prop_caption">CAPTION</a>, <a href="#prop_columns">COLUMNS</a>, <a href=
+  "#prop_itemindex">ITEMINDEX</a>, <a href="#prop_items">ITEMS</a></p><br />
+  <a name="t_static" id="t_static"></a>
+
+  <table summary="" class="gui_t">
+    <tr>
+      <td class="gui_t"><img align="middle" vspace="8" hspace="8" src=
+      "data/scr_gui/STATIC.png" width="145" height="85" border="0" alt=
+      "" /></td>
+
+      <td><span class="guifunc">STATIC</span>: a control showing a static
+      text.</td>
+    </tr>
+  </table>
+
+  <p><i><a href="#properties">Special properties</a></i>: <a href=
+  "#prop_autosize">AUTOSIZE</a>, <a href="#prop_caption">CAPTION</a>,
+  <a href="#prop_layout">LAYOUT</a>, <a href=
+  "#prop_transparent">TRANSPARENT</a></p><br /><a name="properties" id="properties"></a>
+
+  <h2 class="gui">GUI control properties</h2>
+
+  <p>Each GUI control has various properties which affect the control's
+  behaviour and appearance. Some of them are common to all control types
+  (like LEFT, RIGHT, WIDHT, HEIGHT and VISIBLE), other properties only apply
+  to certain control types (like MODALRESULT, which only applies to the
+  control types FORM and BUTTON). Use the <a href=
+  "#guisetprop">GUISETPROP()</a> or <a href="#guigetprop">GUIGETPROP()</a>
+  functions to change or retrieve a control property, respectively.</p>
+
+  <div class="guifuncbox">
+    Properties common to most or all control types: <a href=
+    "#prop_align">ALIGN</a>, <a href="#prop_color">COLOR</a>, <a href=
+    "#prop_enabled">ENABLED</a>, <a href="#prop_focused">FOCUSED</a>,
+    <a href="#prop_fontcolor">FONTCOLOR</a>, <a href=
+    "#prop_fontheight">FONTHEIGHT</a>, <a href="#prop_fontname">FONTNAME</a>,
+    <a href="#prop_fontstyle">FONTSTYLE</a>, <a href=
+    "#prop_height">HEIGHT</a>, <a href="#prop_key">KEY</a>, <a href=
+    "#prop_left">LEFT</a>, <a href="#prop_parentcolor">PARENTCOLOR</a>,
+    <a href="#prop_parentfont">PARENTFONT</a>, <a href=
+    "#prop_shift">SHIFT</a>, <a href="#prop_tag">TAG</a>, <a href=
+    "#prop_top">TOP</a>, <a href="#prop_visible">VISIBLE</a>, <a href=
+    "#prop_width">WIDTH</a>, <a href="#prop_wordwrap">WORDWRAP</a>
+  </div>
+
+  <div class="guifuncbox">
+    Special properties: <a href="#prop_allowgrayed">ALLOWGRAYED</a>, <a href=
+    "#prop_autoselect">AUTOSELECT</a>, <a href="#prop_autosize">AUTOSIZE</a>,
+    <a href="#prop_bordericons">BORDERICONS</a>, <a href=
+    "#prop_borderstyle">BORDERSTYLE</a>, <a href="#prop_cancel">CANCEL</a>,
+    <a href="#prop_caption">CAPTION</a>, <a href="#prop_checked">CHECKED</a>,
+    <a href="#prop_clientheight">CLIENTHEIGHT</a>, <a href=
+    "#prop_clientwidth">CLIENTWIDTH</a>, <a href="#prop_columns">COLUMNS</a>,
+    <a href="#prop_default">DEFAULT</a>, <a href=
+    "#prop_hideselection">HIDESELECTION</a>, <a href=
+    "#prop_itemindex">ITEMINDEX</a>, <a href="#prop_items">ITEMS</a>,
+    <a href="#prop_layout">LAYOUT</a>, <a href=
+    "#prop_maxlength">MAXLENGTH</a>, <a href=
+    "#prop_modalresult">MODALRESULT</a>, <a href=
+    "#prop_multiselect">MULTISELECT</a>, <a href=
+    "#prop_passwordchar">PASSWORDCHAR</a>, <a href=
+    "#prop_position">POSITION</a>, <a href="#prop_readonly">READONLY</a>,
+    <a href="#prop_scrollbars">SCROLLBARS</a>, <a href=
+    "#prop_selcount">SELCOUNT</a>, <a href="#prop_sellength">SELLENGTH</a>,
+    <a href="#prop_selstart">SELSTART</a>, <a href=
+    "#prop_seltext">SELTEXT</a>, <a href="#prop_state">STATE</a>, <a href=
+    "#prop_style">STYLE</a>, <a href="#prop_text">TEXT</a>, <a href=
+    "#prop_transparent">TRANSPARENT</a>, <a href=
+    "#prop_windowstate">WINDOWSTATE</a>
+  </div><br />
+  <br />
+
+  <p><a name="prop_align" id="prop_align"></a><span class=
+  "guifunc">ALIGN</span> (BYTE): Tells the gui engine how the control is
+  aligned regarding the dimensions of the parent control. Possible
+  values:</p>
+
+  <ul>
+    <li>GUI_ALIGN_NONE (0): no gui element aligning</li>
+
+    <li>GUI_ALIGN_TOP (1): aligns the control at the top of the parent
+    element</li>
+
+    <li>GUI_ALIGN_BOTTOM (2): " at the bottom of the parent element</li>
+
+    <li>GUI_ALIGN_LEFT (3): " at the left of the parent element</li>
+
+    <li>GUI_ALIGN_RIGHT (4): " at the right of the parent element</li>
+
+    <li>GUI_ALIGN_ALL (5): " all over the parent element</li>
+  </ul>
+
+  <p><i><u>Applies to</u></i>: All control types</p><br />
+
+  <p><a name="prop_color" id="prop_color"></a><span class=
+  "guifunc">COLOR</span> (LONGWORD): Color of the control. A color value
+  consists of three byte values: RED, GREEN, BLUE. To set a new color, use
+  the formula (BLUE &lt;&lt; 16) OR (GREEN &lt;&lt; 8) OR RED. As long as no color was set, a negative number is
+  returned, it stands for a color of the system.<br />
+  <br />
+  <i><u>Applies to</u></i>: All control types but BUTTON</p><br />
+
+  <p><a name="prop_enabled" id="prop_enabled"></a><span class=
+  "guifunc">ENABLED</span> (BYTE): <b>0</b>: The control is not enabled (the
+  user cannot interact with the control), <b>1</b>: the control is
+  enabled<br />
+  <br />
+  <i><u>Applies to</u></i>: All control types</p><br />
+
+  <p><a name="prop_focused" id="prop_focused"></a><span class=
+  "guifunc">FOCUSED</span> (BYTE): <b>0</b>: The control is not currently
+  focused (i.e. it isn't the control that the user has activated), <b>1</b>:
+  the control is focused<br />
+  <br />
+  <i><u>Applies to</u></i>: All control types but STATIC</p><br />
+
+  <p><a name="prop_fontcolor" id="prop_fontcolor"></a><span class=
+  "guifunc">FONTCOLOR</span> (LONGWORD): Color of the control's font. A color
+  value consists of three byte values: RED, GREEN, BLUE. To set a new font
+  color, use the formula (BLUE &lt;&lt; 16) OR (GREEN &lt;&lt; 8) OR RED. As long as no color was set, a negative number is
+  returned, it stands for a color of the system.<br />
+  <br />
+  <i><u>Applies to</u></i>: All control types</p><br />
+
+  <p><a name="prop_fontheight" id="prop_fontheight"></a><span class=
+  "guifunc">FONTHEIGHT</span> (SIGQWORD): Height of the control's font in
+  pixels<br />
+  <br />
+  <i><u>Applies to</u></i>: All control types</p><br />
+
+  <p><a name="prop_fontname" id="prop_fontname"></a><span class=
+  "guifunc">FONTNAME</span> (TEXT): Name of the control's font (e.g. "Arial",
+  "Courier New")<br />
+  <br />
+  <i><u>Applies to</u></i>: All control types</p><br />
+
+  <p><a name="prop_fontstyle" id="prop_fontstyle"></a><span class=
+  "guifunc">FONTSTYLE</span> (WORD): Style of the control's font. The
+  property can be set to a combination (use the OR operator) of the following
+  values:</p>
+
+  <ul>
+    <li>GUI_FONTSTYLE_BOLD (1): bold font</li>
+
+    <li>GUI_FONTSTYLE_ITALIC (2): italic font</li>
+
+    <li>GUI_FONTSTYLE_UNDERLINE (4): underline</li>
+
+    <li>GUI_FONTSTYLE_STRIKE (8): strike through</li>
+  </ul>
+
+  <p><i><u>Applies to</u></i>: All control types</p><br />
+
+  <p><a name="prop_height" id="prop_height"></a><span class=
+  "guifunc">HEIGHT</span> (LONGWORD): Overall height of the control<br />
+  <br />
+  <i><u>Applies to</u></i>: All control types</p><br />
+
+  <p><a name="prop_key" id="prop_key"></a><span class="guifunc">KEY</span>
+  (WORD): Current virtual key code, only valid in the <a href=
+  "#ev_onkey">ONKEY</a> event handler.<br />
+  <br />
+  <i><u>Applies to</u></i>: All control types but STATIC</p><br />
+
+  <p><a name="prop_left" id="prop_left"></a><span class="guifunc">LEFT</span>
+  (SIGQWORD): Left position of the control relative to its parent's
+  position<br />
+  <br />
+  <i><u>Applies to</u></i>: All control types</p><br />
+
+  <p><a name="prop_parentcolor" id="prop_parentcolor"></a><span class=
+  "guifunc">PARENTCOLOR</span> (BYTE): If set to <b>1</b>, the COLOR property
+  is reset to use the value of the parent control's COLOR property<br />
+  <br />
+  <i><u>Applies to</u></i>: All control types but BUTTON and FORM</p><br />
+
+  <p><a name="prop_parentfont" id="prop_parentfont"></a><span class=
+  "guifunc">PARENTFONT</span> (BYTE): If set to <b>1</b>, the FONT...
+  properties are reset to the values of the parent control's FONT...
+  properties<br />
+  <br />
+  <i><u>Applies to</u></i>: All control types</p><br />
+
+  <p><a name="prop_shift" id="prop_shift"></a><span class=
+  "guifunc">SHIFT</span> (WORD): State of special keys and mouse
+  buttons in an event handler, for example in <a href="#ev_onkey">ONKEY</a> or <a href="#ev_onclick">ONCLICK</a>: Ctrl+click.
+  At a click the mouse button is usually released already.
+  This value can contain a combination of the following flags:</p>
+
+  <ul>
+    <li>GUI_SHIFT_SHIFT (1): Shift key is down</li>
+
+    <li>GUI_SHIFT_MENU (2): Menu (Alt) key is down</li>
+
+    <li>GUI_SHIFT_CTRL (4): Ctrl key is down</li>
+
+    <li>GUI_SHIFT_MLEFT (8): Left mouse button is down</li>
+
+    <li>GUI_SHIFT_MRIGHT (16): Right mouse button is down</li>
+
+    <li>GUI_SHIFT_MMIDDLE (32): Middle mouse button is down</li>
+
+    <li>GUI_SHIFT_MDBL (64): Double click, in <a href="#ev_ondblclick">ONDBLCLICK</a></li>
+  </ul>
+
+  <p><i><u>Applies to</u></i>: All control types but STATIC</p><br />
+
+  <p><a name="prop_tag" id="prop_tag"></a><span class="guifunc">TAG</span>
+  (SIGQWORD): Arbitrary numeric value attached to a
+  control<br />
+  <br />
+  <i><u>Applies to</u></i>: All control types</p><br />
+
+  <p><a name="prop_top" id="prop_top"></a><span class="guifunc">TOP</span>
+  (SIGQWORD): Top position of the control relative to its parent's
+  position<br />
+  <br />
+  <i><u>Applies to</u></i>: All control types</p><br />
+
+  <p><a name="prop_visible" id="prop_visible"></a><span class=
+  "guifunc">VISIBLE</span> (BYTE): <b>0</b>: The control is not visible,
+  <b>1</b>: the control is visible<br />
+  <br />
+  <i><u>Applies to</u></i>: All control types</p><br />
+
+  <p><a name="prop_width" id="prop_width"></a><span class=
+  "guifunc">WIDTH</span> (LONGWORD): Overall width of the control<br />
+  <br />
+  <i><u>Applies to</u></i>: All control types</p><br />
+
+  <p><a name="prop_wordwrap" id="prop_wordwrap"></a><span class=
+  "guifunc">WORDWRAP</span> (BYTE): <b>0</b>: The control does not
+  automatically wrap its text at the right border, <b>1</b>: the control
+  automatically wraps its text at the right border<br />
+  <br />
+  <i><u>Applies to</u></i>: BUTTON, CHECKBOX, MEMO, RADIOBUTTON,
+  STATIC</p><br />
+
+  <p><a name="prop_allowgrayed" id="prop_allowgrayed"></a><span class=
+  "guifunc">ALLOWGRAYED</span> (BYTE): <b>0</b>: The CHECKBOX toggles between
+  unchecked and checked state, <b>1</b>: the CHECKBOX toggles between
+  unchecked, checked and grayed state (three-state checkbox)<br />
+  <br />
+  <i><u>Applies to</u></i>: CHECKBOX</p><br />
+
+  <p><a name="prop_autoselect" id="prop_autoselect"></a><span class=
+  "guifunc">AUTOSELECT</span> (BYTE): <b>0</b>: The text of the EDIT control
+  is not automatically selected when it is focused, <b>1</b>: the text is
+  automatically selected when the EDIT control gets focused<br />
+  <br />
+  <i><u>Applies to</u></i>: EDIT</p><br />
+
+  <p><a name="prop_autosize" id="prop_autosize"></a><span class=
+  "guifunc">AUTOSIZE</span> (BYTE): <b>0</b>: The control's height is fixed,
+  <b>1</b>: the control's height is automatically adjusted depending on the
+  height of the text/caption's font<br />
+  <br />
+  <i><u>Applies to</u></i>: EDIT, FORM, STATIC</p><br />
+
+  <p><a name="prop_bordericons" id="prop_bordericons"></a><span class=
+  "guifunc">BORDERICONS</span> (WORD): Icons to display on the FORM's title
+  bar. The property can be set to a combination (use the OR operator) of the
+  following values:</p>
+
+  <ul>
+    <li>GUI_FORMICON_SYSMENU (1): show a system menu and an icon on the left
+    of the title bar and a close icon on the right</li>
+
+    <li>GUI_FORMICON_MINIMIZE (2): show a minimize button in the right corner
+    of the title bar</li>
+
+    <li>GUI_FORMICON_MAXIMIZE (4): show a maximize button in the right corner
+    of the title bar</li>
+  </ul>
+
+  <p><i><u>Applies to</u></i>: FORM</p><br />
+
+  <p><a name="prop_borderstyle" id="prop_borderstyle"></a><span class=
+  "guifunc">BORDERSTYLE</span> (WORD): Style of the FORM's border frame. The
+  property can be set to one of the following values:</p>
+
+  <ul>
+    <li>GUI_BORDER_NONE (0): no border frame, FORM is not sizeable</li>
+
+    <li>GUI_BORDER_SINGLE (1): single border frame, FORM is not sizeable</li>
+
+    <li>GUI_BORDER_SIZEABLE (2): thick border frame, FORM is sizeable</li>
+
+    <li>GUI_BORDER_DIALOG (3): dialog border frame, FORM is not sizeable</li>
+
+    <li>GUI_BORDER_TOOLWIN (4): small title bar, FORM is not sizeable</li>
+
+    <li>GUI_BORDER_SIZETOOLWIN (5): small title bar, FORM is sizeable</li>
+  </ul>
+
+  <p><i><u>Applies to</u></i>: FORM; EDIT, LISTBOX and MEMO only with 0 (none) and 1 (border)<br />
+  <br />
+  <i class="red"><b>Note</b>: The BORDERSTYLE property should be the first
+  property to be set to avoid non-responding forms!</i><br />
+  &nbsp;<br /></p>
+
+  <p><a name="prop_cancel" id="prop_cancel"></a><span class=
+  "guifunc">CANCEL</span> (BYTE): <b>0</b>: The BUTTON does not catch the ESC
+  key, <b>1</b>: the BUTTON catches the ESC key.<br />
+  <br />
+  <i><u>Applies to</u></i>: BUTTON</p><br />
+
+  <p><a name="prop_caption" id="prop_caption"></a><span class=
+  "guifunc">CAPTION</span> (TEXT): Static text of the control (see also
+  <a href="#prop_text">TEXT</a>)<br />
+  <br />
+  <i><u>Applies to</u></i>: BUTTON, CHECKBOX, GROUPBOX, FORM, RADIOBUTTON,
+  RADIOGROUP, STATIC</p><br />
+
+  <p><a name="prop_checked" id="prop_checked"></a><span class=
+  "guifunc">CHECKED</span> (BYTE): <b>0</b>: The control is in unchecked
+  state, <b>1</b>: the control is in checked state. (If a CHECKBOX is in
+  <a href="#prop_allowgrayed">ALLOWGRAYED</a> (three-state) mode, use the
+  <a href="#prop_state">STATE</a> property)<br />
+  <br />
+  <i><u>Applies to</u></i>: CHECKBOX, RADIOBUTTON</p><br />
+
+  <p><a name="prop_clientheight" id="prop_clientheight"></a><span class=
+  "guifunc">CLIENTHEIGHT</span> (LONGWORD): Height of the FORM without title
+  bar, scrollbars and border frame.<br />
+  <br />
+  <i><u>Applies to</u></i>: FORM</p><br />
+
+  <p><a name="prop_clientwidth" id="prop_clientwidth"></a><span class=
+  "guifunc">CLIENTWIDTH</span> (LONGWORD): Width of the FORM without
+  scrollbars and border frame.<br />
+  <br />
+  <i><u>Applies to</u></i>: FORM</p><br />
+
+  <p><a name="prop_columns" id="prop_columns"></a><span class=
+  "guifunc">COLUMNS</span> (BYTE): Number of columns of the LISTBOX or
+  of the RADIOBUTTON controls on the RADIOGROUP.<br />
+  <br />
+  <i><u>Applies to</u></i>: LISTBOX, RADIOGROUP</p><br />
+
+  <p><a name="prop_default" id="prop_default"></a><span class=
+  "guifunc">DEFAULT</span> (BYTE): <b>0</b>: The BUTTON does not catch the
+  ENTER key, <b>1</b>: the BUTTON catches the ENTER key.<br />
+  <br />
+  <i><u>Applies to</u></i>: BUTTON</p><br />
+
+  <p><a name="prop_hideselection" id="prop_hideselection"></a><span class=
+  "guifunc">HIDESELECTION</span> (BYTE): <b>0</b>: The control's selection is
+  visible when the control does not have the focus, <b>1</b>: the selection
+  is marked only if the control is focused.<br />
+  <br />
+  <i><u>Applies to</u></i>: EDIT, MEMO</p><br />
+
+  <p><a name="prop_itemindex" id="prop_itemindex"></a><span class=
+  "guifunc">ITEMINDEX</span> (SIGQWORD): The control's currently selected
+  item, -1 if no item is selected<br />
+  <br />
+  <i><u>Applies to</u></i>: COMBOBOX, LISTBOX, RADIOGROUP</p><br />
+
+  <p><a name="prop_items" id="prop_items"></a><span class=
+  "guifunc">ITEMS</span> (TEXT): The list of all control's items, separated
+  by NEWLINE characters. To modify single items, use the functions <a href=
+  "#guiadditem">GUIADDITEM()</a>, <a href=
+  "#guideleteitem">GUIDELETEITEM()</a>, <a href=
+  "#guigetitem">GUIGETITEM()</a>, <a href=
+  "#guigetitemcount">GUIGETITEMCOUNT()</a>, <a href=
+  "#guisetitem">GUISETITEM()</a>.<br />
+  <br />
+  <i><u>Applies to</u></i>: COMBOBOX, LISTBOX, MEMO, RADIOGROUP</p><br />
+
+  <p><a name="prop_layout" id="prop_layout"></a><span class=
+  "guifunc">LAYOUT</span> (WORD): Layout of the STATIC's text. The property
+  can be set to one of the following values:</p>
+
+  <ul>
+    <li>GUI_STATICLAYOUT_TOP (0): text is at the top of the STATIC
+    control</li>
+
+    <li>GUI_STATICLAYOUT_CENTER (1): text is vertically centered on the
+    STATIC control</li>
+
+    <li>GUI_STATICLAYOUT_BOTTOM (2): text is at the bottom of the STATIC
+    control</li>
+  </ul>
+
+  <p><i><u>Applies to</u></i>: STATIC</p><br />
+
+  <p><a name="prop_maxlength" id="prop_maxlength"></a><span class=
+  "guifunc">MAXLENGTH</span> (LONGWORD): Maximum number of characters the
+  user can type, if set to 0, the max. text size depends on the operating
+  system.<br />
+  <br />
+  <i><u>Applies to</u></i>: COMBOBOX, EDIT, MEMO</p><br />
+
+  <p><a name="prop_modalresult" id="prop_modalresult"></a><span class=
+  "guifunc">MODALRESULT</span> (WORD): If a FORM is displayed using the
+  <a href="#guishowmodal">GUISHOWMODAL()</a> function, it is closed if its
+  MODALRESULT property is set to a value different from <b>0</b>, and the
+  value of this property is returned as the function result. If a BUTTON
+  control's MODALRESULT is set to a value different from <b>0</b>, this value
+  is copied to the FORM's MODALRESULT if the button is clicked and thus the
+  form is closed. Common values are (defined in <i>def.ths</i>):</p>
+
+  <ul>
+    <li>IDOK = 1</li>
+
+    <li>IDCANCEL = 2</li>
+
+    <li>IDABORT = 3</li>
+
+    <li>IDRETRY = 4</li>
+
+    <li>IDIGNORE = 5</li>
+
+    <li>IDYES = 6</li>
+
+    <li>IDNO = 7</li>
+  </ul>
+
+  <p><i><u>Applies to</u></i>: BUTTON, FORM</p><br />
+
+  <p><a name="prop_multiselect" id="prop_multiselect"></a><span class=
+  "guifunc">MULTISELECT</span> (BYTE): <b>0</b>: Only one item of the LISTBOX
+  control can be selected at a time, <b>1</b>: multiple items can be selected
+  at a time. Use the <a href="#guiselectitem">GUISELECTITEM()</a> and
+  <a href="#guiitemselected">GUIITEMSELECTED()</a> functions to work with
+  multiple selection LISTBOX controls.<br />
+  <br />
+  <i><u>Applies to</u></i>: LISTBOX</p><br />
+
+  <p><a name="prop_passwordchar" id="prop_passwordchar"></a><span class=
+  "guifunc">PASSWORDCHAR</span> (CHAR): If this property is set to a value
+  different from <b>CHAR(0)</b>, the text the user types is not visible, all
+  characters are replaced by the value of this property in the display of the
+  EDIT control.<br />
+  <br />
+  <i><u>Applies to</u></i>: EDIT</p><br />
+
+  <p><a name="prop_position" id="prop_position"></a><span class=
+  "guifunc">POSITION</span> (WORD): Initial position of the FORM control.
+  Possible values are:</p>
+
+  <ul>
+    <li>GUI_FORMPOS_DESIGNED (0): Position as designed</li>
+
+    <li>GUI_FORMPOS_DEFAULT (1): Position and Size defined by the operating
+    system</li>
+
+    <li>GUI_FORMPOS_DEFAULTPOS (2): Position defined by the Operating system,
+    size as designed</li>
+
+    <li>GUI_FORMPOS_DEFAULTSIZE (3): Size defined by the Operating system,
+    position as designed</li>
+
+    <li>GUI_FORMPOS_SCREENCENTER (4): Center on the screen</li>
+
+    <li>GUI_FORMPOS_DESKTOPCENTER (5): Center on the desktop</li>
+
+    <li>6: Center on the main window</li>
+
+    <li>GUI_FORMPOS_PARENTCENTER (7): Center on the parent window</li>
+  </ul>
+
+  <p><i><u>Applies to</u></i>: FORM</p><br />
+
+  <p><a name="prop_readonly" id="prop_readonly"></a><span class=
+  "guifunc">READONLY</span> (BYTE): <b>0</b>: The user can change the text of
+  the control using the keyboard, <b>1</b>: the user cannot change the
+  control's text.<br />
+  <br />
+  <i><u>Applies to</u></i>: EDIT, MEMO</p><br />
+
+  <p><a name="prop_scrollbars" id="prop_scrollbars"></a><span class=
+  "guifunc">SCROLLBARS</span> (WORD): Tells the GUI engine which scrollbars
+  the MEMO control should display. Possible values are:</p>
+
+  <ul>
+    <li>GUI_MEMOSCROLLBAR_NONE (0): No scrollbars</li>
+
+    <li>GUI_MEMOSCROLLBAR_HORZ (1): Horizontal scrollbar</li>
+
+    <li>GUI_MEMOSCROLLBAR_VERT (2): Vertical scrollbar</li>
+
+    <li>GUI_MEMOSCROLLBAR_BOTH (3): Horizontal and vertical scrollbars</li>
+  </ul>
+
+  <p><i><u>Applies to</u></i>: MEMO</p><br />
+
+  <p><a name="prop_selcount" id="prop_selcount"></a><span class=
+  "guifunc">SELCOUNT</span> (LONGWORD): Number of selected items in a LISTBOX
+  control in <a href="#prop_multiselect">MULTISELECT</a> mode, otherwise -1. It cannot be set.<br />
+  <br />
+  <i><u>Applies to</u></i>: LISTBOX</p><br />
+
+  <p><a name="prop_sellength" id="prop_sellength"></a><span class=
+  "guifunc">SELLENGTH</span> (LONGWORD): Length of the control's editable
+  text (in characters) currently selected.<br />
+  <br />
+  <i><u>Applies to</u></i>: COMBOBOX, EDIT, MEMO</p><br />
+
+  <p><a name="prop_selstart" id="prop_selstart"></a><span class=
+  "guifunc">SELSTART</span> (LONGWORD): Index of the first selected character
+  of the control's editable text. If <a href="#prop_sellength">SELLENGTH</a>
+  is <b>0</b>, the caret position is returned.<br />
+  <br />
+  <i><u>Applies to</u></i>: COMBOBOX, EDIT, MEMO</p><br />
+
+  <p><a name="prop_seltext" id="prop_seltext"></a><span class=
+  "guifunc">SELTEXT</span> (TEXT): The control's editable text that is
+  currently selected. On write access, the current selection is replaced by
+  the value.<br />
+  <br />
+  <i><u>Applies to</u></i>: COMBOBOX, EDIT, MEMO</p><br />
+
+  <p><a name="prop_state" id="prop_state"></a><span class=
+  "guifunc">STATE</span> (WORD): The CHECKBOX control's current state if it's
+  in <a href="#prop_allowgrayed">ALLOWGRAYED</a> (three-state) mode. Possible
+  values are:</p>
+
+  <ul>
+    <li>GUI_CHECKBOXSTATE_UNCHECKED (0): Not checked</li>
+
+    <li>GUI_CHECKBOXSTATE_CHECKED (1): Checked</li>
+
+    <li>GUI_CHECKBOXSTATE_GRAYED (2): Grayed</li>
+  </ul>
+
+  <p><i><u>Applies to</u></i>: CHECKBOX</p><br />
+
+  <p><a name="prop_style" id="prop_style"></a><span class=
+  "guifunc">STYLE</span> (WORD): The COMBOBOX control's style. Possible
+  values are:</p>
+
+  <ul>
+    <li>GUI_COMBOSTYLE_DROPDOWN (0): Drop-down list + Edit box</li>
+
+    <li>GUI_COMBOSTYLE_SIMPLE (1): Edit box + Fixed list</li>
+
+    <li>GUI_COMBOSTYLE_DROPDOWNLIST (2): Drop-down list only</li>
+  </ul>
+
+  <p><i><u>Applies to</u></i>: COMBOBOX</p><br />
+
+  <p><a name="prop_text" id="prop_text"></a><span class="guifunc">TEXT</span>
+  (TEXT): Text of the control that can be edited by the user using the
+  keyboard (see also <a href="#prop_caption">CAPTION</a>)<br />
+  <br />
+  <i><u>Applies to</u></i>: COMBOBOX, EDIT, MEMO</p><br />
+
+  <p><a name="prop_transparent" id="prop_transparent"></a><span class=
+  "guifunc">TRANSPARENT</span> (BYTE): <b>0</b>: Text and background of the
+  STATIC control are drawn, <b>1</b>: Only the STATIC control's text is
+  drawn.<br />
+  <br />
+  <i><u>Applies to</u></i>: STATIC</p><br />
+
+  <p><a name="prop_windowstate" id="prop_windowstate"></a><span class=
+  "guifunc">WINDOWSTATE</span> (WORD): The FORM control's window state.
+  Possible values are:</p>
+
+  <ul>
+    <li>GUI_FORMSTATE_NORMAL (0): Normal showing</li>
+
+    <li>GUI_FORMSTATE_MINIMIZED (1): Minimized</li>
+
+    <li>GUI_FORMSTATE_MAXIMIZED (2): Maximized</li>
+  </ul>
+
+  <p><i><u>Applies to</u></i>: FORM</p><br /><a name="events" id="events"></a>
+
+  <h2 class="gui">Event handlers</h2>
+
+  <p>Each GUI control has various event handlers which can be linked to
+  <a href="script_commands.html#label">labels</a> in the script. Then each time
+  the corresponding event is fired, that script label is executed. Each event
+  handling script block must use the <a href=
+  "script_commands.html#return">RETURN</a> command when finished. To assign a
+  block of script code to an event, use
+  <b>GUISETPROP(&lt;ControlName&gt;, &lt;EventName&gt;,
+  &lt;LabelName&gt;)</b>, e.g. <i>GUISETPROP("FORM1.EDIT1", "ONCHANGE",
+  "EDITCHANGEHANDLER")</i>. Events are fired if certain actions are
+  performed. They are briefly explained in this topic.</p>
+
+  <div class="guifuncbox">
+    Event handlers common to most or all control types: <a href=
+    "#ev_onclick">ONCLICK</a>, <a href="#ev_ondblclick">ONDBLCLICK</a>,
+    <a href="#ev_onenter">ONENTER</a>, <a href="#ev_onexit">ONEXIT</a>,
+    <a href="#ev_onkey">ONKEY</a>
+  </div>
+
+  <div class="guifuncbox">
+    Special event handlers: <a href="#ev_onchange">ONCHANGE</a>, <a href=
+    "#ev_onclose">ONCLOSE</a>, <a href="#ev_oncreate">ONCREATE</a>, <a href=
+    "#ev_ondestroy">ONDESTROY</a>, <a href="#ev_onhide">ONHIDE</a>, <a href=
+    "#ev_onselect">ONSELECT</a>, <a href="#ev_onshow">ONSHOW</a>
+  </div><br />
+  <br />
+
+  <p><a name="ev_onclick" id="ev_onclick"></a><span class=
+  "guifunc">ONCLICK</span>: This event is fired when the control has been
+  clicked.<br />
+  <br />
+  <i><u>Applies to</u></i>: All control types</p><br />
+
+  <p><a name="ev_ondblclick" id="ev_ondblclick"></a><span class=
+  "guifunc">ONDBLCLICK</span>: This event is fired when the control has been
+  doubleclicked.<br />
+  <br />
+  <i><u>Applies to</u></i>: All control types but BUTTON, CHECKBOX,
+  RADIOGROUP</p><br />
+
+  <p><a name="ev_onenter" id="ev_onenter"></a><span class=
+  "guifunc">ONENTER</span>: This event is fired when the control is activated
+  (i.e. gets the focus).<br />
+  <br />
+  <i><u>Applies to</u></i>: All control types but STATIC</p><br />
+
+  <p><a name="ev_onexit" id="ev_onexit"></a><span class=
+  "guifunc">ONEXIT</span>: This event is fired when the control is
+  deactivated (i.e. loses the focus).<br />
+  <br />
+  <i><u>Applies to</u></i>: All control types but STATIC</p><br />
+
+  <p><a name="ev_onkey" id="ev_onkey"></a><span class="guifunc">ONKEY</span>:
+  This event is fired when the control has the focus and a key has been
+  pressed. The key being pressed can be retrieved and changed using the
+  <a href="#prop_key">KEY</a> property, the current state of the modifier
+  keys and the mouse buttons can be retrieved using the <a href=
+  "#prop_shift">SHIFT</a> property.<br />
+  <br />
+  <i><u>Applies to</u></i>: All control types but STATIC</p><br />
+
+  <p><a name="ev_onchange" id="ev_onchange"></a><span class=
+  "guifunc">ONCHANGE</span>: This event is fired when the control's text has
+  been changed.<br />
+  <br />
+  <i><u>Applies to</u></i>: COMBOBOX, EDIT, MEMO</p><br />
+
+  <p><a name="ev_onclose" id="ev_onclose"></a><span class=
+  "guifunc">ONCLOSE</span>: This event is fired when the FORM is closed, by the user
+  or by setting the <a href="#prop_modalresult">MODALRESULT</a> property.<br />
+  <br />
+  <i><u>Applies to</u></i>: FORM</p><br />
+
+  <p><a name="ev_oncreate" id="ev_oncreate"></a><span class=
+  "guifunc">ONCREATE</span>: This event is fired when the FORM is created (by
+  using the <a href="#guicreate">GUICREATE()</a> function). Pass it to GUICREATE(), later it is never fired.<br />
+  <br />
+  <i><u>Applies to</u></i>: FORM</p><br />
+
+  <p><a name="ev_ondestroy" id="ev_ondestroy"></a><span class=
+  "guifunc">ONDESTROY</span>: This event is fired when the FORM is destroyed
+  (by using the <a href="#guidestroy">GUIDESTROY()</a> function).<br />
+  <br />
+  <i><u>Applies to</u></i>: FORM</p><br />
+
+  <p><a name="ev_onhide" id="ev_onhide"></a><span class=
+  "guifunc">ONHIDE</span>: This event is fired when the FORM gets hidden (by
+  setting the <a href="#prop_visible">VISIBLE</a> property to
+  <b>0</b>).<br />
+  <br />
+  <i><u>Applies to</u></i>: FORM</p><br />
+
+  <p><a name="ev_onselect" id="ev_onselect"></a><span class=
+  "guifunc">ONSELECT</span>: This event is fired after an item has been
+  selected from the COMBOBOX control's drop-down list.<br />
+  <br />
+  <i><u>Applies to</u></i>: COMBOBOX</p><br />
+
+  <p><a name="ev_onshow" id="ev_onshow"></a><span class=
+  "guifunc">ONSHOW</span>: This event is fired when the FORM gets displayed
+  (either by using the <a href="#guishowmodal">GUISHOWMODAL()</a> function or
+  by setting the <a href="#prop_visible">VISIBLE</a> property to
+  <b>1</b>).<br />
+  <br />
+  <i><u>Applies to</u></i>: FORM</p><br /></main>
+</body>
+</html>

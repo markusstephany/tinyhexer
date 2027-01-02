@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Files</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1>Files</h1><a name="open" id="open"></a>
+
+  <h2>Opening and creating</h2>
+
+  <ul>
+    <li><b>File/Open...</b> (Ctrl+O): one or more files. Or drag them from the Explorer to the toolbar or the status bar.</li>
+
+    <li><b>File/Reopen</b>: the files used last. "Cleanup" removes those that no longer exist.</li>
+
+    <li><b>File/New</b> (Ctrl+N): an empty window</li>
+
+    <li><b>File/New (Advanced)...</b> (Ctrl+Shift+N): a new file with a <a href="new_file.html">size and fill
+    byte</a></li>
+
+    <li><b>File/Reload</b>: discards all changes and reads the file again</li>
+
+    <li><b>File/Import</b>: reads <a href="import.html">other formats</a>, for example Intel Hex or a hex dump</li>
+  </ul><a name="save" id="save"></a>
+
+  <h2>Saving and backups</h2>
+
+  <ul>
+    <li><b>File/Save</b> (Ctrl+S): writes the changes to the file</li>
+
+    <li><b>File/Save as...</b>: writes another file, the window belongs to it from then on</li>
+
+    <li><b>File/Save copy as...</b>: writes another file, the window stays with the old one and its unsaved changes</li>
+
+    <li><b>File/Save selection...</b> (Ctrl+Shift+S): writes only the selected bytes to another file</li>
+
+    <li><b>File/Export...</b>: writes <a href="export.html">other formats</a>, for example HTML or source code</li>
+  </ul>
+
+  <p>Backup: before a file is replaced, its old state is kept beside it with ".bak" added to the name. To change the extension
+  or switch backups off: Tools/Settings, page <a href="settings.html#files">Files</a>, "Create backups".</p><a name=
+  "changed" id="changed"></a>
+
+  <h2>Files changed by other programs</h2>
+
+  <p>If "Watch external file changes" is switched on in Tools/Settings, page <a href="settings.html#files">Files</a> (at first
+  it is off), Tiny Hexer asks whether to load the file again. With No the data stay as they are, and saving overwrites the file
+  on the disk.</p><a name="large" id="large"></a>
+
+  <h2>Large files</h2>
+
+  <p>Files of more than 4 GB can be edited if the computer has enough memory, a file is loaded as a whole. If it is too large,
+  open it in parts with <b>File/Disk/<a href="open_disk_image.html">Open disk image or large file as
+  drive...</a></b></p><a name="several" id="several"></a>
+
+  <h2>Several files at once</h2>
+
+  <ul>
+    <li><b>Tools/Workspaces...</b>: keeps the open files with their view and the tool windows, see <a href=
+    "workspaces.html">Workspaces</a></li>
+
+    <li><b>File/Save group...</b>, <b>File/Open group...</b>: keeps only the list of the files</li>
+
+    <li><b>File/Close multiple</b>: closes all but the active one, all unchanged ones and so on</li>
+  </ul>
+</main>
+</body>
+</html>

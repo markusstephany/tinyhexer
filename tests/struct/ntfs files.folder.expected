@@ -1,0 +1,104 @@
+Tiny Hexer Structure
+
+NTFS file entry:
+
+File: 'ntfs files.folder.bin'
+Position: 0x00000000
+
+File entry
+  Signature                    'FILE'
+  Offset of the check values   0x0030  (48)
+  Number of check values       0x0003  (3)
+  Log file number              0x0000000000001234  (4660)
+  Sequence number              0x0001  (1)
+  Number of names              0x0001  (1)
+  Offset of the attributes     0x0038  (56)
+  Flags                        0x0003  (3)
+    meaning                    in use, directory
+  Bytes used                   0x000001C0  (448)
+  Bytes reserved               0x00000400  (1024)
+  Base entry                   0x0000000000000000  (0)
+    entry                      0
+  Next attribute number        0x0003  (3)
+  Entry number                 0x0000000A  (10)
+
+Attribute $STANDARD_INFORMATION
+  Type                         0x00000010  (16)
+  Length                       0x00000060  (96)
+  Outside of the entry         0x00  (0)
+  Length of the name           0x00  (0)
+  Offset of the name           0x0018  (24)
+  Flags                        0x0000  (0)
+  Number                       0x0000  (0)
+  Length of the value          0x00000048  (72)
+  Offset of the value          0x0018  (24)
+  Indexed                      0x0000  (0)
+  Created                      0x01DD980ACA2CA000  (134430736000000000)
+    date and time              2026-12-30 03:06:40 UTC
+  Changed                      0x01DD980ACAC53680  (134430736010000000)
+    date and time              2026-12-30 03:06:41 UTC
+  Entry changed                0x01DD980ACA2CA000  (134430736000000000)
+    date and time              2026-12-30 03:06:40 UTC
+  Read                         0x01DD980ACA2CA000  (134430736000000000)
+    date and time              2026-12-30 03:06:40 UTC
+  File attributes              0x00000010  (16)
+  Highest version              0x00000000  (0)
+  Version                      0x00000000  (0)
+  Class                        0x00000000  (0)
+  Owner                        0x00000000  (0)
+  Security number              0x00000100  (256)
+  Quota used                   0x0000000000000000  (0)
+  Change journal number        0x0000000000001267  (4711)
+
+Attribute $FILE_NAME
+  Type                         0x00000030  (48)
+  Length                       0x00000068  (104)
+  Outside of the entry         0x00  (0)
+  Length of the name           0x00  (0)
+  Offset of the name           0x0018  (24)
+  Flags                        0x0000  (0)
+  Number                       0x0000  (0)
+  Length of the value          0x0000004E  (78)
+  Offset of the value          0x0018  (24)
+  Indexed                      0x0001  (1)
+  Directory                    0x0005000000000005  (1407374883553285)
+    entry                      5
+  Created                      0x01DD980ACA2CA000  (134430736000000000)
+    date and time              2026-12-30 03:06:40 UTC
+  Changed                      0x01DD980ACA2CA000  (134430736000000000)
+    date and time              2026-12-30 03:06:40 UTC
+  Entry changed                0x01DD980ACA2CA000  (134430736000000000)
+    date and time              2026-12-30 03:06:40 UTC
+  Read                         0x01DD980ACA2CA000  (134430736000000000)
+    date and time              2026-12-30 03:06:40 UTC
+  Reserved size                0x0000000000000000  (0)
+  Size                         0x0000000000000000  (0)
+  File attributes              0x10000000  (268435456)
+    meaning                    directory
+  Kind of link                 0x00000000  (0)
+  Length of the name           0x06  (6)
+  Kind of name                 0x03  (3)
+    meaning                    Windows and DOS
+  Name                         'Bilder'
+
+Attribute $INDEX_ROOT '$I30'
+  Type                         0x00000090  (144)
+  Length                       0x000000B8  (184)
+  Outside of the entry         0x00  (0)
+  Length of the name           0x04  (4)
+  Offset of the name           0x0018  (24)
+  Flags                        0x0000  (0)
+  Number                       0x0000  (0)
+  Length of the value          0x00000098  (152)
+  Offset of the value          0x0020  (32)
+  Indexed                      0x0000  (0)
+  Indexed attribute            0x00000030  (48)
+  Order                        0x00000001  (1)
+  Size of a directory block    0x00001000  (4096)
+  Clusters of a block          0x04  (4)
+  Offset of the first name     0x00000010  (16)
+  Bytes used                   0x00000088  (136)
+  Bytes reserved               0x00000088  (136)
+  Flags (1 = has more blocks)  0x00000000  (0)
+Names in this part
+  innen.bin                    entry 11, 5 bytes, 2026-12-30 03:06:40 UTC

@@ -1,0 +1,29 @@
+option title, "TIFF image (.tif)"
+=
+=	Tiny Hexer script for TIFF images
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Images"
+option detect, "0: 'II' 2A/2B 00"
+option detect, "0: 'MM' 00 2A/2B"
+require 'structview.ths'
+require 'tiffdirs.ths'
+
+call sv_open
+
+var a longword
+call sv_need, 8
+fileread editor a
+if (a != 0x002A4949) and (a != 0x2A004D4D)
+  error 'This is no TIFF image (it does not begin with II or MM and 42)'
+endif
+call sv_browser, 'TIFF image'
+call tif_show, start
+call sv_close
+end

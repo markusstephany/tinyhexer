@@ -1,0 +1,234 @@
+object fmStructView: TfmStructView
+  Left = 453
+  Top = 201
+  Position = poDefaultPosOnly
+  WindowWidth = 481
+  WindowHeight = 288
+  ActiveControl = Viewer
+  BorderStyle = bsSizeToolWin
+  Caption = 'Structure viewer'
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  ScreenSnap = True
+  OnActivate = FormActivate
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnHide = FormHide
+  OnShow = FormShow
+  PixelsPerInch = 96
+  object ToolBar1: TToolBar
+    Indent = 0
+    Left = 0
+    Top = 0
+    Width = 473
+    Height = 23
+    AutoSize = True
+    ButtonHeight = 21
+    Caption = 'ToolBar1'
+    Flat = True
+    ParentShowHint = False
+    ShowHint = False
+    TabOrder = 0
+    object ToolButton5: TToolButton
+      Left = 0
+      Top = 0
+      Action = acStructNew
+    end
+    object ToolButton1: TToolButton
+      Left = 23
+      Top = 0
+      Action = acStructLoadScript
+    end
+    object ToolButton6: TToolButton
+      Left = 46
+      Top = 0
+      Width = 8
+      Caption = 'ToolButton6'
+      ImageIndex = 17
+      Style = tbsSeparator
+    end
+    object ToolButton2: TToolButton
+      Left = 54
+      Top = 0
+      Action = acStructUpdate
+    end
+    object ToolButton7: TToolButton
+      Left = 77
+      Top = 0
+      Action = acStructCancelUpdate
+    end
+    object ToolButton4: TToolButton
+      Left = 100
+      Top = 0
+      Width = 8
+      Caption = 'ToolButton4'
+      ImageIndex = 24
+      Style = tbsSeparator
+    end
+    object ToolButton3: TToolButton
+      Left = 108
+      Top = 0
+      Action = acStructSaveOutput
+    end
+    object ToolButton8: TToolButton
+      Left = 154
+      Top = 0
+      Width = 8
+      Caption = 'ToolButton8'
+      ImageIndex = 17
+      Style = tbsSeparator
+    end
+    object ToolButton9: TToolButton
+      Left = 162
+      Top = 0
+      Action = acStructHelp
+    end
+    object ToolButton11: TToolButton
+      Left = 185
+      Top = 0
+      Width = 8
+      Caption = 'ToolButton11'
+      ImageIndex = 49
+      Style = tbsSeparator
+    end
+    object ToolButton12: TToolButton
+      Left = 193
+      Top = 0
+      Action = acStructStartAtZero
+    end
+    object ToolButton13: TToolButton
+      Left = 216
+      Top = 0
+      Width = 8
+      Caption = 'ToolButton13'
+      ImageIndex = 50
+      Style = tbsSeparator
+    end
+    object ToolButton14: TToolButton
+      Left = 224
+      Top = 0
+      Action = acStructMatchingTypes
+    end
+    object cbScripts: TTHGroupComboBox
+      Left = 247
+      Top = 0
+      Width = 213
+      Height = 21
+      DropDownCount = 20
+      ItemHeight = 15
+      Style = csOwnerDrawFixed
+      TabOrder = 0
+      OnDropDown = cbScriptsDropDown
+      OnSelect = cbScriptsClick
+    end
+  end
+  object Viewer: TExWebBrowser
+    Left = 0
+    Top = 23
+    Width = 473
+    Height = 235
+    Align = alClient
+    PopupMenu = PopupMenu1
+    TabOrder = 1
+    OnBeforeNavigate2 = ViewerBeforeNavigate2
+    OnStatusTextChange = ViewerStatusTextChange
+    OnDocumentComplete = ViewerDocumentComplete
+  end
+  object PopupMenu1: TPopupMenu
+    Left = 112
+    Top = 120
+    object Copy1: TMenuItem
+      Action = acStructCopy
+    end
+    object SelectAll1: TMenuItem
+      Action = acStructSelectAll
+    end
+  end
+  object ActionList1: TActionList
+    Left = 188
+    Top = 100
+    object acStructLoadScript: TAction
+      Category = 'Structure'
+      Caption = 'Load script...'
+      Hint = 'Load a structure script'
+      ImageIndex = 6
+      OnExecute = acStructLoadScriptExecute
+      OnUpdate = acStructLoadScriptUpdate
+    end
+    object acStructUpdate: TAction
+      Category = 'Structure'
+      Caption = 'Update'
+      Hint = 'Update structure'
+      ImageIndex = 18
+      OnExecute = acStructUpdateExecute
+      OnUpdate = acStructUpdateUpdate
+    end
+    object acStructCopy: TAction
+      Category = 'Structure'
+      Caption = 'Copy'
+      Hint = 'Copy to clipboard'
+      ImageIndex = 1
+      OnExecute = acStructCopyExecute
+      OnUpdate = acStructCopyUpdate
+    end
+    object acStructSelectAll: TAction
+      Category = 'Structure'
+      Caption = 'Select all'
+      Hint = 'Select whole text'
+      OnExecute = acStructSelectAllExecute
+      OnUpdate = acStructSelectAllUpdate
+    end
+    object acStructSaveOutput: TAction
+      Category = 'Structure'
+      Caption = 'Save'
+      Hint = 'Save as html or text to a file'
+      ImageIndex = 15
+      OnExecute = acStructSaveOutputExecute
+      OnUpdate = acStructSaveOutputUpdate
+    end
+    object acStructNew: TAction
+      Category = 'Structure'
+      Caption = 'Clear script'
+      Hint = 'Clear the current script'
+      ImageIndex = 5
+      OnExecute = acStructNewExecute
+      OnUpdate = acStructNewUpdate
+    end
+    object acStructCancelUpdate: TAction
+      Category = 'Structure'
+      Caption = 'Cancel'
+      Hint = 'Cancel script execution'
+      ImageIndex = 21
+      OnExecute = acStructCancelUpdateExecute
+      OnUpdate = acStructCancelUpdateUpdate
+    end
+    object acStructHelp: TAction
+      Category = 'Structure'
+      Caption = 'Help'
+      Hint = 'Open the help file'
+      ImageIndex = 48
+      OnExecute = acStructHelpExecute
+    end
+    object acStructStartAtZero: TAction
+      Category = 'Structure'
+      AutoCheck = True
+      Caption = 'Start at offset 0'
+      Hint = 'Start at offset 0, otherwise at the cursor'
+      ImageIndex = 81
+      OnExecute = acStructStartAtZeroExecute
+    end
+    object acStructMatchingTypes: TAction
+      Category = 'Structure'
+      AutoCheck = True
+      Caption = 'Only matching types'
+      Hint = 'List only the types that fit the data, run the script if it is only one'
+      ImageIndex = 83
+      OnExecute = acStructMatchingTypesExecute
+    end
+  end
+end

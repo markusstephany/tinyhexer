@@ -1,0 +1,56 @@
+Tiny Hexer Structure
+
+RIFF file:
+
+File: 'riff.bin'
+Position: 0x00000000
+
+  Signature                    'RIFF'
+  Size                         0x0000007E  (126)
+  Form                         'WAVE'
+
+Chunk 'fmt '
+  Type                         'fmt'
+  Length                       0x00000028  (40)
+  Data                         40 bytes at 0x00000014
+  Format                       0xFFFE  (65534)
+    meaning                    extensible, see the sub format
+  Channels                     0x0002  (2)
+  Samples per second           0x0000AC44  (44100)
+  Bytes per second             0x0002B110  (176400)
+  Block size                   0x0004  (4)
+  Bits per sample              0x0010  (16)
+  Size of the extension        0x0016  (22)
+  Valid bits per sample        0x0010  (16)
+  Speaker mask                 0x00000003  (3)
+  Sub format                   {00000001-0000-0010-8000-00AA00389B71}
+
+Chunk 'fact'
+  Type                         'fact'
+  Length                       0x00000004  (4)
+  Data                         4 bytes at 0x00000044
+  Samples                      0x00000004  (4)
+
+Chunk 'LIST'
+  Type                         'LIST'
+  Length                       0x0000001E  (30)
+  List of                      'INFO'
+
+Chunk 'INAM'
+  Type                         'INAM'
+  Length                       0x00000006  (6)
+  Data                         6 bytes at 0x0000005C
+  Text                         'Title'
+
+Chunk 'IART'
+  Type                         'IART'
+  Length                       0x00000003  (3)
+  Data                         3 bytes at 0x0000006A
+  Text                         'Me'
+
+Chunk 'data'
+  Type                         'data'
+  Length                       0x00000010  (16)
+  Data                         16 bytes at 0x00000076
+
+6 chunk(s)

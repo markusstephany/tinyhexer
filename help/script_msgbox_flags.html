@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MSGBOX flags</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>MSGBOX flags</h1>
+
+  <p><b>The flags parameter of the MSGBOX command/function can be a
+  combination of the following values:</b></p>
+
+  <p>The names are defined in def.ths: REQUIRE 'def.ths'.</p>
+
+  <table summary="" cellspacing="0" border="0" class="actions">
+    <tbody>
+      <tr>
+        <td class="props" align="left" valign="middle" bgcolor="#E0E0E0">
+        <b>Flag</b></td>
+
+        <td class="props" style="white-space:nowrap" align="right" valign=
+        "middle" bgcolor="#E0E0E0"><b>Value</b></td>
+
+        <td class="props" align="left" valign="middle" bgcolor="#E0E0E0">
+        <b>Description</b></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>MB_OK</b></td>
+
+        <td class="props2" align="right" valign="middle">0x00</td>
+
+        <td class="props2" align="left" valign="middle">The message box
+        contains one push button: OK. This is the default.</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle">
+        <b>MB_OKCANCEL</b></td>
+
+        <td class="props2" align="right" valign="middle">0x01</td>
+
+        <td class="props2" align="left" valign="middle">The message box
+        contains two push buttons: OK and Cancel.</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle">
+        <b>MB_ABORTRETRYIGNORE</b></td>
+
+        <td class="props2" align="right" valign="middle">0x02</td>
+
+        <td class="props2" align="left" valign="middle">The message box
+        contains three push buttons: Abort, Retry, and Ignore.</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle">
+        <b>MB_YESNOCANCEL</b></td>
+
+        <td class="props2" align="right" valign="middle">0x03</td>
+
+        <td class="props2" align="left" valign="middle">The message box
+        contains three push buttons: Yes, No, and Cancel.</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>MB_YESNO</b></td>
+
+        <td class="props2" align="right" valign="middle">0x04</td>
+
+        <td class="props2" align="left" valign="middle">The message box
+        contains two push buttons: Yes and No.</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle">
+        <b>MB_RETRYCANCEL</b></td>
+
+        <td class="props2" align="right" valign="middle">0x05</td>
+
+        <td class="props2" align="left" valign="middle">The message box
+        contains two push buttons: Retry and Cancel.</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle">
+        <b>MB_CANCELTRYCONTINUE</b></td>
+
+        <td class="props2" align="right" valign="middle">0x06</td>
+
+        <td class="props2" align="left" valign="middle">The message box contains three push buttons: Cancel, Try
+        Again, Continue. Use this message box type instead of
+        MB_ABORTRETRYIGNORE.</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" colspan="3">&nbsp;</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>MB_ICONHAND<br />
+        MB_ICONERROR<br />
+        MB_ICONSTOP</b></td>
+
+        <td class="props2" align="right" valign="middle">0x10</td>
+
+        <td class="props2" align="left" valign="middle">A stop-sign icon
+        appears in the message box.</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle">
+        <b>MB_ICONQUESTION</b></td>
+
+        <td class="props2" align="right" valign="middle">0x20</td>
+
+        <td class="props2" align="left" valign="middle">A question-mark icon
+        appears in the message box.</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle">
+        <b>MB_ICONEXCLAMATION<br />
+        MB_ICONWARNING</b></td>
+
+        <td class="props2" align="right" valign="middle">0x30</td>
+
+        <td class="props2" align="left" valign="middle">An exclamation-point
+        icon appears in the message box.</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle">
+        <b>MB_ICONASTERISK<br />
+        MB_ICONINFORMATION</b></td>
+
+        <td class="props2" align="right" valign="middle">0x40</td>
+
+        <td class="props2" align="left" valign="middle">An icon consisting of
+        a lowercase letter i in a circle appears in the message box.</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" colspan="3">&nbsp;</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle">
+        <b>MB_DEFBUTTON1</b></td>
+
+        <td class="props2" align="right" valign="middle">0x00</td>
+
+        <td class="props2" align="left" valign="middle">The first button is
+        the default button.</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle">
+        <b>MB_DEFBUTTON2</b></td>
+
+        <td class="props2" align="right" valign="middle">0x0100</td>
+
+        <td class="props2" align="left" valign="middle">The second button is
+        the default button.</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle">
+        <b>MB_DEFBUTTON3</b></td>
+
+        <td class="props2" align="right" valign="middle">0x0200</td>
+
+        <td class="props2" align="left" valign="middle">The third button is
+        the default button.</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle">
+        <b>MB_DEFBUTTON4</b></td>
+
+        <td class="props2" align="right" valign="middle">0x0300</td>
+
+        <td class="props2" align="left" valign="middle">The fourth button is
+        the default button.</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" colspan="3">&nbsp;</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>MB_RIGHT</b></td>
+
+        <td class="props2" align="right" valign="middle">0x00080000</td>
+
+        <td class="props2" align="left" valign="middle">The text is
+        right-justified.</td>
+      </tr>
+    </tbody>
+  </table></main>
+</body>
+</html>

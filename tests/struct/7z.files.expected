@@ -1,0 +1,64 @@
+Tiny Hexer Structure
+
+7z archive:
+
+File: '7z.files.bin'
+Position: 0x00000000
+
+Signature header
+  Signature                    377ABCAF271C
+  Major version                0x00  (0)
+  Minor version                0x04  (4)
+  StartHeaderCRC               0xF3BF27A0  (4089391008)
+  NextHeaderOffset             0x000000000000008B  (139)
+  NextHeaderSize               0x00000000000000EA  (234)
+  NextHeaderCRC                0x795552F0  (2035634928)
+
+Layout
+  Packed streams               139 bytes at 0x00000020
+  Next header                  234 bytes at 0x000000AB
+  Kind of the next header      header
+
+Header
+  Packed streams               2
+    stream 1                   39 bytes at 0x00000020
+    stream 2                   100 bytes at 0x00000047
+  Folders (packed together)    2
+  Folder 1, method             LZMA
+  Folder 2, method             Copy (not packed)
+  Folder 1, unpacked size      370
+  Folder 2, unpacked size      100
+  Files and folders            5
+
+File 1
+  Name                         'hallo.txt'
+  Size                         240
+  Changed                      0x01DD980ACA2CA000  (134430736000000000)
+    date and time              2026-12-30 03:06:40 UTC
+  Attributes                   0x00000020  (32)
+
+File 2
+  Name                         'sub/größe.txt'
+  Size                         130
+  Changed                      0x01DD980ACAC53680  (134430736010000000)
+    date and time              2026-12-30 03:06:41 UTC
+  Attributes                   0x00000020  (32)
+
+File 3
+  Name                         'sub/daten.bin'
+  Size                         100
+  Attributes                   0x00000021  (33)
+
+File 4
+  Name                         'sub'
+  Kind                         folder
+  Changed                      0x01DD980ACB5DCD00  (134430736020000000)
+    date and time              2026-12-30 03:06:42 UTC
+  Attributes                   0x00000010  (16)
+
+File 5
+  Name                         'leer.txt'
+  Size                         0
+  Changed                      0x019DB1DED53E8000  (116444736000000000)
+    date and time              1970-01-01 00:00:00 UTC
+  Attributes                   0x00000020  (32)

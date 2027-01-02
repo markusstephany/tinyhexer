@@ -1,0 +1,103 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= origin of a window, own colors, colors for a time, structure script
+option globalvars 1
+var f file
+var o file
+var r text
+var s text
+var d text
+var fn text
+fn = gettempfilename
+o = fileopen(fn,'c')
+loop fill 256
+fileclose o
+!CMD.FileNew
+f = fileopen('::current','w')
+call source
+filesetprop f 'Modified' 0
+fileclose f
+!CMD.FileClose
+!CMD.FileOpen fn
+f = fileopen('::current','w')
+call source
+= own colors of the file
+r = r+'['+filegetprop(f,'ColorsDark')+"]\r\n"
+filesetprop f 'ColorsDark' "#28=255\r\nBytesPerRow=3"
+r = r+'['+filegetprop(f,'ColorsDark')+'] '+filegetprop(f,'ColorsLight')+"\r\n"
+errorhandler e1
+filesetprop f 'ColorsLight' 'Unsinn'
+@@e1
+r = r+errormessage+"\r\n"
+filesetprop f 'ColorsDark' ''
+r = r+'['+filegetprop(f,'ColorsDark')+"]\r\n"
+fileclose f
+!CMD.FileClose
+= the settings of the view, there and back
+!CMD.FileOpen fn
+f = fileopen('::current','w')
+s = filegetprop(f,'ViewSettings')
+filesetprop f 'BytesPerRow' 24
+filesetprop f 'ReadOnlyView' 1
+filesetprop f 'ViewSettings' s
+d = 'nein'
+if s == filegetprop(f,'ViewSettings')
+  d = 'ja'
+endif
+r = r+'Ansicht: '+d+' '+dec(filegetprop(f,'BytesPerRow'))+"\r\n"
+errorhandler e3
+filesetprop f 'ViewSettings' 'x=1'
+@@e3
+r = r+errormessage+"\r\n"
+fileclose f
+!CMD.FileClose
+= as a drive
+!CMD.DiskOpenFileAsDrive fn 2 1 512 1
+f = fileopen('::current')
+call source
+fileclose f
+!CMD.FileClose
+= colors for a time, those of the settings come back
+s = editor_colors_dark
+d = 'nein'
+if textpos('#28=', s) != 0
+  d = 'ja'
+endif
+r = r+'vollstaendig: '+d+"\r\n"
+editor_colors_dark = '#28=66051'
+d = 'nein'
+if textpos('#28=66051', editor_colors_dark) != 0
+  d = 'ja'
+endif
+r = r+'gesetzt: '+d+"\r\n"
+errorhandler e2
+editor_colors_light = 'Unsinn'
+@@e2
+r = r+errormessage+"\r\n"
+editor_colors_dark = ''
+d = 'nein'
+if editor_colors_dark == s
+  d = 'ja'
+endif
+r = r+'wie vorher: '+d+"\r\n"
+r = r+'['+toolwindow('ToolsStructureViewer','script')+'] ['+toolwindow('ToolsCalculator','script')+"]\r\n"
+o = fileopen(envparse('%TH_OUT%'),'c')
+filewrite o, r
+fileclose o
+filedelete fn
+end
+
+@@fill
+filewrite o, '12345678'
+return
+
+@@source
+d = filegetprop(f,'SourceName')
+if d == fn
+  d = 'fn'
+endif
+r = r+'['+filegetprop(f,'SourceKind')+'] ['+d+'] '+dec(filegetprop(f,'SourceStart'))+' '+dec(filegetprop(f,'SourceCount'))+' '+dec(filegetprop(f,'SourceSectorSize'))+"\r\n"
+return

@@ -1,0 +1,215 @@
+option title, "OLE document (.doc, .xls, .msi)"
+=
+=	Tiny Hexer script for OLE compound files
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Documents and databases"
+option detect, "0: D0 CF 11 E0 A1 B1 1A E1"
+require 'structview.ths'
+
+call sv_open
+
+var a sigqword ss sigqword ms sigqword per sigqword s sigqword q sigqword d sigqword k sigqword v longword
+var cut sigqword difat sigqword nfat sigqword cnt longword i longword p sigqword typ byte n text c longword siz sigqword
+= long lists: at most so many entries
+var limit longword nam text packed byte packing text
+packing = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz._'
+limit = 1000
+call sv_need, 512
+filereadbe editor a
+if (a >> 32) != 0xD0CF11E0
+  error 'This is no OLE compound file (it does not begin with D0 CF 11 E0)'
+endif
+fileseek editor, start
+call sv_browser, 'OLE compound file'
+call sv_hex, 'Signature', 8
+call sv_guid, 'Class id'
+call sv_word, 'Version, minor'
+call sv_word, 'Version, major'
+call sv_word, 'Byte order (FFFE = little)'
+call sv_word, 'Sector size, power of 2'
+if (sv_v != 9) and (sv_v != 12)
+  filewrite browser "\nOnly 9 and 12 are possible here\n"
+  call sv_close
+  end
+endif
+ss = 1 << sv_v
+per = ss / 4
+call sv_word, 'Mini sector size, power of 2'
+call sv_hex, 'Reserved', 6
+call sv_long, 'Sectors of the directory'
+call sv_long, 'Sectors of the FAT'
+nfat = sv_v
+call sv_long, 'First sector, directory'
+s = sv_v
+call sv_long, 'Transaction'
+call sv_long, 'Smallest normal stream'
+cut = sv_v
+call sv_long, 'First sector, mini FAT'
+call sv_long, 'Sectors of the mini FAT'
+call sv_long, 'First sector, list of FATs'
+difat = sv_v
+call sv_long, 'Sectors of the list of FATs'
+
+= the directory: a chain of sectors with entries of 128 bytes
+cnt = 0
+c = 0
+while (s < 0xFFFFFFFA) and (cnt < limit)
+  p = start + ((s + 1) * ss)
+  if (p + ss) > loaded
+    filewrite browser "\nSector ",dec(s)," of the directory is not loaded\n"
+    call sv_close
+    end
+  endif
+  i = 0
+  while i < (ss / 128)
+    call entry
+    p = p + 128
+    i = i + 1
+  endwhile
+  c = c + 1
+  = more sectors than the file has: the chain goes in circles
+  if c > (loaded / ss)
+    filewrite browser "\nThe chain of the directory is broken\n"
+    s = 0xFFFFFFFE
+  else
+    call nextsec
+  endif
+endwhile
+if s < 0xFFFFFFFA: filewrite browser "\nMore entries are not shown\n": endif
+filewrite browser "\n",dec(cnt)," entries\n"
+call sv_close
+end
+
+= v = the number at q; behind the loaded data the end of a chain
+@@getlong
+if (q + 4) > loaded
+  v = 0xFFFFFFFE
+else
+  fileseek editor, q
+  fileread editor v
+endif
+return
+
+= s = the sector behind s
+@@nextsec
+k = s / per
+if k >= nfat
+  s = 0xFFFFFFFE
+  return
+endif
+if k < 109
+  q = start + 76 + (k * 4)
+else
+  = the list of the FAT sectors goes on in sectors of its own
+  k = k - 109
+  d = difat
+  while (k >= (per - 1)) and (d < 0xFFFFFFFA)
+    q = start + ((d + 1) * ss) + ((per - 1) * 4)
+    call getlong
+    d = v
+    k = k - (per - 1)
+  endwhile
+  q = start + ((d + 1) * ss) + (k * 4)
+endif
+call getlong
+if v >= 0xFFFFFFFA
+  s = 0xFFFFFFFE
+  return
+endif
+q = start + ((v + 1) * ss) + ((s mod per) * 4)
+call getlong
+s = v
+return
+
+= the name of an entry. windows installer packs two characters into one, from
+= 0x3800 on, or one from 0x4800 on; 0x4840 marks the streams of the tables
+@@entryname
+nam = ''
+packed = 0
+sv_i = 0
+while sv_i < 32
+  fileread editor sv_w
+  if sv_w == 0
+    sv_i = 32
+  else
+    if (sv_w >= 0x3800) and (sv_w <= 0x4840)
+      packed = 1
+      if sv_w < 0x4800
+        nam = nam + textcopy(packing, ((sv_w and 63) + 1), 1) + textcopy(packing, (((sv_w - 0x3800) >> 6) + 1), 1)
+      else
+        if sv_w < 0x4840
+          nam = nam + textcopy(packing, ((sv_w - 0x4800) + 1), 1)
+        else
+          nam = nam + '!'
+        endif
+      endif
+    else
+      fileseek editor, (filepos(editor) - 2)
+      fileread editor sv_t 2
+      nam = nam + textconvert(sv_t, TEXTCONVERT_UTF16LE, TEXTCONVERT_UTF8)
+    endif
+    sv_i = sv_i + 1
+  endif
+endwhile
+if packed
+  sv_t = nam
+  call sv_print
+  tagvar sv_o, p, 64
+  call sv_line, 'Name (Windows Installer)', sv_o
+else
+  fileseek editor, p
+  call sv_wide, 'Name', 32
+endif
+return
+
+@@entry
+fileseek editor, (p + 66)
+fileread editor typ
+if typ == 0: return: endif
+cnt = cnt + 1
+n = 'unknown'
+if typ == 1: n = 'storage (folder)': endif
+if typ == 2: n = 'stream': endif
+if typ == 5: n = 'root': endif
+filewrite browser "\nEntry ",dec(((c * ss) / 128) + i),"\n"
+fileseek editor, p
+call entryname
+fileseek editor, (p + 66)
+call sv_byte, 'Type'
+call sv_line, '  meaning', n
+if typ != 2
+  fileseek editor, (p + 76)
+  call sv_long, 'First entry inside'
+  call sv_guid, 'Class id'
+  call sv_skip, 12
+  call sv_quad, 'Changed'
+  if sv_v > 0
+    call sv_time, FILETIME_VALUE
+  endif
+endif
+if typ != 1
+  fileseek editor, (p + 116)
+  call sv_long, 'First sector'
+  d = sv_v
+  if ss == 512
+    = the upper half may hold garbage there
+    call sv_long, 'Size'
+  else
+    call sv_quad, 'Size'
+  endif
+  siz = sv_v
+  if (siz > 0) and ((siz >= cut) or (typ == 5))
+    if siz > ss: siz = ss: endif
+    call sv_link, '  first sector', (start + ((d + 1) * ss)), siz
+  else
+    if siz > 0: call sv_line, '  first sector', 'in the mini stream': endif
+  endif
+endif
+return

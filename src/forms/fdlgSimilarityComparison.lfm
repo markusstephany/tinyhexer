@@ -1,0 +1,115 @@
+object dlgSimilarityComparison: TdlgSimilarityComparison
+  Left = 535
+  Top = 425
+  BorderStyle = bsDialog
+  Caption = 'Similarity comparison'
+  ClientHeight = 193
+  ClientWidth = 380
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Position = poOwnerFormCenter
+  OnCreate = FormCreate
+  PixelsPerInch = 96
+  object Label1: TLabel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Owner
+    Left = 20
+    Top = 40
+    Width = 200
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 18
+    Caption = 'Data type'
+    FocusControl = cbType
+  end
+  object cbType: TTHComboBox
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Label1
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 20
+    Top = 40
+    Width = 200
+    Anchors = [akTop, akLeft, akRight]
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 4
+    BorderSpacing.Right = 20
+    TabOrder = 0
+    Style = csDropDownList
+    Sorted = True
+    OnChange = cbTypeChange
+  end
+  object Label2: TLabel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = cbType
+    AnchorSideTop.Side = asrBottom
+    Left = 20
+    Top = 40
+    Width = 200
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 12
+    Caption = 'Maximum deviation'
+    FocusControl = edmaxdev
+  end
+  object edmaxdev: TTHEdit
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Label2
+    AnchorSideTop.Side = asrBottom
+    Left = 20
+    Top = 40
+    Width = 160
+    Height = 23
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 4
+    TabOrder = 1
+    OnChange = cbTypeChange
+  end
+  object cbBigEndian: TCheckBox
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = edmaxdev
+    AnchorSideTop.Side = asrBottom
+    Left = 20
+    Top = 40
+    Width = 200
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 16
+    TabOrder = 2
+    Caption = 'Big endian'
+  end
+  object cbSelectionOnly: TCheckBox
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = cbBigEndian
+    AnchorSideTop.Side = asrBottom
+    Left = 20
+    Top = 40
+    Width = 200
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 8
+    TabOrder = 3
+    Caption = 'Selection only'
+  end
+  object pnFooter: TTHFooter
+    Left = 0
+    Top = 129
+    Width = 380
+    Height = 64
+    TabOrder = 6
+    object btnOK: TTHButton
+      Default = True
+      Enabled = False
+      ModalResult = 1
+      TabOrder = 0
+    end
+    object btnCancel: TTHButton
+      Cancel = True
+      ModalResult = 2
+      TabOrder = 1
+    end
+    object btnHelp: TTHButton
+      TabOrder = 2
+      Tag = 1
+    end
+  end
+end

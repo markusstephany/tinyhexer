@@ -1,0 +1,649 @@
+# keyword index of the help: "keyword | page#anchor", one target per line
+! command (Tiny Hexer Script) | script_commands.html#extern
+# function (Tiny Hexer Script) | script_functions.html#call
+<propname> file property | script_file_properties.html#k1E9CA4AkwC
+@@ command (Tiny Hexer Script) | script_commands.html#label
+About the author | license.html#about
+ABS() function (Tiny Hexer Script) | script_functions.html#abs
+AbsolutePosition file property | script_file_properties.html#k1E9CA4AkwD
+AbsoluteSize file property | script_file_properties.html#k1E9CA4AkwE
+AcceptTags file property | script_file_properties.html#k1E9CA4Akw5
+Alternate data streams dialog | alternate_data_streams.html#k1E9CA4Akw1
+ARCCOS() function (Tiny Hexer Script) | script_functions.html#arccos
+ARCSIN() function (Tiny Hexer Script) | script_functions.html#arcsin
+ARCTAN() function (Tiny Hexer Script) | script_functions.html#arctan
+ARGC special variable (Tiny Hexer Script) | script_variables.html#argc
+ASKDIRECTORY() function (Tiny Hexer Script) | script_functions.html#askdirectory
+ASKFINDOPTIONS() function (Tiny Hexer Script) | script_functions.html#askfindoptions
+ASKOPENFILENAME() function (Tiny Hexer Script) | script_functions.html#askopenfilename
+ASKSAVEFILENAME() function (Tiny Hexer Script) | script_functions.html#asksavefilename
+AutoBytesPerRow file property | script_file_properties.html#k1E9CA4AkwF
+BackupExtension file property | script_file_properties.html#k1E9CA4Akw10
+BASE64DECODE() function (Tiny Hexer Script) | script_functions.html#base64decode
+BASE64ENCODE() function (Tiny Hexer Script) | script_functions.html#base64encode
+BIN() function (Tiny Hexer Script) | script_functions.html#bin
+BIN2HEX() function (Tiny Hexer Script) | script_functions.html#bin2hex
+Bookmarks file property | script_file_properties.html#bookmarks
+Bookmarks menu | bookmarks_menu.html#k1E9CA4Akw1
+Bookmarks/Add bookmark | bookmarks_menu.html#k1E9CA4Akw3
+Bookmarks/Edit bookmarks | bookmarks_menu.html#k1E9CA4Akw2
+BYTE data type (Tiny Hexer Script) | script_types.html#byte
+BYTE() function (Tiny Hexer Script) | script_functions.html#byte
+BytesPerBlock file property | script_file_properties.html#k1E9CA4Akw11
+BytesPerColumn file property | script_file_properties.html#k1E9CA4Akw12
+BytesPerRow file property | script_file_properties.html#k1E9CA4Akw13
+BYTESTRING() function (Tiny Hexer Script) | script_functions.html#bytestring
+Calculator tool | calculator.html#k1E9CA4Akw1
+CALL command (Tiny Hexer Script) | script_commands.html#call
+CALL() function (Tiny Hexer Script) | script_functions.html#call
+CEIL() function (Tiny Hexer Script) | script_functions.html#ceil
+ChangeVersion file property | script_file_properties.html#k1E9CA4Akw15
+CHAR data type (Tiny Hexer Script) | script_types.html#char
+CHAR() function (Tiny Hexer Script) | script_functions.html#char
+Character data type (Tiny Hexer Script) | script_types.html#char
+CharacterMode file property | script_file_properties.html#k1E9CA4Akw14
+Clipboard file property | script_file_properties.html#k1E9CA4Akw2
+CMD.BookmarkAdd command action | script_menu_commands.html#k1E9CA4Akw2
+CMD.BookmarkEdit command action | script_menu_commands.html#k1E9CA4Akw3
+CMD.CompareCompareEditor command action | script_menu_commands.html#k1E9CA4Akw4
+CMD.CompareCompareFile command action | script_menu_commands.html#k1E9CA4Akw5
+CMD.CompareCompareSelEditor command action | script_menu_commands.html#k1E9CA4Akw6
+CMD.CompareCompareSelFile command action | script_menu_commands.html#k1E9CA4Akw7
+CMD.CompareCompareSimilarity command action | script_menu_commands.html#k1E9CA4Akw8
+CMD.CompareNext command action | script_menu_commands.html#k1E9CA4Akw9
+CMD.ComparePrevious command action | script_menu_commands.html#k1E9CA4AkwA
+CMD.CompareReset command action | script_menu_commands.html#k1E9CA4AkwB
+CMD.CompareShowDiffs command action | script_menu_commands.html#k1E9CA4AkwC
+CMD.DiskFirstSector command action | script_menu_commands.html#k1E9CA4AkwD
+CMD.DiskGotoSectorPosition command action | script_menu_commands.html#k1E9CA4AkwE
+CMD.DiskLastSector command action | script_menu_commands.html#k1E9CA4AkwF
+CMD.DiskNextSector command action | script_menu_commands.html#k1E9CA4Akw10
+CMD.DiskOpenDrive command action | script_menu_commands.html#k1E9CA4Akw11
+CMD.DiskOpenFileAsDrive command action | script_menu_commands.html#k1E9CA4Akw12
+CMD.DiskPreviousSector command action | script_menu_commands.html#k1E9CA4Akw13
+CMD.DiskWriteSector command action | script_menu_commands.html#k1E9CA4Akw14
+CMD.EditAddToPosList command action | script_menu_commands.html#k1E9CA4Akw15
+CMD.EditConvert command action | script_menu_commands.html#k1E9CA4Akw16
+CMD.EditCopy command action | script_menu_commands.html#k1E9CA4Akw17
+CMD.EditCut command action | script_menu_commands.html#k1E9CA4Akw18
+CMD.EditDelete command action | script_menu_commands.html#k1E9CA4Akw19
+CMD.EditDeleteNibble command action | script_menu_commands.html#k1E9CA4Akw1A
+CMD.EditReplaceBytes command action value editor | script_menu_commands.html#editreplacebytes
+CMD.ViewHighlightValues command action | script_menu_commands.html#viewhighlightvalues
+CMD.EditExtractStrings command action | script_menu_commands.html#EditExtractStrings
+CMD.EditFindEditor command action | script_menu_commands.html#k1E9CA4Akw53
+CMD.EditFindNext command action | script_menu_commands.html#k1E9CA4Akw1B
+CMD.EditFindReplace command action | script_menu_commands.html#k1E9CA4Akw1C
+CMD.EditFindStore command action | script_menu_commands.html#k1E9CA4Akw1D
+CMD.EditGoto command action | script_menu_commands.html#k1E9CA4Akw1E
+CMD.EditInsertNibble command action | script_menu_commands.html#k1E9CA4Akw1F
+CMD.EditPaste command action | script_menu_commands.html#k1E9CA4Akw20
+CMD.EditPasteToNew command action | script_menu_commands.html#k1E9CA4Akw21
+CMD.EditRedo command action | script_menu_commands.html#k1E9CA4Akw22
+CMD.EditSelect command action | script_menu_commands.html#k1E9CA4Akw23
+CMD.EditSelectAll command action | script_menu_commands.html#k1E9CA4Akw24
+CMD.EditUndo command action | script_menu_commands.html#k1E9CA4Akw25
+CMD.EditUndoClearBuffer command action | script_menu_commands.html#k1E9CA4Akw26
+CMD.FileClose command action | script_menu_commands.html#k1E9CA4Akw27
+CMD.FileCloseAll command action | script_menu_commands.html#k1E9CA4Akw28
+CMD.FileExit command action | script_menu_commands.html#k1E9CA4Akw29
+CMD.FileExport command action | script_menu_commands.html#k1E9CA4Akw2A
+CMD.FileExportView command action | script_menu_commands.html#fileexportview
+CMD.FileImport command action | script_menu_commands.html#k1E9CA4Akw2B
+CMD.FileImportCurrent command action | script_menu_commands.html#k1E9CA4Akw2C
+CMD.FileImportCurrentFromClipboard command action | script_menu_commands.html#k1E9CA4Akw2D
+CMD.FileImportFromClipboard command action | script_menu_commands.html#k1E9CA4Akw2E
+CMD.FileInsertFile command action | script_menu_commands.html#k1E9CA4Akw2F
+CMD.FileInsertPartialFile command action | script_menu_commands.html#k1E9CA4Akw30
+CMD.FileNew command action | script_menu_commands.html#k1E9CA4Akw31
+CMD.FileNewAdvanced command action | script_menu_commands.html#k1E9CA4Akw32
+CMD.FileOpen command action | script_menu_commands.html#k1E9CA4Akw33
+CMD.FileOpenGroup command action | script_menu_commands.html#k1E9CA4Akw34
+CMD.FilePasteOverFile command action | script_menu_commands.html#k1E9CA4Akw35
+CMD.FilePrint command action | script_menu_commands.html#k1E9CA4Akw36
+CMD.FileProperties command action | script_menu_commands.html#k1E9CA4Akw38
+CMD.FileReload command action | script_menu_commands.html#k1E9CA4Akw39
+CMD.FileReopenCleanup command action | script_menu_commands.html#k1E9CA4Akw3A
+CMD.FileSave command action | script_menu_commands.html#k1E9CA4Akw3B
+CMD.FileSaveAs command action | script_menu_commands.html#k1E9CA4Akw3C
+CMD.FileSaveGroup command action | script_menu_commands.html#k1E9CA4Akw3D
+CMD.FileSaveSelection command action | script_menu_commands.html#k1E9CA4Akw3E
+CMD.FileStatistics command action | script_menu_commands.html#k1E9CA4Akw3F
+CMD.HelpAbout command action | script_menu_commands.html#k1E9CA4Akw40
+CMD.HelpIndex command action | script_menu_commands.html#k1E9CA4Akw41
+CMD.HelpScriptReference command action | script_menu_commands.html#k1E9CA4Akw43
+CMD.HelpVersionHistory command action | script_menu_commands.html#k1E9CA4Akw44
+CMD.MacroRecordPause command action | script_menu_commands.html#k1E9CA4Akw45
+CMD.MacroRecordRelative command action | script_menu_commands.html#macrorecordrelative
+CMD.MacroRecordStart command action | script_menu_commands.html#k1E9CA4Akw46
+CMD.MacroRecordStop command action | script_menu_commands.html#k1E9CA4Akw47
+CMD.ProcessReadMemory command action | script_menu_commands.html#k1E9CA4Akw4E
+CMD.ProcessWriteMemory command action | script_menu_commands.html#k1E9CA4Akw4F
+CMD.ToolsCalculator command action | script_menu_commands.html#k1E9CA4Akw50
+CMD.ToolsExecuteScript command action | script_menu_commands.html#k1E9CA4Akw52
+CMD.ToolsEditorSettings command action | script_menu_commands.html#k1E9CA4Akw4A
+CMD.ToolsManageADS command action | script_menu_commands.html#k1E9CA4Akw54
+CMD.ToolsPosList command action | script_menu_commands.html#k1E9CA4Akw55
+CMD.ToolsScriptsRescan command action | script_menu_commands.html#k1E9CA4Akw56
+CMD.ToolsSettings command action | script_menu_commands.html#k1E9CA4Akw4B
+CMD.ToolsStatusWindow command action | script_menu_commands.html#k1E9CA4Akw57
+CMD.ToolsStructureViewer command action | script_menu_commands.html#k1E9CA4Akw58
+CMD.ToolsValueEditor command action | script_menu_commands.html#k1E9CA4Akw59
+CMD.ViewEditorOffsetAbsolute command action | script_menu_commands.html#k1E9CA4Akw5A
+CMD.ViewEditorOffsetDec command action | script_menu_commands.html#k1E9CA4Akw5B
+CMD.ViewEditorOffsetHex command action | script_menu_commands.html#k1E9CA4Akw5C
+CMD.ViewEditorOffsetNone command action | script_menu_commands.html#k1E9CA4Akw5D
+CMD.ViewEditorOffsetOct command action | script_menu_commands.html#k1E9CA4Akw5E
+CMD.ViewNumberDec command action | script_menu_commands.html#k1E9CA4Akw5F
+CMD.ViewNumberHex command action | script_menu_commands.html#k1E9CA4Akw60
+CMD.ViewNumberOct command action | script_menu_commands.html#k1E9CA4Akw61
+CMD.ViewPositionFromEOF command action | script_menu_commands.html#k1E9CA4Akw62
+CMD.ViewReadOnlyView command action | script_menu_commands.html#k1E9CA4Akw63
+CMD.ViewSynchronize command action | script_menu_commands.html#k1E9CA4Akw64
+CMD.ViewToggleInsertMode command action | script_menu_commands.html#k1E9CA4Akw65
+CMD.ViewTranslationASCII7Bit command action | script_menu_commands.html#k1E9CA4Akw66
+CMD.ViewTranslationCustomTranslation command action | script_menu_commands.html#k1E9CA4Akw67
+CMD.ViewTranslationDos8Bit command action | script_menu_commands.html#k1E9CA4Akw68
+CMD.ViewTranslationEBCDICCodepage38 command action | script_menu_commands.html#k1E9CA4Akw69
+CMD.ViewTranslationMacintosh command action | script_menu_commands.html#k1E9CA4Akw6A
+CMD.ViewTranslationUTF16BE command action | script_menu_commands.html#k1E9CA4Akw6B
+CMD.ViewTranslationUTF16LE command action | script_menu_commands.html#k1E9CA4Akw6C
+CMD.ViewTranslationUTF8 command action | script_menu_commands.html#viewtranslationutf8
+CMD.ViewTranslationWindows command action | script_menu_commands.html#k1E9CA4Akw6D
+CMD.ViewWindowBar command action | script_menu_commands.html#k1E9CA4Akw6E
+CMD.WindowCascade command action | script_menu_commands.html#k1E9CA4Akw6F
+CMD.WindowTileH command action | script_menu_commands.html#k1E9CA4Akw70
+CMD.WindowTileV command action | script_menu_commands.html#k1E9CA4Akw71
+Col file property | script_file_properties.html#k1E9CA4Akw16
+Color dialog | color_dialog.html#colordialog
+Colors, choosing | color_dialog.html#colordialog
+Colors.Background file property | script_file_properties.html#k1E9CA4Akw17
+Colors.ChangedBackground file property | script_file_properties.html#k1E9CA4Akw18
+Colors.ChangedText file property | script_file_properties.html#k1E9CA4Akw19
+Colors.CurrentOffset file property | script_file_properties.html#k1E9CA4Akw1A
+Colors.CurrentOffsetBackground file property | script_file_properties.html#k1E9CA4Akw1B
+Colors.CursorFrame file property | script_file_properties.html#k1E9CA4Akw1C
+Colors.EvenColumn file property | script_file_properties.html#k1E9CA4Akw1D
+Colors.OddColumn file property | script_file_properties.html#k1E9CA4Akw1E
+Colors.Offset file property | script_file_properties.html#k1E9CA4Akw1F
+Colors.OffsetBackGround file property | script_file_properties.html#k1E9CA4Akw20
+ColorsDark file property | script_file_properties.html#colorsdark
+ColorsLight file property | script_file_properties.html#colorslight
+Command Actions | script_menu_commands.html#k1E9CA4Akw1
+Command line parameters | command_line.html#k1E9CA4Akw1
+COMPARE_COUNT special variable (Tiny Hexer Script) | script_variables.html#compare_count
+COLOR_ADD() function (Tiny Hexer Script) | script_functions.html#color_add
+COLOR_CLEAR() function (Tiny Hexer Script) | script_functions.html#color_clear
+COMPARE_END() function (Tiny Hexer Script) | script_functions.html#compare_end
+COMPARE_START() function (Tiny Hexer Script) | script_functions.html#compare_start
+CONCAT command (Tiny Hexer Script) | script_commands.html#concat
+Convert dialog | convert.html#k1E9CA4Akw1
+COPYTAGS command (Tiny Hexer Script) | script_commands.html#copytags
+COS() function (Tiny Hexer Script) | script_functions.html#cos
+COT() function (Tiny Hexer Script) | script_functions.html#cot
+Credits | license.html#credits
+CURRENTFILE special variable (Tiny Hexer Script) | script_variables.html#currentfile
+CURRENTWINDOW special variable (Tiny Hexer Script) | script_variables.html#currentwindow
+CursorPos file property | script_file_properties.html#CursorPos
+CurrentValue file property | script_file_properties.html#k1E9CA4Akw21
+Customize toolbar dialog | toolbar.html#k1E9CA4Akw1
+EDITOR_COLORS_DARK special variable (Tiny Hexer Script) | script_variables.html#editor_colors_dark
+EDITOR_COLORS_LIGHT special variable (Tiny Hexer Script) | script_variables.html#editor_colors_light
+Maximized file property | script_file_properties.html#maximized
+MCP server dialog | ai_tools.html
+Log window | log.html
+log file | log.html
+AI tools (MCP) | ai_tools.html
+AI tools (MCP), several Tiny Hexer | ai_tools.html#instances
+Claude (MCP) | ai_tools.html
+Settings dialog | settings.html#k1E9CA4Akw1
+SourceCount file property | script_file_properties.html#sourcecount
+SourceKind file property | script_file_properties.html#sourcekind
+SourceName file property | script_file_properties.html#sourcename
+SourceSectorSize file property | script_file_properties.html#sourcesectorsize
+SourceStart file property | script_file_properties.html#sourcestart
+thmcp.exe | ai_tools.html#bridge
+Options/MCP server for AI tools | ai_tools.html
+DATA2TEXT() function (Tiny Hexer Script) | script_functions.html#data2text
+DATA2TEXTBE() function (Tiny Hexer Script) | script_functions.html#data2textbe
+DATA2VALUE() function (Tiny Hexer Script) | script_functions.html#data2value
+DATA2VALUEBE() function (Tiny Hexer Script) | script_functions.html#data2valuebe
+DEBUG command (Tiny Hexer Script) | script_commands.html#debug
+DEC() function (Tiny Hexer Script) | script_functions.html#dec
+DEF command (Tiny Hexer Script) | script_commands.html#def
+DEREF() function (Tiny Hexer Script) | script_functions.html#deref
+DLLFUNC command (Tiny Hexer Script) | script_commands.html#dllfunc
+DOUBLE data type (Tiny Hexer Script) | script_types.html#double
+DOUBLE() function (Tiny Hexer Script) | script_functions.html#double
+Edit bookmarks dialog | edit_bookmarks.html#k1E9CA4Akw1
+Edit custom character translation dialog | character_table.html#k1E9CA4Akw1
+HKEY_SHARED_SETTINGS (Tiny Hexer Script) | script_functions.html#shared
+Highlighted data values | highlighted_values.html#k1E9CA4Akw1
+Edit menu | edit_menu.html#k1E9CA4Akw1
+Edit tools dialog | menus_and_tools.html#k1E9CA4Akw1
+Edit/Clear undo buffer | edit_menu.html#k1E9CA4Akw4
+Edit/Convert | edit_menu.html#k1E9CA4Akw13
+Edit/Copy | edit_menu.html#k1E9CA4Akw5
+Edit/Cut | edit_menu.html#k1E9CA4Akw6
+Edit/Delete | edit_menu.html#k1E9CA4Akw9
+Edit/Delete nibble | edit_menu.html#k1E9CA4AkwF
+Edit/Find next | edit_menu.html#k1E9CA4Akw11
+Edit/Find/Replace | edit_menu.html#k1E9CA4Akw10
+Edit/Goto | edit_menu.html#k1E9CA4AkwA
+Edit/Insert nibble | edit_menu.html#k1E9CA4AkwE
+Edit/Paste | edit_menu.html#k1E9CA4Akw7
+Edit/Paste to new | edit_menu.html#k1E9CA4Akw8
+Edit/Redo | edit_menu.html#k1E9CA4Akw3
+Edit/Search tools/Extract strings | edit_menu.html#extractstrings
+Edit/Search tools/Find all and store | edit_menu.html#k1E9CA4Akw12
+Edit/Search tools/Find editor | edit_menu.html#findeditor
+Edit/Select | edit_menu.html#k1E9CA4AkwB
+Edit/Select all | edit_menu.html#k1E9CA4AkwD
+Edit/Store in position list | edit_menu.html#k1E9CA4AkwC
+Edit/Undo | edit_menu.html#k1E9CA4Akw2
+Editor finder | editor_finder.html#k1E9CA4Akw1
+Editor settings dialog | editor_settings.html#k1E9CA4Akw1
+Editor window | editor_window.html#k1E9CA4Akw1
+ELSE command (Tiny Hexer Script) | script_commands.html#if
+END command (Tiny Hexer Script) | script_commands.html#end
+ENDIF command (Tiny Hexer Script) | script_commands.html#if
+ENDLOCAL command (Tiny Hexer Script) | script_commands.html#local
+ENDWHILE command (Tiny Hexer Script) | script_commands.html#while
+ENVPARSE() function (Tiny Hexer Script) | script_functions.html#envparse
+ERROR command (Tiny Hexer Script) | script_commands.html#error
+ERRORHANDLER command (Tiny Hexer Script) | script_commands.html#errorhandler
+ERRORLINE special variable (Tiny Hexer Script) | script_variables.html#errorline
+ERRORMESSAGE special variable (Tiny Hexer Script) | script_variables.html#errormessage
+ERRORNUMBER special variable (Tiny Hexer Script) | script_variables.html#errornumber
+ESCAPEHTML() function (Tiny Hexer Script) | script_functions.html#escapehtml
+EXP() function (Tiny Hexer Script) | script_functions.html#exp
+EXTENDED data type (Tiny Hexer Script) | script_types.html#extended
+EXTENDED() function (Tiny Hexer Script) | script_functions.html#extended
+EXTERN command (Tiny Hexer Script) | script_commands.html#extern
+EXTERN() function (Tiny Hexer Script) | script_functions.html#extern
+EXTRACTNAME() function (Tiny Hexer Script) | script_functions.html#extractname
+EXTRACTPATH() function (Tiny Hexer Script) | script_functions.html#extractpath
+EXTRACTSTRINGS() function (Tiny Hexer Script) | script_functions.html#extractstrings
+Features | introduction.html#k1E9CA4Akw2
+FILE data type (Tiny Hexer Script) | script_types.html#file
+File export | export.html#k1E9CA4Akw1
+File import | import.html#k1E9CA4Akw1
+File map | file_map.html#filemap
+File map, colors by value | file_map.html#filemapvalues
+File map, rows of a fixed length | file_map.html#filemaprows
+File menu | file_menu.html#k1E9CA4Akw1
+File Properties | script_file_properties.html#k1E9CA4Akw1
+File properties dialog | file_properties.html#k1E9CA4Akw1
+File statistics dialog | statistics.html#k1E9CA4Akw1
+File/Close | file_menu.html#k1E9CA4Akw19
+File/Close all | file_menu.html#k1E9CA4Akw1A
+File/Disk | file_menu.html#k1E9CA4AkwD
+File/Disk menu | file_disk_menu.html#k1E9CA4Akw1
+File/Disk/Goto sector/position | file_disk_menu.html#k1E9CA4Akw8
+File/Disk/Load first sector | file_disk_menu.html#k1E9CA4Akw4
+File/Disk/Load last sector | file_disk_menu.html#k1E9CA4Akw7
+File/Disk/Load next sector | file_disk_menu.html#k1E9CA4Akw6
+File/Disk/Load previous sector | file_disk_menu.html#k1E9CA4Akw5
+File/Disk/Open disk image or large file as drive | file_disk_menu.html#k1E9CA4Akw3
+File/Disk/Open drive | file_disk_menu.html#k1E9CA4Akw2
+File/Disk/Write changes | file_disk_menu.html#k1E9CA4Akw9
+File/Exit | file_menu.html#k1E9CA4Akw1B
+File/Export | file_menu.html#k1E9CA4Akw14
+File/Import | file_menu.html#k1E9CA4Akw13
+File/Insert file | file_menu.html#k1E9CA4Akw7
+File/Insert partial file | file_menu.html#k1E9CA4AkwB
+File/New | file_menu.html#k1E9CA4Akw2
+File/New (Advanced) | file_menu.html#k1E9CA4Akw3
+File/Open | file_menu.html#k1E9CA4Akw4
+File/Open group | file_menu.html#k1E9CA4Akw9
+File/Paste over file | file_menu.html#k1E9CA4AkwC
+File/Print | file_menu.html#k1E9CA4Akw16
+File/Process/Read process memory | file_menu.html#k1E9CA4AkwE
+File/Process/Write process memory | file_menu.html#k1E9CA4AkwF
+File/Properties | file_menu.html#k1E9CA4Akw18
+File/Reload | file_menu.html#k1E9CA4Akw8
+File/Reopen | file_menu.html#k1E9CA4Akw5
+File/Reopen/Cleanup | file_menu.html#k1E9CA4Akw6
+File/Save | file_menu.html#k1E9CA4Akw10
+File/Save as | file_menu.html#k1E9CA4Akw11
+File/Save group | file_menu.html#k1E9CA4AkwA
+File/Save selection | file_menu.html#k1E9CA4Akw12
+File/Statistics | file_menu.html#k1E9CA4Akw17
+FILE_COUNT special variable (Tiny Hexer Script) | script_variables.html#file_count
+FILECLOSE command (Tiny Hexer Script) | script_commands.html#fileclose
+FILEDELETE command (Tiny Hexer Script) | script_commands.html#filedelete
+FILEDETECT() function (Tiny Hexer Script) | script_functions.html#filedetect
+FILECHECKSUM() function (Tiny Hexer Script) | script_functions.html#filechecksum
+FILEEXISTS() function (Tiny Hexer Script) | script_functions.html#fileexists
+FILEGETHANDLE() function (Tiny Hexer Script) | script_functions.html#filegethandle
+FILEGETPROP() function (Tiny Hexer Script) | script_functions.html#filegetprop
+FILELIST() function (Tiny Hexer Script) | script_functions.html#filelist
+FileMap file property | script_file_properties.html#filemap
+FileName file property | script_file_properties.html#k1E9CA4Akw22
+FILEOPEN() function (Tiny Hexer Script) | script_functions.html#fileopen
+FILEPOS() function (Tiny Hexer Script) | script_functions.html#filepos
+FILEREAD command (Tiny Hexer Script) | script_commands.html#fileread
+FILEREAD() function (Tiny Hexer Script) | script_functions.html#fileread
+FILEREADBE command (Tiny Hexer Script) | script_commands.html#filereadbe
+FILEREADBE() function (Tiny Hexer Script) | script_functions.html#filereadbe
+FILEREADTEXTLINE command (Tiny Hexer Script) | script_commands.html#filereadtextline
+FILES() function (Tiny Hexer Script) | script_functions.html#files
+FILESEEK command (Tiny Hexer Script) | script_commands.html#fileseek
+FILESETPROP command (Tiny Hexer Script) | script_commands.html#filesetprop
+FILESIZE() function (Tiny Hexer Script) | script_functions.html#filesize
+FILEWRITE command (Tiny Hexer Script) | script_commands.html#filewrite
+FILEWRITE() function (Tiny Hexer Script) | script_functions.html#filewrite
+FILEWRITEBE command (Tiny Hexer Script) | script_commands.html#filewritebe
+FILEWRITEBE() function (Tiny Hexer Script) | script_functions.html#filewritebe
+FillByte file property | script_file_properties.html#k1E9CA4Akw23
+Find/Replace window | find_replace.html#k1E9CA4Akw1
+FixedSize file property | script_file_properties.html#k1E9CA4Akw24
+FLOATTOIBM4() function (Tiny Hexer Script) | script_functions.html#floattoibm4
+FLOATTOIBM8() function (Tiny Hexer Script) | script_functions.html#floattoibm8
+FLOOR() function (Tiny Hexer Script) | script_functions.html#floor
+FOLDERCREATE() function (Tiny Hexer Script) | script_functions.html#foldercreate
+Font.Color file property | script_file_properties.html#k1E9CA4Akw25
+Font.Name file property | script_file_properties.html#k1E9CA4Akw26
+Font.Size file property | script_file_properties.html#k1E9CA4Akw27
+FRAC() function (Tiny Hexer Script) | script_functions.html#frac
+FRANDOM special variable (Tiny Hexer Script) | script_variables.html#frandom
+Frequently asked question (FAQ) | faq.html#k1E9CA4Akw1
+GETTEMPFILENAME special variable (Tiny Hexer Script) | script_variables.html#gettempfilename
+GOTO command (Tiny Hexer Script) | script_commands.html#goto
+GotoEOF file property | script_file_properties.html#k1E9CA4Akw29
+GUIADDITEM() GUI function (Tiny Hexer Script) | script_windows.html#k1E9CA4Akw2
+GUICREATE() GUI function (Tiny Hexer Script) | script_windows.html#k1E9CA4Akw3
+GUIDELETEITEM() GUI function (Tiny Hexer Script) | script_windows.html#k1E9CA4Akw4
+GUIDESTROY() GUI function (Tiny Hexer Script) | script_windows.html#k1E9CA4Akw5
+GUIEXISTS() GUI function (Tiny Hexer Script) | script_windows.html#k1E9CA4Akw6
+GUIGETITEM() GUI function (Tiny Hexer Script) | script_windows.html#k1E9CA4Akw7
+GUIGETITEMCOUNT() GUI function (Tiny Hexer Script) | script_windows.html#k1E9CA4Akw8
+GUIGETPROP() GUI function (Tiny Hexer Script) | script_windows.html#k1E9CA4Akw9
+GUIITEMSELECTED() GUI function (Tiny Hexer Script) | script_windows.html#k1E9CA4AkwA
+GUIPROCESSMESSAGES() GUI function (Tiny Hexer Script) | script_windows.html#k1E9CA4AkwB
+GUISELECTITEM() GUI function (Tiny Hexer Script) | script_windows.html#k1E9CA4AkwC
+GUISETITEM() GUI function (Tiny Hexer Script) | script_windows.html#k1E9CA4AkwD
+GUISETPROP() GUI function (Tiny Hexer Script) | script_windows.html#k1E9CA4AkwE
+GUISHOWMODAL() GUI function (Tiny Hexer Script) | script_windows.html#k1E9CA4AkwF
+HasFile file property | script_file_properties.html#k1E9CA4Akw28
+Height file property | script_file_properties.html#k1E9CA4Akw6
+Help index | index.html#k1E9CA4Akw1
+Help menu | help_menu.html#k1E9CA4Akw1
+Help/About | help_menu.html#k1E9CA4Akw6
+Help/Index | help_menu.html#k1E9CA4Akw2
+Help/Tiny Hexer Script reference | help_menu.html#k1E9CA4Akw4
+Help/Version history | help_menu.html#k1E9CA4Akw3
+HEX() function (Tiny Hexer Script) | script_functions.html#hex
+HEX2BIN() function (Tiny Hexer Script) | script_functions.html#hex2bin
+HEX2NUM() function (Tiny Hexer Script) | script_functions.html#hex2num
+IBM4TOFLOAT() function (Tiny Hexer Script) | script_functions.html#ibm4tofloat
+IBM8TOFLOAT() function (Tiny Hexer Script) | script_functions.html#ibm8tofloat
+IF command (Tiny Hexer Script) | script_commands.html#if
+IFGOTO command (Tiny Hexer Script) | script_commands.html#ifgoto
+INC command (Tiny Hexer Script) | script_commands.html#inc
+InCharField file property | script_file_properties.html#k1E9CA4Akw2A
+INCLUDE command (Tiny Hexer Script) | script_commands.html#include
+LOGWRITE command (Tiny Hexer Script) | script_commands.html#logwrite
+INPUT() function (Tiny Hexer Script) | script_functions.html#input
+INPUTNUMBER() function (Tiny Hexer Script) | script_functions.html#inputnumber
+Insert partial file dialog | insert_partial_file.html#k1E9CA4Akw1
+InsertMode file property | script_file_properties.html#k1E9CA4Akw2B
+INSTANCE_FIND() function (Tiny Hexer Script) | script_functions.html#instance_find
+INSTANCE_NAME special variable (Tiny Hexer Script) | script_variables.html#instance_name
+INSTANCE_START() function (Tiny Hexer Script) | script_functions.html#instance_start
+INT() function (Tiny Hexer Script) | script_functions.html#int
+Introduction to Tiny Hexer | introduction.html#k1E9CA4Akw1
+ISFLOAT() function (Tiny Hexer Script) | script_functions.html#isfloat
+ISHEX() function (Tiny Hexer Script) | script_functions.html#ishex
+ISNUMBER() function (Tiny Hexer Script) | script_functions.html#isnumber
+Keyboard (Editor window) | editor_window.html#k1E9CA4Akw2
+LABEL command (Tiny Hexer Script) | script_commands.html#label
+Left file property | script_file_properties.html#k1E9CA4Akw7
+LET command (Tiny Hexer Script) | script_commands.html#let
+License | license.html#license
+Literal data type (Tiny Hexer Script) | script_types.html#k1E9CA4Akw2
+LOCAL command (Tiny Hexer Script) | script_commands.html#local
+LOG10() function (Tiny Hexer Script) | script_functions.html#log10
+LOGN() function (Tiny Hexer Script) | script_functions.html#logn
+LONGWORD data type (Tiny Hexer Script) | script_types.html#longword
+LONGWORD() function (Tiny Hexer Script) | script_functions.html#longword
+LOOP command (Tiny Hexer Script) | script_commands.html#loop
+LOOP special variable (Tiny Hexer Script) | script_variables.html#loop
+Main menu | main_window.html#k1E9CA4Akw2
+Main window | main_window.html#k1E9CA4Akw1
+Manage infos | manage_infos.html#k1E9CA4Akw1
+MAX() function (Tiny Hexer Script) | script_functions.html#max
+MIN() function (Tiny Hexer Script) | script_functions.html#min
+Modified file property | script_file_properties.html#k1E9CA4Akw2C
+Mouse (Editor window) | editor_window.html#k1E9CA4Akw3
+MSGBOX command (Tiny Hexer Script) | script_commands.html#msgbox
+MSGBOX flags | script_msgbox_flags.html#k1E9CA4Akw1
+MSGBOX() function (Tiny Hexer Script) | script_functions.html#msgbox
+New file properties dialog | new_file.html#k1E9CA4Akw1
+NUMBER_PREFIX special variable (Tiny Hexer Script) | script_variables.html#number_prefix
+NUMBER_RADIX special variable (Tiny Hexer Script) | script_variables.html#number_radix
+NUMBER_SUFFIX special variable (Tiny Hexer Script) | script_variables.html#number_suffix
+NUMBERTEXT() function (Tiny Hexer Script) | script_functions.html#numbertext
+OCT() function (Tiny Hexer Script) | script_functions.html#oct
+ODD() function (Tiny Hexer Script) | script_functions.html#odd
+OLE Drag and Drop (Editor window) | editor_window.html#mouse
+Open disk image/large file dialog | open_disk_image.html#k1E9CA4Akw1
+Open drive/partition dialog | open_drive.html#k1E9CA4Akw1
+OPTION DETECT directive (Tiny Hexer Script) | script_directives.html#detect
+OPTION EVENT directive (Tiny Hexer Script) | script_directives.html#event
+OPTION GLOBALVARS directive (Tiny Hexer Script) | script_directives.html#globalvars
+OPTION GROUP directive (Tiny Hexer Script) | script_directives.html#group
+OPTION MENU directive (Tiny Hexer Script) | script_directives.html#menu
+OPTION OPT1...OPT5 directive (Tiny Hexer Script) | script_directives.html#opt15
+OPTION READTAGS directive (Tiny Hexer Script) | script_directives.html#readtags
+OPTION SHORTCUT directive (Tiny Hexer Script) | script_directives.html#shortcut
+OPTION TARGET directive (Tiny Hexer Script) | script_directives.html#target
+OPTION TITLE directive (Tiny Hexer Script) | script_directives.html#title
+OPTION WINDOW directive (Tiny Hexer Script) | script_directives.html#window
+OPTION TOOL, TOOLTEXT, TOOLPARAM directives (Tiny Hexer Script) | script_directives.html#tool
+OPTION UNDO directive (Tiny Hexer Script) | script_directives.html#undo
+Options/Customize toolbar | toolbar.html#k1E9CA4Akw1
+PARAM_COUNT special variable (Tiny Hexer Script) | script_variables.html#param_count
+PARAMS() function (Tiny Hexer Script) | script_functions.html#params
+Paste over file dialog | paste_over_file.html#k1E9CA4Akw1
+PI special variable (Tiny Hexer Script) | script_variables.html#pi
+POP command (Tiny Hexer Script) | script_commands.html#pop
+Position file property | script_file_properties.html#k1E9CA4Akw3
+Position list | position_list.html#k1E9CA4Akw1
+POSITION_ADD() function (Tiny Hexer Script) | script_functions.html#position_add
+POSITION_COUNT special variable (Tiny Hexer Script) | script_variables.html#position_count
+POSITION_DESC special variable (Tiny Hexer Script) | script_variables.html#position_desc
+POSITION_SELECTED() function (Tiny Hexer Script) | script_functions.html#position_selected
+POSITIONS() function (Tiny Hexer Script) | script_functions.html#positions
+Print preview window | print.html#k1E9CA4Akw1
+Pinned file property | script_file_properties.html#pinned
+PrintFont.Color file property | script_file_properties.html#k1E9CA4Akw2D
+PrintFont.Name file property | script_file_properties.html#k1E9CA4Akw2E
+PrintFont.Size file property | script_file_properties.html#k1E9CA4Akw2F
+Printing in Tiny Hexer | print.html#k1E9CA4Akw2
+PrintOptions.MarginBottom file property | script_file_properties.html#k1E9CA4Akw30
+PrintOptions.MarginLeft file property | script_file_properties.html#k1E9CA4Akw31
+PrintOptions.MarginRight file property | script_file_properties.html#k1E9CA4Akw32
+PrintOptions.MarginTop file property | script_file_properties.html#k1E9CA4Akw33
+PrintOptions.PageFooter file property | script_file_properties.html#k1E9CA4Akw34
+PrintOptions.PageHeader file property | script_file_properties.html#k1E9CA4Akw35
+PUSH command (Tiny Hexer Script) | script_commands.html#push
+QRANDOM special variable (Tiny Hexer Script) | script_variables.html#qrandom
+QWORD data type (Tiny Hexer Script) | script_types.html#qword
+QWORD() function (Tiny Hexer Script) | script_functions.html#qword
+RANDOM() function (Tiny Hexer Script) | script_functions.html#random
+Raw file property | script_file_properties.html#k1E9CA4Akw8
+Read process memory dialog | read_process_memory.html#k1E9CA4Akw1
+ReadOnlyFile file property | script_file_properties.html#k1E9CA4Akw36
+REGREAD() function (Tiny Hexer Script) | script_functions.html#regread
+Regular expressions | regular_expressions.html#k1E9CA4Akw1
+REGWRITE command (Tiny Hexer Script) | script_commands.html#regwrite
+REPEAT command (Tiny Hexer Script) | script_commands.html#repeat
+REQUIRE command (Tiny Hexer Script) | script_commands.html#require
+RETURN command (Tiny Hexer Script) | script_commands.html#return
+ROUND() function (Tiny Hexer Script) | script_functions.html#round
+Row file property | script_file_properties.html#k1E9CA4Akw37
+SCRIPTFILENAME special variable (Tiny Hexer Script) | script_variables.html#scriptfilename
+SCRIPTLINE special variable (Tiny Hexer Script) | script_variables.html#scriptline
+SCRIPTPOS special variable (Tiny Hexer Script) | script_variables.html#scriptpos
+SecondDigit file property | script_file_properties.html#seconddigit
+SelCount file property | script_file_properties.html#k1E9CA4Akw38
+SELECTEDITORFILE() function (Tiny Hexer Script) | script_functions.html#selecteditorfile
+SelStart file property | script_file_properties.html#k1E9CA4Akw39
+SendCharacters file property | script_file_properties.html#k1E9CA4Akw3A
+Set selection dialog | set_selection.html#k1E9CA4Akw1
+SHELL command (Tiny Hexer Script) | script_commands.html#shell
+SHELL() function (Tiny Hexer Script) | script_functions.html#shell
+SHOWPROGRESS command (Tiny Hexer Script) | script_commands.html#showprogress
+SIGBYTE data type (Tiny Hexer Script) | script_types.html#sigbyte
+SIGBYTE() function (Tiny Hexer Script) | script_functions.html#sigbyte
+SIGLONGWORD data type (Tiny Hexer Script) | script_types.html#siglongword
+SIGLONGWORD() function (Tiny Hexer Script) | script_functions.html#siglongword
+SIGN() function (Tiny Hexer Script) | script_functions.html#sign
+SIGQWORD data type (Tiny Hexer Script) | script_types.html#sigqword
+SIGQWORD() function (Tiny Hexer Script) | script_functions.html#sigqword
+SIGWORD data type (Tiny Hexer Script) | script_types.html#sigword
+SIGWORD() function (Tiny Hexer Script) | script_functions.html#sigword
+Similarity comparison dialog | similarity_comparison.html#k1E9CA4Akw1
+SIN() function (Tiny Hexer Script) | script_functions.html#sin
+SINGLE data type (Tiny Hexer Script) | script_types.html#single
+SINGLE() function (Tiny Hexer Script) | script_functions.html#single
+Size file property | script_file_properties.html#k1E9CA4Akw4
+SQRT() function (Tiny Hexer Script) | script_functions.html#sqrt
+STATISTICS() function (Tiny Hexer Script) | script_functions.html#statistics
+Status bar (Main window) | main_window.html#k1E9CA4Akw5
+Status window | status_window.html#k1E9CA4Akw1
+String data type (Tiny Hexer Script) | script_types.html#text
+Strings | strings.html#strings
+STRUCTURE command (Tiny Hexer Script) | script_commands.html#structure
+STRUCTURE data type (Tiny Hexer Script) | script_types.html#structure
+Structure viewer | structure_viewer.html#k1E9CA4Akw1
+TAG_LEN() function (Tiny Hexer Script) | script_functions.html#tag_len
+TAG_POS() function (Tiny Hexer Script) | script_functions.html#tag_pos
+TAGVAR command (Tiny Hexer Script) | script_commands.html#tagvar
+TAN() function (Tiny Hexer Script) | script_functions.html#tan
+TEXT data type (Tiny Hexer Script) | script_types.html#text
+TEXT() function (Tiny Hexer Script) | script_functions.html#text
+TEXT2DATA() function (Tiny Hexer Script) | script_functions.html#text2data
+TEXT2DATABE() function (Tiny Hexer Script) | script_functions.html#text2databe
+TEXTBOX command (Tiny Hexer Script) | script_commands.html#textbox
+TEXTC() function (Tiny Hexer Script) | script_functions.html#textc
+TEXTCHOP() function (Tiny Hexer Script) | script_functions.html#textchop
+TEXTCONVERT() function (Tiny Hexer Script) | script_functions.html#textconvert
+TEXTCOPY() function (Tiny Hexer Script) | script_functions.html#textcopy
+TEXTCUT() function (Tiny Hexer Script) | script_functions.html#textcut
+TEXTLEN() function (Tiny Hexer Script) | script_functions.html#textlen
+TEXTLINE() function (Tiny Hexer Script) | script_functions.html#textline
+TEXTLINECOUNT() function (Tiny Hexer Script) | script_functions.html#textlinecount
+TEXTLOWER() function (Tiny Hexer Script) | script_functions.html#textlower
+TEXTPOS() function (Tiny Hexer Script) | script_functions.html#textpos
+TEXTREPLACE() function (Tiny Hexer Script) | script_functions.html#textreplace
+TEXTUNPACK() function (Tiny Hexer Script) | script_functions.html#textunpack
+TEXTUPPER() function (Tiny Hexer Script) | script_functions.html#textupper
+Tilde (~) | script_language.html#k1E9CA4Akw3
+Tilde (~) | script_types.html#k1E9CA4Akw3
+Tiny Hexer Script | script_language.html#k1E9CA4Akw1
+Tiny Hexer Script: Commands | script_commands.html#k1E9CA4Akw1
+Tiny Hexer Script: Data types | script_types.html#k1E9CA4Akw1
+Tiny Hexer Script: Directives | script_directives.html#k1E9CA4Akw1
+Tiny Hexer Script: Expressions | script_expressions.html#k1E9CA4Akw1
+Tiny Hexer Script: Functions | script_functions.html#k1E9CA4Akw1
+Tiny Hexer Script: Graphical user interfaces | script_windows.html#k1E9CA4Akw1
+Tiny Hexer Script: Operators | script_operators.html#k1E9CA4Akw1
+Tiny Hexer Script: Overview | script_language.html#k1E9CA4Akw2
+Tiny Hexer Script: Variables | script_variables.html#k1E9CA4Akw1
+Tiny Hexer version history | version_history.html#k1E9CA4Akw1
+Tool properties dialog | tool_properties.html#k1E9CA4Akw1
+Toolbar (Main window) | main_window.html#k1E9CA4Akw3
+Tools menu | tools_menu.html#k1E9CA4Akw1
+Tools/Alternate data streams | tools_menu.html#k1E9CA4AkwD
+Tools/Calculator | tools_menu.html#k1E9CA4Akw13
+Tools/Compare | tools_menu.html#k1E9CA4Akw2
+Tools/Compare/Compare | tools_menu.html#k1E9CA4Akw5
+Tools/Compare/Compare selection | tools_menu.html#k1E9CA4Akw6
+Tools/Compare/Compare selection to file | tools_menu.html#k1E9CA4Akw4
+Tools/Compare/Compare to file | tools_menu.html#k1E9CA4Akw3
+Tools/Compare/Highlight differences | tools_menu.html#k1E9CA4AkwA
+Tools/Compare/Next | tools_menu.html#k1E9CA4Akw8
+Tools/Compare/Previous | tools_menu.html#k1E9CA4Akw7
+Tools/Compare/Reset | tools_menu.html#k1E9CA4Akw9
+Tools/Compare/Similarity comparison | tools_menu.html#simcmp
+Tools/Configure tools | menus_and_tools.html#k1E9CA4Akw1
+Tools/Execute script | tools_menu.html#k1E9CA4Akw18
+Tools/File map | tools_menu.html#filemap
+Tools/Macro | tools_menu.html#k1E9CA4Akw14
+Tools/Macro/Pause | tools_menu.html#k1E9CA4Akw17
+Tools/Macro/Record macro | tools_menu.html#k1E9CA4Akw15
+Tools/Macro/Record macro (relative) | tools_menu.html#recordrelative
+Tools/Macro/Stop recording | tools_menu.html#k1E9CA4Akw16
+Tools/Position list | tools_menu.html#k1E9CA4Akw12
+Tools/Scripts | tools_menu.html#k1E9CA4AkwB
+Tools/Editor settings | tools_menu.html#editorsettings
+Tools/Settings | tools_menu.html#settings
+Tools/Settings/Character table | settings.html#chartable
+Tools/Settings/Menus and tools | settings.html#menus
+Tools/Status window | tools_menu.html#k1E9CA4Akw10
+Tools/Structure viewer | tools_menu.html#k1E9CA4AkwE
+Tools/Value editor | tools_menu.html#k1E9CA4AkwF
+Top file property | script_file_properties.html#k1E9CA4Akw9
+TOOLWINDOW_COUNT special variable (Tiny Hexer Script) | script_variables.html#toolwindow_count
+TOOLWINDOW_LAYOUT special variable (Tiny Hexer Script) | script_variables.html#toolwindow_layout
+TOOLWINDOW() function (Tiny Hexer Script) | script_functions.html#toolwindow
+TOOLWINDOWS() function (Tiny Hexer Script) | script_functions.html#toolwindows
+TopPosition file property | script_file_properties.html#topposition
+TRUNC() function (Tiny Hexer Script) | script_functions.html#trunc
+TYPEOF() function (Tiny Hexer Script) | script_functions.html#typeof
+TYPEOFSTACK special variable (Tiny Hexer Script) | script_variables.html#typeofstack
+UNTIL command (Tiny Hexer Script) | script_commands.html#repeat
+Value editor | value_editor.html#k1E9CA4Akw1
+VALUE2DATA() function (Tiny Hexer Script) | script_functions.html#value2data
+VALUE2DATABE() function (Tiny Hexer Script) | script_functions.html#value2databe
+VIEWROW() function (Tiny Hexer Script) | script_functions.html#viewrow
+VAR command (Tiny Hexer Script) | script_commands.html#var
+VARREF data type (Tiny Hexer Script) | script_types.html#varref
+View menu | view_menu.html#k1E9CA4Akw1
+View/Character translation | view_menu.html#k1E9CA4Akw2
+View/Character translation/ASCII 7 bits | view_menu.html#k1E9CA4Akw5
+View/Character translation/Custom translation | view_menu.html#k1E9CA4Akw8
+View/Character translation/Dos 8 bits | view_menu.html#k1E9CA4Akw4
+View/Character translation/EBCDIC codepage 38 | view_menu.html#k1E9CA4Akw7
+View/Character translation/Macintosh | view_menu.html#k1E9CA4Akw6
+View/Character translation/UTF-16 (big endian) | view_menu.html#k1E9CA4AkwB
+View/Character translation/UTF-16 (little endian) | view_menu.html#k1E9CA4AkwA
+View/Character translation/Windows | view_menu.html#k1E9CA4Akw3
+View/Editor offset format | view_menu.html#k1E9CA4AkwC
+View/Editor offset format/Absolute offset | view_menu.html#k1E9CA4Akw11
+View/Editor offset format/Decimal | view_menu.html#k1E9CA4AkwE
+View/Editor offset format/Hexadecimal | view_menu.html#k1E9CA4AkwD
+View/Editor offset format/None | view_menu.html#k1E9CA4Akw10
+View/Editor offset format/Octal | view_menu.html#k1E9CA4AkwF
+View/Highlight values | view_menu.html#k1E9CA4Akw1B
+View/Insert mode | view_menu.html#k1E9CA4Akw13
+View/No editing | view_menu.html#k1E9CA4Akw12
+View/Number format | view_menu.html#k1E9CA4Akw14
+View/Number format/Decimal | view_menu.html#k1E9CA4Akw16
+View/Number format/Hexadecimal | view_menu.html#k1E9CA4Akw15
+View/Number format/Octal | view_menu.html#k1E9CA4Akw17
+View/Show position relative to EOF | view_menu.html#k1E9CA4Akw18
+View/Show window bar | view_menu.html#k1E9CA4Akw19
+View/Synchronize | view_menu.html#k1E9CA4Akw1A
+View/UTF-16 | view_menu.html#k1E9CA4Akw9
+ViewSettings file property | script_file_properties.html#viewsettings
+Visible file property | script_file_properties.html#k1E9CA4AkwA
+WHILE command (Tiny Hexer Script) | script_commands.html#while
+Width file property | script_file_properties.html#k1E9CA4AkwB
+Window bar (Main window) | main_window.html#k1E9CA4Akw4
+Window menu | window_menu.html#k1E9CA4Akw1
+Window/Cascade | window_menu.html#k1E9CA4Akw2
+Window/Tile horizontally | window_menu.html#k1E9CA4Akw3
+Window/Tile vertically | window_menu.html#k1E9CA4Akw4
+WindowPlace file property | script_file_properties.html#windowplace
+Workspace list | workspaces.html#list
+Workspaces | workspaces.html
+WINDOWS() function (Tiny Hexer Script) | script_functions.html#windows
+WINDOWTITLE() function (Tiny Hexer Script) | script_functions.html#windowtitle
+WORD data type (Tiny Hexer Script) | script_types.html#word
+WORD() function (Tiny Hexer Script) | script_functions.html#word
+Write process memory dialog | write_process_memory.html#k1E9CA4Akw1
+~ | script_language.html#k1E9CA4Akw4
+~ | script_types.html#k1E9CA4Akw4

@@ -1,0 +1,29 @@
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+option title, "Jump forward"
+= the three jump scripts share the offset
+DEF __SJO1__ "Enter Offset for Jump:"
+= jump x bytes forward
+
+option opt5, 'internal,31':= set an icon for this script
+
+IF (CURRENTFILE == '')
+  END
+ENDIF
+
+VAR offs LONGWORD
+IF (NOT REGREAD('HKEY_SHARED_SETTINGS\Jump','Jump offset', @offs))
+  offs = INPUTNUMBER(__SJO1__)
+  REGWRITE 'HKEY_SHARED_SETTINGS\Jump', 'Jump offset', offs
+ENDIF
+
+= increment absoluteposition of current file
+VAR abspos SIGQWORD fcur FILE
+fcur = FILEOPEN('::current')
+abspos = FILEGETPROP(fcur, 'AbsolutePosition')
+INC abspos, offs
+FILESETPROP fcur, 'Absoluteposition', abspos
+FILECLOSE fcur

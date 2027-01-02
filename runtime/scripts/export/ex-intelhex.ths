@@ -1,0 +1,66 @@
+option title "Intel Hex"
+option group "Firmware"
+option OPT1 "Intel Hex file (*.hex; *.int)|*.hex;*.int|All files (*.*)|*.*"
+option OPT2 "hex"
+option setting, "type, choice None|Segment|Linear, Linear: Address records"
+option setting, "address, number 0..0xFFFFFFFF, (as in the editor), file: Start address"
+option setting, "skip, number 0..255, (none): Leave out this byte value"
+option target, export
+
+=	export data in intel's hex format
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+require 'convert.ths'
+
+DEF __STR1__ "You are about to export addresses above 0xFFFFF which do not fit into Segment address records.\n\rExport anyway?"
+DEF __STR2__ "You are about to export addresses above 0xFFFF which need address records.\n\rExport anyway?"
+
+var kind text segment sigqword last sigqword bytes text
+= none yet
+segment = -1
+
+kind = 'Linear'
+call cv_open, 'Intel Hex file (*.hex; *.int)|*.hex;*.int', 'hex'
+if param_count > 5
+  kind = params(3)
+  call cv_records, params(4), params(5), kind == 'Segment'
+else
+  call cv_records, '', '', 0
+endif
+
+last = cv_addr+cv_count-1
+if (kind == 'Segment') and (last > 0xFFFFF)
+  if msgbox(__STR1__, MB_ICONHAND or MB_YESNO) == IDNO:end:endif
+endif
+if (kind == 'None') and (last > 0xFFFF)
+  if msgbox(__STR2__, MB_ICONHAND or MB_YESNO) == IDNO:end:endif
+endif
+
+call cv_create
+@@next
+call cv_record
+if cv_data != ''
+  if (kind != 'None') and ((cv_at >> 16) != segment)
+    segment = cv_at >> 16
+    if kind == 'Segment'
+      call write_record, data2textbe(byte(2))+data2textbe(word(0))+data2textbe(byte(2))+data2textbe(word(segment << 12))
+    else
+      call write_record, data2textbe(byte(2))+data2textbe(word(0))+data2textbe(byte(4))+data2textbe(word(segment))
+    endif
+  endif
+  call write_record, data2textbe(byte(textlen(cv_data)))+data2textbe(word(cv_at))+data2textbe(byte(0))+cv_data
+  goto next
+endif
+= end of the file
+filewrite cv_out, ":00000001FF\r\n"
+call cv_close
+end
+
+@@write_record
+pop bytes
+call cv_checksum, bytes
+filewrite cv_out, ":", bin2hex(bytes), bin2hex(data2textbe(byte(256-cv_sum))), "\r\n"
+return

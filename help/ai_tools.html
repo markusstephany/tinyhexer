@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI tools</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>AI tools</h1>
+
+  <p><b>AI tools such as Claude Code or Claude Desktop can work in the running Tiny Hexer over the Model Context Protocol
+  (MCP). Switch it on in Tools/Settings, page AI tools. At first it is off.</b></p>
+
+  <p><img alt="" border="0" src="data/ai_tools.png" /></p>
+
+  <h2><a name="connect" id="connect"></a>Connecting</h2>
+
+  <ul>
+    <li>First tick <b>Let AI tools use Tiny Hexer</b>, it switches the server on. Tiny Hexer has to run while the AI works with
+    it.</li>
+
+    <li><b>Claude Code</b>: "Command for Claude Code" copies a command, run it in a terminal. It connects the folder in which
+    you run it; for all folders put <code>--scope user</code> behind <code>mcp add</code>.</li>
+
+    <li><b>Claude Desktop</b>: "Entry for Claude Desktop" copies an entry for "mcpServers" in claude_desktop_config.json. Then
+    quit Claude Desktop completely and start it again.</li>
+
+    <li><b>Gemini CLI</b>: the same entry for "mcpServers" in <code>%USERPROFILE%\.gemini\settings.json</code></li>
+
+    <li><b>Others that start a program</b>: <a href="#bridge">thmcp.exe</a> as MCP server of the kind "stdio"</li>
+
+    <li><b>Others that connect to an address</b>: <code>http://127.0.0.1:7345/mcp</code> ("streamable HTTP") with the header
+    <code>Authorization: Bearer &lt;access key&gt;</code></li>
+  </ul>
+
+  <p>A whole file with the entry; each <code>\</code> is written twice:</p>
+
+  <pre>{
+  "mcpServers": {
+    "tinyhexer": {
+      "command": "C:\\Users\\&lt;name&gt;\\AppData\\Local\\Programs\\Tiny Hexer\\thmcp.exe"
+    }
+  }
+}</pre>
+
+  <p>If the file has "mcpServers" already, put only the part "tinyhexer" in there, with a comma between the entries.</p>
+
+  <p>To try it, open a file and ask: "Which files are open in Tiny Hexer?" If the AI does not know Tiny Hexer, start the AI
+  program again; if there is no connection, see whether the server is switched on.</p>
+
+  <h2><a name="options" id="options"></a>Options</h2>
+
+  <ul>
+    <li><b>Port</b>: 7345 at first, reachable only from this computer. Further Tiny Hexer take a free one, the line below
+    shows it.</li>
+
+    <li><b>Access key</b>: "New key" makes the old one invalid, AI tools have to be connected again then</li>
+
+    <li><a name="scripts" id="scripts"></a><b>Scripts that AI tools can use as a tool</b>: scripts with <a
+    href="script_directives.html#tool">OPTION TOOL</a>, only those you tick. Connected AI tools see a change after they connect
+    again. <b>Count Byte.ths</b> is supplied as an example: it counts a byte in the
+    file or the selection.</li>
+  </ul>
+
+  <h2><a name="can" id="can"></a>What AI tools can do</h2>
+
+  <ul>
+    <li><b>Look</b>: list, open and close editor windows, read bytes, search, find texts, interpret values</li>
+
+    <li><b>Show</b>: select bytes, you see them in the editor at once</li>
+
+    <li><b>Explain files</b>: run the <a href="structure_viewer.html">structure viewers</a> and read their text</li>
+
+    <li><b>Change</b>: with scripts, "Undo" takes back a script in one step</li>
+
+    <li><b>Save</b>: also as another file</li>
+
+    <li><b>Write scripts</b>: check and run them, read the help of the script language and the <a href="log.html">log</a></li>
+
+    <li><b>Use the menus and tool windows</b>: with <a href="script_menu_commands.html">menu commands in scripts</a>, for example
+    set up the <a href="file_map.html">File map</a></li>
+  </ul>
+
+  <p>The AI does not see the window of Tiny Hexer, only data and texts. It gets a picture of the file map only as a PNG file.</p>
+
+  <h3><a name="examples" id="examples"></a>What you can ask</h3>
+
+  <ul>
+    <li>"What kind of file is this, and is it damaged?"</li>
+
+    <li>"Select the place where the width of the picture is stored."</li>
+
+    <li>"Compare a.bin and b.bin. What was inserted, what was removed?"</li>
+
+    <li>"I do not know this format. Find out how the records are built and write a structure viewer for it."</li>
+
+    <li>"Show this picture in the file map so that one can recognize it."</li>
+
+    <li>"Write a script that sets the checksum at the end again, and tell me how to start it from the menu."</li>
+  </ul>
+
+  <p>Say which file you mean, otherwise the active window is used. For trying things out, let the AI work on a copy.</p>
+
+  <h2><a name="asks" id="asks"></a>When Tiny Hexer asks</h2>
+
+  <p>At first, and to be changed in Tools/Settings, page <a href="settings.html#permissions">Permissions</a>:</p>
+
+  <ul>
+    <li><b>Without a question</b>: reading and changing data in open editor windows (can be undone), starting scripts of the
+    scripts folder</li>
+
+    <li><b>After a question</b>: opening, saving and deleting files, closing windows with unsaved changes, starting
+    programs, clipboard, registry, drives and processes, also from scripts</li>
+
+    <li><b>Never</b>: functions of DLLs, changes to the folders of Tiny Hexer, network paths (\\server\share) except servers
+    you have added</li>
+  </ul>
+
+  <p>A denied step ends a script with an error, and the AI tool is told why: "The user did not allow it" after your answer, "Not
+  allowed by the settings" if a row on the page Permissions is on "Deny". Then nobody is asked; with "Ask" you get the
+  question.</p>
+
+  <h2><a name="folder" id="folder"></a>Allow for this folder until disconnected</h2>
+
+  <p>This button in the question allows the AI tool to go on in the folder of the file:</p>
+
+  <ul>
+    <li>only this folder, not those below; with a link the folder behind it</li>
+
+    <li>only reading or only writing, as asked. Deleting always asks.</li>
+
+    <li>until the AI tool disconnects, Tiny Hexer ends or the server is switched off</li>
+  </ul>
+
+  <p>It is missing for programs, the registry and so on, and for AI tools that do not send the id of their connection
+  (Mcp-Session-Id).</p>
+
+  <h2><a name="bridge" id="bridge"></a>thmcp.exe</h2>
+
+  <p>For AI tools that start a program instead of connecting to an address. It is beside tinyhexer.exe, passes everything on
+  to the running Tiny Hexer and needs no parameters. With <code>--start</code> it starts Tiny Hexer if none is running.
+  After an installation it is in <code>%LOCALAPPDATA%\Programs\Tiny Hexer</code>:</p>
+
+  <pre>claude mcp add tinyhexer -- "C:\Users\&lt;name&gt;\AppData\Local\Programs\Tiny Hexer\thmcp.exe"</pre>
+
+  <h2><a name="instances" id="instances"></a>Several Tiny Hexer at once</h2>
+
+  <p>Only thmcp.exe reaches all of them, a connection to the address only the one with the port of the settings. The AI tool
+  lists them with list_instances and chooses one with use_instance. A Tiny Hexer that runs as administrator cannot be
+  reached.</p>
+
+  <h2><a name="safety" id="safety"></a>Safety</h2>
+
+  <p><i class="red">Text inside a file can try to talk an AI tool into doing harm. Let AI tools work only on files you
+  trust, and switch the server off when you do not use it.</i></p>
+</main>
+</body>
+</html>

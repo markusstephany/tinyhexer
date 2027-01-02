@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>First steps</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1>First steps</h1>
+
+  <p><b>Open a file, find a place in it, change a byte and save it. This takes a few minutes. Use a copy of a file you do not
+  need, a small text file for example.</b></p>
+
+  <h2><a name="open" id="open"></a>1. Open a file</h2>
+
+  <p>Choose "File/Open..." (Ctrl+O), or drag the file from the Explorer to the toolbar of Tiny Hexer. In the Explorer itself
+  the context menu of a file has the entry "Open with Tiny Hexer".</p>
+
+  <p>The file appears in an <a href="editor_window.html">editor window</a> with three parts:</p>
+
+  <ul>
+    <li>On the left the offset: the position of the first byte of each row. The first byte of the file has the position
+    0.</li>
+
+    <li>In the middle the bytes as hexadecimal numbers, from 00 to FF</li>
+
+    <li>On the right the same bytes as characters</li>
+  </ul>
+
+  <p>The Tab key switches between the bytes and the characters.</p>
+
+  <h2><a name="find" id="find"></a>2. Find a place</h2>
+
+  <p>Choose "Edit/Find/Replace..." (Ctrl+F). Tick "Find text" to look for a word. Without the check mark you type bytes, for
+  example <code>50 4B 03 04</code>. F3 goes to the next hit.</p>
+
+  <p>If you know the position, choose "Edit/Goto..." (Ctrl+G) and type it.</p>
+
+  <h2><a name="change" id="change"></a>3. Change a byte</h2>
+
+  <p>Look at the status bar first: it shows whether you insert or overwrite. The Insert key switches between them.</p>
+
+  <ul>
+    <li><b>Insert</b>: what you type is added, and everything behind it moves. At first files are opened in this mode.</li>
+
+    <li><b>Overwrite</b>: what you type replaces what is there, and the file keeps its size. This is the right mode for most
+    binary files, because many of them no longer work when their data move.</li>
+  </ul>
+
+  <p>Switch to overwrite, put the cursor on a byte and type two hexadecimal digits, for example <code>41</code>. On the right an
+  "A" appears. You can also type the character there.</p>
+
+  <p>"Edit/Undo" (Ctrl+Z) takes the change back, "Edit/Redo" (Ctrl+Shift+Z) makes it again.</p>
+
+  <h2><a name="save" id="save"></a>4. Save</h2>
+
+  <p>Nothing is written to the disk until you choose "File/Save" (Ctrl+S). Tiny Hexer then keeps the old file as a backup
+  beside the new one, with ".bak" added to its name. "File/Save as..." leaves the old file as it is.</p>
+
+  <p>After saving, earlier changes can no longer be undone, unless you switch on "Undo after saving" in the <a href=
+  "settings.html">settings</a>.</p>
+
+  <h2><a name="next" id="next"></a>How to go on</h2>
+
+  <ul>
+    <li>To look at a file without changing it by accident, switch on "View/No editing".</li>
+
+    <li>To find out what a file is, open the <a href="structure_viewer.html">structure viewer</a> in the Tools menu. It explains
+    many formats.</li>
+
+    <li>To see the number, the date or the text at the cursor, open the <a href="status_window.html">status
+    window</a>.</li>
+
+    <li>If you do not know where a command is, press Ctrl+Shift+P and type a part of its name: the <a href=
+    "command_palette.html">command palette</a> finds it.</li>
+  </ul>
+</main>
+</body>
+</html>

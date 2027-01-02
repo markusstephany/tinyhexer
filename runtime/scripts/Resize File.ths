@@ -1,0 +1,48 @@
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+option title, "Resize file"
+
+DEF __RF1__  "Cannot change fixed filesize"
+DEF __RF2__ "Resize File"
+DEF __RF3__ "Enter new size (prefix +/- for relative change)"
+DEF __RF4__ 'Enter Fill Byte value'
+= Resize a file
+
+option globalvars 1
+var editorf file oldsize sigqword
+var newsz text newsize sigqword
+
+editorf = fileopen('::current', 'rw')
+
+= do not change the size of fixed sized files
+if (filegetprop(editorf, 'FixedSize'))
+  error __RF1__
+endif 
+
+number_radix = 10
+number_prefix = ''
+number_suffix = ''
+oldsize = filesize(editorf)
+newsz = input(__RF2__, __RF3__, text(oldsize))
+if (textcopy(newsz,1,1) == "+")
+  newsize = oldsize+bytestring(textcopy(newsz,2))
+else
+  if (textcopy(newsz,1,1) == "-")
+    newsize = oldsize-bytestring(textcopy(newsz,2))
+  else
+    newsize = sigqword(bytestring(newsz))
+  endif
+endif
+
+if (newsize > oldsize)
+  var fillbt byte
+  fillbt = filegetprop(editorf,'FillByte')
+  fillbt = byte(input(__RF2__, __RF4__, text(fillbt)))
+  filesetprop editorf, 'FillByte', fillbt
+endif
+
+filesetprop editorf, 'Size', newsize
+

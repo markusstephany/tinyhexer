@@ -1,0 +1,23 @@
+Tiny Hexer Structure
+
+7z archive:
+
+File: '7z.bin'
+Position: 0x00000000
+
+Signature header
+  Signature                    377ABCAF271C
+  Major version                0x00  (0)
+  Minor version                0x04  (4)
+  StartHeaderCRC               0x81322F80  (2167549824)
+  NextHeaderOffset             0x000000000000000A  (10)
+  NextHeaderSize               0x0000000000000004  (4)
+  NextHeaderCRC                0x9F337A92  (2670951058)
+
+Layout
+  Packed streams               10 bytes at 0x00000020
+  Next header                  4 bytes at 0x0000002A
+  Kind of the next header      header
+
+Header
+  Files and folders            0

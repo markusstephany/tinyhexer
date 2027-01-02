@@ -1,0 +1,161 @@
+Tiny Hexer Structure
+
+Java class file:
+
+File: 'java.bin'
+Position: 0x00000000
+
+  Magic                        0xCAFEBABE  (3405691582)
+  Minor version                0x0000  (0)
+  Major version                0x003D  (61)
+    made for                   Java 17
+  Number of constants + 1      0x0039  (57)
+
+Constants
+  1 Utf8                       'demo/Hello'
+  2 Class                      'demo/Hello'
+  3 Utf8                       'java/lang/Object'
+  4 Class                      'java/lang/Object'
+  5 Utf8                       'java/lang/Runnable'
+  6 Class                      'java/lang/Runnable'
+  7 Utf8                       '<init>'
+  8 Utf8                       '()V'
+  9 NameAndType                '<init> ()V'
+  10 Methodref                 'java/lang/Object.<init> ()V'
+  11 Utf8                      'java/lang/System'
+  12 Class                     'java/lang/System'
+  13 Utf8                      'out'
+  14 Utf8                      'Ljava/io/PrintStream;'
+  15 NameAndType               'out Ljava/io/PrintStream;'
+  16 Fieldref                  'java/lang/System.out Ljava/io/PrintStream;'
+  17 Utf8                      'Hallo Wörld'
+  18 String                    'Hallo Wörld'
+  19 Utf8                      'java/io/PrintStream'
+  20 Class                     'java/io/PrintStream'
+  21 Utf8                      'println'
+  22 Utf8                      '(Ljava/lang/String;)V'
+  23 NameAndType               'println (Ljava/lang/String;)V'
+  24 Methodref                 'java/io/PrintStream.println (Ljava/lang/String;)V'
+  25 Integer                   -42
+  26 Float                     1.5
+  27 Long                      1099511627776
+  29 Double                    0.25
+  31 Utf8                      'run'
+  32 Utf8                      '()V'
+  33 NameAndType               'run ()V'
+  34 InterfaceMethodref        'java/lang/Runnable.run ()V'
+  35 MethodHandle              'java/io/PrintStream.println (Ljava/lang/String;)V'
+  36 Utf8                      '()V'
+  37 MethodType                '()V'
+  38 Utf8                      'call'
+  39 Utf8                      '()Ljava/lang/Runnable;'
+  40 NameAndType               'call ()Ljava/lang/Runnable;'
+  41 InvokeDynamic             'call ()Ljava/lang/Runnable;'
+  42 Utf8                      'Code'
+  43 Utf8                      'ConstantValue'
+  44 Utf8                      'SourceFile'
+  45 Utf8                      'Hello.java'
+  46 Utf8                      'Deprecated'
+  47 Utf8                      'MAX'
+  48 Utf8                      'I'
+  49 Utf8                      'cache'
+  50 Utf8                      'J'
+  51 Utf8                      '<init>'
+  52 Utf8                      '()V'
+  53 Utf8                      'run'
+  54 Utf8                      '()V'
+  55 Utf8                      'todo'
+  56 Utf8                      '()I'
+
+Class
+  Access                       0x0421  (1057)
+    meaning                    public abstract super
+  This class                   0x0002  (2)
+    name                       'demo/Hello'
+  Super class                  0x0004  (4)
+    name                       'java/lang/Object'
+  Interfaces                   0x0001  (1)
+  Interface 1                  0x0006  (6)
+    name                       'java/lang/Runnable'
+
+  Fields                       0x0002  (2)
+
+Field 1
+  Access                       0x001A  (26)
+    meaning                    private static final
+  Name                         0x002F  (47)
+    name                       'MAX'
+  Type                         0x0030  (48)
+    type                       'I'
+  Attributes                   0x0001  (1)
+  Attribute                    0x002B  (43)
+    name                       'ConstantValue'
+    size                       0x00000002  (2)
+    data                       2 bytes at 0x000001F5
+    constant                   0x0019  (25)
+
+Field 2
+  Access                       0x0082  (130)
+    meaning                    private transient
+  Name                         0x0031  (49)
+    name                       'cache'
+  Type                         0x0032  (50)
+    type                       'J'
+  Attributes                   0x0000  (0)
+
+  Methods                      0x0003  (3)
+
+Method 1
+  Access                       0x0001  (1)
+    meaning                    public
+  Name                         0x0033  (51)
+    name                       '<init>'
+  Type                         0x0034  (52)
+    type                       '()V'
+  Attributes                   0x0001  (1)
+  Attribute                    0x002A  (42)
+    name                       'Code'
+    size                       0x00000011  (17)
+    data                       17 bytes at 0x0000020F
+    highest stack              0x0001  (1)
+    local variables            0x0001  (1)
+    size of the code           0x00000005  (5)
+    code                       5 bytes at 0x00000217
+
+Method 2
+  Access                       0x0021  (33)
+    meaning                    public synchronized
+  Name                         0x0035  (53)
+    name                       'run'
+  Type                         0x0036  (54)
+    type                       '()V'
+  Attributes                   0x0001  (1)
+  Attribute                    0x002A  (42)
+    name                       'Code'
+    size                       0x00000015  (21)
+    data                       21 bytes at 0x0000022E
+    highest stack              0x0002  (2)
+    local variables            0x0001  (1)
+    size of the code           0x00000009  (9)
+    code                       9 bytes at 0x00000236
+
+Method 3
+  Access                       0x0501  (1281)
+    meaning                    public abstract native
+  Name                         0x0037  (55)
+    name                       'todo'
+  Type                         0x0038  (56)
+    type                       '()I'
+  Attributes                   0x0000  (0)
+
+Class, attributes
+  Attributes                   0x0002  (2)
+  Attribute                    0x002C  (44)
+    name                       'SourceFile'
+    size                       0x00000002  (2)
+    data                       2 bytes at 0x00000253
+    constant                   0x002D  (45)
+      text                     'Hello.java'
+  Attribute                    0x002E  (46)
+    name                       'Deprecated'
+    size                       0x00000000  (0)

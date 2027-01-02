@@ -1,0 +1,80 @@
+Tiny Hexer Structure
+
+Binary G-code:
+
+File: 'bgcode.bin'
+Position: 0x00000000
+
+  Signature                    'GCDE'
+  Version                      0x00000001  (1)
+  Checksums                    0x0001  (1)
+    meaning                    CRC32
+
+Block 0, file metadata
+  Type                         0x0000  (0)
+  Compression                  0x0000  (0)
+    meaning                    none
+  Size                         0x0000001B  (27)
+  Encoding                     0x0000  (0)
+    meaning                    lines name=value
+  Data                         27 bytes at 0x00000014
+  Begins with                  'Producer=Tiny Hexer sample'
+  CRC32                        0x12447B59  (306477913)
+
+Block 1, printer metadata
+  Type                         0x0003  (3)
+  Compression                  0x0000  (0)
+    meaning                    none
+  Size                         0x00000024  (36)
+  Encoding                     0x0000  (0)
+    meaning                    lines name=value
+  Data                         36 bytes at 0x0000003D
+  Begins with                  'printer_model=NONE.layer_height=0.2'
+  CRC32                        0x61584F40  (1633177408)
+
+Block 2, thumbnail
+  Type                         0x0005  (5)
+  Compression                  0x0000  (0)
+    meaning                    none
+  Size                         0x0000004C  (76)
+  Picture format               0x0000  (0)
+    meaning                    PNG
+  Width                        0x0002  (2)
+  Height                       0x0002  (2)
+  Data                         76 bytes at 0x00000073
+  CRC32                        0xCA63B0C2  (3395530946)
+
+Block 3, print metadata
+  Type                         0x0004  (4)
+  Compression                  0x0000  (0)
+    meaning                    none
+  Size                         0x00000017  (23)
+  Encoding                     0x0000  (0)
+    meaning                    lines name=value
+  Data                         23 bytes at 0x000000CD
+  Begins with                  'filament used [mm]=1.5'
+  CRC32                        0xD519C510  (3575235856)
+
+Block 4, slicer metadata
+  Type                         0x0002  (2)
+  Compression                  0x0001  (1)
+    meaning                    deflate
+  Size                         0x000000F0  (240)
+  Compressed size              0x00000023  (35)
+  Encoding                     0x0000  (0)
+    meaning                    lines name=value
+  Data                         35 bytes at 0x000000F6
+  CRC32                        0x34400E4E  (876613198)
+
+Block 5, G-code
+  Type                         0x0001  (1)
+  Compression                  0x0000  (0)
+    meaning                    none
+  Size                         0x00000025  (37)
+  Encoding                     0x0000  (0)
+    meaning                    text
+  Data                         37 bytes at 0x00000127
+  Begins with                  'G28.G1 X10 Y10 F3000.G1 X20 E0.5.M84'
+  CRC32                        0x9FE8B49E  (2682827934)
+
+6 block(s)

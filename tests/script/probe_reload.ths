@@ -1,0 +1,33 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+var o file
+var f file
+var ed file
+var i longword
+var b byte
+var img text
+o = fileopen(envparse('%TH_OUT%'),'c')
+img = envparse('%TH_OUT%')+'.img'
+f = fileopen(img,'c')
+i = 0
+while i < 1536
+  filewrite f, byte((i / 512) + 65)
+  i = i + 1
+endwhile
+fileclose f
+!CMD.DiskOpenFileAsDrive img, 1, 1, 512, 0
+ed = fileopen('::editor','rw')
+filewrite ed, byte(33)
+fileseek ed, 0
+fileread ed, b
+fileWrite o, '0 '+dec(b)+' '+dec(filegetprop(ed,'Modified'))+"\r\n"
+!CMD.FileReload 1
+fileseek ed, 0
+fileread ed, b
+fileWrite o, '1 '+dec(b)+' '+dec(filegetprop(ed,'Modified'))+' '+dec(filegetprop(ed,'absoluteoffset'))+"\r\n"
+fileclose ed
+fileWrite o, "END\r\n"
+fileclose o

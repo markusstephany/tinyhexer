@@ -1,0 +1,176 @@
+object PermissionSettings: TPermissionSettings
+  Left = 0
+  Height = 520
+  Top = 0
+  Width = 660
+  ClientHeight = 520
+  ClientWidth = 660
+  Color = clBtnFace
+  ParentColor = False
+  TabOrder = 0
+  object lbLevelOwn: TLabel
+    Left = 24
+    Top = 8
+    Caption = 'Own scripts'
+    FocusControl = cbLevelOwn
+  end
+  object cbLevelOwn: TTHComboBox
+    Left = 24
+    Top = 28
+    Width = 170
+    TabOrder = 0
+    Style = csDropDownList
+    OnSelect = cbLevelSelect
+  end
+  object lbLevelAi: TLabel
+    Left = 206
+    Top = 8
+    Caption = 'AI tools and their scripts'
+    FocusControl = cbLevelAi
+  end
+  object cbLevelAi: TTHComboBox
+    Left = 206
+    Top = 28
+    Width = 170
+    TabOrder = 1
+    Style = csDropDownList
+    OnSelect = cbLevelSelect
+  end
+  object lvRules: TTHListView
+    Left = 24
+    Top = 60
+    Width = 490
+    Height = 252
+    Columns = <    
+      item
+        Caption = 'What'
+        Width = 280
+      end    
+      item
+        Caption = 'Own scripts'
+        Width = 90
+      end    
+      item
+        Caption = 'AI tools'
+        Width = 85
+      end>
+    HideSelection = False
+    ReadOnly = True
+    RowSelect = True
+    TabOrder = 2
+    ViewStyle = vsReport
+    OnSelectItem = lvRulesSelectItem
+  end
+  object lbSelected: TLabel
+    Left = 526
+    Top = 62
+    Caption = 'Selected row'
+  end
+  object lbRowOwn: TLabel
+    Left = 526
+    Top = 88
+    Caption = 'Own scripts'
+    FocusControl = cbRowOwn
+  end
+  object cbRowOwn: TTHComboBox
+    Left = 526
+    Top = 108
+    Width = 110
+    TabOrder = 3
+    Style = csDropDownList
+    OnSelect = cbRowSelect
+  end
+  object lbRowAi: TLabel
+    Left = 526
+    Top = 142
+    Caption = 'AI tools'
+    FocusControl = cbRowAi
+  end
+  object cbRowAi: TTHComboBox
+    Left = 526
+    Top = 162
+    Width = 110
+    TabOrder = 4
+    Style = csDropDownList
+    OnSelect = cbRowSelect
+  end
+  object lbWarning: TLabel
+    Left = 24
+    Top = 315
+    Width = 612
+    Height = 18
+    AutoSize = False
+    Caption = ''
+  end
+  object lbExceptions: TLabel
+    Left = 24
+    Top = 336
+    Caption = 'Exceptions'
+    FocusControl = lvExceptions
+  end
+  object lbSafeFolders: TLabel
+    Left = 110
+    Height = 18
+    Top = 336
+    Width = 526
+    AutoSize = False
+    Caption = ''
+  end
+  object lvExceptions: TTHListView
+    Left = 24
+    Top = 356
+    Width = 490
+    Height = 146
+    Columns = <    
+      item
+        Caption = 'Name'
+        Width = 215
+      end    
+      item
+        Caption = 'Meaning'
+        Width = 240
+      end>
+    HideSelection = False
+    ReadOnly = True
+    RowSelect = True
+    TabOrder = 5
+    ViewStyle = vsReport
+    OnSelectItem = lvExceptionsSelectItem
+  end
+  object btnAddFolder: TTHButton
+    Left = 526
+    Top = 356
+    Width = 110
+    Height = 32
+    Caption = 'Add folder...'
+    TabOrder = 6
+    OnClick = btnAddFolderClick
+  end
+  object btnAddServer: TTHButton
+    Left = 526
+    Top = 394
+    Width = 110
+    Height = 32
+    Caption = 'Add server...'
+    TabOrder = 7
+    OnClick = btnAddServerClick
+  end
+  object btnAddScript: TTHButton
+    Left = 526
+    Top = 432
+    Width = 110
+    Height = 32
+    Caption = 'Add script...'
+    TabOrder = 8
+    OnClick = btnAddScriptClick
+  end
+  object btnRemove: TTHButton
+    Left = 526
+    Top = 470
+    Width = 110
+    Height = 32
+    Caption = 'Remove'
+    TabOrder = 9
+    OnClick = btnRemoveClick
+  end
+end

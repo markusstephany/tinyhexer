@@ -1,0 +1,8 @@
+p1 textn=[abcd] len=5 hex=6162636441
+p2 be=00000001 le=01000000 bel=00000001
+p4 ERR 4 Cannot read from file "<OUT>\th.dat"
+p6 count=0
+p6 []
+p6 []
+p6 []
+END

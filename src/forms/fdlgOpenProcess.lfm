@@ -1,0 +1,253 @@
+object dlgOpenProcess: TdlgOpenProcess
+  Left = 277
+  Top = 368
+  BorderIcons = [biSystemMenu]
+  Caption = 'Read process memory'
+  ClientHeight = 617
+  ClientWidth = 840
+  Color = clBtnFace
+  Constraints.MinHeight = 520
+  Constraints.MinWidth = 700
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Position = poMainFormCenter
+  OnCreate = FormCreate
+  OnShow = FormShow
+  PixelsPerInch = 96
+  object Label2: TLabel
+    Left = 20
+    Top = 18
+    Caption = 'Processes'
+    FocusControl = lvProc
+  end
+  object lvProc: TTHListView
+    Left = 20
+    Top = 38
+    Width = 260
+    Height = 200
+    TabOrder = 0
+    Columns = <
+      item
+        Caption = 'Process'
+        Width = 170
+      end
+      item
+        Caption = 'PID'
+        Width = 60
+      end>
+    ColumnClick = False
+    HideSelection = False
+    ReadOnly = True
+    RowSelect = True
+    ViewStyle = vsReport
+    OnSelectItem = lvProcSelectItem
+    OnMouseMove = lvProcMouseMove
+    ShowHint = True
+  end
+  object Label3: TLabel
+    AnchorSideLeft.Control = lvMem
+    Left = 296
+    Top = 18
+    Caption = 'Memory blocks'
+    FocusControl = lvMem
+  end
+  object lvMem: TTHListView
+    AnchorSideRight.Control = pnFooter
+    AnchorSideRight.Side = asrBottom
+    Left = 296
+    Top = 38
+    Width = 524
+    Height = 200
+    Anchors = [akLeft, akTop, akRight]
+    TabOrder = 1
+    Columns = <
+      item
+        Caption = 'Start'
+        Width = 98
+      end
+      item
+        Caption = 'End'
+        Width = 98
+      end
+      item
+        Alignment = taRightJustify
+        Caption = 'Size'
+        Width = 60
+      end
+      item
+        Caption = 'Access'
+        Width = 84
+      end
+      item
+        Caption = 'State'
+        Width = 90
+      end
+      item
+        Caption = 'Type'
+        Width = 74
+      end>
+    ColumnClick = False
+    HideSelection = False
+    ReadOnly = True
+    RowSelect = True
+    ViewStyle = vsReport
+    OnAdvancedCustomDrawItem = lvMemAdvancedCustomDrawItem
+    OnSelectItem = lvMemSelectItem
+    BorderSpacing.Right = 20
+  end
+  object Label1: TLabel
+    Left = 20
+    Top = 254
+    Caption = 'Preview'
+    FocusControl = THHexEditor1
+  end
+  object cbUtf16: TCheckBox
+    AnchorSideLeft.Control = Label1
+    AnchorSideLeft.Side = asrBottom
+    AnchorSideTop.Control = Label1
+    AnchorSideTop.Side = asrCenter
+    Left = 80
+    Top = 252
+    BorderSpacing.Left = 16
+    Caption = 'Show as UTF-16'
+    TabOrder = 2
+    OnClick = cbUtf16Click
+  end
+  object THHexEditor1: TTHHexEditor
+    AnchorSideRight.Control = pnFooter
+    AnchorSideRight.Side = asrBottom
+    Left = 20
+    Top = 274
+    Width = 800
+    Height = 200
+    AnchorSideBottom.Control = Label4
+    AnchorSideBottom.Side = asrTop
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    BorderSpacing.Bottom = 16
+    TabOrder = 3
+    Cursor = crIBeam
+    Font.Color = clWindowText
+    Font.Height = -15
+    Font.Name = 'Courier New'
+    ParentFont = False
+    BytesPerRow = 16
+    OffsetFormat = '-!10:0x|'
+    Colors.Background = clWindow
+    Colors.ChangedBackground = 11075583
+    Colors.ChangedText = clMaroon
+    Colors.CursorFrame = clNavy
+    Colors.Offset = clBlack
+    Colors.OddColumn = clBlue
+    Colors.EvenColumn = clNavy
+    Colors.CurrentOffsetBackground = clBtnShadow
+    Colors.OffsetBackground = clBtnFace
+    Colors.CurrentOffset = clBtnHighlight
+    Colors.Grid = clBtnFace
+    Colors.NonFocusCursorFrame = clAqua
+    Colors.ActiveFieldBackground = clWindow
+    Colors.ValueEditFore = clBlack
+    Colors.ValueEditBack = clYellow
+    Colors.CompareFore = clBlack
+    Colors.CompareBack = clMoneyGreen
+    FocusFrame = True
+    DrawGridLines = True
+    WantTabs = False
+    ReadOnlyView = True
+    GraySelectionIfNotFocused = True
+    ShowPositionIfNotFocused = True
+    BorderSpacing.Right = 20
+  end
+  object StatusBar1: TTHEmptyState
+    AnchorSideLeft.Control = THHexEditor1
+    AnchorSideTop.Control = THHexEditor1
+    AnchorSideRight.Control = THHexEditor1
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = THHexEditor1
+    AnchorSideBottom.Side = asrBottom
+    Left = 20
+    Top = 274
+    Width = 800
+    Height = 200
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    BorderSpacing.Right = 20
+    BorderSpacing.Bottom = 16
+    Visible = False
+  end
+  object Label4: TLabel
+    Left = 20
+    Top = 490
+    AnchorSideBottom.Control = edLimit
+    AnchorSideBottom.Side = asrTop
+    Anchors = [akLeft, akBottom]
+    BorderSpacing.Bottom = 4
+    Caption = 'Preview limit in MB'
+    FocusControl = edLimit
+    ShowHint = True
+    Hint = 'Larger memory blocks are shown in the preview up to this size only (yellow in the list)'
+  end
+  object edLimit: TCalcEditWithButton
+    Left = 20
+    Top = 510
+    Width = 120
+    Height = 23
+    AnchorSideBottom.Control = pnFooter
+    AnchorSideBottom.Side = asrTop
+    Anchors = [akLeft, akBottom]
+    BorderSpacing.Bottom = 20
+    TabOrder = 4
+    ShowHint = True
+    Hint = 'Larger memory blocks are shown in the preview up to this size only (yellow in the list)'
+    OnChange = edLimitChange
+  end
+  object cbLimit: TCheckBox
+    Left = 156
+    Top = 512
+    AnchorSideTop.Control = edLimit
+    AnchorSideTop.Side = asrCenter
+    Anchors = [akLeft, akTop]
+    Caption = 'Open only the part up to the limit'
+    Enabled = False
+    TabOrder = 5
+    ShowHint = True
+    Hint = 'Open only the part of the memory block up to the limit, not the whole block'
+  end
+  object pnFooter: TTHFooter
+    Left = 0
+    Top = 553
+    Width = 840
+    Height = 64
+    TabOrder = 6
+    object btnOpen: TTHButton
+      Caption = 'Open'
+      Default = True
+      Enabled = False
+      ModalResult = 1
+      TabOrder = 0
+    end
+    object btnCancel: TTHButton
+      Cancel = True
+      ModalResult = 2
+      TabOrder = 1
+    end
+    object btnHelp: TTHButton
+      TabOrder = 2
+      Tag = 1
+    end
+    object btnReload: TTHButton
+      Caption = 'Reload'
+      TabOrder = 3
+      Tag = 1
+      OnClick = btnReloadClick
+    end
+    object btnFind: TTHButton
+      Caption = 'Find...'
+      Enabled = False
+      ShowHint = True
+      Hint = 'Search for data in the selected process''s memory'
+      TabOrder = 4
+      Tag = 1
+      OnClick = btnFindClick
+    end
+  end
+end

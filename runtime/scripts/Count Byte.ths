@@ -1,0 +1,48 @@
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= Counts how often a byte occurs in the active editor. An example of a script
+= that AI tools can use as a tool of their own (OPTION TOOL): tick it in the
+= settings, page "AI tools". Started from the menu it asks for the byte.
+
+option title, "Count byte"
+option tool, "count_byte"
+option tooltext, "Counts how often a byte occurs in the active editor."
+option toolparam, "value, number: the byte, 0 to 255"
+option toolparam, "selection, yesno, optional: only the selected bytes"
+
+var f file value text b sigqword first sigqword count sigqword lines text key text
+
+= the parameters come in the order of the lines above
+value = PARAMS(0)
+if value == ""
+  value = INPUT("Count byte", "Byte, 0 to 255 (0x41 for hexadecimal)", "0")
+endif
+b = sigqword(value)
+if (b < 0) or (b > 255)
+  error "The byte has to be 0 to 255."
+endif
+
+f = FILEOPEN("::current")
+first = 0
+count = FILESIZE(f)
+if PARAMS(1) == "1"
+  first = FILEGETPROP(f, "SelStart")
+  count = FILEGETPROP(f, "SelCount")
+endif
+FILECLOSE f
+
+= one of the lines is: byte, 0x41 (65), count, percent, with tabs between them
+if count > 0
+  lines = STATISTICS(first, count)
+  key = " (" + dec(b) + ")\t"
+  lines = TEXTCOPY(lines, TEXTPOS(key, lines) + TEXTLEN(key))
+  lines = TEXTCOPY(lines, 1, TEXTPOS("\t", lines) - 1)
+else
+  lines = "0"
+endif
+
+= what the script shows is the answer for the AI tool
+MSGBOX "Byte " + dec(b) + ": " + lines + " of " + dec(count) + " bytes"

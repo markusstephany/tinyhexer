@@ -1,0 +1,385 @@
+option title, "Mach-O program (.dylib, .o)"
+=
+=	Tiny Hexer script for Mach-O programs and libraries (macOS, iOS)
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Programs"
+option detect, "0: CE/CF FA ED FE"
+option detect, "0: FE ED FA CE/CF"
+option detect, "0: CA FE BA BE/BF 00 00 00 01-2C"
+option detect, "0: BE/BF BA FE CA 01-2C 00 00 00"
+require 'structview.ths'
+
+call sv_open
+
+var magic longword wide byte arches sigqword arch sigqword fat byte fatpos sigqword n text
+var base sigqword cmds sigqword cmd sigqword c sigqword p sigqword size sigqword last sigqword
+var o sigqword sects sigqword j sigqword b1 byte seg text
+call sv_need, 28
+fileread editor magic
+fat = 0
+if magic == 0xBEBAFECA: fat = 1: endif
+if magic == 0xBFBAFECA: fat = 2: endif
+if fat != 0
+  sv_be = 1
+  = java classes have the same signature; they have a version of 45 or more here
+  filereadbe editor sv_d
+  if sv_d >= 45: fat = 0: endif
+else
+  call ismach
+  fat = 9
+  if wide == 0: fat = 0: endif
+endif
+if fat == 0
+  error 'This is no Mach-O file (the signature is missing)'
+endif
+fileseek editor, start
+call sv_browser, 'Mach-O file'
+if fat == 9
+  base = start
+  call macho
+else
+  call universal
+endif
+call sv_close
+end
+
+= wide = 32 or 64, 0: no signature in magic; sets the byte order
+@@ismach
+wide = 0
+if magic == 0xFEEDFACE: wide = 32: sv_be = 0: endif
+if magic == 0xFEEDFACF: wide = 64: sv_be = 0: endif
+if magic == 0xCEFAEDFE: wide = 32: sv_be = 1: endif
+if magic == 0xCFFAEDFE: wide = 64: sv_be = 1: endif
+return
+
+= several files for different processors in one
+@@universal
+filewrite browser "Universal file\n"
+call sv_long, 'fat_magic'
+call sv_long, 'nfat_arch'
+arches = sv_v
+arch = 1
+while arch <= arches
+  sv_be = 1
+  fatpos = (start + 8) + ((arch - 1) * 20)
+  if fat == 2: fatpos = (start + 8) + ((arch - 1) * 32): endif
+  fileseek editor, fatpos
+  filewrite browser "\nArchitecture ",dec(arch),"\n"
+  call processor
+  if fat == 2
+    call sv_quad, 'offset'
+    base = start + sv_v
+    call sv_quad, 'size'
+  else
+    call sv_long, 'offset'
+    base = start + sv_v
+    call sv_long, 'size'
+  endif
+  size = sv_v
+  call sv_long, 'align (power of 2)'
+  call sv_link, 'File', base, size
+  arch = arch + 1
+endwhile
+arch = 1
+while arch <= arches
+  sv_be = 1
+  if fat == 2
+    fileseek editor, ((start + 8) + (((arch - 1) * 32) + 8))
+    call sv_need, 8
+    filereadbe editor sv_q
+    base = start + sv_q
+  else
+    fileseek editor, ((start + 8) + (((arch - 1) * 20) + 8))
+    call sv_need, 4
+    filereadbe editor sv_d
+    base = start + sv_d
+  endif
+  filewrite browser "\n\nFile of architecture ",dec(arch),"\n"
+  if (base < 0) or (base > (loaded - 28))
+    filewrite browser "  It is behind the end\n"
+  else
+    fileseek editor, base
+    fileread editor magic
+    call ismach
+    if wide == 0
+      filewrite browser "  It is no Mach-O file\n"
+    else
+      call macho
+    endif
+  endif
+  arch = arch + 1
+endwhile
+return
+
+= the kind of processor, two fields
+@@processor
+call sv_long, 'cputype'
+n = 'unknown'
+if sv_v == 7: n = 'x86': endif
+if sv_v == 0x01000007: n = 'x86-64': endif
+if sv_v == 12: n = 'ARM': endif
+if sv_v == 0x0100000C: n = 'ARM 64': endif
+if sv_v == 0x0200000C: n = 'ARM 64 with 32 bit addresses': endif
+if sv_v == 18: n = 'PowerPC': endif
+if sv_v == 0x01000012: n = 'PowerPC 64': endif
+call sv_line, '  meaning', n
+call sv_long, 'cpusubtype'
+return
+
+= one file at base
+@@macho
+fileseek editor, base
+filewrite browser "Header\n"
+call sv_long, 'magic'
+n = '32 bit, '
+if wide == 64: n = '64 bit, ': endif
+if sv_be == 1: n = n + 'big endian': else: n = n + 'little endian': endif
+call sv_line, '  meaning', n
+call processor
+call sv_long, 'filetype'
+n = 'unknown'
+if sv_v == 1: n = 'object file': endif
+if sv_v == 2: n = 'program': endif
+if sv_v == 4: n = 'core dump': endif
+if sv_v == 6: n = 'shared library': endif
+if sv_v == 7: n = 'dynamic linker': endif
+if sv_v == 8: n = 'bundle (plugin)': endif
+if sv_v == 9: n = 'stub of a shared library': endif
+if sv_v == 10: n = 'debug symbols': endif
+if sv_v == 11: n = 'kernel extension': endif
+call sv_line, '  meaning', n
+call sv_long, 'ncmds'
+cmds = sv_v
+call sv_long, 'sizeofcmds'
+last = sv_v
+call sv_long, 'flags'
+if wide == 64: call sv_long, 'reserved': endif
+last = last + filepos(editor)
+if last > loaded: last = loaded: endif
+c = 0
+while c < cmds
+  p = filepos(editor)
+  if (p + 8) > last: goto damaged: endif
+  filewrite browser "\nLoad command ",dec(c),"\n"
+  call sv_long, 'cmd'
+  cmd = sv_v
+  call cmdname
+  call sv_line, '  meaning', n
+  call sv_long, 'cmdsize'
+  size = sv_v
+  if (size < 8) or ((p + size) > last): goto damaged: endif
+  call details
+  fileseek editor, (p + size)
+  c = c + 1
+endwhile
+return
+
+@@damaged
+filewrite browser "  The load commands are damaged or incomplete\n"
+return
+
+@@cmdname
+n = 'unknown'
+if cmd == 1: n = 'segment': endif
+if cmd == 2: n = 'symbol table': endif
+if cmd == 4: n = 'thread': endif
+if cmd == 5: n = 'start of a program (registers)': endif
+if cmd == 0xB: n = 'dynamic symbol table': endif
+if cmd == 0xC: n = 'needs the library': endif
+if cmd == 0xD: n = 'name of this library': endif
+if cmd == 0xE: n = 'needs the dynamic linker': endif
+if cmd == 0xF: n = 'name of this dynamic linker': endif
+if cmd == 0x19: n = 'segment (64 bit)': endif
+if cmd == 0x1B: n = 'UUID': endif
+if cmd == 0x1D: n = 'code signature': endif
+if cmd == 0x1E: n = 'where segments can be split': endif
+if cmd == 0x21: n = 'encrypted part': endif
+if cmd == 0x22: n = 'data for the dynamic linker': endif
+if cmd == 0x24: n = 'oldest macOS': endif
+if cmd == 0x25: n = 'oldest iOS': endif
+if cmd == 0x26: n = 'starts of the functions': endif
+if cmd == 0x29: n = 'data within the code': endif
+if cmd == 0x2A: n = 'version of the source': endif
+if cmd == 0x2B: n = 'requirements of the signed libraries': endif
+if cmd == 0x2C: n = 'encrypted part (64 bit)': endif
+if cmd == 0x2D: n = 'options for the linker': endif
+if cmd == 0x32: n = 'platform and versions': endif
+if cmd == 0x80000018: n = 'can use the library': endif
+if cmd == 0x8000001C: n = 'folder to search for libraries': endif
+if cmd == 0x8000001F: n = 'needs and passes on the library': endif
+if cmd == 0x80000022: n = 'data only for the dynamic linker': endif
+if cmd == 0x80000028: n = 'start of the program': endif
+if cmd == 0x80000033: n = 'exported symbols': endif
+if cmd == 0x80000034: n = 'chained fixups': endif
+return
+
+@@details
+if (cmd == 1) or (cmd == 0x19): call segment: return: endif
+if cmd == 2
+  call sv_long, 'symoff'
+  o = sv_v
+  call sv_long, 'nsyms'
+  j = 12
+  if wide == 64: j = 16: endif
+  call place, 'Symbols', o, (sv_v * j)
+  call sv_long, 'stroff'
+  o = sv_v
+  call sv_long, 'strsize'
+  call place, 'Names of the symbols', o, sv_v
+  return
+endif
+if (((cmd == 0xC) or (cmd == 0xD)) or (cmd == 0x80000018)) or (cmd == 0x8000001F)
+  call sv_long, 'name (offset)'
+  o = sv_v
+  call unixtime, 'timestamp'
+  call version, 'current_version'
+  call version, 'compatibility_version'
+  call name, 'Name'
+  return
+endif
+if ((cmd == 0xE) or (cmd == 0xF)) or (cmd == 0x8000001C)
+  call sv_long, 'name (offset)'
+  o = sv_v
+  call name, 'Name'
+  return
+endif
+if cmd == 0x1B: call sv_hex, 'uuid', 16: return: endif
+if (((cmd == 0x1D) or (cmd == 0x1E)) or ((cmd == 0x26) or (cmd == 0x29))) or (((cmd == 0x2B) or (cmd == 0x80000033)) or (cmd == 0x80000034))
+  call part, 'data', 'Data'
+  return
+endif
+if (cmd == 0x21) or (cmd == 0x2C)
+  call part, 'crypt', 'Encrypted part'
+  call sv_long, 'cryptid (0 = not encrypted)'
+  return
+endif
+if (cmd == 0x22) or (cmd == 0x80000022)
+  call part, 'rebase_', 'Rebase'
+  call part, 'bind_', 'Bind'
+  call part, 'weak_bind_', 'Weak bind'
+  call part, 'lazy_bind_', 'Lazy bind'
+  call part, 'export_', 'Exports'
+  return
+endif
+if (cmd == 0x24) or (cmd == 0x25)
+  call version, 'version'
+  call version, 'sdk'
+  return
+endif
+if cmd == 0x32
+  call sv_long, 'platform'
+  n = 'unknown'
+  if sv_v == 1: n = 'macOS': endif
+  if sv_v == 2: n = 'iOS': endif
+  if sv_v == 3: n = 'tvOS': endif
+  if sv_v == 4: n = 'watchOS': endif
+  if sv_v == 6: n = 'Mac Catalyst': endif
+  if sv_v == 7: n = 'iOS simulator': endif
+  if sv_v == 11: n = 'visionOS': endif
+  call sv_line, '  meaning', n
+  call version, 'minos'
+  call version, 'sdk'
+  call sv_long, 'ntools'
+  return
+endif
+if cmd == 0x80000028
+  call sv_quad, 'entryoff'
+  call place, 'Start', sv_v, 0
+  call sv_quad, 'stacksize'
+  return
+endif
+if size > 8: call sv_link, 'Data', filepos(editor), (size - 8): endif
+return
+
+= title, position from the header, length: a link
+@@place
+pop sv_c
+pop sv_p
+pop sv_n
+call sv_link, sv_n, (base + sv_p), sv_c
+return
+
+= the names begin so, title: an offset and a size
+@@part
+var pt text pn text
+pop pt
+pop pn
+call sv_long, pn + 'off'
+o = sv_v
+call sv_long, pn + 'size'
+if sv_v > 0: call place, pt, o, sv_v: endif
+return
+
+= title: the text at o of the load command
+@@name
+pop pt
+if (o >= 8) and (o < size)
+  fileseek editor, (p + o)
+  call sv_text, pt, (size - o)
+endif
+return
+
+= name: a version in a longword
+@@version
+call sv_long
+n = dec(sv_v >> 16) + '.' + dec((sv_v >> 8) and 255) + '.' + dec(sv_v and 255)
+call sv_line, '  meaning', n
+return
+
+= name: seconds since 1970
+@@unixtime
+call sv_long
+call sv_time, UNIX64_VALUE
+return
+
+= name: an address or size
+@@addr
+if wide == 64
+  call sv_quad
+else
+  call sv_long
+endif
+return
+
+@@segment
+call sv_text, 'segname', 16
+call addr, 'vmaddr'
+call addr, 'vmsize'
+call addr, 'fileoff'
+o = sv_v
+call addr, 'filesize'
+if sv_v > 0: call place, 'Data', o, sv_v: endif
+call sv_long, 'maxprot (1 = r, 2 = w, 4 = x)'
+call sv_long, 'initprot'
+call sv_long, 'nsects'
+sects = sv_v
+call sv_long, 'flags'
+j = 1
+while j <= sects
+  if (filepos(editor) + 68) > (p + size): goto damaged: endif
+  filewrite browser "  Section ",dec(j),"\n"
+  call sv_text, '  sectname', 16
+  call sv_text, '  segname', 16
+  call addr, '  addr'
+  call addr, '  size'
+  o = sv_v
+  call sv_long, '  offset'
+  = without data in the file
+  if (sv_v > 0) and (o > 0): call place, '  Data', sv_v, o: endif
+  call sv_long, '  align (power of 2)'
+  call sv_long, '  reloff'
+  call sv_long, '  nreloc'
+  call sv_long, '  flags'
+  call sv_long, '  reserved1'
+  call sv_long, '  reserved2'
+  if wide == 64: call sv_long, '  reserved3': endif
+  j = j + 1
+endwhile
+return

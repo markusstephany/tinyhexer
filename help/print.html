@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Print</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Print</h1>
+
+  <p><b>File/Print... <a name="k1E9CA4Akw2" id="k1E9CA4Akw2"></a>(Ctrl+P) prints the hex view of the current file and shows a
+  preview.</b></p>
+
+  <p><img alt="" border="0" src="data/print.png" /></p>
+
+  <ul>
+    <li>Below the preview: <b>&lt;</b> and <b>&gt;</b> turn the page, <b>100 %</b> switches the zoom (100, 200, 400 %)</li>
+
+    <li><b>Printer</b>, <b>Orientation</b> (portrait or landscape), <b>Copies</b></li>
+
+    <li><b>Pages</b>: all, the page of the preview, the selection, or what the editor shows now (editor view)</li>
+
+    <li><b>Color mode</b>: black and white, the colors of the editor, or these with the background</li>
+
+    <li><b>Printer properties...</b>: the dialog of the printer driver. The choice is kept until Tiny Hexer is closed.</li>
+  </ul>
+
+  <p><b>More settings</b> shows these:</p>
+
+  <ul>
+    <li><b>Paper size</b>, <b>Margins in millimeters</b>, <b>Font</b></li>
+
+    <li><b>Highlight the selection</b>: bold, or inverted if the background is printed</li>
+
+    <li><b>Print the ruler</b>: at the top of each page</li>
+
+    <li><b>Page header</b>, <b>Page footer</b>: text with three parts for left, center and right, separated by "|"</li>
+  </ul>
+
+  <h2><a name="macros" id="macros"></a>Placeholders in header and footer</h2>
+
+  <ul>
+    <li><b>%f</b>: file name, <b>%F</b>: file name with path</li>
+
+    <li><b>%p</b>: page number, <b>%P</b>: number of pages</li>
+
+    <li><b>%d</b>: date, <b>%t</b>: time</li>
+
+    <li><b>%&lt;</b>: character set, short (WIN), <b>%&gt;</b>: long (Windows)</li>
+  </ul>
+</main>
+</body>
+</html>

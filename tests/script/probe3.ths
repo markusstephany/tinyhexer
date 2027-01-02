@@ -1,0 +1,51 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+var o file
+var f file
+var t text
+var c char
+var n byte
+var b byte
+structure s n text[4] z byte
+var v s
+o = fileopen(envparse('%TH_OUT%'),'c')
+errorhandler e1
+v~n = "abcdef"
+v~z = 65
+fileWrite o, 'p1 textn=['+textc(v~n)+'] len='+dec(textlen(v))+' hex='+bin2hex(v)+"\r\n"
+goto n1
+@@e1
+fileWrite o, 'p1 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n1
+errorhandler e2
+fileWrite o, 'p2 be='+bin2hex(data2textbe(siglongword(1)))+' le='+bin2hex(data2text(siglongword(1)))+' bel='+bin2hex(data2textbe(longword(1)))+"\r\n"
+goto n2
+@@e2
+fileWrite o, 'p2 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n2
+errorhandler e4
+f = fileopen(envparse('%TH_DAT%'),'cw')
+filewrite f, 'ab', byte(0), 'cd'
+fileclose f
+f = fileopen(envparse('%TH_DAT%'))
+fileread f, t, -1
+fileWrite o, 'p4 t=['+t+'] pos='+dec(filepos(f))+"\r\n"
+fileclose f
+goto n4
+@@e4
+fileWrite o, 'p4 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n4
+errorhandler e6
+fileWrite o, 'p6 count='+dec(param_count)+"\r\n"
+fileWrite o, 'p6 ['+params(0)+"]\r\n"
+fileWrite o, 'p6 ['+params(1)+"]\r\n"
+fileWrite o, 'p6 ['+params(2)+"]\r\n"
+goto n6
+@@e6
+fileWrite o, 'p6 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n6
+fileWrite o, "END\r\n"
+fileclose o

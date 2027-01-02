@@ -1,0 +1,21 @@
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+option title, "Set Offset for Jump commands"
+= the three jump scripts share the offset
+
+DEF __SJO1__ "Enter Offset for Jump forward/backward:"
+= modify the jump offset for jump forward/backward command
+
+option opt5, 'internal,33':= set an icon for this script
+
+
+var noffs dword regoffs dword
+if regread('HKEY_SHARED_SETTINGS\Jump','Jump offset', @regoffs)
+  noffs = regoffs
+endif
+noffs = inputnumber('',__SJO1__,noffs)
+regwrite 'HKEY_SHARED_SETTINGS\Jump', 'Jump offset', noffs
+

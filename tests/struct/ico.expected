@@ -1,0 +1,39 @@
+Tiny Hexer Structure
+
+Icon or cursor:
+
+File: 'ico.bin'
+Position: 0x00000000
+
+  Reserved                     0x0000  (0)
+  Type                         0x0001  (1)
+    meaning                    icon
+  Images                       0x0002  (2)
+
+Image 1
+  Width (0 = 256)              0x02  (2)
+  Height (0 = 256)             0x02  (2)
+  Colours (0 = 256 or more)    0x00  (0)
+  Reserved                     0x00  (0)
+  Colour planes                0x0001  (1)
+  Bits per pixel               0x0020  (32)
+  Size                         0x00000040  (64)
+  Offset                       0x00000026  (38)
+  Image data                   64 bytes at 0x00000026
+    format                     bitmap without file header
+    width                      0x00000002  (2)
+    height, image and mask     0x00000004  (4)
+    colour planes              0x0001  (1)
+    bits per pixel             0x0020  (32)
+
+Image 2
+  Width (0 = 256)              0x00  (0)
+  Height (0 = 256)             0x00  (0)
+  Colours (0 = 256 or more)    0x00  (0)
+  Reserved                     0x00  (0)
+  Colour planes                0x0001  (1)
+  Bits per pixel               0x0020  (32)
+  Size                         0x00000020  (32)
+  Offset                       0x00000066  (102)
+  Image data                   32 bytes at 0x00000066
+    format                     PNG

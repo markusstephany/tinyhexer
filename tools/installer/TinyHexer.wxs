@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Tiny Hexer - windows installer (WiX Toolset 5)
+  Copyright (C) 2001-2027 Markus Stephany
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  Installs for the current user only (no administrator rights) into
+  %LOCALAPPDATA%\Programs\Tiny Hexer and adds a start menu entry, the
+  context menu entry of the explorer and the script file type (.ths). A small
+  wizard: welcome, ready to install, progress, finished (with "launch"). The
+  settings in %APPDATA%\Tiny Hexer are left alone, also on uninstall.
+  Built by tools\package.ps1, which passes Version and SourceDir.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="Tiny Hexer" Manufacturer="Markus Stephany" Version="$(Version)"
+           UpgradeCode="764B045C-16CC-456A-968A-A2E3B9A29A53" Scope="perUser"
+           Language="1033">
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of Tiny Hexer is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="tinyhexer.exe" SourceFile="$(SourceDir)\tinyhexer.exe" />
+    <Property Id="ARPPRODUCTICON" Value="tinyhexer.exe" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsFolder" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="Tiny Hexer" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <!-- wizard: the dialogs of WixUI_Minimal without the license page -->
+    <UI Id="TinyHexerUI">
+      <TextStyle Id="WixUI_Font_Normal" FaceName="Segoe UI" Size="9" />
+      <TextStyle Id="WixUI_Font_Bigger" FaceName="Segoe UI" Size="12" />
+      <TextStyle Id="WixUI_Font_Title" FaceName="Segoe UI" Size="9" Bold="yes" />
+      <Property Id="DefaultUIFont" Value="WixUI_Font_Normal" />
+      <Property Id="WixUI_Mode" Value="Minimal" />
+      <DialogRef Id="ErrorDlg" />
+      <DialogRef Id="FatalError" />
+      <DialogRef Id="FilesInUse" />
+      <DialogRef Id="MsiRMFilesInUse" />
+      <DialogRef Id="PrepareDlg" />
+      <DialogRef Id="ResumeDlg" />
+      <DialogRef Id="UserExit" />
+      <DialogRef Id="WelcomeDlg" />
+
+      <!-- names of the steps for the log and the simple display (msiexec /qb).
+           no templates: windows would show them with their placeholders ("File: [1]") -->
+      <ProgressText Action="FindRelatedProducts" Message="Looking for an older version" />
+      <ProgressText Action="AppSearch" Message="Looking for installed programs" />
+      <ProgressText Action="LaunchConditions" Message="Checking the system" />
+      <ProgressText Action="ValidateProductID" Message="Checking the system" />
+      <ProgressText Action="CostInitialize" Message="Checking the free space" />
+      <ProgressText Action="FileCost" Message="Checking the free space" />
+      <ProgressText Action="CostFinalize" Message="Checking the free space" />
+      <ProgressText Action="MigrateFeatureStates" Message="Reading the older version" />
+      <ProgressText Action="InstallValidate" Message="Checking the installation" />
+      <ProgressText Action="InstallInitialize" Message="Starting" />
+      <ProgressText Action="InstallFinalize" Message="Finishing" />
+      <ProgressText Action="GenerateScript" Message="Preparing" />
+      <ProgressText Action="RemoveExistingProducts" Message="Removing the older version" />
+      <ProgressText Action="ProcessComponents" Message="Registering the files" />
+      <ProgressText Action="UnpublishFeatures" Message="Removing the registration" />
+      <ProgressText Action="UnpublishProduct" Message="Removing the registration" />
+      <ProgressText Action="RemoveRegistryValues" Message="Removing registry entries" />
+      <ProgressText Action="RemoveShortcuts" Message="Removing the start menu entry" />
+      <ProgressText Action="RemoveFiles" Message="Removing files" />
+      <ProgressText Action="RemoveFolders" Message="Removing folders" />
+      <ProgressText Action="CreateFolders" Message="Creating folders" />
+      <ProgressText Action="InstallFiles" Message="Copying files" />
+      <ProgressText Action="CreateShortcuts" Message="Creating the start menu entry" />
+      <ProgressText Action="WriteRegistryValues" Message="Writing registry entries" />
+      <ProgressText Action="RegisterUser" Message="Registering Tiny Hexer" />
+      <ProgressText Action="RegisterProduct" Message="Registering Tiny Hexer" />
+      <ProgressText Action="PublishFeatures" Message="Registering Tiny Hexer" />
+      <ProgressText Action="PublishProduct" Message="Registering Tiny Hexer" />
+      <ProgressText Action="Rollback" Message="Undoing the changes" />
+      <ProgressText Action="RollbackCleanup" Message="Removing temporary files" />
+
+      <!-- an own progress page without the current step: during an update the old version
+           reports its steps with its own texts, those of 1.9 have placeholders ("File: [1]") -->
+      <Dialog Id="StepsDlg" Width="370" Height="270" Title="[ProductName] Setup" Modeless="yes">
+        <Control Id="Banner" Type="Bitmap" X="0" Y="0" Width="370" Height="44" TabSkip="no" Text="WixUI_Bmp_Banner" />
+        <Control Id="Title" Type="Text" X="15" Y="14" Width="270" Height="18" Transparent="yes" NoPrefix="yes"
+                 Text="{\WixUI_Font_Title}Working on [ProductName]" />
+        <Control Id="TopLine" Type="Line" X="0" Y="44" Width="370" Height="0" />
+        <Control Id="Wait" Type="Text" X="25" Y="62" Width="320" Height="30" NoPrefix="yes"
+                 Text="Please wait, this takes a few seconds." />
+        <Control Id="Bar" Type="ProgressBar" X="25" Y="100" Width="320" Height="10" ProgressBlocks="no" Text="Progress">
+          <Subscribe Event="SetProgress" Attribute="Progress" />
+        </Control>
+        <Control Id="BottomLine" Type="Line" X="0" Y="234" Width="370" Height="0" />
+        <Control Id="Cancel" Type="PushButton" X="304" Y="243" Width="56" Height="17" Default="yes" Cancel="yes" Text="Cancel">
+          <Publish Event="SpawnDialog" Value="CancelDlg" />
+        </Control>
+      </Dialog>
+      <InstallUISequence>
+        <!-- the other pages bring the progress page of WixUI with them; this one takes its place at once -->
+        <Show Dialog="StepsDlg" After="ProgressDlg" />
+      </InstallUISequence>
+
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" Condition="NOT Installed" />
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Condition="NOT Installed" />
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="MaintenanceTypeDlg" Condition="Installed" />
+      <Publish Dialog="MaintenanceWelcomeDlg" Control="Next" Event="NewDialog" Value="MaintenanceTypeDlg" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="RepairButton" Event="NewDialog" Value="VerifyReadyDlg" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="RemoveButton" Event="NewDialog" Value="VerifyReadyDlg" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="Back" Event="NewDialog" Value="MaintenanceWelcomeDlg" />
+      <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="LaunchTinyHexer"
+               Condition="WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 AND NOT Installed" />
+      <Publish Dialog="ExitDialog" Control="Finish" Event="EndDialog" Value="Return" Order="999" />
+    </UI>
+    <UIRef Id="WixUI_Common" />
+
+    <!-- the pictures of the wizard, drawn by tools/installerart.py -->
+    <WixVariable Id="WixUIDialogBmp" Value="$(sys.SOURCEFILEDIR)dialog.bmp" />
+    <WixVariable Id="WixUIBannerBmp" Value="$(sys.SOURCEFILEDIR)banner.bmp" />
+
+    <!-- "launch Tiny Hexer" on the last page, checked by default -->
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch Tiny Hexer" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
+    <!-- started by the wizard itself: WixShellExec runs in a background process of windows installer,
+         from there the new window may not come to the front and only flashes in the taskbar -->
+    <CustomAction Id="LaunchTinyHexer" Directory="INSTALLFOLDER" ExeCommand="&quot;[INSTALLFOLDER]tinyhexer.exe&quot;"
+                  Return="asyncNoWait" Impersonate="yes" />
+
+    <Feature Id="Main">
+      <Files Directory="INSTALLFOLDER" Include="$(SourceDir)\**" />
+      <Component Id="StartMenu" Directory="ProgramMenuFolder">
+        <Shortcut Id="StartMenuShortcut" Name="Tiny Hexer" Description="Hex editor"
+                  Target="[INSTALLFOLDER]tinyhexer.exe" WorkingDirectory="INSTALLFOLDER" />
+        <RemoveFolder Id="RemoveProgramsFolder" Directory="ProgramsFolder" On="uninstall" />
+        <RemoveFolder Id="RemoveInstallFolder" Directory="INSTALLFOLDER" On="uninstall" />
+        <RegistryValue Root="HKCU" Key="Software\Tiny Hexer\Installer" Name="StartMenu"
+                       Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+      <!-- explorer, for the current user like tinyhexer itself does it (Global
+           settings, Explorer integration): "Open with Tiny Hexer" for every
+           file, and .ths as Tiny Hexer scripts with the script icon, run on
+           a double-click -->
+      <Component Id="Explorer" Directory="INSTALLFOLDER">
+        <RegistryValue Root="HKCU" Key="Software\Classes\*\shell\TinyHexer1"
+                       Type="string" Value="Open with Tiny Hexer" KeyPath="yes" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\*\shell\TinyHexer1" Name="Icon"
+                       Type="string" Value="&quot;[INSTALLFOLDER]tinyhexer.exe&quot;,0" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\*\shell\TinyHexer1\command"
+                       Type="string" Value="&quot;[INSTALLFOLDER]tinyhexer.exe&quot; &quot;%1&quot;" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\TinyHexer.Script"
+                       Type="string" Value="Tiny Hexer Script" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\TinyHexer.Script\DefaultIcon"
+                       Type="string" Value="&quot;[INSTALLFOLDER]tinyhexer.exe&quot;,1" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\TinyHexer.Script\shell\open\command"
+                       Type="string" Value="&quot;[INSTALLFOLDER]tinyhexer.exe&quot; /s &quot;%1&quot;" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\.ths" Type="string" Value="TinyHexer.Script" />
+        <RemoveRegistryKey Root="HKCU" Key="Software\Classes\*\shell\TinyHexer1" Action="removeOnUninstall" />
+        <RemoveRegistryKey Root="HKCU" Key="Software\Classes\TinyHexer.Script" Action="removeOnUninstall" />
+      </Component>
+    </Feature>
+  </Package>
+</Wix>

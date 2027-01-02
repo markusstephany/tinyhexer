@@ -1,0 +1,59 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+var o file
+var f file
+var n text
+var img text
+var t text
+o = fileopen(envparse('%TH_OUT%'),'c')
+n = envparse('%TH_OUT%')
+errorhandler e1
+!CMD.FileNew
+f = fileopen('::current','rw')
+filewrite f, 'abc'
+fileclose f
+!CMD.FileSaveAs n+'.missing\a.bin'
+fileWrite o, "1 saved\r\n"
+goto n1
+@@e1
+fileWrite o, "1 not saved\r\n"
+@@n1
+errorhandler e2
+img = n+'.img'
+f = fileopen(img,'c')
+filewrite f, ('A'*1024)
+fileclose f
+!CMD.DiskOpenFileAsDrive img, 1
+!CMD.FileSaveAs n+'.new'
+f = fileopen('::current','rw')
+filewrite f, 'new'
+fileclose f
+!CMD.FileSave
+f = fileopen(n+'.new','r')
+fileread f, t, 4
+fileWrite o, '2 '+t+"\r\n"
+fileclose f
+f = fileopen(img,'r')
+fileread f, t, 4
+fileWrite o, '3 '+t+"\r\n"
+fileclose f
+goto n2
+@@e2
+fileWrite o, '2 ERR '+errormessage+"\r\n"
+@@n2
+errorhandler e3
+!CMD.FileSaveCopyAs n+'.copy'
+f = fileopen(n+'.copy','r')
+fileread f, t, 4
+fileWrite o, '4 '+t+''+"\r\n"
+fileclose f
+!CMD.FileSaveCopyAs n+'.new'
+fileWrite o, "5 own file\r\n"
+goto n3
+@@e3
+fileWrite o, '5 ERR '+dec(textpos('is the file of this window', errormessage) > 0)+"\r\n"
+@@n3
+fileclose o

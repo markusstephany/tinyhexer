@@ -1,0 +1,77 @@
+option title "Motorola S-record"
+option group "Firmware"
+option OPT1 "Motorola S-record file (*.mot;*.srec)|*.mot;*.srec|All files (*.*)|*.*"
+option OPT2 "mot"
+option setting, "type, choice S1/S9|S2/S8|S3/S7, S3/S7: Record type"
+option setting, "address, number 0..0xFFFFFFFF, (as in the editor), file: Start address"
+option setting, "skip, number 0..255, (none): Leave out this byte value"
+option setting, "description, text, (as in the file), file: Description"
+option target, export
+
+=	export data in motorola's s-record format
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+require 'convert.ths'
+
+DEF __STR1__ "You are about to export addresses above 0xFFFFFF which do not fit into S2/S8 records.\n\rExport anyway?"
+DEF __STR2__ "You are about to export addresses above 0xFFFF which do not fit into S1/S9 records.\n\rExport anyway?"
+
+= bytes of an address
+var kind text size byte last sigqword bytes text desc text
+
+kind = 'S3/S7'
+call cv_open, 'Motorola S-record file (*.mot;*.srec)|*.mot;*.srec', 'mot'
+if param_count > 6
+  kind = params(3)
+  desc = params(6)
+  call cv_records, params(4), params(5), 0
+else
+  call cv_records, '', '', 0
+endif
+if desc == ''
+  errorhandler no_desc
+  desc = filegetprop(cv_in, '!Description')
+endif
+@@no_desc
+errorhandler none
+
+last = cv_addr+cv_count-1
+size = 4
+if kind == 'S2/S8'
+  size = 3
+  if last > 0xFFFFFF
+    if msgbox(__STR1__, MB_ICONHAND or MB_YESNO) == IDNO:end:endif
+  endif
+endif
+if kind == 'S1/S9'
+  size = 2
+  if last > 0xFFFF
+    if msgbox(__STR2__, MB_ICONHAND or MB_YESNO) == IDNO:end:endif
+  endif
+endif
+
+call cv_create
+= the length of a record is one byte
+desc = textcopy(desc, 1, 252)
+call write_record, '0', data2textbe(byte(textlen(desc)+3))+data2textbe(word(0))+desc
+@@next
+call cv_record
+if cv_data != ''
+  call write_record, dec(size-1), data2textbe(byte(textlen(cv_data)+size+1))+textcopy(data2textbe(dword(cv_at)), 5-size)+cv_data
+  goto next
+endif
+if size == 2:filewrite cv_out, "S9030000FC\r\n":endif
+if size == 3:filewrite cv_out, "S804000000FB\r\n":endif
+if size == 4:filewrite cv_out, "S70500000000FA\r\n":endif
+call cv_close
+end
+
+@@write_record
+pop bytes
+pop kind
+call cv_checksum, bytes
+filewrite cv_out, "S", kind, bin2hex(bytes), bin2hex(data2textbe(byte(255-cv_sum))), "\r\n"
+return

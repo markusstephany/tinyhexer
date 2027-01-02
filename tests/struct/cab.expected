@@ -1,0 +1,56 @@
+Tiny Hexer Structure
+
+Windows cabinet:
+
+File: 'cab.bin'
+Position: 0x00000000
+
+  Signature                    'MSCF'
+  Reserved                     0x00000000  (0)
+  Size of the cabinet          0x00000086  (134)
+  Reserved                     0x00000000  (0)
+  Offset of the first file     0x00000046  (70)
+  Reserved                     0x00000000  (0)
+  Version, minor               0x03  (3)
+  Version, major               0x01  (1)
+  Folders                      0x0001  (1)
+  Files                        0x0002  (2)
+  Flags                        0x0006  (6)
+                               02  another cabinet follows
+                               04  reserved areas
+  Set id                       0x04D2  (1234)
+  Number in the set            0x0000  (0)
+  Reserved in the header       0x0004  (4)
+  Reserved per folder          0x02  (2)
+  Reserved per data block      0x00  (0)
+  Reserved area                4 bytes at 0x00000028
+  Next cabinet                 'next.cab'
+  Next disk                    'disk 2'
+
+Folder 1
+  Offset of the data           0x00000076  (118)
+  Data blocks                  0x0001  (1)
+  Compression                  0x0000  (0)
+    meaning                    none
+  First data block             at 0x00000076
+
+File 1
+  Size                         0x00000005  (5)
+  Offset in the folder         0x00000000  (0)
+  Folder                       0x0000  (0)
+  Date                         0x576E  (22382)
+  Time                         0xB1AA  (45482)
+    date and time              2023-11-14 22:13:20
+  Attributes                   0x0020  (32)
+  Name                         'a.txt'
+
+File 2
+  Size                         0x00000003  (3)
+  Offset in the folder         0x00000005  (5)
+  Folder                       0xFFFE  (65534)
+    meaning                    continues in the next cabinet
+  Date                         0x576E  (22382)
+  Time                         0xB1AA  (45482)
+    date and time              2023-11-14 22:13:20
+  Attributes                   0x0021  (33)
+  Name                         'dir\b.txt'

@@ -1,0 +1,133 @@
+object dlgSelect: TdlgSelect
+  Left = 330
+  Top = 148
+  ActiveControl = edCSelStart
+  BorderStyle = bsDialog
+  Caption = 'Set selection'
+  ClientHeight = 245
+  ClientWidth = 420
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Position = poOwnerFormCenter
+  PixelsPerInch = 96
+  object Label1: TLabel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Owner
+    Left = 20
+    Top = 18
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 18
+    Caption = 'Selection start'
+    FocusControl = edCSelStart
+  end
+  object edCSelStart: TCalcEditWithButton
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Label1
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 20
+    Top = 40
+    Width = 200
+    Height = 23
+    Anchors = [akTop, akLeft, akRight]
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 4
+    BorderSpacing.Right = 20
+    TabOrder = 0
+    Prefices = '+->'
+  end
+  object lbStartHint: TLabel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = edCSelStart
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 20
+    Top = 60
+    Width = 380
+    Anchors = [akTop, akLeft, akRight]
+    AutoSize = True
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 4
+    BorderSpacing.Right = 20
+    Caption = '+ or - before the number: relative to the current position; >: relative to the end of the file'
+    Font.Color = $00707070
+    Font.Height = -12
+    Font.Name = 'Segoe UI'
+    ParentFont = False
+    WordWrap = True
+  end
+  object Label2: TLabel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = lbStartHint
+    AnchorSideTop.Side = asrBottom
+    Left = 20
+    Top = 18
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 16
+    Caption = 'Selection end'
+    FocusControl = edCSelEnd
+  end
+  object edCSelEnd: TCalcEditWithButton
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Label2
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 20
+    Top = 40
+    Width = 200
+    Height = 23
+    Anchors = [akTop, akLeft, akRight]
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 4
+    BorderSpacing.Right = 20
+    TabOrder = 1
+    Prefices = '+->'
+  end
+  object lbEndHint: TLabel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = edCSelEnd
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 20
+    Top = 60
+    Width = 380
+    Anchors = [akTop, akLeft, akRight]
+    AutoSize = True
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 4
+    BorderSpacing.Right = 20
+    Caption = '+ or - before the number: number of bytes to select forward or backward; >: relative to the end of the file'
+    Font.Color = $00707070
+    Font.Height = -12
+    Font.Name = 'Segoe UI'
+    ParentFont = False
+    WordWrap = True
+  end
+  object pnFooter: TTHFooter
+    Left = 0
+    Top = 181
+    Width = 420
+    Height = 64
+    TabOrder = 4
+    object btnOK: TTHButton
+      Default = True
+      ModalResult = 1
+      TabOrder = 0
+    end
+    object btnCancel: TTHButton
+      Cancel = True
+      ModalResult = 2
+      TabOrder = 1
+    end
+    object btnHelp: TTHButton
+      TabOrder = 2
+      Tag = 1
+    end
+  end
+end

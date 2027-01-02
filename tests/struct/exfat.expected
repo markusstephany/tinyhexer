@@ -1,0 +1,34 @@
+Tiny Hexer Structure
+
+exFAT boot sector:
+
+File: 'exfat.bin'
+Position: 0x00000000
+
+Boot sector
+  JumpBoot                     EB7690
+  FileSystemName               'EXFAT'
+  MustBeZero                   53 bytes
+  PartitionOffset              0x0000000000000800  (2048)
+  VolumeLength                 0x0000000000032000  (204800)
+  FatOffset                    0x00000080  (128)
+  FatLength                    0x00000080  (128)
+  ClusterHeapOffset            0x00000100  (256)
+  ClusterCount                 0x000063E0  (25568)
+  FirstClusterOfRootDirectory  0x00000005  (5)
+  VolumeSerialNumber           0xCAFE1234  (3405648436)
+  FileSystemRevision           0x0100  (256)
+  VolumeFlags                  0x0000  (0)
+  BytesPerSectorShift          0x09  (9)
+  SectorsPerClusterShift       0x03  (3)
+  NumberOfFats                 0x01  (1)
+  DriveSelect                  0x80  (128)
+  PercentInUse                 0x00  (0)
+  BootSignature                0xAA55  (43605)
+
+Volume layout
+  Bytes per sector             512
+  Bytes per cluster            4096
+  First FAT                    65536 bytes at 0x00010000
+  Clusters                     104726528 bytes at 0x00020000
+  Root directory (1st cluster) 4096 bytes at 0x00023000

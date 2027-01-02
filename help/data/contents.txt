@@ -1,0 +1,129 @@
+# contents of the help: two spaces per level, "title | page#anchor"
+Welcome to Tiny Hexer | index.html
+Getting started
+  What Tiny Hexer is | introduction.html
+  First steps | first_steps.html
+  The main window | main_window.html
+    The toolbar | main_window.html#toolbar
+    The window bar | main_window.html#windowbar
+    Docking tool windows | main_window.html#toolwindows
+    The status bar | main_window.html#statusbar
+  Command palette | command_palette.html
+Files | files.html
+  Opening and creating | files.html#open
+    New file properties | new_file.html
+  Saving and backups | files.html#save
+  Large files | files.html#large
+  Workspaces | workspaces.html
+  Import | import.html
+  Export | export.html
+  File properties | file_properties.html
+  Printing | print.html
+Viewing and navigating | viewing.html
+  The editor window | editor_window.html
+    Keyboard | editor_window.html#keyboard
+    Mouse | editor_window.html#mouse
+  Character sets | view_menu.html#charactertranslation
+    Table of your own | character_table.html
+  Going to a position | viewing.html#goto
+  Bookmarks | viewing.html#bookmarks
+    Edit bookmarks | edit_bookmarks.html
+  Position list | position_list.html
+  Editor finder | editor_finder.html
+Searching and replacing | searching.html
+  Find/Replace | find_replace.html
+  Regular expressions | regular_expressions.html
+  Strings | strings.html
+Editing | editing.html
+  Insert and overwrite | editing.html#mode
+  Selecting | set_selection.html
+  Insert partial file | insert_partial_file.html
+  Paste over file | paste_over_file.html
+  Converting | convert.html
+  Value editor | value_editor.html
+Analyzing data | analyzing.html
+  Structure viewer | structure_viewer.html
+  Status window | status_window.html
+    Choosing the infos | manage_infos.html
+  File map | file_map.html
+  Statistics | statistics.html
+  Comparing files | tools_menu.html#compare
+    Similarity comparison | similarity_comparison.html
+  Highlighted values | highlighted_values.html
+  Calculator | calculator.html
+Disks and memory | disks_and_memory.html
+  Open drive | open_drive.html
+  Open disk image or large file | open_disk_image.html
+  Read process memory | read_process_memory.html
+  Write process memory | write_process_memory.html
+  Alternate data streams | alternate_data_streams.html
+Customizing
+  Settings | settings.html
+    Toolbar | toolbar.html
+    Menus and tools | menus_and_tools.html
+      Tool properties | tool_properties.html
+    Shortcuts | settings.html#shortcuts
+    Permissions | settings.html#permissions
+  Editor settings | editor_settings.html
+    Color dialog | color_dialog.html
+  Light and dark design | view_menu.html#theme
+Automation
+  Macros | tools_menu.html#macro
+  AI tools | ai_tools.html
+    Connecting | ai_tools.html#connect
+    What AI tools can do | ai_tools.html#can
+  Command line | command_line.html
+  Log window | log.html
+  Tiny Hexer Script | script_language.html
+    Overview | script_language.html#overview
+    Data types | script_types.html
+      Overview | script_types.html#overview
+      Literals | script_types.html#literals
+      TEXT data type | script_types.html#text
+      CHAR data type | script_types.html#char
+      BYTE data type | script_types.html#byte
+      SIGBYTE data type | script_types.html#sigbyte
+      WORD data type | script_types.html#word
+      SIGWORD data type | script_types.html#sigword
+      LONGWORD data type | script_types.html#longword
+      SIGLONGWORD data type | script_types.html#siglongword
+      QWORD data type | script_types.html#qword
+      SIGQWORD data type | script_types.html#sigqword
+      SINGLE data type | script_types.html#single
+      DOUBLE data type | script_types.html#double
+      EXTENDED data type | script_types.html#extended
+      FILE data type | script_types.html#file
+      VARREF data type | script_types.html#varref
+    Variables | script_variables.html
+      Overview | script_variables.html#overview
+      Variable tagging | script_variables.html#tag
+      Special variables | script_variables.html#special_vars
+    Expressions | script_expressions.html
+    Operators | script_operators.html
+      Overview | script_operators.html
+      Numeric operators | script_operators.html#numeric
+      TEXT operators | script_operators.html#text
+      Relational operators | script_operators.html#relational
+      Reference operator @ | script_operators.html#ref
+      Operator precedence | script_operators.html#precedence
+    Directives | script_directives.html
+    Commands | script_commands.html
+    Functions | script_functions.html
+    Graphical user interfaces | script_windows.html
+    Menu commands in scripts | script_menu_commands.html
+    File properties in scripts | script_file_properties.html
+    MSGBOX flags | script_msgbox_flags.html
+Reference
+  Menus
+    File menu | file_menu.html
+      File/Disk menu | file_disk_menu.html
+    Edit menu | edit_menu.html
+    View menu | view_menu.html
+    Tools menu | tools_menu.html
+    Bookmarks menu | bookmarks_menu.html
+    Window menu | window_menu.html
+    Help menu | help_menu.html
+  Frequently asked questions | faq.html
+  Differences to 1.x | changes_since_1x.html
+  Version history | version_history.html
+  License and credits | license.html

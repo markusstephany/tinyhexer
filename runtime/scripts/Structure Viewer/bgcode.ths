@@ -1,0 +1,130 @@
+option title, "Binary G-code (.bgcode)"
+=
+=	Tiny Hexer script for binary G-code (.bgcode)
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "3D printing"
+option detect, "0: 'GCDE' ?? ?? 00 00 00-01 00"
+require 'structview.ths'
+
+call sv_open
+
+var p sigqword typ longword comp longword chk longword size sigqword n text cnt longword len sigqword
+call sv_need, 10
+fileread editor n 4
+if n != 'GCDE'
+  error 'This is no binary G-code (it does not begin with GCDE)'
+endif
+fileseek editor, start
+call sv_browser, 'Binary G-code'
+call sv_text, 'Signature', 4
+call sv_long, 'Version'
+call sv_word, 'Checksums'
+chk = longword(sv_v)
+n = 'unknown'
+if chk == 0: n = 'none': endif
+if chk == 1: n = 'CRC32': endif
+call sv_line, '  meaning', n
+if chk > 1
+  filewrite browser "\nUnknown checksums, the blocks are not shown\n"
+  call sv_close
+  end
+endif
+cnt = 0
+p = filepos(editor)
+while p < avail
+  if (p + 8) > loaded
+    filewrite browser "\nThe file ends too early, or the drive window holds too few sectors\n"
+    call sv_close
+    end
+  endif
+  fileseek editor, p
+  call block
+endwhile
+filewrite browser "\n",dec(cnt)," block(s)\n"
+call sv_close
+end
+
+@@block
+fileread editor sv_w
+typ = sv_w
+fileseek editor, p
+n = 'unknown'
+if typ == 0: n = 'file metadata': endif
+if typ == 1: n = 'G-code': endif
+if typ == 2: n = 'slicer metadata': endif
+if typ == 3: n = 'printer metadata': endif
+if typ == 4: n = 'print metadata': endif
+if typ == 5: n = 'thumbnail': endif
+filewrite browser "\nBlock ",dec(cnt),", ",n,"\n"
+call sv_word, 'Type'
+call sv_word, 'Compression'
+comp = longword(sv_v)
+n = 'unknown'
+if comp == 0: n = 'none': endif
+if comp == 1: n = 'deflate': endif
+if comp == 2: n = 'heatshrink, window 11, lookahead 4': endif
+if comp == 3: n = 'heatshrink, window 12, lookahead 4': endif
+call sv_line, '  meaning', n
+call sv_long, 'Size'
+size = sv_v
+if comp != 0
+  call sv_long, 'Compressed size'
+  size = sv_v
+endif
+if typ == 5
+  call sv_word, 'Picture format'
+  n = 'unknown'
+  if sv_v == 0: n = 'PNG': endif
+  if sv_v == 1: n = 'JPEG': endif
+  if sv_v == 2: n = 'QOI': endif
+  call sv_line, '  meaning', n
+  call sv_word, 'Width'
+  call sv_word, 'Height'
+else
+  if typ > 5
+    = how much stands before the data is not known
+    filewrite browser "  Unknown block, the rest is not shown\n"
+    p = avail
+    return
+  endif
+  call sv_word, 'Encoding'
+  n = 'unknown'
+  if typ == 1
+    if sv_v == 0: n = 'text': endif
+    if sv_v == 1: n = 'MeatPack': endif
+    if sv_v == 2: n = 'MeatPack, comments kept': endif
+  else
+    if sv_v == 0: n = 'lines name=value': endif
+  endif
+  call sv_line, '  meaning', n
+endif
+p = filepos(editor)
+call sv_link, 'Data', p, size
+if (typ != 5) and ((comp == 0) and (size > 0))
+  if (p + size) <= loaded
+    len = size
+    if len > 200: len = 200: endif
+    call sv_text, 'Begins with', len
+  endif
+endif
+p = p + size
+cnt = cnt + 1
+if p > avail
+  filewrite browser "  The block is longer than the file\n"
+  return
+endif
+if chk == 1
+  if (p + 4) <= loaded
+    fileseek editor, p
+    call sv_long, 'CRC32'
+  endif
+  p = p + 4
+endif
+return

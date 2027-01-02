@@ -1,0 +1,140 @@
+Tiny Hexer Structure
+
+Windows executable:
+
+File: 'exe.bin'
+Position: 0x00000000
+
+DOS header
+  e_magic                      'MZ'
+  e_cblp                       0x0000  (0)
+  e_cp                         0x0000  (0)
+  e_crlc                       0x0000  (0)
+  e_cparhdr                    0x0000  (0)
+  e_minalloc                   0x0000  (0)
+  e_maxalloc                   0x0000  (0)
+  e_ss                         0x0000  (0)
+  e_sp                         0x0000  (0)
+  e_csum                       0x0000  (0)
+  e_ip                         0x0000  (0)
+  e_cs                         0x0000  (0)
+  e_lfarlc                     0x0000  (0)
+  e_ovno                       0x0000  (0)
+  e_res                        0000000000000000
+  e_oemid                      0x0000  (0)
+  e_oeminfo                    0x0000  (0)
+  e_res2                       0000000000000000000000000000000000000000
+  e_lfanew                     0x00000040  (64)
+
+File header
+  Signature                    'PE'
+  Machine                      0x8664  (34404)
+    meaning                    x64
+  NumberOfSections             0x0001  (1)
+  TimeDateStamp                0x5F5E1000  (1600000000)
+    date and time              2020-09-13 12:26:40 UTC
+  PointerToSymbolTable         0x00000000  (0)
+  NumberOfSymbols              0x00000000  (0)
+  SizeOfOptionalHeader         0x00F0  (240)
+  Characteristics              0x2022  (8226)
+    meaning                    library (DLL)
+
+Optional header
+  Magic                        0x020B  (523)
+    meaning                    PE32+ (64 bit)
+  MajorLinkerVersion           0x0E  (14)
+  MinorLinkerVersion           0x00  (0)
+  SizeOfCode                   0x00000400  (1024)
+  SizeOfInitializedData        0x00000000  (0)
+  SizeOfUninitializedData      0x00000000  (0)
+  AddressOfEntryPoint          0x00000000  (0)
+  BaseOfCode                   0x00001000  (4096)
+  ImageBase                    0x0000000180000000  (6442450944)
+  SectionAlignment             0x00001000  (4096)
+  FileAlignment                0x00000200  (512)
+  MajorOSVersion               0x0006  (6)
+  MinorOSVersion               0x0000  (0)
+  MajorImageVersion            0x0001  (1)
+  MinorImageVersion            0x0002  (2)
+  MajorSubsystemVersion        0x0006  (6)
+  MinorSubsystemVersion        0x0000  (0)
+  Win32VersionValue            0x00000000  (0)
+  SizeOfImage                  0x00002000  (8192)
+  SizeOfHeaders                0x00000200  (512)
+  CheckSum                     0x00000000  (0)
+  Subsystem                    0x0003  (3)
+    meaning                    Windows console
+  DllCharacteristics           0x0160  (352)
+  SizeOfStackReserve           0x0000000000100000  (1048576)
+  SizeOfStackCommit            0x0000000000001000  (4096)
+  SizeOfHeapReserve            0x0000000000100000  (1048576)
+  SizeOfHeapCommit             0x0000000000001000  (4096)
+  LoaderFlags                  0x00000000  (0)
+  NumberOfRvaAndSizes          0x00000010  (16)
+
+Data directories (address, size)
+  Exports                      0x00001000  0x00000080
+  Imports                      0x00001100  0x0000003C
+  Resources                    0x00000000  0x00000000
+  Exceptions                   0x00000000  0x00000000
+  Certificates                 0x00000000  0x00000000
+  Relocations                  0x00000000  0x00000000
+  Debug                        0x00000000  0x00000000
+  Architecture                 0x00000000  0x00000000
+  Global pointer               0x00000000  0x00000000
+  Thread local storage         0x00000000  0x00000000
+  Load configuration           0x00000000  0x00000000
+  Bound imports                0x00000000  0x00000000
+  Import addresses             0x00000000  0x00000000
+  Delayed imports              0x00000000  0x00000000
+  .NET header                  0x00000000  0x00000000
+  Reserved                     0x00000000  0x00000000
+
+Section 1
+  Name                         '.all'
+  VirtualSize                  0x00000400  (1024)
+  VirtualAddress               0x00001000  (4096)
+  SizeOfRawData                0x00000400  (1024)
+  PointerToRawData             0x00000200  (512)
+  Data                         1024 bytes at 0x00000200
+  PointerToRelocations         0x00000000  (0)
+  PointerToLinenumbers         0x00000000  (0)
+  NumberOfRelocations          0x0000  (0)
+  NumberOfLinenumbers          0x0000  (0)
+  Characteristics              0xE0000060  (3758096480)
+    meaning                    code, data, readable, writable, executable
+
+Exports
+  Characteristics              0x00000000  (0)
+  TimeDateStamp                0x00000000  (0)
+  MajorVersion                 0x0001  (1)
+  MinorVersion                 0x0000  (0)
+  Name                         0x00001040  (4160)
+    meaning                    'demo.dll'
+  Base                         0x00000005  (5)
+  NumberOfFunctions            0x00000002  (2)
+  NumberOfNames                0x00000002  (2)
+  AddressOfFunctions           0x00001060  (4192)
+  AddressOfNames               0x00001068  (4200)
+  AddressOfNameOrdinals        0x00001070  (4208)
+  6 'Alpha'
+  5 'Beta'
+
+Import 1
+  OriginalFirstThunk           0x00001200  (4608)
+  TimeDateStamp                0x00000000  (0)
+  ForwarderChain               0x00000000  (0)
+  Name                         0x00001180  (4480)
+    meaning                    'kernel32.dll'
+  FirstThunk                   0x00001220  (4640)
+  'GetTickCount'
+  number 42
+
+Import 2
+  OriginalFirstThunk           0x00000000  (0)
+  TimeDateStamp                0x00000000  (0)
+  ForwarderChain               0x00000000  (0)
+  Name                         0x00001190  (4496)
+    meaning                    'ws2_32.dll'
+  FirstThunk                   0x00001240  (4672)
+  'closesocket'

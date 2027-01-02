@@ -1,0 +1,37 @@
+Tiny Hexer Structure
+
+NTFS boot sector:
+
+File: 'ntfs.bin'
+Position: 0x00000000
+
+Boot sector and BPB {
+  BYTE   Jump[3]               0xEB 0x52 0x90;
+  CHAR   OemId[8]              'NTFS    ';
+  WORD   BytesPerSector                0x0200  (512);
+  BYTE   SectorsPerCluster     0x08    (8);
+  WORD   ReservedSectors       0x0000; (always 0)
+  BYTE   Unused[5];            (always 0)
+  BYTE   MediaDescriptor       0xF8;
+  WORD   Unused2;              (always 0)
+  WORD   SectorsPerTrack       0x0000  (0);
+  WORD   NumberOfHeads         0x0000  (0);
+  DWORD  HiddenSectors         0x00000000      (0);
+  DWORD  Unused3;              (always 0)
+  DWORD  Unused4               0x00000000;
+  QWORD  TotalSectors          0x0000000000004FFF      (20479);
+  QWORD  MftClusterNumber      0x0000000000000064      (100);
+  QWORD  MftMirrClusterNumber  0x00000000000007D0      (2000);
+  CHAR   ClustersPerFileRecord -10     (1024 bytes);
+  CHAR   ClustersPerIndexBuffer        1       (1 cluster(s));
+  QWORD  VolumeSerialNumber    0x0000000000000000;
+  DWORD  Checksum              0x00000000;
+}
+
+Signature                      0xAA55
+
+Volume layout {
+  Bytes per cluster            4096
+  Master file table ($MFT)     byte offset 409600
+  Mirror ($MFTMirr)            byte offset 8192000
+}

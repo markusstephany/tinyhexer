@@ -1,0 +1,6 @@
+# expected output of the script probes, byte for byte (no line ending conversion)
+tests/script/**/*.expected -text
+# written with LF by tools/helpbuild.py on every build
+help/data/nav.js text eol=lf
+# samples for the structure viewer scripts
+tests/struct/*.bin binary

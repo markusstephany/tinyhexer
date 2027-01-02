@@ -1,0 +1,46 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+var o file
+var r text
+var i longword
+var n longword
+r = 'c0 '+dec(compare_count)+"\r\n"
+!CMD.FileOpen envparse('%PROBE_DIR%')+'\cmpA.bin'
+r = r+'fc '+dec(file_count)+' f0 '+files(0)+' f9 ['+files(9)+"]\r\n"
+r = r+'cur '+currentfile+"\r\n"
+!CMD.CompareCompareFile envparse('%PROBE_DIR%')+'\cmpB.bin'
+n = compare_count
+r = r+'cc '+dec(n)+"\r\n"
+i = 0
+@@loop
+if i == n : goto weiter : endif
+r = r+'b'+dec(i)+' '+dec(compare_start(i))+'-'+dec(compare_end(i))+"\r\n"
+i = i+1
+goto loop
+@@weiter
+errorhandler e1
+r = r+'ce '+dec(compare_end(n))+"\r\n"
+goto n1
+@@e1
+r = r+'ce ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n1
+errorhandler e2
+currentfile = 'gibtsnicht.bin'
+r = r+"cs ok\r\n"
+goto n2
+@@e2
+r = r+'cs ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n2
+errorhandler e3
+currentfile = '*A.BIN'
+r = r+'cs2 '+currentfile+"\r\n"
+goto n3
+@@e3
+r = r+'cs2 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n3
+o = fileopen(envparse('%TH_OUT%'),'c')
+fileWrite o, r+"END\r\n"
+fileclose o

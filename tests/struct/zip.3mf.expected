@@ -1,0 +1,136 @@
+Tiny Hexer Structure
+
+Zip archive file structure:
+
+File: 'zip.3mf.bin'
+Position: 0x00000000
+
+Local file header at 0x00000000:
+
+ DWORD HeaderSig       'PK' 0x03 0x04  (0x04034B50)
+ Word  VersionNeed     0x0014
+ Word  Flag            0x0000
+ Word  ComprMethod     0x0008
+ Word  ModifTime       0x6000
+ Word  ModifDate       0x5D9E
+ DWORD CRC32           0xF49256BB
+ DWORD ComprSize       0x000000C2      (194 bytes)
+ DWORD UncomprSize     0x0000013D      (317 bytes)
+ Word  FileNameLen     0x0013
+ Word  ExtraLen        0x0000
+
+19 byte(s) of filename '[Content_Types].xml'
+194 byte(s) of compressed data
+
+Local file header at 0x000000F3:
+
+ DWORD HeaderSig       'PK' 0x03 0x04  (0x04034B50)
+ Word  VersionNeed     0x0014
+ Word  Flag            0x0000
+ Word  ComprMethod     0x0008
+ Word  ModifTime       0x6000
+ Word  ModifDate       0x5D9E
+ DWORD CRC32           0x47FEF7AB
+ DWORD ComprSize       0x000000AE      (174 bytes)
+ DWORD UncomprSize     0x00000102      (258 bytes)
+ Word  FileNameLen     0x000B
+ Word  ExtraLen        0x0000
+
+11 byte(s) of filename '_rels/.rels'
+174 byte(s) of compressed data
+
+Local file header at 0x000001CA:
+
+ DWORD HeaderSig       'PK' 0x03 0x04  (0x04034B50)
+ Word  VersionNeed     0x0014
+ Word  Flag            0x0000
+ Word  ComprMethod     0x0008
+ Word  ModifTime       0x6000
+ Word  ModifDate       0x5D9E
+ DWORD CRC32           0x55D501F2
+ DWORD ComprSize       0x000000FC      (252 bytes)
+ DWORD UncomprSize     0x00000210      (528 bytes)
+ Word  FileNameLen     0x0010
+ Word  ExtraLen        0x0000
+
+16 byte(s) of filename '3D/3dmodel.model'
+252 byte(s) of compressed data
+
+Central file header at 0x000002F4:
+
+ DWORD HeaderSig       'PK' 0x01 0x02  (0x02014B50)
+ Word  VersionBy       0x0014
+ Word  VersionNeed     0x0014
+ Word  Flag            0x0000
+ Word  ComprMethod     0x0008
+ Word  ModifTime       0x6000
+ Word  ModifDate       0x5D9E
+ DWORD CRC32           0xF49256BB
+ DWORD ComprSize       0x000000C2      (194 bytes)
+ DWORD UncomprSize     0x0000013D      (317 bytes)
+ Word  FileNameLen     0x0013
+ Word  ExtraLen        0x0000
+ Word  FileComLen      0x0000
+ Word  DiskStart       0x0000
+ Word  IntFileAttr     0x0000
+ DWORD ExtFileAttr     0x01800000
+ DWORD RelOfLoc        0x00000000
+
+19 byte(s) of filename '[Content_Types].xml'
+
+Central file header at 0x00000335:
+
+ DWORD HeaderSig       'PK' 0x01 0x02  (0x02014B50)
+ Word  VersionBy       0x0014
+ Word  VersionNeed     0x0014
+ Word  Flag            0x0000
+ Word  ComprMethod     0x0008
+ Word  ModifTime       0x6000
+ Word  ModifDate       0x5D9E
+ DWORD CRC32           0x47FEF7AB
+ DWORD ComprSize       0x000000AE      (174 bytes)
+ DWORD UncomprSize     0x00000102      (258 bytes)
+ Word  FileNameLen     0x000B
+ Word  ExtraLen        0x0000
+ Word  FileComLen      0x0000
+ Word  DiskStart       0x0000
+ Word  IntFileAttr     0x0000
+ DWORD ExtFileAttr     0x01800000
+ DWORD RelOfLoc        0x000000F3
+
+11 byte(s) of filename '_rels/.rels'
+
+Central file header at 0x0000036E:
+
+ DWORD HeaderSig       'PK' 0x01 0x02  (0x02014B50)
+ Word  VersionBy       0x0014
+ Word  VersionNeed     0x0014
+ Word  Flag            0x0000
+ Word  ComprMethod     0x0008
+ Word  ModifTime       0x6000
+ Word  ModifDate       0x5D9E
+ DWORD CRC32           0x55D501F2
+ DWORD ComprSize       0x000000FC      (252 bytes)
+ DWORD UncomprSize     0x00000210      (528 bytes)
+ Word  FileNameLen     0x0010
+ Word  ExtraLen        0x0000
+ Word  FileComLen      0x0000
+ Word  DiskStart       0x0000
+ Word  IntFileAttr     0x0000
+ DWORD ExtFileAttr     0x01800000
+ DWORD RelOfLoc        0x000001CA
+
+16 byte(s) of filename '3D/3dmodel.model'
+
+End Of Central file header at 0x000003AC:
+
+ DWORD HeaderSig       'PK' 0x05 0x06  (0x06054B50)
+ Word  ThisDiskNo      0x0000
+ Word  CDiskNo         0x0000
+ Word  CEntries        0x0003          (3 entries)
+ Word  Entries         0x0003          (3 entries)
+ DWORD CSize           0x000000B8
+ DWORD COfs            0x000002F4
+ Word  CommentLen      0x0000
+
+3MF file for 3D printing, the model is the XML text '3D/3dmodel.model'

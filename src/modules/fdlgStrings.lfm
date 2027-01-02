@@ -1,0 +1,244 @@
+object dlgStrings: TdlgStrings
+  Position = poMainFormCenter
+  Left = 420
+  Top = 200
+  AutoScroll = False
+  BorderStyle = bsSizeToolWin
+  Caption = 'Strings'
+  ClientHeight = 440
+  ClientWidth = 600
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  ScreenSnap = True
+  OnCreate = FormCreate
+  OnHide = FormHide
+  OnResize = FormResize
+  OnShow = FormShow
+  PixelsPerInch = 96
+  object lbCharset: TLabel
+    Left = 8
+    Top = 8
+    Width = 74
+    Height = 15
+    Caption = 'Character set'
+    FocusControl = cbCharset
+  end
+  object cbCharset: TTHComboBox
+    Left = 8
+    Top = 26
+    Width = 190
+    Height = 28
+    Style = csDropDownList
+    TabOrder = 0
+    OnKeyDown = FieldKeyDown
+  end
+  object lbMinLength: TLabel
+    Left = 206
+    Top = 8
+    Width = 90
+    Height = 15
+    Caption = 'Minimum length'
+    FocusControl = edMinLength
+  end
+  object edMinLength: TTHEdit
+    Left = 206
+    Top = 26
+    Width = 96
+    Height = 28
+    Hint = 'The number of characters a text must have'
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 1
+    OnKeyDown = FieldKeyDown
+  end
+  object lbRange: TLabel
+    Left = 310
+    Top = 8
+    Width = 50
+    Height = 15
+    Caption = 'Search in'
+    FocusControl = cbRange
+  end
+  object cbRange: TTHComboBox
+    Left = 310
+    Top = 26
+    Width = 140
+    Height = 28
+    Items.Strings = (
+      'Whole file'
+      'From the cursor'
+      'Selection'
+    )
+    Style = csDropDownList
+    TabOrder = 2
+    OnKeyDown = FieldKeyDown
+  end
+  object btnSearch: TTHButton
+    Left = 458
+    Top = 24
+    Width = 92
+    Height = 32
+    Caption = 'Search'
+    Kind = bkAccent
+    TabOrder = 3
+    OnClick = btnSearchClick
+  end
+  object btnMore: TTHButton
+    Left = 8
+    Top = 62
+    Width = 584
+    Height = 28
+    Caption = 'More options'
+    Inset = 0
+    Kind = bkHeading
+    TabOrder = 4
+    OnClick = btnMoreClick
+  end
+  object lbChars: TLabel
+    Left = 8
+    Top = 94
+    Width = 109
+    Height = 15
+    Caption = 'Accepted characters'
+    FocusControl = edChars
+    Visible = False
+  end
+  object edChars: TTHEdit
+    Left = 8
+    Top = 112
+    Width = 584
+    Height = 28
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 5
+    Visible = False
+    OnKeyDown = FieldKeyDown
+  end
+  object lbStartChars: TLabel
+    Left = 8
+    Top = 146
+    Width = 74
+    Height = 15
+    Caption = 'First character'
+    FocusControl = edStartChars
+    Visible = False
+  end
+  object edStartChars: TTHEdit
+    Left = 8
+    Top = 164
+    Width = 584
+    Height = 28
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 6
+    TextHint = 'All accepted characters'
+    Visible = False
+    OnKeyDown = FieldKeyDown
+  end
+  object edFilter: TTHEdit
+    Left = 8
+    Top = 200
+    Width = 300
+    Height = 28
+    TabOrder = 7
+    TextHint = 'Filter'
+    OnChange = edFilterChange
+    OnKeyDown = edFilterKeyDown
+  end
+  object lbCount: TLabel
+    Left = 316
+    Top = 206
+    Width = 276
+    Height = 15
+    AutoSize = False
+    ShowAccelChar = False
+  end
+  object ibNotice: TTHInfoBar
+    Left = 8
+    Top = 236
+    Width = 584
+    AutoSize = False
+    Visible = False
+  end
+  object btnContinue: TTHButton
+    Left = 500
+    Top = 238
+    Width = 88
+    Height = 28
+    Caption = 'Continue'
+    TabOrder = 8
+    Visible = False
+    OnClick = btnContinueClick
+  end
+  object lvFound: TTHListView
+    Left = 8
+    Top = 236
+    Width = 584
+    Height = 196
+    Columns = <
+      item
+        Caption = 'Position'
+        Width = 110
+      end
+      item
+        Caption = 'Length'
+        Width = 70
+      end
+      item
+        Caption = 'Character set'
+        Width = 90
+      end
+      item
+        Caption = 'Text'
+        Width = 300
+      end>
+    HideSelection = False
+    MultiSelect = True
+    OwnerData = True
+    PopupMenu = pmFound
+    ReadOnly = True
+    RowSelect = True
+    TabOrder = 9
+    ViewStyle = vsReport
+    OnClick = lvFoundClick
+    OnColumnClick = lvFoundColumnClick
+    OnData = lvFoundData
+    OnDblClick = lvFoundDblClick
+    OnKeyDown = lvFoundKeyDown
+    OnSelectItem = lvFoundSelectItem
+    OnResize = lvFoundResize
+  end
+  object pmFound: TPopupMenu
+    OnPopup = pmFoundPopup
+    Left = 440
+    Top = 320
+    object miCopyText: TMenuItem
+      Caption = '&Copy text'
+      ShortCut = 16451
+      OnClick = miCopyTextClick
+    end
+    object miCopyRows: TMenuItem
+      Caption = 'Copy &rows'
+      OnClick = miCopyRowsClick
+    end
+    object miSave: TMenuItem
+      Caption = '&Save list as text file...'
+      OnClick = miSaveClick
+    end
+    object miAddPositions: TMenuItem
+      Caption = '&Add to position list'
+      OnClick = miAddPositionsClick
+    end
+  end
+  object tmFilter: TTimer
+    Enabled = False
+    Interval = 200
+    OnTimer = tmFilterTimer
+    Left = 512
+    Top = 320
+  end
+end

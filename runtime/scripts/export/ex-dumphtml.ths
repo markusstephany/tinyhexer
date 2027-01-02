@@ -1,0 +1,60 @@
+option title "Hex dump as HTML"
+option group "Hex dump"
+option OPT1 "HTML files (*.html; *.htm)|*.html;*.htm|All files (*.*)|*.*"
+option OPT2 "html"
+option target, export
+
+=	export the rows as the editor shows them as html, in its colors
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+require 'convert.ths'
+require 'report.ths'
+
+var row longword done sigqword at sigqword left sigqword width longword tick byte space text offset text line text
+var styles text known longword name text
+
+call cv_open, 'HTML files (*.html; *.htm)|*.html;*.htm', 'html'
+if textlower(cv_name) == '::clipboard'
+  = a table with the colors in each cell, for programs that know no other styles
+  !CMD.FileExportView 'html', cv_name, cv_count < filesize(cv_in)
+  end
+endif
+name = filegetprop(cv_in, 'caption')
+row = filegetprop(cv_in, 'BytesPerRow')
+space = '                                                                                '
+= the last offset is the longest one
+width = textlen(viewrow('offset', cv_start+cv_count-1, 1))
+= the colors: .p the page, .o offsets, .h hex, .d other columns of hex, .t text, .c1.. more
+line = viewrow('hexhtml', cv_start, row, @styles)
+known = textlen(styles)
+rp_css = styles+"pre{padding:10px 14px;width:fit-content;line-height:1.17;border:1px solid var(--border)}i{font-style:normal}\r\n"
+rp_css = rp_css+"@media print{pre,pre i{color:#000!important;background:none!important}pre{padding:0;border:none}}\r\n"
+
+call cv_create
+call rp_begin, name
+filewrite cv_out, '<p class="muted">', numbertext(cv_count), " bytes from ", numbertext(cv_start), "</p>\r\n"
+filewrite cv_out, "<pre class=p>"
+line = viewrow('ruler', cv_start, row)
+if textchop(line) != ''
+  filewrite cv_out, '<i class=o>', textcopy(space, 1, width), '  ', line, '  ', viewrow('rulertext', cv_start, row), "</i>\r\n"
+endif
+while done < cv_count
+  at = cv_start+done
+  left = cv_count-done
+  if width > 0
+    offset = viewrow('offset', at, 1)
+    filewrite cv_out, '<i class=o>', textcopy(space, 1, width-textlen(offset)), offset, '</i>  '
+  endif
+  filewrite cv_out, '<i class=h>', viewrow('hexhtml', at, left, @styles), '</i>  <i class=t>', viewrow('texthtml', at, left, @styles), "</i>\r\n"
+  inc done, row
+  inc tick
+  if not tick:showprogress cv_count, done:endif
+endwhile
+filewrite cv_out, "</pre>\r\n"
+= the colors that came later
+if textlen(styles) > known:filewrite cv_out, "<style>\r\n", textcopy(styles, known+1), "</style>\r\n":endif
+call rp_end
+call cv_close

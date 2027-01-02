@@ -1,0 +1,50 @@
+Tiny Hexer Structure
+
+GPT partition table:
+
+File: 'gpt.bin'
+Position: 0x00000000
+
+Header
+  Signature                    'EFI PART'
+  Revision                     0x00010000  (65536)
+  HeaderSize                   0x0000005C  (92)
+  HeaderCRC32                  0xC81E145E  (3357414494)
+  Reserved                     0x00000000  (0)
+  MyLBA                        0x0000000000000001  (1)
+  AlternateLBA                 0x0000000000064822  (411682)
+  FirstUsableLBA               0x0000000000000022  (34)
+  LastUsableLBA                0x0000000000064800  (411648)
+  DiskGUID                     {A1111111-2222-3333-4455-66778899AABB}
+  PartitionEntryLBA            0x0000000000000002  (2)
+  NumberOfPartitionEntries     0x00000080  (128)
+  SizeOfPartitionEntry         0x00000080  (128)
+  PartitionEntryArrayCRC32     0x1277A210  (309830160)
+
+  Bytes per sector             512
+  Other header                 512 bytes at 0x0C904400
+  Partition entries            16384 bytes at 0x00000400
+
+Partition 1
+  PartitionTypeGUID            {C12A7328-F81F-11D2-BA4B-00A0C93EC93B}
+    meaning                    EFI system partition
+  UniquePartitionGUID          {11111111-2222-3333-4455-66778899AABB}
+  StartingLBA                  0x0000000000000022  (34)
+  EndingLBA                    0x0000000000000023  (35)
+  Attributes                   0x0000000000000001  (1)
+  Name                         'EFI System'
+  Size                         1 KB
+  First sector                 512 bytes at 0x00004400
+
+Partition 3
+  PartitionTypeGUID            {0FC63DAF-8483-4772-8E79-3D69D8477DE4}
+    meaning                    Linux data
+  UniquePartitionGUID          {21111111-2222-3333-4455-66778899AABB}
+  StartingLBA                  0x0000000000000800  (2048)
+  EndingLBA                    0x00000000000647FF  (411647)
+  Attributes                   0x0000000000000000  (0)
+  Name                         'Größe'
+  Size                         200 MB
+  First sector                 512 bytes at 0x00100000
+
+2 partition(s)

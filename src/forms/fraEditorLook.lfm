@@ -1,0 +1,55 @@
+object EditorLookPage: TEditorLookPage
+  Left = 0
+  Height = 520
+  Top = 0
+  Width = 660
+  ClientHeight = 520
+  ClientWidth = 660
+  Color = clBtnFace
+  ParentColor = False
+  TabOrder = 0
+  object pnPreview: TPanel
+    Left = 0
+    Top = 256
+    Width = 660
+    Height = 232
+    Anchors = [akTop, akLeft, akRight]
+    BevelOuter = bvNone
+    ParentColor = True
+    TabOrder = 100
+    object lbPreview: TLabel
+      Left = 24
+      Top = 0
+      Caption = 'Preview'
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Segoe UI Semibold'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lbApplyTo: TLabel
+      Left = 24
+      Top = 202
+      Caption = 'Also apply to'
+    end
+    object cbAll: TCheckBox
+      Left = 116
+      Top = 200
+      Caption = 'all open editors'
+      TabOrder = 1
+    end
+    object cbDefault: TCheckBox
+      Left = 236
+      Top = 200
+      Caption = 'new files (default)'
+      TabOrder = 2
+    end
+    object lbApplyNote: TLabel
+      Left = 368
+      Top = 202
+      Caption = 'If unchecked, only the current file changes.'
+      Font.Color = $00707070
+      ParentFont = False
+    end
+  end
+end

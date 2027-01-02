@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FAQ</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>FAQ</h1>
+
+  <h2><a name="no_shell_assoc" id="no_shell_assoc"></a>How do I remove "Open with Tiny Hexer" from the Explorer?</h2>
+
+  <p>Tools/Settings, page <a href="settings.html#general1">General</a>, "Explorer integration".</p>
+
+  <h2><a name="empty_window" id="empty_window"></a>How do I start without an empty window?</h2>
+
+  <p>Tools/Settings, page <a href="settings.html#newwin">General</a>, switch off "Open a new editor window at
+  startup".</p>
+
+  <h2><a name="unicode_menu" id="unicode_menu"></a>Why is View/Character translation/UTF-16 not available?</h2>
+
+  <p>The size of the file is an odd number. UTF-16 needs two bytes for each character.</p>
+
+  <h2><a name="sectors_absolute" id="sectors_absolute"></a>How do sector and position on a drive belong together?</h2>
+
+  <p>Position = sector * sector size + offset in the sector. With 512 bytes per sector, position 4711 is in sector 9 at
+  offset 103. File/Disk/Goto sector/position takes the sector as <code>9</code> and the position as <code>!4711</code>.</p>
+</main>
+</body>
+</html>

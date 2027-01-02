@@ -1,0 +1,13 @@
+radix=16 prefix=[0x] suffix=[]
+text255=0xFF textneg=0xFFFFFFFFFFFFFFFB typeof5=2 typeof300=3 typeofneg=13
+typeofsum=2 typeofcmp=2 typeofstr=1 typeofflt=11 typeofdivf=11
+b0=[0] t0=[] d0=0
+b258=2 sb200=-56 wneg=65535 hexw=FFFF hexsb=FFFFFFFFFFFFFFC8
+lwneg=4294967295 textqneg=0xFFFFFFFFFFFFFFFF hexq=FFFFFFFFFFFFFFFF hexlw=FFFFFFFF
+d=2.66666666666666652 s=1.5 e=2 big=1.234E19 small=-6.678885E-7 pi=3.14159265358979324
+div=-3 mod=-1 shr=9223372036854775804 pow=81 powf=1.41421356237309505 notx=0
+mul=ababab cmp1=1 cmpcase=0 prec=25 prec2=17 and=4
+c=A cnum=66 ctext=A cplus=Ax typeofc=2
+octlit=493 binlit=5 hexlit=255 bin=00000101 oct=10 hexsmall=0A
+esc=[a	bA] sq=[a\tb] len=2
+sizeof=2 10

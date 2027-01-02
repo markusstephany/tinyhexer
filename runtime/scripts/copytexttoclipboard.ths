@@ -1,0 +1,62 @@
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+option title "Copy selection to clipboard as raw text data"
+DEF __ERR1__ "No file open!"
+DEF __ERR2__ "No data to copy!"
+
+= copy the current selection (or whole file, if nothing selected) to clipboard in
+= raw data format (as text)
+
+option opt5, 'internal,1':= set an icon for this script
+
+
+= check if a file is currently open
+IF (CURRENTFILE=="")
+  ERROR __ERR1__
+ENDIF
+
+= open current file
+VAR curfile FILE
+curfile = FILEOPEN("::current", "r")
+IF (FILEGETPROP(curfile, "Size") == 0)
+  FILECLOSE curfile
+  ERROR __ERR2__
+ENDIF
+
+= open clipboard
+VAR clip FILE
+clip = FILEOPEN("::clipboard", "c")
+
+= get selection/whole file margins
+VAR start SIGQWORD count SIGQWORD
+count = FILEGETPROP(curfile, "SelCount")
+IF (count)
+  start = FILEGETPROP(curfile, "SelStart")
+ELSE
+  start = 0
+  count = FILEGETPROP(curfile, "Size")
+ENDIF
+FILESEEK clip count
+FILESEEK clip 0
+
+= copy the part/file to the clipboard as CF_TEXT
+VAR cnt SIGQWORD transfer TEXT rem DWORD blocks SIGQWORD
+rem = count MOD 65536
+blocks = count / 65536
+FILESEEK curfile start
+WHILE (blocks > 0)
+  INC cnt, 65536
+  INC blocks, -1
+  SHOWPROGRESS count cnt
+  FILEREAD curfile transfer 65536
+  FILEWRITE clip transfer
+ENDWHILE
+FILEREAD curfile transfer rem
+FILEWRITE clip transfer
+
+FILECLOSE curfile
+FILECLOSE clip
+

@@ -1,0 +1,80 @@
+Tiny Hexer Structure
+
+ELF file:
+
+File: 'elf.bin'
+Position: 0x00000000
+
+Header
+  Signature                    7F454C46
+  Class                        0x02  (2)
+    meaning                    64 bit
+  Data                         0x01  (1)
+    meaning                    little endian
+  Version of the header        0x01  (1)
+  OS/ABI                       0x00  (0)
+  ABI version                  0x00  (0)
+  e_type                       0x0002  (2)
+    meaning                    program
+  e_machine                    0x003E  (62)
+    meaning                    x86-64
+  e_version                    0x00000001  (1)
+  e_entry                      0x0000000000400078  (4194424)
+  e_phoff                      0x0000000000000040  (64)
+  e_shoff                      0x00000000000000A0  (160)
+  e_flags                      0x00000000  (0)
+  e_ehsize                     0x0040  (64)
+  e_phentsize                  0x0038  (56)
+  e_phnum                      0x0001  (1)
+  e_shentsize                  0x0040  (64)
+  e_shnum                      0x0004  (4)
+  e_shstrndx                   0x0003  (3)
+
+  Program headers              56 bytes at 0x00000040
+  Section headers              256 bytes at 0x000000A0
+
+Program header 0
+  p_type                       0x00000001  (1)
+    meaning                    LOAD, loaded into memory
+  p_flags (4 = r, 2 = w, 1 = x) 0x00000005  (5)
+  p_offset                     0x0000000000000000  (0)
+  p_vaddr                      0x0000000000400000  (4194304)
+  p_paddr                      0x0000000000400000  (4194304)
+  p_filesz                     0x0000000000000088  (136)
+  p_memsz                      0x0000000000000088  (136)
+  p_align                      0x0000000000001000  (4096)
+  Data                         136 bytes at 0x00000000
+
+Section 0  ''
+  sh_name                      0x00000000  (0)
+  sh_type                      0x00000000  (0)
+  sh_flags (1 = w, 4 = x)      0x0000000000000000  (0)
+  sh_addr                      0x0000000000000000  (0)
+  sh_offset                    0x0000000000000000  (0)
+  sh_size                      0x0000000000000000  (0)
+
+Section 1  '.text'
+  sh_name                      0x00000001  (1)
+  sh_type                      0x00000001  (1)
+  sh_flags (1 = w, 4 = x)      0x0000000000000006  (6)
+  sh_addr                      0x0000000000400078  (4194424)
+  sh_offset                    0x0000000000000078  (120)
+  sh_size                      0x0000000000000010  (16)
+  Data                         16 bytes at 0x00000078
+
+Section 2  '.bss'
+  sh_name                      0x00000007  (7)
+  sh_type                      0x00000008  (8)
+  sh_flags (1 = w, 4 = x)      0x0000000000000003  (3)
+  sh_addr                      0x0000000000500000  (5242880)
+  sh_offset                    0x0000000000000088  (136)
+  sh_size                      0x0000000000000040  (64)
+
+Section 3  '.shstrtab'
+  sh_name                      0x0000000C  (12)
+  sh_type                      0x00000003  (3)
+  sh_flags (1 = w, 4 = x)      0x0000000000000000  (0)
+  sh_addr                      0x0000000000000000  (0)
+  sh_offset                    0x0000000000000088  (136)
+  sh_size                      0x0000000000000016  (22)
+  Data                         22 bytes at 0x00000088

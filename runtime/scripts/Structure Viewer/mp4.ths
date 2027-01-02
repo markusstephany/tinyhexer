@@ -1,0 +1,164 @@
+option title, "MP4 or QuickTime video (.mp4, .mov)"
+=
+=	Tiny Hexer script for MP4 and QuickTime files
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Audio and video"
+option detect, "4: 'ftyp'"
+option detect, "4: 'moov'"
+option detect, "4: 'mdat'"
+option detect, "4: 'wide'"
+option detect, "4: 'free'"
+option detect, "4: 'skip'"
+require 'structview.ths'
+
+call sv_open
+
+var p sigqword siz sigqword hdr sigqword q sigqword typ text n text more byte cnt longword bv byte d longword limit longword
+limit = 1000
+sv_be = 1
+call sv_need, 8
+filereadbe editor d
+fileread editor typ 4
+if (((typ != 'ftyp') and (typ != 'moov')) and ((typ != 'mdat') and (typ != 'wide'))) and ((typ != 'free') and (typ != 'skip'))
+  error 'This is no MP4 or QuickTime file (the first box is neither ftyp nor moov, mdat, wide, free or skip)'
+endif
+call sv_browser, 'MP4 or QuickTime file'
+p = start
+more = 1
+cnt = 0
+while more
+  if p >= avail
+    more = 0
+  else
+    if (p + 8) > loaded
+      filewrite browser "\nThe file ends too early, or the drive window holds too few sectors\n"
+      more = 0
+    else
+      if cnt == limit
+        filewrite browser "\n"
+        call sv_link, 'More boxes', p, 8
+        more = 0
+      else
+        call box
+      endif
+    endif
+  endif
+endwhile
+filewrite browser "\n",dec(cnt)," boxes\n"
+call sv_close
+end
+
+@@box
+cnt = cnt + 1
+fileseek editor, (p + 4)
+fileread editor typ 4
+sv_t = typ
+call sv_print
+filewrite browser "\nBox ",sv_o,"\n"
+fileseek editor, p
+call sv_long, 'Size'
+siz = sv_v
+call sv_text, 'Type', 4
+hdr = 8
+if siz == 1
+  call sv_quad, 'Size, 64 bit'
+  siz = sv_v
+  hdr = 16
+else
+  = up to the end of the file
+  if siz == 0: siz = avail - p: endif
+endif
+if siz < hdr
+  filewrite browser "  The size is wrong\n"
+  more = 0
+  return
+endif
+if ((typ == 'moov') or (typ == 'trak')) or (((typ == 'mdia') or (typ == 'minf')) or ((typ == 'stbl') or (typ == 'dinf')))
+  call sv_line, '  contents', 'boxes, they follow'
+  p = p + hdr
+  return
+endif
+if ((typ == 'edts') or (typ == 'udta')) or (((typ == 'mvex') or (typ == 'moof')) or (typ == 'traf'))
+  call sv_line, '  contents', 'boxes, they follow'
+  p = p + hdr
+  return
+endif
+q = p + hdr
+if siz > hdr: call sv_link, 'Data', q, (siz - hdr): endif
+if siz <= (loaded - p)
+  if (typ == 'ftyp') and (siz >= (hdr + 8)): call ftyp: endif
+  if (typ == 'mvhd') and (siz >= (hdr + 32)): call times: endif
+  if (typ == 'mdhd') and (siz >= (hdr + 24)): call times: endif
+  if (typ == 'tkhd') and (siz >= (hdr + 84)): call tkhd: endif
+  if (typ == 'hdlr') and (siz >= (hdr + 24)): call hdlr: endif
+  if (typ == 'stsd') and (siz >= (hdr + 16)): call stsd: endif
+endif
+= a size beyond the end must not run over
+if siz > (avail - p): p = avail: else: p = p + siz: endif
+return
+
+@@ftyp
+call sv_text, 'Brand', 4
+call sv_long, 'Version'
+while (filepos(editor) + 4) <= (p + siz)
+  call sv_text, 'Compatible with', 4
+endwhile
+return
+
+= the times count seconds since 1904
+@@times
+call sv_byte, 'Version'
+bv = byte(sv_v)
+call sv_hex, 'Flags', 3
+if bv == 1
+  call sv_quad, 'Created (seconds from 1904)'
+  call sv_quad, 'Changed (seconds from 1904)'
+  call sv_long, 'Units per second'
+  call sv_quad, 'Duration in units'
+else
+  call sv_long, 'Created (seconds from 1904)'
+  call sv_long, 'Changed (seconds from 1904)'
+  call sv_long, 'Units per second'
+  call sv_long, 'Duration in units'
+endif
+return
+
+@@tkhd
+call sv_byte, 'Version'
+bv = byte(sv_v)
+call sv_hex, 'Flags', 3
+if bv == 1: call sv_skip, 16: else: call sv_skip, 8: endif
+call sv_long, 'Track'
+= width and height are the last 8 bytes, with 16 bits behind the point
+call sv_seek, (p + siz - 8)
+call sv_word, 'Width'
+call sv_skip, 2
+call sv_word, 'Height'
+return
+
+@@hdlr
+call sv_skip, 8
+call sv_text, 'Handler', 4
+n = 'unknown'
+if sv_t == 'vide': n = 'video': endif
+if sv_t == 'soun': n = 'sound': endif
+if sv_t == 'hint': n = 'hints': endif
+if sv_t == 'meta': n = 'metadata': endif
+if sv_t == 'text': n = 'text': endif
+if sv_t == 'sbtl': n = 'subtitles': endif
+call sv_line, '  meaning', n
+return
+
+@@stsd
+call sv_skip, 4
+call sv_long, 'Formats'
+call sv_long, 'Size of the first format'
+call sv_text, 'Format', 4
+return

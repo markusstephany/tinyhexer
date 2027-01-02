@@ -1,0 +1,30 @@
+Tiny Hexer Structure
+
+gzip archive:
+
+File: 'gzip.bin'
+Position: 0x00000000
+
+  Signature                    1F8B
+  Compression                  0x08  (8)
+    meaning                    deflate
+  Flags                        0x1E  (30)
+                               02  checksum of the header
+                               04  extra field
+                               08  file name
+                               10  comment
+  Time (seconds since 1970)    0x6553F100  (1700000000)
+  Extra flags                  0x02  (2)
+  System                       0x03  (3)
+    meaning                    Unix
+  Length of the extra field    0x0006  (6)
+  Extra field                  6 bytes at 0x0000000C
+  File name                    'hello.txt'
+  Comment                      'a comment'
+  Checksum of the header       0x1234  (4660)
+
+  Compressed data              18 bytes at 0x00000028
+
+Last 8 bytes of the file
+  CRC-32 of the content        0x9E85985E  (2659555422)
+  Size of the content mod 2^32 0x00000041  (65)

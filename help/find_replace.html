@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Find/Replace</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Find/Replace</h1>
+
+  <p><b>Edit/Find/Replace... (Ctrl+F) searches the current file for bytes, text or values and replaces them.</b></p>
+
+  <p><img alt="" border="0" src="data/find_replace_1.png" /></p>
+
+  <h2><a name="find" id="find"></a>Find</h2>
+
+  <ul>
+    <li><b>Find what</b>: selected data are taken over</li>
+
+    <li><b>Data type</b>: "Hex bytes", or a type for a value as in the <a href="value_editor.html">value editor</a>: a
+    number (hexadecimal with $), a date such as 2026-12-29 18:30:00, a GUID. Exactly the bytes of this value are found.</li>
+
+    <li><b>Big endian</b>: the value is stored with its highest byte first</li>
+
+    <li><b>Find text</b>: "Find what" is text</li>
+
+    <li><b>Text mode</b>: the character set of the text. "(Current mode)" is that of the editor window.</li>
+
+    <li><b>Ignore case</b></li>
+
+    <li><b>Use wildcard</b>: a byte (<code>FF</code>) or character (<code>'?</code>) that stands for any byte. It must not be one you search for: to find 41, any byte, 43, set the
+    wildcard to <code>FF</code> and search <code>41 FF 43</code>.</li>
+
+    <li><b>Wildcard matches a whole character</b>: in UTF-8 and UTF-16 it stands for one character with all its bytes</li>
+
+    <li><b>Regular expression</b>: "Find what" is a pattern, "Find text" does not matter then, see <a href="regular_expressions.html">Regular expressions</a></li>
+
+    <li><a name="backwards" id="backwards"></a><b>Backwards</b>: the last hit before the cursor</li>
+
+    <li><a name="inselection" id="inselection"></a><b>Only in selection</b>: hits must lie completely in the selected bytes.
+    The range stays until you select something else.</li>
+
+    <li><a name="wrap" id="wrap"></a><b>Wrap around</b>: goes on at the other end. Not for drives</li>
+  </ul>
+
+  <p>If the editor shows UTF-16, UTF-16 text is found only at even positions. For odd ones, switch the character set of the
+  editor, search the bytes or use <a href="strings.html">Strings</a>.</p>
+
+  <h2><a name="replace" id="replace"></a>Replace</h2>
+
+  <p><img alt="" border="0" src="data/find_replace_2.png" /></p>
+
+  <p><b>Replace...</b> is available when something has been found and shows these fields:</p>
+
+  <ul>
+    <li><b>Replace with</b>: the new data, empty to remove what was found</li>
+
+    <li><b>Data type</b>, <b>Text mode</b>, <b>Replacement is text</b>: as above</li>
+
+    <li><b>Replace</b>: this hit, or the next one if none is selected</li>
+
+    <li><a name="replaceall" id="replaceall"></a><b>Replace all</b>: in the whole file, or only in the selection</li>
+  </ul>
+
+  <p>If the new data have another length, everything behind them moves. Esc or Alt cancels a running search.</p>
+</main>
+</body>
+</html>

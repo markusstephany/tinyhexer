@@ -1,0 +1,77 @@
+option title, "Icon or cursor (.ico, .cur)"
+=
+=	Tiny Hexer script for icons and cursors
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Images"
+option detect, "0: 00 00 01/02 00 01-FF 00; 9: 00"
+require 'structview.ths'
+
+call sv_open
+
+var a word kind word cnt word i word p sigqword siz sigqword ofs sigqword d longword
+call sv_need, 6
+fileread editor a
+fileread editor kind
+fileread editor cnt
+if (a != 0) or (((kind != 1) and (kind != 2)) or (cnt == 0))
+  error 'This is no icon or cursor (it does not begin with 00 00 and the type 1 or 2)'
+endif
+fileseek editor, start
+call sv_browser, 'Icon or cursor'
+call sv_word, 'Reserved'
+call sv_word, 'Type'
+if kind == 1: call sv_line, '  meaning', 'icon': else: call sv_line, '  meaning', 'cursor': endif
+call sv_word, 'Images'
+i = 1
+p = start + 6
+while (i <= cnt) and (i <= 1000)
+  fileseek editor, p
+  filewrite browser "\nImage ",dec(i),"\n"
+  call sv_byte, 'Width (0 = 256)'
+  call sv_byte, 'Height (0 = 256)'
+  call sv_byte, 'Colours (0 = 256 or more)'
+  call sv_byte, 'Reserved'
+  if kind == 1
+    call sv_word, 'Colour planes'
+    call sv_word, 'Bits per pixel'
+  else
+    call sv_word, 'Hot spot x'
+    call sv_word, 'Hot spot y'
+  endif
+  call sv_long, 'Size'
+  siz = sv_v
+  call sv_long, 'Offset'
+  ofs = start + sv_v
+  call sv_link, 'Image data', ofs, siz
+  if (ofs + 16) <= loaded
+    fileseek editor, ofs
+    fileread editor d
+    if d == 0x474E5089
+      call sv_line, '  format', 'PNG'
+    else
+      if d == 40
+        call sv_line, '  format', 'bitmap without file header'
+        call sv_long, '  width'
+        call sv_long, '  height, image and mask'
+        call sv_word, '  colour planes'
+        call sv_word, '  bits per pixel'
+      else
+        call sv_line, '  format', 'unknown'
+      endif
+    endif
+  else
+    filewrite browser "  The image is outside of the loaded data\n"
+  endif
+  p = p + 16
+  i = i + 1
+endwhile
+if i <= cnt: filewrite browser "\n... (only the first 1000 images are listed)\n": endif
+call sv_close
+end

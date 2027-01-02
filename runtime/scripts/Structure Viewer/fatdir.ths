@@ -1,0 +1,283 @@
+option title, "FAT directory"
+=
+=	Tiny Hexer script for directories of FAT volumes
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Drives and file systems"
+option detect, "0: E9/EB; 11: 00 02/04/08/10 01/02/04/08/10/20/40/80; 16: 01/02; 21: F0/F8-FF; 510: 55 AA"
+option detect, "0: '.          ' 10-3F; 32: '..         ' 10-3F"
+option detect, "0: 21-FF; 11: 08/28 00; 26: 00 00 00 00 00 00"
+require 'structview.ths'
+
+call sv_open
+
+var keep sigqword a sigqword clus_ sigqword
+var jmp byte bps sigqword spc sigqword rsvd sigqword nfats sigqword rootent sigqword tot sigqword fatsz sigqword
+var datasec sigqword clus sigqword bits byte w word d longword b byte p sigqword last sigqword done byte steps longword
+var cnt longword deleted longword att byte n text short text long text piece text sum word lsum byte i longword
+var hi word lo word siz longword known byte dt word tm word blk text
+= long lists: at most so many entries
+var limit longword
+limit = 1000
+call sv_need, 32
+cnt = 0
+deleted = 0
+done = 0
+long = ''
+known = 0
+call bootsector
+if known
+  call sv_browser, 'FAT root directory'
+  call sv_line, 'File system', ('FAT' + dec(bits))
+  if bits == 32
+    call sv_line, 'First cluster', dec(clus)
+    steps = 0
+    while done == 0
+      call clusterpos, clus
+      last = p + (spc * bps)
+      call list
+      if done == 0
+        call nextcluster
+        steps = steps + 1
+        if ((clus < 2) or (clus >= 0x0FFFFFF7)) or (steps > 65536): done = 1: endif
+      endif
+    endwhile
+  else
+    p = start + ((datasec * bps) - (rootent * 32))
+    last = p + (rootent * 32)
+    call list
+  endif
+else
+  = no boot sector: entries from here on
+  fileseek editor, (start + 11)
+  fileread editor att
+  fileseek editor, start
+  fileread editor b
+  = the names have no control characters, but for the long ones
+  w = 0
+  if att != 0x0F
+    fileseek editor, (start + 1)
+    fileread editor blk 10
+    i = 1
+    while i <= 10
+      if byte(char(textcopy(blk, i, 1))) < 32: w = 1: endif
+      i = i + 1
+    endwhile
+    fileseek editor, start
+  endif
+  if ((att and 0xC0) != 0) or ((b == 0) or (w == 1))
+    error 'This is neither a FAT boot sector nor a FAT directory'
+  endif
+  call sv_browser, 'FAT directory'
+  p = start
+  last = loaded
+  call list
+endif
+filewrite browser "\n",dec(cnt)," entries, ",dec(deleted)," deleted\n"
+call sv_close
+end
+
+= known = 1 if this is the boot sector of a fat volume; reads its values
+@@bootsector
+call sv_has, 512
+if sv_v == 0: return: endif
+fileseek editor, (start + 510)
+fileread editor w
+if w != 0xAA55: return: endif
+fileseek editor, start
+fileread editor jmp
+if (jmp != 0xEB) and (jmp != 0xE9): return: endif
+fileseek editor, (start + 11)
+fileread editor w
+bps = w
+fileread editor b
+spc = b
+fileread editor w
+rsvd = w
+fileread editor b
+nfats = b
+fileread editor w
+rootent = w
+fileread editor w
+tot = w
+if ((bps < 512) or (bps > 4096)) or (((bps and (bps - 1)) != 0) or (spc == 0)): return: endif
+if (rsvd == 0) or ((nfats == 0) or (nfats > 4)): return: endif
+fileread editor b
+fileread editor w
+fatsz = w
+bits = 0
+if tot == 0
+  fileseek editor, (start + 32)
+  fileread editor d
+  tot = d
+endif
+if fatsz == 0
+  = only fat32 has its size here
+  bits = 32
+  fileseek editor, (start + 36)
+  fileread editor d
+  fatsz = d
+  fileseek editor, (start + 44)
+  fileread editor d
+  clus = d
+endif
+datasec = rsvd + (nfats * fatsz) + (((rootent * 32) + (bps - 1)) / bps)
+if bits == 0
+  bits = 16
+  if ((tot - datasec) / spc) < 4085: bits = 12: endif
+endif
+known = 1
+return
+
+= cluster: p = its position
+@@clusterpos
+pop p
+p = start + ((datasec + ((p - 2) * spc)) * bps)
+return
+
+= clus = the cluster behind clus, fat32 only
+@@nextcluster
+p = start + (rsvd * bps) + (clus * 4)
+if (p + 4) > loaded
+  filewrite browser "\nThe directory goes on, but its FAT sector is not loaded\n"
+  done = 1
+  return
+endif
+fileseek editor, p
+fileread editor d
+clus = d and 0x0FFFFFFF
+return
+
+= the entries from p up to last. done = 1 at the end of the directory
+@@list
+while (p < last) and (done == 0)
+  if (p + 32) > loaded
+    filewrite browser "\nThe directory goes on at 0x",hex(p, 0, 8),", which is not loaded\n"
+    done = 1
+  else
+    fileseek editor, p
+    fileread editor b
+    if b == 0
+      done = 1
+    else
+      if cnt >= limit
+        filewrite browser "\nMore entries are not shown\n"
+        done = 1
+      else
+        call entry
+        p = p + 32
+      endif
+    endif
+  endif
+endwhile
+return
+
+@@entry
+fileseek editor, (p + 11)
+fileread editor att
+if b == 0xE5
+  deleted = deleted + 1
+  long = ''
+  return
+endif
+if (att and 0x3F) == 0x0F
+  call longname
+  return
+endif
+cnt = cnt + 1
+filewrite browser "\nEntry ",dec(cnt),"\n"
+fileseek editor, p
+fileread editor blk 11
+= the long name belongs to this entry only if its checksum fits
+sum = 0
+i = 1
+while i <= 11
+  sum = ((((sum and 1) << 7) + (sum >> 1)) + byte(char(textcopy(blk, i, 1)))) and 255
+  i = i + 1
+endwhile
+if (long != '') and (sum == lsum)
+  sv_t = long
+  call sv_utf16
+  call sv_line, 'Long name', sv_o
+endif
+long = ''
+fileseek editor, p
+= the names are in the dos character set
+sv_cs = TEXTCONVERT_DOS8
+if (att and 8) != 0
+  call sv_text, 'Volume label', 11
+else
+  call sv_text, 'Name', 8
+  call sv_text, 'Extension', 3
+endif
+sv_cs = 0
+call sv_byte, 'Attributes'
+n = ''
+if (att and 1) != 0: n = n + 'read-only ': endif
+if (att and 2) != 0: n = n + 'hidden ': endif
+if (att and 4) != 0: n = n + 'system ': endif
+if (att and 8) != 0: n = n + 'volume label ': endif
+if (att and 16) != 0: n = n + 'folder ': endif
+if (att and 32) != 0: n = n + 'archive ': endif
+if n != '': call sv_line, '  meaning', n: endif
+fileseek editor, (p + 20)
+fileread editor hi
+fileread editor tm
+fileread editor dt
+fileread editor lo
+if dt != 0
+  call sv_line, 'Changed', data2value(data2text(word(tm)) + data2text(word(dt)), DOSTIME_VALUE, 'invalid')
+endif
+if (att and 8) != 0: return: endif
+= the upper half of the cluster is something else before fat32
+if known and (bits != 32): hi = 0: endif
+clus_ = (hi * 65536) + lo
+call sv_line, 'First cluster', dec(clus_)
+fileseek editor, (p + 28)
+call sv_long, 'Size'
+siz = sv_v
+if known and (clus_ >= 2)
+  keep = p
+  call clusterpos, clus_
+  if (att and 16) != 0
+    call sv_link, 'Entries of the folder', p, 32
+  else
+    a = siz
+    if a > (spc * bps): a = spc * bps: endif
+    call sv_link, 'First cluster', p, a
+  endif
+  p = keep
+endif
+return
+
+= a piece of the long name with 13 characters (utf-16); the last piece comes first
+@@longname
+if (b and 0x40) != 0: long = '': endif
+piece = ''
+fileseek editor, (p + 13)
+fileread editor lsum
+i = 0
+while i < 13
+  if i < 5
+    fileseek editor, (p + 1 + (i * 2))
+  else
+    if i < 11: fileseek editor, (p + 14 + ((i - 5) * 2)): else: fileseek editor, (p + 28 + ((i - 11) * 2)): endif
+  endif
+  fileread editor w
+  if w == 0
+    i = 13
+  else
+    fileseek editor, (filepos(editor) - 2)
+    fileread editor sv_t 2
+    piece = piece + sv_t
+    i = i + 1
+  endif
+endwhile
+long = piece + long
+return

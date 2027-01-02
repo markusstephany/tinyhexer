@@ -1,0 +1,305 @@
+option title, "PLY model (.ply)"
+=
+=	Tiny Hexer script for PLY models
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "3D printing"
+option detect, "0: 'ply' 0A/0D"
+require 'structview.ths'
+
+= so many items of each element are shown
+def MAXSHOWN 100
+
+call sv_open
+
+= the elements as lines "name count", the properties of all elements as lines
+= "element type name" or "element list type type name"
+var line text word1 text word2 text elems text props text rest text form text
+var ecnt sigqword pcnt sigqword e sigqword i sigqword k sigqword n sigqword m sigqword cnt sigqword
+var typ text ename text siz sigqword fixed byte more byte p sigqword known byte lname text ltyp text
+var m2 sigqword siz2 sigqword
+var b1 byte s1 sigbyte w1 word s2 sigword d1 longword s4 siglongword f4 single f8 double num sigqword val text
+
+call sv_need, 4
+fileread editor word1 3
+if word1 != 'ply'
+  error 'This is no PLY model (it does not begin with ply)'
+endif
+fileseek editor, start
+call sv_browser, 'PLY model'
+filewrite browser "Header\n\n"
+more = 1
+ecnt = 0
+pcnt = 0
+n = 0
+while more
+  p = filepos(editor)
+  call readline
+  sv_o = line
+  sv_t = line
+  call sv_print
+  if textlen(line) > 0: tagvar sv_o, p, textlen(line): endif
+  filewrite browser '  ',sv_o,"\n"
+  rest = line
+  call nextword
+  if word1 == 'format'
+    call nextword
+    form = word1
+  endif
+  if word1 == 'element'
+    call nextword
+    ename = word1
+    call nextword
+    elems = elems + ename + ' ' + word1 + "\n"
+    ecnt = ecnt + 1
+  endif
+  if word1 == 'property'
+    props = props + dec(ecnt) + ' ' + rest + "\n"
+    pcnt = pcnt + 1
+  endif
+  if line == 'end_header': more = 0: endif
+  n = n + 1
+  if (n > 1000) and more
+    error 'This is no PLY model (its header does not end)'
+  endif
+endwhile
+
+if form == 'ascii'
+  filewrite browser "\nThe data are text:\n"
+  call sv_link, 'Data', filepos(editor), (avail - filepos(editor))
+  call sv_close
+  end
+endif
+if form == 'binary_big_endian': sv_be = 1: else
+  if form != 'binary_little_endian'
+    filewrite browser "\nUnknown format, the data are not shown\n"
+    call sv_close
+    end
+  endif
+endif
+
+e = 1
+while e <= ecnt
+  rest = textline(elems, longword(e - 1))
+  call nextword
+  ename = word1
+  call nextword
+  cnt = -1
+  if isnumber(word1):cnt = sigqword(word1):endif
+  if cnt < 0
+    error 'An element has no valid number of items'
+  endif
+  = the size of an item, if all have the same
+  siz = 0
+  fixed = 1
+  known = 1
+  k = 1
+  while k <= pcnt
+    rest = textline(props, longword(k - 1))
+    call nextword
+    if word1 == dec(e)
+      call nextword
+      if word1 == 'list'
+        fixed = 0
+      else
+        call typesize, word1
+        if m == 0: known = 0: endif
+        siz = siz + m
+      endif
+    endif
+    k = k + 1
+  endwhile
+  p = filepos(editor)
+  filewrite browser "\nElement ",ename,", ",dec(cnt)," item(s)\n"
+  if known == 0
+    filewrite browser "  A type is unknown, the data from here on are not shown\n"
+    call sv_close
+    end
+  endif
+  if fixed and (cnt > 0): call sv_link, 'Data', p, (cnt * siz): endif
+  i = 0
+  while i < cnt
+    if i == MAXSHOWN
+      filewrite browser "\n  ",dec(cnt - i)," more\n"
+      if fixed
+        if (p + (cnt * siz)) > loaded: goto short: endif
+        fileseek editor, (p + (cnt * siz))
+        i = cnt
+        goto nextitem
+      endif
+      = lists: only needed to find what follows
+      if e == ecnt
+        call sv_link, 'From here on', filepos(editor), (avail - filepos(editor))
+        call sv_close
+        end
+      endif
+    endif
+    if i < MAXSHOWN: filewrite browser "\n",ename,' ',dec(i),"\n": endif
+    k = 1
+    while k <= pcnt
+      rest = textline(props, longword(k - 1))
+      call nextword
+      if word1 == dec(e): call property: endif
+      k = k + 1
+    endwhile
+    i = i + 1
+    @@nextitem
+  endwhile
+  e = e + 1
+endwhile
+if filepos(editor) < avail
+  filewrite browser "\n"
+  call sv_link, 'Data behind the model', filepos(editor), (avail - filepos(editor))
+endif
+call sv_close
+end
+
+@@short
+filewrite browser "\nThe data end too early, or the drive window holds too few sectors\n"
+call sv_close
+end
+
+= line = up to the next line break, which can be LF, CR LF or CR
+@@readline
+line = ''
+@@readline1
+call sv_need, 1
+fileread editor b1
+if b1 == 10: return: endif
+if b1 == 13
+  call sv_has, 1
+  if sv_v
+    fileread editor b1
+    if b1 != 10: fileseek editor, (filepos(editor) - 1): endif
+  endif
+  return
+endif
+line = line + char(b1)
+if textlen(line) > 4096
+  error 'This is no PLY model (a line of its header is too long)'
+endif
+goto readline1
+
+= word1 = the next word of rest
+@@nextword
+while textcopy(rest, 1, 1) == ' '
+  rest = textcopy(rest, 2, textlen(rest))
+endwhile
+m = textpos(' ', rest)
+if m == 0
+  word1 = rest
+  rest = ''
+else
+  word1 = textcopy(rest, 1, longword(m - 1))
+  rest = textcopy(rest, longword(m + 1), textlen(rest))
+endif
+return
+
+= m = the bytes of a type, 0: unknown
+@@typesize
+pop typ
+m = 0
+if (((typ == 'char') or (typ == 'uchar')) or (typ == 'int8')) or (typ == 'uint8'): m = 1: endif
+if (((typ == 'short') or (typ == 'ushort')) or (typ == 'int16')) or (typ == 'uint16'): m = 2: endif
+if (((typ == 'int') or (typ == 'uint')) or (typ == 'int32')) or (typ == 'uint32'): m = 4: endif
+if (typ == 'float') or (typ == 'float32'): m = 4: endif
+if (typ == 'double') or (typ == 'float64'): m = 8: endif
+return
+
+= the property in rest
+@@property
+call nextword
+typ = word1
+if typ == 'list'
+  call nextword
+  typ = word1
+  call nextword
+  ltyp = word1
+  lname = rest
+  call value
+  n = num
+  call typesize, ltyp
+  siz = m
+  if (siz == 0) or (n < 0)
+    error 'A list has an unknown type or a number of items below 0'
+  endif
+  if (filepos(editor) + (n * siz)) > loaded: goto short: endif
+  if i < MAXSHOWN
+    sv_l = '(' + dec(n) + ')'
+    typ = ltyp
+    p = filepos(editor)
+    num = 0
+    m = n
+    while (m > 0) and (textlen(sv_l) < 200)
+      call value
+      sv_l = sv_l + '  ' + val
+      m = m - 1
+    endwhile
+    if m > 0: sv_l = sv_l + '  ...': endif
+    fileseek editor, (p + (n * siz))
+    if n > 0: tagvar sv_l, p, (n * siz): endif
+    call sv_name, lname
+    filewrite browser sv_l,"\n"
+  else
+    fileseek editor, (filepos(editor) + (n * siz))
+  endif
+else
+  lname = rest
+  p = filepos(editor)
+  call value
+  if i < MAXSHOWN
+    tagvar val, p, (filepos(editor) - p)
+    call sv_name, lname
+    filewrite browser val,"\n"
+  endif
+endif
+return
+
+= reads one value of the type typ: val as text, num as number
+@@value
+m2 = m
+call typesize, typ
+siz2 = m
+m = m2
+if siz2 == 0
+  error 'Unknown type '+typ
+endif
+if (filepos(editor) + siz2) > loaded: goto short: endif
+num = 0
+if (typ == 'char') or (typ == 'int8'): fileread editor s1: num = s1: endif
+if (typ == 'uchar') or (typ == 'uint8'): fileread editor b1: num = b1: endif
+if sv_be
+  if (typ == 'short') or (typ == 'int16'): filereadbe editor s2: num = s2: endif
+  if (typ == 'ushort') or (typ == 'uint16'): filereadbe editor w1: num = w1: endif
+  if (typ == 'int') or (typ == 'int32'): filereadbe editor s4: num = s4: endif
+  if (typ == 'uint') or (typ == 'uint32'): filereadbe editor d1: num = d1: endif
+else
+  if (typ == 'short') or (typ == 'int16'): fileread editor s2: num = s2: endif
+  if (typ == 'ushort') or (typ == 'uint16'): fileread editor w1: num = w1: endif
+  if (typ == 'int') or (typ == 'int32'): fileread editor s4: num = s4: endif
+  if (typ == 'uint') or (typ == 'uint32'): fileread editor d1: num = d1: endif
+endif
+val = dec(num)
+if (typ == 'float') or (typ == 'float32')
+  if sv_be
+    filereadbe editor f4
+  else
+    fileread editor f4
+  endif
+  val = data2value(data2text(f4), FLOAT32_VALUE)
+endif
+if (typ == 'double') or (typ == 'float64')
+  if sv_be
+    filereadbe editor f8
+  else
+    fileread editor f8
+  endif
+  val = data2value(data2text(f8), FLOAT64_VALUE)
+endif
+return

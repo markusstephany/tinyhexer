@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>File changed on disk</title>
+  <link rel="stylesheet" href="../data/style.css" />
+  <script src="../data/nav.js" defer></script>
+  <script src="../data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1>File changed on disk</h1><a id="top" name="top"></a>
+
+  <p><b>Another program has changed or deleted a file that is open in Tiny Hexer.</b></p>
+
+  <ul>
+    <li><b>Yes</b>: loads the file again. Changes made in Tiny Hexer are lost.</li>
+
+    <li><b>No</b>: the data stay as they are. The window counts as changed, and saving overwrites the file on the disk.</li>
+
+    <li>A deleted file: the data stay in the window, saving creates the file again.</li>
+
+    <li>While a script runs there is only this note and no question; the window counts as changed.</li>
+  </ul>
+
+  <p>To switch the check off: Tools/Settings, page <a href="../settings.html#files">Files</a>, "Watch external file
+  changes".</p>
+</main>
+</body>
+</html>

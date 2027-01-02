@@ -1,0 +1,27 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= write protection: scripts do not write into protected editors
+var o file
+var ed file
+o = fileopen(envparse('%TH_OUT%'),'c')
+ed = fileopen('::new','c')
+filewrite ed, 'abc'
+fileWrite o, 'size '+dec(filesize(ed))+"\r\n"
+!CMD.ViewReadOnlyView
+errorhandler e0
+fileseek ed, 0
+filewrite ed, 'X'
+fileWrite o, 'written'+"\r\n"
+goto n0
+@@e0
+fileWrite o, 'ERR '+errormessage+"\r\n"
+@@n0
+errorhandler none
+!CMD.ViewReadOnlyView
+fileseek ed, 0
+filewrite ed, 'Y'
+fileWrite o, 'size '+dec(filesize(ed))+"\r\n"
+fileclose o

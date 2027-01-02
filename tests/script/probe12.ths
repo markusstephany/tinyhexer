@@ -1,0 +1,29 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+var o file
+var f file
+var t text
+!CMD.FileOpen envparse('%PROBE_DIR%')+'\cmpA.bin'
+!CMD.FileOpen envparse('%PROBE_DIR%')+'\cmpB.bin'
+!CMD.MacroRecordStart
+!CMD.FileInsertPartialFile envparse('%PROBE_DIR%')+'\cmpA.bin', '2', '+3'
+!CMD.FileInsertPartialFile envparse('%PROBE_DIR%')+'\cmpA.bin', '>4', '+2'
+!CMD.FilePasteOverFile envparse('%PROBE_DIR%')+'\target12.bin', '1', 0
+!CMD.FilePasteOverFile envparse('%PROBE_DIR%')+'\target12.bin', '>2', 1
+!CMD.FileReload 1
+!CMD.CompareCompareSimilarity envparse('%PROBE_DIR%')+'\cmpA.bin', 3, 0.5, 0, 1
+!CMD.ViewSynchronize envparse('%PROBE_DIR%')+'\cmpA.bin', 4
+!CMD.ViewSynchronize 0
+!CMD.ToolsCalculator 1
+!CMD.ToolsCalculator 0
+!CMD.MacroRecordStop envparse('%TH_OUT%')+'.mac'
+f = fileopen(envparse('%TH_OUT%')+'.mac','r')
+fileread f, t, filesize(f)
+fileclose f
+o = fileopen(envparse('%TH_OUT%'),'c')
+fileWrite o, t
+fileWrite o, "END\r\n"
+fileclose o

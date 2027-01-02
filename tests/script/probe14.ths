@@ -1,0 +1,587 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+var o file
+var ed file
+var s longword
+var c longword
+o = fileopen(envparse('%TH_OUT%'),'c')
+!CMD.FileOpen envparse('%PROBE_DIR%')+'\src14.bin'
+ed = fileopen('::editor','w')
+errorhandler e0
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'a*b+', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '0 '+dec(s)+' '+dec(c)+"\r\n"
+goto n0
+@@e0
+fileWrite o, '0 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n0
+errorhandler e1
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'ab+', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '1 '+dec(s)+' '+dec(c)+"\r\n"
+goto n1
+@@e1
+fileWrite o, '1 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n1
+errorhandler e2
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'a+b', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '2 '+dec(s)+' '+dec(c)+"\r\n"
+goto n2
+@@e2
+fileWrite o, '2 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n2
+errorhandler e3
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '(ab)+', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '3 '+dec(s)+' '+dec(c)+"\r\n"
+goto n3
+@@e3
+fileWrite o, '3 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n3
+errorhandler e4
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'a|ab', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '4 '+dec(s)+' '+dec(c)+"\r\n"
+goto n4
+@@e4
+fileWrite o, '4 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n4
+errorhandler e5
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'ab|a', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '5 '+dec(s)+' '+dec(c)+"\r\n"
+goto n5
+@@e5
+fileWrite o, '5 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n5
+errorhandler e6
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'x?b+', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '6 '+dec(s)+' '+dec(c)+"\r\n"
+goto n6
+@@e6
+fileWrite o, '6 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n6
+errorhandler e7
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'a*b*', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '7 '+dec(s)+' '+dec(c)+"\r\n"
+goto n7
+@@e7
+fileWrite o, '7 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n7
+errorhandler e8
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'b*a*b', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '8 '+dec(s)+' '+dec(c)+"\r\n"
+goto n8
+@@e8
+fileWrite o, '8 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n8
+errorhandler e9
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '[^a]b', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '9 '+dec(s)+' '+dec(c)+"\r\n"
+goto n9
+@@e9
+fileWrite o, '9 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n9
+errorhandler e10
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '[^w]', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '10 '+dec(s)+' '+dec(c)+"\r\n"
+goto n10
+@@e10
+fileWrite o, '10 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n10
+errorhandler e11
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '.', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '11 '+dec(s)+' '+dec(c)+"\r\n"
+goto n11
+@@e11
+fileWrite o, '11 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n11
+errorhandler e12
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'q.', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '12 '+dec(s)+' '+dec(c)+"\r\n"
+goto n12
+@@e12
+fileWrite o, '12 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n12
+errorhandler e13
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '\x00', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '13 '+dec(s)+' '+dec(c)+"\r\n"
+goto n13
+@@e13
+fileWrite o, '13 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n13
+errorhandler e14
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '\xFF.', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '14 '+dec(s)+' '+dec(c)+"\r\n"
+goto n14
+@@e14
+fileWrite o, '14 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n14
+errorhandler e15
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '[a-c]+', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '15 '+dec(s)+' '+dec(c)+"\r\n"
+goto n15
+@@e15
+fileWrite o, '15 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n15
+errorhandler e16
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'h.llo', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '16 '+dec(s)+' '+dec(c)+"\r\n"
+goto n16
+@@e16
+fileWrite o, '16 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n16
+errorhandler e17
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'hello', 1, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '17 '+dec(s)+' '+dec(c)+"\r\n"
+goto n17
+@@e17
+fileWrite o, '17 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n17
+errorhandler e18
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'HELLO', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '18 '+dec(s)+' '+dec(c)+"\r\n"
+goto n18
+@@e18
+fileWrite o, '18 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n18
+errorhandler e19
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '^ab', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '19 '+dec(s)+' '+dec(c)+"\r\n"
+goto n19
+@@e19
+fileWrite o, '19 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n19
+errorhandler e20
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'ab$', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '20 '+dec(s)+' '+dec(c)+"\r\n"
+goto n20
+@@e20
+fileWrite o, '20 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n20
+errorhandler e21
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '?a+', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '21 '+dec(s)+' '+dec(c)+"\r\n"
+goto n21
+@@e21
+fileWrite o, '21 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n21
+errorhandler e22
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '?ab+', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '22 '+dec(s)+' '+dec(c)+"\r\n"
+goto n22
+@@e22
+fileWrite o, '22 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n22
+errorhandler e23
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'a(b|c)*d', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '23 '+dec(s)+' '+dec(c)+"\r\n"
+goto n23
+@@e23
+fileWrite o, '23 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n23
+errorhandler e24
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '\d+', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '24 '+dec(s)+' '+dec(c)+"\r\n"
+goto n24
+@@e24
+fileWrite o, '24 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n24
+errorhandler e25
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '\w+', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '25 '+dec(s)+' '+dec(c)+"\r\n"
+goto n25
+@@e25
+fileWrite o, '25 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n25
+errorhandler e26
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '\b', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '26 '+dec(s)+' '+dec(c)+"\r\n"
+goto n26
+@@e26
+fileWrite o, '26 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n26
+errorhandler e27
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '\n', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '27 '+dec(s)+' '+dec(c)+"\r\n"
+goto n27
+@@e27
+fileWrite o, '27 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n27
+errorhandler e28
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '[a\-c]+', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '28 '+dec(s)+' '+dec(c)+"\r\n"
+goto n28
+@@e28
+fileWrite o, '28 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n28
+errorhandler e29
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '[-a]+', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '29 '+dec(s)+' '+dec(c)+"\r\n"
+goto n29
+@@e29
+fileWrite o, '29 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n29
+errorhandler e30
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '[]a]+', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '30 '+dec(s)+' '+dec(c)+"\r\n"
+goto n30
+@@e30
+fileWrite o, '30 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n30
+errorhandler e31
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'zz+', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '31 '+dec(s)+' '+dec(c)+"\r\n"
+goto n31
+@@e31
+fileWrite o, '31 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n31
+errorhandler e32
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '[^a-z ]+', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '32 '+dec(s)+' '+dec(c)+"\r\n"
+goto n32
+@@e32
+fileWrite o, '32 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n32
+errorhandler e33
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'w.w', 1, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '33 '+dec(s)+' '+dec(c)+"\r\n"
+goto n33
+@@e33
+fileWrite o, '33 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n33
+errorhandler e34
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '[w]', 1, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '34 '+dec(s)+' '+dec(c)+"\r\n"
+goto n34
+@@e34
+fileWrite o, '34 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n34
+errorhandler e35
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '[^w]x', 1, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '35 '+dec(s)+' '+dec(c)+"\r\n"
+goto n35
+@@e35
+fileWrite o, '35 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n35
+errorhandler e36
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'e(n|l)+d', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '36 '+dec(s)+' '+dec(c)+"\r\n"
+goto n36
+@@e36
+fileWrite o, '36 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n36
+errorhandler e37
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'o(r|l)+d', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '37 '+dec(s)+' '+dec(c)+"\r\n"
+goto n37
+@@e37
+fileWrite o, '37 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n37
+errorhandler e38
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '(a|b)*c', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '38 '+dec(s)+' '+dec(c)+"\r\n"
+goto n38
+@@e38
+fileWrite o, '38 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n38
+errorhandler e39
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'a**', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '39 '+dec(s)+' '+dec(c)+"\r\n"
+goto n39
+@@e39
+fileWrite o, '39 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n39
+errorhandler e40
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'a?+b', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '40 '+dec(s)+' '+dec(c)+"\r\n"
+goto n40
+@@e40
+fileWrite o, '40 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n40
+errorhandler e41
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '(a)*b+a', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '41 '+dec(s)+' '+dec(c)+"\r\n"
+goto n41
+@@e41
+fileWrite o, '41 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n41
+errorhandler e42
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'ab*a', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '42 '+dec(s)+' '+dec(c)+"\r\n"
+goto n42
+@@e42
+fileWrite o, '42 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n42
+errorhandler e43
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'z*', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '43 '+dec(s)+' '+dec(c)+"\r\n"
+goto n43
+@@e43
+fileWrite o, '43 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n43
+errorhandler e44
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '(ab|a)b', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '44 '+dec(s)+' '+dec(c)+"\r\n"
+goto n44
+@@e44
+fileWrite o, '44 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n44
+errorhandler e45
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '(a|ab)c', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '45 '+dec(s)+' '+dec(c)+"\r\n"
+goto n45
+@@e45
+fileWrite o, '45 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n45
+errorhandler e46
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '[x]]', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '46 '+dec(s)+' '+dec(c)+"\r\n"
+goto n46
+@@e46
+fileWrite o, '46 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n46
+errorhandler e47
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'a\', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '47 '+dec(s)+' '+dec(c)+"\r\n"
+goto n47
+@@e47
+fileWrite o, '47 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n47
+errorhandler e48
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '+a', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '48 '+dec(s)+' '+dec(c)+"\r\n"
+goto n48
+@@e48
+fileWrite o, '48 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n48
+errorhandler e49
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '(*a)', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '49 '+dec(s)+' '+dec(c)+"\r\n"
+goto n49
+@@e49
+fileWrite o, '49 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n49
+errorhandler e50
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'a(', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '50 '+dec(s)+' '+dec(c)+"\r\n"
+goto n50
+@@e50
+fileWrite o, '50 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n50
+errorhandler e51
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'a)', 0, 2
+s = filegetprop(ed,'SelStart')
+c = filegetprop(ed,'SelCount')
+fileWrite o, '51 '+dec(s)+' '+dec(c)+"\r\n"
+goto n51
+@@e51
+fileWrite o, '51 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n51
+fileclose ed
+fileWrite o, "END\r\n"
+fileclose o

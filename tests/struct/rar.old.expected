@@ -1,0 +1,69 @@
+Tiny Hexer Structure
+
+RAR archive:
+
+File: 'rar.old.bin'
+Position: 0x00000000
+
+  Signature (version 1.5 to 4) 526172211A0700
+
+Block 1
+  CRC                          0xD03B  (53307)
+  Kind                         0x73  (115)
+    meaning                    archive
+  Flags                        0x0008  (8)
+  Size of the header           0x000D  (13)
+    solid                      yes
+
+Block 2
+  CRC                          0xE4D3  (58579)
+  Kind                         0x74  (116)
+    meaning                    file
+  Flags                        0x8000  (32768)
+  Size of the header           0x0029  (41)
+  Packed size                  0x00000005  (5)
+  Size                         0x00000005  (5)
+  Made with                    0x02  (2)
+    meaning                    Windows
+  CRC of the file              0x3610A686  (907060870)
+  Time                         0x70AA  (28842)
+  Date                         0x5D9E  (23966)
+    date and time              2026-12-30 14:05:20
+  Version to unpack * 10       0x1D  (29)
+  Method                       0x30  (48)
+    meaning                    stored
+  Length of the name           0x0009  (9)
+  Attributes                   0x00000020  (32)
+  Name                         'hallo.txt'
+  Packed data                  5 bytes at 0x0000003D
+
+Block 3
+  CRC                          0x4A6A  (19050)
+  Kind                         0x74  (116)
+    meaning                    file
+  Flags                        0x8200  (33280)
+  Size of the header           0x0032  (50)
+  Packed size                  0x00000028  (40)
+  Size                         0x0000012C  (300)
+  Made with                    0x02  (2)
+    meaning                    Windows
+  CRC of the file              0x0DA62E3C  (228994620)
+  Time                         0x70AA  (28842)
+  Date                         0x5D9E  (23966)
+    date and time              2026-12-30 14:05:20
+  Version to unpack * 10       0x1D  (29)
+  Method                       0x33  (51)
+    meaning                    normal
+  Length of the name           0x0012  (18)
+  Attributes                   0x00000020  (32)
+  Name                         'sub\groü.bin'
+  Packed data                  40 bytes at 0x00000074
+
+Block 4
+  CRC                          0x3DC4  (15812)
+  Kind                         0x7B  (123)
+    meaning                    end of the archive
+  Flags                        0x4000  (16384)
+  Size of the header           0x0007  (7)
+
+4 blocks

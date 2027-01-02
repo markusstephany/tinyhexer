@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Regular expressions</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Regular expressions</h1>
+
+  <p><b>Patterns for Edit/Find/Replace with "Regular expression". Example: <code>J(oh?n|en)s*[eo]n</code> finds Johnson,
+  Jonson, Jensen and Jenssen.</b></p>
+
+  <h2><a name="definitions" id="definitions"></a>Syntax</h2>
+
+  <ul>
+    <li><code>.</code>: any byte (in UTF-8 any character)</li>
+
+    <li><code>[abc]</code>, <code>[0-9a-f]</code>: one of these; <code>[^0-9]</code>: none of these</li>
+
+    <li><code>\a</code>: letter a-z, A-Z; <code>\d</code>: digit; <code>\w</code>: letter or digit; <code>\b</code>: blank
+    or tab; <code>\t</code>: tab; <code>\n</code>: one of the line end bytes 0D and 0A</li>
+
+    <li><code>\x0A</code>: the byte 0A</li>
+
+    <li><code>*</code>: the element before it any number of times, also none; <code>+</code>: at least once; <code>?</code>:
+    once or not</li>
+
+    <li><code>(...)</code>: group; <code>a|b</code>: a or b</li>
+
+    <li><code>^</code> at the start: start of the data; <code>$</code> at the end: end of the data. Not of a line:
+    <code>\x00+$</code> finds the zero bytes at the end of a file. To remove them, replace with nothing.</li>
+
+    <li><code>?</code> as first character: shortest match instead of the longest. <code>T.+s</code> finds "This is",
+    <code>?T.+s</code> only "This".</li>
+
+    <li><code>\</code> before <code>. * \ + ( ) ? | [ ]</code>: the character itself</li>
+  </ul>
+
+  <h2><a name="notes" id="notes"></a>Notes</h2>
+
+  <ul>
+    <li>A hit begins at the first possible position and is the longest one there.</li>
+
+    <li>Not closed brackets, empty sets <code>[]</code> and ranges in the wrong order <code>[z-a]</code> are errors.</li>
+
+    <li><b>UTF-8</b>: letters, <code>.</code> and sets stand for whole characters, <code>\xNN</code> always for one byte. A
+    set with bytes from \x80 on cannot contain characters beyond ASCII.</li>
+
+    <li><b>UTF-16</b>: sets take only characters up to \xFF. Use groups for others: <code>(&euro;|&cent;)</code> instead of
+    <code>[&euro;&cent;]</code>.</li>
+
+    <li>A character that the character set does not have is refused.</li>
+  </ul>
+</main>
+</body>
+</html>

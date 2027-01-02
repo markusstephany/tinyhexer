@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Statistics</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Statistics</h1>
+
+  <p><b>File/Statistics calculates figures for the file or the selection and draws a chart.</b></p>
+
+  <p><img alt="" border="0" src="data/statistics.png" /></p>
+
+  <ul>
+    <li><b>Data type</b>, <b>Big Endian</b>: how the data are read</li>
+
+    <li><b>Scale to range of used values</b>: the chart shows only the range that occurs</li>
+
+    <li><b>Byte usage</b>: how often each byte occurs, a click on a column sorts</li>
+
+    <li><b>Figures</b>: tick what you want to see. Some are lines in the chart. Gray: cannot be calculated, the reason is
+    shown.</li>
+
+    <li><b>Copy value</b> (Ctrl+C), <b>Copy all</b>: context menu, with all digits</li>
+
+    <li><b>Export...</b>: HTML page with figures and chart</li>
+
+    <li><b>Cancel</b>, <b>Calculate</b>: end and repeat a long calculation</li>
+  </ul>
+
+  <h2><a name="figures" id="figures"></a>Figures</h2>
+
+  <ul>
+    <li><b>Entropy</b>: information per byte or value in bits. Near 8 per byte: packed or encrypted. Text is far below.</li>
+
+    <li><b>Chi-square</b>: of the bytes, about 255 for random data, much more if some bytes are more frequent</li>
+
+    <li><b>Standard deviation</b>, <b>Variance</b>: of a sample (divided by n - 1)</li>
+
+    <li><b>Median</b>, <b>Quartiles</b>: half, a quarter and three quarters of the values are below</li>
+
+    <li><b>Geometric mean</b>, <b>Harmonic mean</b>: only for values above 0</li>
+
+    <li><b>Most frequent value</b>: the smallest one if there are several</li>
+
+    <li><b>Arithmetic mean</b>, <b>Sum</b>, <b>Minimum</b>, <b>Maximum</b>, <b>Range</b>, <b>Different values</b></li>
+  </ul>
+
+  <p>Sum, minimum and maximum are exact for integers and BCD. For floating point numbers the sum is rounded to 80 bits, for
+  Decimal and 128-bit floating point all three. The other figures have double precision.</p>
+</main>
+</body>
+</html>

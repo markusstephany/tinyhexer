@@ -1,0 +1,152 @@
+option title, "GIF image (.gif)"
+=
+=	Tiny Hexer script for GIF images
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Images"
+option detect, "0: 'GIF8' 37/39 'a'"
+require 'structview.ths'
+
+call sv_open
+
+var p sigqword q sigqword siz sigqword cnt longword more byte k byte lab byte fl byte n text ok byte
+var u8 byte
+call sv_need, 13
+fileread editor n 6
+if (n != 'GIF87a') and (n != 'GIF89a')
+  error 'This is no GIF image (it does not begin with GIF87a or GIF89a)'
+endif
+fileseek editor, start
+call sv_browser, 'GIF image'
+call sv_text, 'Signature', 6
+call sv_word, 'Width'
+call sv_word, 'Height'
+call sv_byte, 'Flags'
+fl = byte(sv_v)
+call sv_byte, 'Background colour'
+call sv_byte, 'Aspect ratio'
+p = start + 13
+call table, 'Global colour table'
+more = 1
+cnt = 0
+while more
+  if p >= loaded
+    filewrite browser "\nThe image ends without a trailer\n"
+    more = 0
+  else
+    fileseek editor, p
+    fileread editor k
+    n = ''
+    if k == 0x2C
+      call image
+    else
+      if k == 0x21
+        call extension
+      else
+        if k == 0x3B
+          filewrite browser "\n"
+          call sv_link, 'Trailer, end of the image', p, 1
+          p = p + 1
+        else
+          filewrite browser "\nUnknown block 0x",hex(k, 0, 2)," at 0x",hex(p, 0, 8),"\n"
+        endif
+        more = 0
+      endif
+    endif
+  endif
+endwhile
+filewrite browser "\n",dec(cnt)," image(s)\n"
+if (k == 0x3B) and (p < loaded): call sv_link, 'Data behind the image', p, (loaded - p): endif
+call sv_close
+end
+
+= name: a colour table at p, if the flags in fl have one
+@@table
+pop n
+if (fl and 0x80) != 0
+  siz = 3 * (2 ** ((fl and 7) + 1))
+  call sv_link, n, p, siz
+  p = p + siz
+endif
+return
+
+@@image
+filewrite browser "\nImage\n"
+if (p + 10) > loaded: call tooshort: return: endif
+call sv_word, 'Left'
+call sv_word, 'Top'
+call sv_word, 'Width'
+call sv_word, 'Height'
+call sv_byte, 'Flags'
+fl = byte(sv_v)
+p = p + 10
+call table, 'Local colour table'
+if (p + 1) > loaded: call tooshort: return: endif
+fileseek editor, p
+call sv_byte, 'LZW minimum code size'
+q = p + 1
+call blocks
+if ok
+  call sv_link, 'Compressed data', q, (p - q)
+  cnt = cnt + 1
+endif
+return
+
+@@extension
+if (p + 2) > loaded: call tooshort: return: endif
+fileread editor lab
+n = 'Unknown extension'
+if lab == 0xF9: n = 'Graphic control': endif
+if lab == 0xFF: n = 'Application': endif
+if lab == 0xFE: n = 'Comment': endif
+if lab == 0x01: n = 'Plain text': endif
+filewrite browser "\n",n,"\n"
+fileseek editor, (p + 1)
+call sv_byte, 'Label'
+q = p + 2
+call blocks
+if ok
+  if (lab == 0xF9) and ((p - q) >= 6)
+    fileseek editor, (q + 1)
+    call sv_byte, 'Flags'
+    call sv_word, 'Delay in 1/100 s'
+    call sv_byte, 'Transparent colour'
+  endif
+  if (lab == 0xFF) and ((p - q) >= 13)
+    fileseek editor, (q + 1)
+    call sv_text, 'Identifier', 11
+  endif
+  if (lab == 0xFE) and ((p - q) > 2)
+    fileseek editor, q
+    fileread editor u8
+    fileseek editor, (q + 1)
+    call sv_text, 'Text, first block', u8
+  endif
+  call sv_link, 'Data', q, (p - q)
+endif
+return
+
+= data blocks from q on: each a length and so many bytes, the last one is empty.
+= p goes behind them, ok = 0 if they do not end
+@@blocks
+ok = 0
+p = q
+while (p < loaded) and (ok == 0)
+  fileseek editor, p
+  fileread editor u8
+  p = p + 1 + u8
+  if u8 == 0: ok = 1: endif
+endwhile
+if ok == 0: call tooshort: endif
+return
+
+@@tooshort
+filewrite browser "  The block is longer than the file\n"
+more = 0
+return

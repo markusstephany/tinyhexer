@@ -1,0 +1,27 @@
+VAR ed_p FILE
+ed_p = FILEOPEN("::editor", "w")
+CURRENTFILE="Untitled1"
+FILESETPROP ed_p "CharacterMode" 1
+FILESETPROP ed_p "InsertMode" 1
+FILESETPROP ed_p "BytesPerRow" 16
+FILESETPROP ed_p "BytesPerColumn" 2
+FILESETPROP ed_p "InCharField" 0
+FILESETPROP ed_p "SelStart" 0
+!CMD.EditFindReplace "62", 0, 0,
+FILESETPROP ed_p "SelStart" 1
+FILESETPROP ed_p "SelCount" 1
+!CMD.EditDelete
+!CMD.EditFindReplace "63", 0, 0,
+FILESETPROP ed_p "SelStart" 1
+FILESETPROP ed_p "SelCount" 1
+!CMD.EditFindReplace "61", 0, 0,, "7A", 0, 0
+FILESETPROP ed_p "SelStart" 2
+FILESETPROP ed_p "SelCount" 1
+!CMD.EditFindReplace "63", 0, 0,, "7979", 0, 1
+FILESETPROP ed_p "SelStart" 13
+FILESETPROP ed_p "SelCount" 2
+FILESETPROP ed_p "CursorPos" 14
+!CMD.EditSelectAll
+!CMD.EditInsertNibble
+FILECLOSE ed_p
+6179797A627979616279796162790790

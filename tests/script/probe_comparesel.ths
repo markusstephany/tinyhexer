@@ -1,0 +1,43 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= a selection compared with a file: the selection is at offset 0 of the other
+= file. COMPARE_START and COMPARE_END without COMPARE_COUNT before and after a second
+= comparison. similarity comparison with bytes left over behind the last whole number
+var o file
+var f file
+var r text
+var d text
+d = envparse('%TH_OUT%')
+f = fileopen(d+'.cs_a.bin','c')
+filewrite f, '0123456789abcdefghijk'
+fileclose f
+f = fileopen(d+'.cs_b.bin','c')
+filewrite f, 'xbcde'
+fileclose f
+f = fileopen(d+'.cs_c.bin','c')
+filewrite f, '0123456789abcdefghiXk'
+fileclose f
+!CMD.FileOpen d+'.cs_a.bin'
+!CMD.EditSelect 10, '+5'
+!CMD.CompareCompareSelFile d+'.cs_b.bin'
+r = 'gleich lang '+dec(compare_start(0))+'-'+dec(compare_end(0))+' n='+dec(compare_count)+"\r\n"
+!CMD.EditSelect 9, '+3'
+!CMD.CompareCompareSelFile d+'.cs_b.bin'
+r = r+'Datei groesser '+dec(compare_start(0))+'-'+dec(compare_end(0))+' n='+dec(compare_count)+"\r\n"
+!CMD.EditSelect 14, '+7'
+!CMD.CompareCompareSelFile d+'.cs_b.bin'
+r = r+'Datei kleiner '+dec(compare_start(0))+'-'+dec(compare_end(0))+' n='+dec(compare_count)+"\r\n"
+!CMD.CompareCompareFile d+'.cs_c.bin'
+r = r+'ganz '+dec(compare_start(0))+'-'+dec(compare_end(0))+"\r\n"
+!CMD.FileOpen d+'.cs_c.bin'
+!CMD.CompareCompareSimilarity d+'.cs_a.bin', 's32', 1.5, 0, 0
+r = r+'s32 '+dec(compare_start(0))+'-'+dec(compare_end(0))+' n='+dec(compare_count)+"\r\n"
+!CMD.FileOpen d+'.cs_b.bin'
+!CMD.CompareCompareSimilarity d+'.cs_a.bin', 's32', 1.5, 0, 0
+r = r+'Rest '+dec(compare_start(0))+'-'+dec(compare_end(0))+' n='+dec(compare_count)+"\r\n"
+o = fileopen(envparse('%TH_OUT%'),'c')
+filewrite o, r
+fileclose o

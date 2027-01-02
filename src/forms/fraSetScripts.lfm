@@ -1,0 +1,54 @@
+object ScriptSettings: TScriptSettings
+  Left = 0
+  Height = 400
+  Top = 0
+  Width = 660
+  ClientHeight = 400
+  ClientWidth = 660
+  Color = clBtnFace
+  ParentColor = False
+  TabOrder = 0
+  object lbEvents: TLabel
+    Left = 24
+    Top = 8
+    Caption = 'Run automatically on events'
+    FocusControl = lvEvents
+  end
+  object lvEvents: TTHListView
+    Left = 24
+    Top = 28
+    Width = 612
+    Height = 298
+    Checkboxes = True
+    Columns = <    
+      item
+        Caption = 'Title'
+        Width = 170
+      end    
+      item
+        Caption = 'Script'
+        Width = 150
+      end    
+      item
+        AutoSize = True
+        Caption = 'Runs when'
+        Width = 270
+      end>
+    HideSelection = False
+    ReadOnly = True
+    RowSelect = True
+    TabOrder = 0
+    ViewStyle = vsReport
+    OnCustomDrawItem = lvEventsCustomDrawItem
+    OnItemChecked = lvEventsItemChecked
+  end
+  object lbEventsNote: TLabel
+    Left = 24
+    Top = 334
+    Width = 612
+    Height = 36
+    AutoSize = False
+    Caption = 'These scripts never ask: what needs a question by the page "Permissions" is denied and logged. A script that fails does not run again until you change it or restart Tiny Hexer.'
+    WordWrap = True
+  end
+end

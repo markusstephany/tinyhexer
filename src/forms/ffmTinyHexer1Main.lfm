@@ -1,0 +1,1564 @@
+object fmTinyHexer1Main: TfmTinyHexer1Main
+  Left = 279
+  Top = 184
+  HelpContext = 100
+  BorderIcons = [biSystemMenu, biMinimize, biMaximize, biHelp]
+  ClientHeight = 518
+  ClientWidth = 591
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  FormStyle = fsMDIForm
+  KeyPreview = True
+  Menu = MainMenu1
+  Position = poDefault
+  ScreenSnap = True
+  OnActivate = FormActivate
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  PixelsPerInch = 96
+  object StatusBar1: TTHStatusBar
+    SimplePanel = False
+    Left = 0
+    Top = 499
+    Width = 591
+    Height = 26
+    AutoSize = False
+    Panels = <>
+    ParentShowHint = False
+    ShowHint = True
+    SizeGrip = False
+    OnContextPopup = StatusBar1ContextPopup
+  end
+  object ToolBar1: TToolBar
+    Indent = 0
+    Left = 0
+    Top = 0
+    Width = 587
+    Height = 24
+    Align = alTop
+    AutoSize = True
+    ButtonHeight = 24
+    ButtonWidth = 24
+    Caption = 'toolbar'
+    Color = clBtnFace
+    Images = ilMain
+    ParentColor = False
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 0
+    EdgeBorders = []
+    OnDblClick = ToolBar1DblClick
+    OnPaint = ToolBar1Paint
+  end
+  object MainMenu1: TMainMenu
+    Images = ilMain
+    Left = 308
+    Top = 144
+    object mnFile: TMenuItem
+      Caption = 'File'
+      object New1: TMenuItem
+        Action = acFileNew
+      end
+      object NewAdvanced1: TMenuItem
+        Action = acFileNewAdvanced
+      end
+      object Open1: TMenuItem
+        Action = acFileOpen
+      end
+      object InsertFile1: TMenuItem
+        Action = acFileInsertFile
+      end
+      object Reload1: TMenuItem
+        Action = acFileReload
+      end
+      object N10: TMenuItem
+        Caption = '-'
+      end
+      object InsertPartialFile1: TMenuItem
+        Action = acFileInsertPartialFile
+      end
+      object PasteOverFile1: TMenuItem
+        Action = acFilePasteOverFile
+      end
+      object N2: TMenuItem
+        Caption = '-'
+      end
+      object DiskMenu: TMenuItem
+        Caption = 'Disk'
+        object Opendrive1: TMenuItem
+          Action = acDiskOpenDrive
+        end
+        object Opendiskimageorlargefileasdrive1: TMenuItem
+          Action = acDiskOpenFileAsDrive
+        end
+        object N28: TMenuItem
+          Caption = '-'
+        end
+        object Loadfirstsector1: TMenuItem
+          Action = acDiskFirstSector
+        end
+        object Loadprevioussector1: TMenuItem
+          Action = acDiskPreviousSector
+        end
+        object Loadnextsector1: TMenuItem
+          Action = acDiskNextSector
+        end
+        object Loadlastsector1: TMenuItem
+          Action = acDiskLastSector
+        end
+        object Gotosector1: TMenuItem
+          Action = acDiskGotoSectorPosition
+        end
+        object N29: TMenuItem
+          Caption = '-'
+        end
+        object Writebackchanges1: TMenuItem
+          Action = acDiskWriteSector
+        end
+      end
+      object N35: TMenuItem
+        Caption = '-'
+      end
+      object Process1: TMenuItem
+        Caption = 'Process'
+        object Readprocessmemory1: TMenuItem
+          Action = acProcessReadMemory
+        end
+        object Writetoprocessmemory1: TMenuItem
+          Action = acProcessWriteMemory
+        end
+      end
+      object N1: TMenuItem
+        Caption = '-'
+      end
+      object Save1: TMenuItem
+        Action = acFileSave
+      end
+      object SaveAs1: TMenuItem
+        Action = acFileSaveAs
+      end
+      object SaveCopyAs1: TMenuItem
+        Action = acFileSaveCopyAs
+      end
+      object Saveselection1: TMenuItem
+        Action = acFileSaveSelection
+      end
+      object N18: TMenuItem
+        Caption = '-'
+      end
+      object Print1: TMenuItem
+        Action = acFilePrint
+      end
+      object N20: TMenuItem
+        Caption = '-'
+      end
+      object Close1: TMenuItem
+        Action = acFileClose
+      end
+      object CloseAll1: TMenuItem
+        Action = acFileCloseAll
+      end
+      object CloseMultiple1: TMenuItem
+        Caption = 'Close multiple'
+        object FileCloseAllButActive1: TMenuItem
+          Action = acFileCloseAllButActive
+        end
+        object FileCloseAllButPinned1: TMenuItem
+          Action = acFileCloseAllButPinned
+        end
+        object FileCloseAllLeft1: TMenuItem
+          Action = acFileCloseAllLeft
+        end
+        object FileCloseAllRight1: TMenuItem
+          Action = acFileCloseAllRight
+        end
+        object FileCloseAllUnchanged1: TMenuItem
+          Action = acFileCloseAllUnchanged
+        end
+      end
+      object N26: TMenuItem
+        Caption = '-'
+      end
+      object Exit1: TMenuItem
+        Action = acFileExit
+      end
+    end
+    object mnEdit: TMenuItem
+      Caption = 'Edit'
+      object Undo1: TMenuItem
+        Action = acEditUndo
+      end
+      object Redo1: TMenuItem
+        Action = acEditRedo
+      end
+      object ClearUndobuffer1: TMenuItem
+        Action = acEditUndoClearBuffer
+      end
+      object N3: TMenuItem
+        Caption = '-'
+      end
+      object Copy1: TMenuItem
+        Action = acEditCopy
+      end
+      object Cut1: TMenuItem
+        Action = acEditCut
+      end
+      object Paste1: TMenuItem
+        Action = acEditPaste
+      end
+      object Delete1: TMenuItem
+        Action = acEditDelete
+      end
+      object N14: TMenuItem
+        Caption = '-'
+      end
+      object Goto1: TMenuItem
+        Action = acEditGoto
+      end
+      object Select1: TMenuItem
+        Action = acEditSelect
+      end
+      object Storeinpositionlist2: TMenuItem
+        Action = acEditAddToPosList
+      end
+      object SelectAll1: TMenuItem
+        Action = acEditSelectAll
+      end
+      object N4: TMenuItem
+        Caption = '-'
+      end
+      object InsertNibble1: TMenuItem
+        Action = acEditInsertNibble
+      end
+      object DeleteNibble1: TMenuItem
+        Action = acEditDeleteNibble
+      end
+      object N5: TMenuItem
+        Caption = '-'
+      end
+      object Find1: TMenuItem
+        Action = acEditFindReplace
+      end
+      object FindNext1: TMenuItem
+        Action = acEditFindNext
+      end
+      object mnSearchTools: TMenuItem
+        Caption = 'Search tools'
+        object FindAllandStore1: TMenuItem
+          Action = acEditFindStore
+        end
+      end
+      object N8: TMenuItem
+        Caption = '-'
+      end
+      object Convert1: TMenuItem
+        Action = acEditConvert
+      end
+    end
+    object mnView: TMenuItem
+      Caption = 'View'
+      object mnTranslation: TMenuItem
+        Caption = 'Character translation'
+        object N9: TMenuItem
+          Caption = '-'
+        end
+        object miUtf16LE: TMenuItem
+          Action = acViewTranslationUTF16LE
+        end
+        object miUtf16BE: TMenuItem
+          Action = acViewTranslationUTF16BE
+        end
+        object N40: TMenuItem
+          Caption = '-'
+        end
+      end
+      object OffsetFormat1: TMenuItem
+        Caption = 'Editor offset format'
+        object Hex1: TMenuItem
+          Action = acViewEditorOffsetHex
+          RadioItem = True
+        end
+        object Decimal1: TMenuItem
+          Action = acViewEditorOffsetDec
+          RadioItem = True
+        end
+        object Octal1: TMenuItem
+          Action = acViewEditorOffsetOct
+          RadioItem = True
+        end
+        object N11: TMenuItem
+          Caption = '-'
+        end
+        object None2: TMenuItem
+          Action = acViewEditorOffsetNone
+          RadioItem = True
+        end
+        object N19: TMenuItem
+          Caption = '-'
+        end
+        object AbsoluteOffset2: TMenuItem
+          Action = acViewEditorOffsetAbsolute
+        end
+      end
+      object N15: TMenuItem
+        Caption = '-'
+      end
+      object NoEditing2: TMenuItem
+        Action = acViewReadOnlyView
+      end
+      object InsertOverwritemode1: TMenuItem
+        Action = acViewToggleInsertMode
+      end
+      object N32: TMenuItem
+        Caption = '-'
+      end
+      object NumberFormat1: TMenuItem
+        Caption = 'Number format'
+        object Hexadecimal1: TMenuItem
+          Action = acViewNumberHex
+          RadioItem = True
+        end
+        object Decimal3: TMenuItem
+          Action = acViewNumberDec
+          RadioItem = True
+        end
+        object Octal3: TMenuItem
+          Action = acViewNumberOct
+          RadioItem = True
+        end
+      end
+      object N27: TMenuItem
+        Caption = '-'
+      end
+      object ShowpositionrelativetoEOF1: TMenuItem
+        Action = acViewPositionFromEOF
+      end
+      object N39: TMenuItem
+        Caption = '-'
+      end
+      object ShowToolBar1: TMenuItem
+        Action = acViewToolBar
+      end
+      object ShowWindowBar1: TMenuItem
+        Action = acViewWindowBar
+      end
+      object Theme1: TMenuItem
+        Caption = 'Theme'
+        object ThemeSystem1: TMenuItem
+          Action = acViewThemeSystem
+          GroupIndex = 7
+          RadioItem = True
+        end
+        object ThemeLight1: TMenuItem
+          Action = acViewThemeLight
+          GroupIndex = 7
+          RadioItem = True
+        end
+        object ThemeDark1: TMenuItem
+          Action = acViewThemeDark
+          GroupIndex = 7
+          RadioItem = True
+        end
+      end
+      object N41: TMenuItem
+        Caption = '-'
+      end
+      object Synchronize1: TMenuItem
+        Action = acViewSynchronize
+      end
+    end
+    object mnTools: TMenuItem
+      Caption = 'Tools'
+      object mnCompare: TMenuItem
+        Caption = 'Compare'
+        object Compare2: TMenuItem
+          Action = acCompareCompareFile
+        end
+        object Compareselection1: TMenuItem
+          Action = acCompareCompareSelFile
+        end
+        object N36: TMenuItem
+          Caption = '-'
+        end
+        object Compare3: TMenuItem
+          Action = acCompareCompareEditor
+        end
+        object Compareselection2: TMenuItem
+          Action = acCompareCompareSelEditor
+        end
+        object N44: TMenuItem
+          Caption = '-'
+        end
+        object Similarity1: TMenuItem
+          Action = acCompareCompareSimilarity
+        end
+        object N22: TMenuItem
+          Caption = '-'
+        end
+        object Previous1: TMenuItem
+          Action = acComparePrevious
+        end
+        object Next1: TMenuItem
+          Action = acCompareNext
+        end
+        object N21: TMenuItem
+          Caption = '-'
+        end
+        object Reset1: TMenuItem
+          Action = acCompareReset
+        end
+        object N17: TMenuItem
+          Caption = '-'
+        end
+        object Highlightcomparisondifferences1: TMenuItem
+          Action = acCompareShowDiffs
+        end
+      end
+      object N13: TMenuItem
+        Caption = '-'
+      end
+      object StructureViewer1: TMenuItem
+        Action = acToolsStructureViewer
+      end
+      object ValueEditor1: TMenuItem
+        Action = acToolsValueEditor
+      end
+      object PositionList1: TMenuItem
+        Action = acToolsPosList
+      end
+      object Calculator1: TMenuItem
+        Action = acToolsCalculator
+      end
+      object N45: TMenuItem
+        Caption = '-'
+      end
+      object mnMacroSub: TMenuItem
+        Caption = 'Macro'
+        object RecordScript1: TMenuItem
+          Action = acMacroRecordStart
+        end
+        object RecordRelative1: TMenuItem
+          Action = acMacroRecordRelative
+        end
+        object StopRecording1: TMenuItem
+          Action = acMacroRecordStop
+        end
+        object Pause1: TMenuItem
+          Action = acMacroRecordPause
+        end
+      end
+      object N46: TMenuItem
+        Caption = '-'
+      end
+      object ExecuteScript1: TMenuItem
+        Action = acToolsExecuteScript
+      end
+      object N49: TMenuItem
+        Caption = '-'
+      end
+      object mnCommandPalette: TMenuItem
+        Action = acToolsCommandPalette
+      end
+      object mnToolsSettings: TMenuItem
+        Action = acToolsSettings
+      end
+      object mnToolsEditorSettings: TMenuItem
+        Action = acToolsEditorSettings
+      end
+    end
+    object mnBookmarks: TMenuItem
+      Caption = 'Bookmarks'
+      object Editbookmarks1: TMenuItem
+        Action = acBookmarkEdit
+      end
+      object Addbookmark1: TMenuItem
+        Action = acBookmarkAdd
+      end
+      object N37: TMenuItem
+        Caption = '-'
+      end
+    end
+    object mnWindow: TMenuItem
+      Caption = 'Window'
+      OnClick = mnWindowClick
+      object Cascade1: TMenuItem
+        Action = acWindowCascade
+      end
+      object ilehorizontally1: TMenuItem
+        Action = acWindowTileH
+      end
+      object ilevertically1: TMenuItem
+        Action = acWindowTileV
+      end
+      object N_WinTabs: TMenuItem
+        Caption = '-'
+      end
+      object PinTab1: TMenuItem
+        Action = acWindowPinTab
+      end
+      object CloseMultiple2: TMenuItem
+        Caption = 'Close multiple'
+        object FileCloseAllButActive2: TMenuItem
+          Action = acFileCloseAllButActive
+        end
+        object FileCloseAllButPinned2: TMenuItem
+          Action = acFileCloseAllButPinned
+        end
+        object FileCloseAllLeft2: TMenuItem
+          Action = acFileCloseAllLeft
+        end
+        object FileCloseAllRight2: TMenuItem
+          Action = acFileCloseAllRight
+        end
+        object FileCloseAllUnchanged2: TMenuItem
+          Action = acFileCloseAllUnchanged
+        end
+      end
+      object SortBy1: TMenuItem
+        Caption = 'Sort tabs by'
+        object WindowSortName1: TMenuItem
+          Action = acWindowSortName
+        end
+        object WindowSortPath1: TMenuItem
+          Action = acWindowSortPath
+        end
+        object WindowSortType1: TMenuItem
+          Action = acWindowSortType
+        end
+        object WindowSortSize1: TMenuItem
+          Action = acWindowSortSize
+        end
+        object WindowSortTime1: TMenuItem
+          Action = acWindowSortTime
+        end
+      end
+      object N23: TMenuItem
+        Caption = '-'
+      end
+    end
+    object mnHelp: TMenuItem
+      Caption = 'Help'
+      object Index1: TMenuItem
+        Action = acHelpIndex
+      end
+      object Versionhistory1: TMenuItem
+        Action = acHelpVersionHistory
+      end
+      object inyHexerScriptReference1: TMenuItem
+        Action = acHelpScriptReference
+      end
+      object mnHelpLog: TMenuItem
+        Action = acHelpLog
+      end
+      object N30: TMenuItem
+        Caption = '-'
+      end
+      object About1: TMenuItem
+        Action = acHelpAbout
+      end
+    end
+  end
+  object alMain: TActionList
+    Images = ilMain
+    OnUpdate = alMainUpdate
+    Left = 248
+    Top = 156
+    object acFileNew: TAction
+      Category = 'File'
+      Caption = 'New'
+      Hint = 'New file'
+      ImageIndex = 5
+      ShortCut = 16462
+      OnExecute = acFileNewExecute
+    end
+    object acFileNewAdvanced: TAction
+      Category = 'File'
+      Caption = 'New (Advanced)...'
+      Hint = 'Create a new file with specific properties'
+      ImageIndex = 82
+      ShortCut = 24654
+      OnExecute = acFileNewAdvancedExecute
+    end
+    object acViewNumberOct: TAction
+      Tag = 4711
+      Category = 'View'
+      Caption = 'Octal'
+      Hint = 'Show octal numbers'
+      OnExecute = acViewNumberOctExecute
+      OnUpdate = acViewNumberOctUpdate
+    end
+    object acViewNumberDec: TAction
+      Tag = 4711
+      Category = 'View'
+      Caption = 'Decimal'
+      Hint = 'Show decimal numbers'
+      OnExecute = acViewNumberDecExecute
+      OnUpdate = acViewNumberDecUpdate
+    end
+    object acViewNumberHex: TAction
+      Tag = 4711
+      Category = 'View'
+      Caption = 'Hexadecimal'
+      Hint = 'Show hexadecimal numbers'
+      OnExecute = acViewNumberHexExecute
+      OnUpdate = acViewNumberHexUpdate
+    end
+    object acViewEditorOffsetOct: TAction
+      Tag = 4711
+      Category = 'View'
+      Caption = 'Octal'
+      Hint = 'Octal offset'
+      OnExecute = acViewEditorOffsetOctExecute
+      OnUpdate = acViewEditorOffsetOctUpdate
+    end
+    object acViewEditorOffsetDec: TAction
+      Tag = 4711
+      Category = 'View'
+      Caption = 'Decimal'
+      Hint = 'Decimal offset'
+      OnExecute = acViewEditorOffsetDecExecute
+      OnUpdate = acViewEditorOffsetDecUpdate
+    end
+    object acFileOpen: TAction
+      Category = 'File'
+      Caption = 'Open...'
+      Hint = 'Open file(s)'
+      ImageIndex = 6
+      ShortCut = 16463
+      OnExecute = acFileOpenExecute
+    end
+    object acViewToggleInsertMode: TAction
+      Category = 'View'
+      Caption = 'Insert mode'
+      Hint = 'Toggle insert / overwrite mode'
+      OnExecute = acViewToggleInsertModeExecute
+      OnUpdate = acViewToggleInsertModeUpdate
+    end
+    object acFileInsertFile: TAction
+      Category = 'File'
+      Caption = 'Insert file...'
+      Hint = 'Insert the contents of a different file'
+      ImageIndex = 20
+      ShortCut = 24621
+      OnExecute = acFileInsertFileExecute
+      OnUpdate = acFileInsertFileUpdate
+    end
+    object acFileInsertPartialFile: TAction
+      Category = 'File'
+      Caption = 'Insert partial file...'
+      Hint = 'Insert a part of another file'
+      OnExecute = acFileInsertPartialFileExecute
+      OnUpdate = acFileInsertPartialFileUpdate
+    end
+    object acFilePasteOverFile: TAction
+      Category = 'File'
+      Caption = 'Paste over file...'
+      Hint = 'Write the current data over the data of an existing file'
+      OnExecute = acFilePasteOverFileExecute
+      OnUpdate = acFilePasteOverFileUpdate
+    end
+    object acFileSave: TAction
+      Category = 'File'
+      Caption = 'Save'
+      Hint = 'Save file'
+      ImageIndex = 7
+      ShortCut = 16467
+      OnExecute = acFileSaveExecute
+      OnUpdate = acFileSaveUpdate
+    end
+    object acFileSaveAs: TAction
+      Category = 'File'
+      Caption = 'Save as...'
+      Hint = 'Save file under a different name'
+      ImageIndex = 15
+      OnExecute = acFileSaveAsExecute
+      OnUpdate = acFileSaveAsUpdate
+    end
+    object acFileSaveCopyAs: TAction
+      Category = 'File'
+      Caption = 'Save copy as...'
+      Hint = 'Save the data as another file, the window keeps its own'
+      ImageIndex = 16
+      OnExecute = acFileSaveCopyAsExecute
+      OnUpdate = acFileSaveCopyAsUpdate
+    end
+    object acFileSaveSelection: TAction
+      Category = 'File'
+      Caption = 'Save selection...'
+      Hint = 'Save the current selection to disk'
+      ImageIndex = 19
+      ShortCut = 24659
+      OnExecute = acFileSaveSelectionExecute
+      OnUpdate = acFileSaveSelectionUpdate
+    end
+    object acFilePrint: TAction
+      Category = 'File'
+      Caption = 'Print...'
+      Hint = 'Print data'
+      ImageIndex = 11
+      ShortCut = 16464
+    end
+    object acFileExit: TAction
+      Category = 'File'
+      Caption = 'Exit'
+      Hint = 'Exit Tiny Hexer'
+      ShortCut = 32883
+      OnExecute = acFileExitExecute
+    end
+    object acEditUndo: TAction
+      Category = 'Edit'
+      Caption = 'Undo'
+      Hint = 'Undo last modification'
+      ImageIndex = 3
+      ShortCut = 16474
+      OnExecute = acEditUndoExecute
+      OnUpdate = acEditUndoUpdate
+    end
+    object acEditRedo: TAction
+      Category = 'Edit'
+      Caption = 'Redo'
+      Hint = 'Revoke last undo'
+      ImageIndex = 4
+      ShortCut = 24666
+      OnExecute = acEditRedoExecute
+      OnUpdate = acEditRedoUpdate
+    end
+    object acEditUndoClearBuffer: TAction
+      Category = 'Edit'
+      Caption = 'Clear undo buffer...'
+      Hint = 'Clear the undo buffer for the current file'
+      OnExecute = acEditUndoClearBufferExecute
+      OnUpdate = acEditUndoClearBufferUpdate
+    end
+    object acEditCut: TAction
+      Category = 'Edit'
+      Caption = 'Cut'
+      Hint = 'Cut selection to clipboard'
+      ImageIndex = 0
+      ShortCut = 16472
+      OnExecute = acEditCutExecute
+      OnUpdate = acEditCutUpdate
+    end
+    object acEditCopy: TAction
+      Category = 'Edit'
+      Caption = 'Copy'
+      Hint = 'Copy selection to clipboard'
+      ImageIndex = 1
+      ShortCut = 16451
+      OnExecute = acEditCopyExecute
+      OnUpdate = acEditCopyUpdate
+    end
+    object acEditPaste: TAction
+      Category = 'Edit'
+      Caption = 'Paste'
+      Hint = 'Paste clipboard contents'
+      ImageIndex = 2
+      ShortCut = 16470
+      OnExecute = acEditPasteExecute
+      OnUpdate = acEditPasteUpdate
+    end
+    object acEditInsertNibble: TAction
+      Category = 'Edit'
+      Caption = 'Insert nibble'
+      Hint = 'Insert a half byte (nibble) at the current position'
+      ShortCut = 24649
+      OnExecute = acEditInsertNibbleExecute
+      OnUpdate = acEditInsertNibbleUpdate
+    end
+    object acEditReplaceBytes: TAction
+      Category = 'Edit'
+      Caption = 'Replace bytes'
+      Hint = 'Replace bytes at a position'
+      OnExecute = acEditReplaceBytesExecute
+      OnUpdate = acEditReplaceBytesUpdate
+    end
+    object acEditDeleteNibble: TAction
+      Category = 'Edit'
+      Caption = 'Delete nibble'
+      Hint = 'Delete a half byte (nibble) at the current position'
+      ShortCut = 24644
+      OnExecute = acEditDeleteNibbleExecute
+      OnUpdate = acEditDeleteNibbleUpdate
+    end
+    object acEditSelectAll: TAction
+      Category = 'Edit'
+      Caption = 'Select all'
+      Hint = 'Select all'
+      ShortCut = 16449
+      OnExecute = acEditSelectAllExecute
+      OnUpdate = acEditSelectAllUpdate
+    end
+    object acEditFindReplace: TAction
+      Category = 'Edit'
+      Caption = 'Find/Replace...'
+      Hint = 'Find (and replace) text or data'
+      ImageIndex = 9
+      ShortCut = 16454
+      OnExecute = acEditFindReplaceExecute
+      OnUpdate = acEditFindReplaceUpdate
+    end
+    object acEditFindNext: TAction
+      Category = 'Edit'
+      Caption = 'Find next'
+      Hint = 'Repeat most recent find action'
+      ImageIndex = 10
+      ShortCut = 114
+      OnExecute = acEditFindNextExecute
+      OnUpdate = acEditFindNextUpdate
+    end
+    object acEditFindStore: TAction
+      Category = 'Edit'
+      Caption = 'Find all and store...'
+      Hint = 'Find data and store all occurrences in the position list'
+      ImageIndex = 60
+      ShortCut = 24646
+    end
+    object acEditConvert: TAction
+      Category = 'Edit'
+      Caption = 'Convert...'
+      Hint = 'Convert data (Character translation / Big endian <-> Little endian)'
+      ImageIndex = 74
+      OnExecute = acEditConvertExecute
+      OnUpdate = acEditConvertUpdate
+    end
+    object acViewEditorOffsetHex: TAction
+      Tag = 4711
+      Category = 'View'
+      Caption = 'Hexadecimal'
+      Hint = 'Hexadecimal offset'
+      OnExecute = acViewEditorOffsetHexExecute
+      OnUpdate = acViewEditorOffsetHexUpdate
+    end
+    object acViewEditorOffsetNone: TAction
+      Tag = 4711
+      Category = 'View'
+      Caption = 'None'
+      Hint = 'No offset'
+      OnExecute = acViewEditorOffsetNoneExecute
+      OnUpdate = acViewEditorOffsetNoneUpdate
+    end
+    object acEditGoto: TAction
+      Category = 'Edit'
+      Caption = 'Goto...'
+      Hint = 'Goto position'
+      ImageIndex = 14
+      ShortCut = 16455
+      OnExecute = acEditGotoExecute
+      OnUpdate = acEditGotoUpdate
+    end
+    object acViewReadOnlyView: TAction
+      Category = 'View'
+      Caption = 'No editing'
+      Hint = 'View files, do not allow to edit'
+      OnExecute = acViewReadOnlyViewExecute
+      OnUpdate = acViewReadOnlyViewUpdate
+    end
+    object acToolsCommandPalette: TAction
+      Category = 'Tools'
+      Caption = 'Command palette...'
+      Hint = 'Find a command, a script, a page of the settings or an open file and run it'
+      ShortCut = 24656
+      OnExecute = acToolsCommandPaletteExecute
+    end
+    object acToolsSettings: TAction
+      Category = 'Tools'
+      Caption = 'Settings...'
+      Hint = 'Change the settings of Tiny Hexer'
+      ImageIndex = 8
+      ShortCut = 24655
+      OnExecute = acToolsSettingsExecute
+    end
+    object acViewTranslationUTF16LE: TAction
+      Category = 'View'
+      Caption = 'UTF-16 (little endian)'
+      Hint = 'Switch UTF-16 (little endian)'
+      ImageIndex = 27
+      OnExecute = acViewTranslationUTF16LEExecute
+      OnUpdate = acViewTranslationUTF16LEUpdate
+    end
+    object acViewTranslationUTF16BE: TAction
+      Category = 'View'
+      Caption = 'UTF-16 (big endian)'
+      Hint = 'Switch UTF-16 (big endian)'
+      ImageIndex = 61
+      OnExecute = acViewTranslationUTF16BEExecute
+      OnUpdate = acViewTranslationUTF16BEUpdate
+    end
+    object acViewToolBar: TAction
+      Category = 'View'
+      Caption = 'Show toolbar'
+      Hint = 'Show/hide the toolbar'
+      OnExecute = acViewToolBarExecute
+      OnUpdate = acViewToolBarUpdate
+    end
+    object acViewWindowBar: TAction
+      Category = 'View'
+      Caption = 'Show window bar'
+      Hint = 'Show/hide the window bar'
+      OnExecute = acViewWindowBarExecute
+      OnUpdate = acViewWindowBarUpdate
+    end
+    object acViewThemeSystem: TAction
+      Category = 'View'
+      Caption = 'Like Windows'
+      GroupIndex = 7
+      Hint = 'Light or dark theme like the Windows setting'
+      OnExecute = acViewThemeExecute
+      OnUpdate = acViewThemeUpdate
+    end
+    object acViewThemeLight: TAction
+      Tag = 1
+      Category = 'View'
+      Caption = 'Light'
+      GroupIndex = 7
+      Hint = 'Always the light theme'
+      OnExecute = acViewThemeExecute
+      OnUpdate = acViewThemeUpdate
+    end
+    object acViewThemeDark: TAction
+      Tag = 2
+      Category = 'View'
+      Caption = 'Dark'
+      GroupIndex = 7
+      Hint = 'Always the dark theme'
+      OnExecute = acViewThemeExecute
+      OnUpdate = acViewThemeUpdate
+    end
+    object acHelpAbout: TAction
+      Category = 'Help'
+      Caption = 'About...'
+      OnExecute = acHelpAboutExecute
+    end
+    object acToolsStructureViewer: TAction
+      Category = 'Tools'
+      Caption = 'Structure viewer'
+      Hint = 'Show/hide the structure viewer'
+      ImageIndex = 17
+      OnExecute = acToolsStructureViewerExecute
+    end
+    object acToolsValueEditor: TAction
+      Category = 'Tools'
+      Caption = 'Value editor'
+      Hint = 'Show/hide the value editor'
+      ImageIndex = 65
+      OnExecute = acToolsValueEditorExecute
+    end
+    object acBookmarkEdit: TAction
+      Category = 'Bookmark'
+      Caption = 'Edit bookmarks...'
+      Hint = 'Change stored bookmarks'
+      OnExecute = acBookmarkEditExecute
+      OnUpdate = acBookmarkEditUpdate
+    end
+    object acBookmarkAdd: TAction
+      Category = 'Bookmark'
+      Caption = 'Add bookmark...'
+      Hint = 'Add current position to bookmarks'
+      ImageIndex = 25
+      ShortCut = 16452
+      OnExecute = acBookmarkAddExecute
+      OnUpdate = acBookmarkAddUpdate
+    end
+    object acEditSelect: TAction
+      Category = 'Edit'
+      Caption = 'Select...'
+      Hint = 'Enter start and end position of the selection'
+      ImageIndex = 26
+      OnExecute = acEditSelectExecute
+      OnUpdate = acEditSelectUpdate
+    end
+    object acCompareShowDiffs: TAction
+      Category = 'Compare'
+      Caption = 'Highlight differences'
+      Hint = 'Highlight bytes that differed in comparison'
+      OnExecute = acCompareShowDiffsExecute
+      OnUpdate = acCompareShowDiffsUpdate
+    end
+    object acCompareCompareFile: TAction
+      Category = 'Compare'
+      Caption = 'Compare to file...'
+      Hint = 'Compare the editor file to a file on disk'
+      ImageIndex = 28
+      OnExecute = acCompareCompareFileExecute
+      OnUpdate = acCompareCompareFileUpdate
+    end
+    object acCompareCompareSelFile: TAction
+      Category = 'Compare'
+      Caption = 'Compare selection to file...'
+      Hint = 'Compare the editor''s selection to a file on disk'
+      ImageIndex = 29
+      OnExecute = acCompareCompareSelFileExecute
+      OnUpdate = acCompareCompareSelFileUpdate
+    end
+    object acCompareCompareEditor: TAction
+      Category = 'Compare'
+      Caption = 'Compare...'
+      Hint = 'Compare the editor file to another editor''s data'
+      ImageIndex = 56
+      OnExecute = acCompareCompareEditorExecute
+      OnUpdate = acCompareCompareEditorUpdate
+    end
+    object acCompareCompareSelEditor: TAction
+      Category = 'Compare'
+      Caption = 'Compare selection...'
+      Hint = 'Compare the editor''s selection to another editor''s data'
+      ImageIndex = 57
+      OnExecute = acCompareCompareSelEditorExecute
+      OnUpdate = acCompareCompareSelEditorUpdate
+    end
+    object acCompareReset: TAction
+      Category = 'Compare'
+      Caption = 'Reset'
+      Hint = 'Clear the comparison result buffer'
+      OnExecute = acCompareResetExecute
+      OnUpdate = acCompareResetUpdate
+    end
+    object acComparePrevious: TAction
+      Category = 'Compare'
+      Caption = 'Previous'
+      Hint = 'Navigate to the previous block of differences'
+      ImageIndex = 13
+      ShortCut = 118
+      OnExecute = acComparePreviousExecute
+      OnUpdate = acComparePreviousUpdate
+    end
+    object acCompareNext: TAction
+      Category = 'Compare'
+      Caption = 'Next'
+      Hint = 'Navigate to the next block of differences'
+      ImageIndex = 12
+      ShortCut = 119
+      OnExecute = acCompareNextExecute
+      OnUpdate = acCompareNextUpdate
+    end
+    object acWindowTileH: TAction
+      Category = 'Window'
+      Caption = 'Tile horizontally'
+      OnExecute = acWindowTileHExecute
+      OnUpdate = acWindowTileHUpdate
+    end
+    object acWindowTileV: TAction
+      Category = 'Window'
+      Caption = 'Tile vertically'
+      OnExecute = acWindowTileVExecute
+      OnUpdate = acWindowTileVUpdate
+    end
+    object acWindowPinTab: TAction
+      Category = 'Window'
+      Caption = 'Pin tab'
+      Hint = 'Pin or unpin the tab of the active window'
+      OnExecute = acWindowPinTabExecute
+      OnUpdate = acWindowPinTabUpdate
+    end
+    object acFileOpenFolder: TAction
+      Category = 'File'
+      Caption = 'Open containing folder'
+      Hint = 'Show the file of the active window in the explorer'
+      OnExecute = acFileOpenFolderExecute
+      OnUpdate = acFileOfWindowUpdate
+    end
+    object acFileCopyPath: TAction
+      Category = 'File'
+      Caption = 'Copy full path'
+      Hint = 'Copy the full path of the active window''s file to the clipboard'
+      OnExecute = acFileCopyPathExecute
+      OnUpdate = acFileOfWindowUpdate
+    end
+    object acFileCopyName: TAction
+      Category = 'File'
+      Caption = 'Copy file name'
+      Hint = 'Copy the name of the active window''s file to the clipboard'
+      OnExecute = acFileCopyPathExecute
+      OnUpdate = acFileOfWindowUpdate
+    end
+    object acWindowSortName: TAction
+      Category = 'Window'
+      Caption = 'Name'
+      Hint = 'Sort the tabs by name'
+      OnExecute = acWindowSortExecute
+      OnUpdate = acWindowSortUpdate
+    end
+    object acWindowSortPath: TAction
+      Category = 'Window'
+      Caption = 'Path'
+      Hint = 'Sort the tabs by path'
+      OnExecute = acWindowSortExecute
+      OnUpdate = acWindowSortUpdate
+    end
+    object acWindowSortType: TAction
+      Category = 'Window'
+      Caption = 'Type'
+      Hint = 'Sort the tabs by file type'
+      OnExecute = acWindowSortExecute
+      OnUpdate = acWindowSortUpdate
+    end
+    object acWindowSortSize: TAction
+      Category = 'Window'
+      Caption = 'Size'
+      Hint = 'Sort the tabs by size'
+      OnExecute = acWindowSortExecute
+      OnUpdate = acWindowSortUpdate
+    end
+    object acWindowSortTime: TAction
+      Category = 'Window'
+      Caption = 'Modification time'
+      Hint = 'Sort the tabs by the time of the last change of the file'
+      OnExecute = acWindowSortExecute
+      OnUpdate = acWindowSortUpdate
+    end
+    object acWindowCascade: TAction
+      Category = 'Window'
+      Caption = 'Cascade'
+      OnExecute = acWindowCascadeExecute
+      OnUpdate = acWindowCascadeUpdate
+    end
+    object acFileClose: TAction
+      Category = 'File'
+      Caption = 'Close'
+      Hint = 'Close the current window'
+      ShortCut = 16499
+      OnExecute = acFileCloseExecute
+      OnUpdate = acFileCloseUpdate
+    end
+    object acFileCloseAll: TAction
+      Category = 'File'
+      Caption = 'Close all'
+      Hint = 'Close all editor windows'
+      OnExecute = acFileCloseAllExecute
+      OnUpdate = acFileCloseAllUpdate
+    end
+    object acFileCloseAllButActive: TAction
+      Category = 'File'
+      Caption = 'Close all but active'
+      Hint = 'Close all editor windows except the active one'
+      OnExecute = acFileCloseMultipleExecute
+      OnUpdate = acFileCloseMultipleUpdate
+    end
+    object acFileCloseAllButPinned: TAction
+      Category = 'File'
+      Caption = 'Close all but pinned'
+      Hint = 'Close all editor windows whose tab is not pinned'
+      OnExecute = acFileCloseMultipleExecute
+      OnUpdate = acFileCloseMultipleUpdate
+    end
+    object acFileCloseAllLeft: TAction
+      Category = 'File'
+      Caption = 'Close all to the left'
+      Hint = 'Close the editor windows left of the active tab'
+      OnExecute = acFileCloseMultipleExecute
+      OnUpdate = acFileCloseMultipleUpdate
+    end
+    object acFileCloseAllRight: TAction
+      Category = 'File'
+      Caption = 'Close all to the right'
+      Hint = 'Close the editor windows right of the active tab'
+      OnExecute = acFileCloseMultipleExecute
+      OnUpdate = acFileCloseMultipleUpdate
+    end
+    object acFileCloseAllUnchanged: TAction
+      Category = 'File'
+      Caption = 'Close all unchanged'
+      Hint = 'Close all editor windows without changes'
+      OnExecute = acFileCloseMultipleExecute
+      OnUpdate = acFileCloseMultipleUpdate
+    end
+    object acDiskOpenDrive: TAction
+      Category = 'Disk'
+      Caption = 'Open drive...'
+      Hint = 'Open a hard disk, floppy or CDRom'
+      ImageIndex = 44
+      ShortCut = 41028
+      OnExecute = acDiskOpenDriveExecute
+    end
+    object acDiskOpenFileAsDrive: TAction
+      Category = 'Disk'
+      Caption = 'Open disk image or large file as drive...'
+      Hint = 'Open a disk image or a large file in sector mode'
+      ImageIndex = 73
+      OnExecute = acDiskOpenFileAsDriveExecute
+    end
+    object acDiskPreviousSector: TAction
+      Category = 'Disk'
+      Caption = 'Load previous sector'
+      Hint = 'Load previous sector from disk'
+      ImageIndex = 46
+      ShortCut = 8310
+      OnExecute = acDiskPreviousSectorExecute
+      OnUpdate = acDiskPreviousSectorUpdate
+    end
+    object acDiskNextSector: TAction
+      Category = 'Disk'
+      Caption = 'Load next sector'
+      Hint = 'Load next sector from disk'
+      ImageIndex = 45
+      ShortCut = 8311
+      OnExecute = acDiskNextSectorExecute
+      OnUpdate = acDiskNextSectorUpdate
+    end
+    object acDiskGotoSectorPosition: TAction
+      Category = 'Disk'
+      Caption = 'Goto sector/position...'
+      Hint = 'Locate a sector/an absolute position on disk'
+      ImageIndex = 47
+      OnExecute = acDiskGotoSectorPositionExecute
+      OnUpdate = acDiskGotoSectorPositionUpdate
+    end
+    object acDiskFirstSector: TAction
+      Category = 'Disk'
+      Caption = 'Load first sector'
+      Hint = 'Load first sector from disk'
+      OnExecute = acDiskFirstSectorExecute
+      OnUpdate = acDiskFirstSectorUpdate
+    end
+    object acDiskLastSector: TAction
+      Category = 'Disk'
+      Caption = 'Load last sector'
+      Hint = 'Load last sector from disk'
+      OnExecute = acDiskLastSectorExecute
+      OnUpdate = acDiskLastSectorUpdate
+    end
+    object acDiskWriteSector: TAction
+      Category = 'Disk'
+      Caption = 'Write changes...'
+      Hint = 'Write changes back to disk'
+      ImageIndex = 62
+      OnExecute = acDiskWriteSectorExecute
+      OnUpdate = acDiskWriteSectorUpdate
+    end
+    object acHelpIndex: TAction
+      Category = 'Help'
+      Caption = 'Index'
+      Hint = 'Show help index'
+      ImageIndex = 48
+      OnExecute = acHelpIndexExecute
+    end
+    object acToolsExecuteScript: TAction
+      Category = 'Tools'
+      Caption = 'Execute script...'
+      Hint = 'Load and execute a Tiny Hexer Script'
+      ImageIndex = 50
+      OnExecute = acToolsExecuteScriptExecute
+    end
+    object acProcessReadMemory: TAction
+      Category = 'Process'
+      Caption = 'Read process memory...'
+      Hint = 'Read a memory block from another process'
+      ImageIndex = 52
+      OnExecute = acProcessReadMemoryExecute
+    end
+    object acProcessWriteMemory: TAction
+      Category = 'Process'
+      Caption = 'Write process memory...'
+      Hint = 'Write the memory block back to another process'
+      ImageIndex = 53
+      OnExecute = acProcessWriteMemoryExecute
+      OnUpdate = acProcessWriteMemoryUpdate
+    end
+    object acHelpVersionHistory: TAction
+      Category = 'Help'
+      Caption = 'Version history...'
+      Hint = 'Display release information'
+      OnExecute = acHelpVersionHistoryExecute
+    end
+    object acHelpScriptReference: TAction
+      Category = 'Help'
+      Caption = 'Tiny Hexer Script reference...'
+      Hint = 'Display the Tiny Hexer Script reference'
+      OnExecute = acHelpScriptReferenceExecute
+    end
+    object acHelpLog: TAction
+      Category = 'Help'
+      Caption = 'Log...'
+      Hint = 'Show the log of Tiny Hexer'
+      OnExecute = acHelpLogExecute
+    end
+    object acToolsPosList: TAction
+      Category = 'Tools'
+      Caption = 'Position list'
+      Hint = 'Show/hide the position list'
+      ImageIndex = 66
+      OnExecute = acToolsPosListExecute
+    end
+    object acEditAddToPosList: TAction
+      Category = 'Edit'
+      Caption = 'Store in position list'
+      Hint = 'Add current position to position list'
+      OnExecute = acEditAddToPosListExecute
+      OnUpdate = acEditAddToPosListUpdate
+    end
+    object acFileReload: TAction
+      Category = 'File'
+      Caption = 'Reload'
+      Hint = 'Discard changes and reload file'
+      OnExecute = acFileReloadExecute
+      OnUpdate = acFileReloadUpdate
+    end
+    object acToolsEditorSettings: TAction
+      Category = 'Tools'
+      Caption = 'Editor settings...'
+      Hint = 'Change layout and colors of the editor'
+      ImageIndex = 63
+      ShortCut = 49231
+      OnExecute = acToolsEditorSettingsExecute
+    end
+    object acViewSynchronize: TAction
+      Category = 'View'
+      Caption = 'Synchronize...'
+      Hint = 'Synchronize the positions and selections of two editor windows'
+      ImageIndex = 64
+      OnExecute = acViewSynchronizeExecute
+      OnUpdate = acViewSynchronizeUpdate
+    end
+    object acToolsCalculator: TAction
+      Category = 'Tools'
+      Caption = 'Calculator'
+      Hint = 'Show/hide the calculator'
+      ImageIndex = 67
+    end
+    object acViewEditorOffsetAbsolute: TAction
+      Category = 'View'
+      Caption = 'Absolute offset'
+      Hint = 'Switch absolute / sector/memory block offset view'
+      OnExecute = acViewEditorOffsetAbsoluteExecute
+      OnUpdate = acViewEditorOffsetAbsoluteUpdate
+    end
+    object acEditDelete: TAction
+      Category = 'Edit'
+      Caption = 'Delete'
+      Hint = 'Delete current selection'
+      ImageIndex = 39
+      OnExecute = acEditDeleteExecute
+      OnUpdate = acEditDeleteUpdate
+    end
+    object acViewPositionFromEOF: TAction
+      Category = 'View'
+      Caption = 'Show position relative to EOF'
+      Hint = 'Show position/selection relative to end of file'
+    end
+    object acMacroRecordStart: TAction
+      Category = 'Tools'
+      Caption = 'Record macro'
+      Hint = 'Record a macro that begins in this window, by its title'
+      ImageIndex = 77
+    end
+    object acMacroRecordRelative: TAction
+      Category = 'Tools'
+      Caption = 'Record macro (relative)'
+      Hint = 'Record a macro that begins in the window that is active when it is played'
+      ImageIndex = 84
+    end
+    object acMacroRecordStop: TAction
+      Category = 'Tools'
+      Caption = 'Stop recording...'
+      Hint = 'Stop macro recording'
+      ImageIndex = 78
+    end
+    object acMacroRecordPause: TAction
+      Category = 'Tools'
+      Caption = 'Pause'
+      Hint = 'Pause/Resume macro recording'
+      ImageIndex = 79
+    end
+    object acCompareCompareSimilarity: TAction
+      Category = 'Compare'
+      Caption = 'Similarity comparison...'
+      Hint = 'Do a similarity comparison on two editor files'
+      ImageIndex = 80
+      OnExecute = acCompareCompareSimilarityExecute
+      OnUpdate = acCompareCompareSimilarityUpdate
+    end
+  end
+  object ilMain: TImageList
+    Left = 224
+    Top = 68
+  end
+  object pmHexer: TPopupMenu
+    Images = ilMain
+    Left = 412
+    Top = 128
+    object Undo2: TMenuItem
+      Action = acEditUndo
+    end
+    object Redo2: TMenuItem
+      Action = acEditRedo
+    end
+    object N6: TMenuItem
+      Caption = '-'
+    end
+    object Cut2: TMenuItem
+      Action = acEditCut
+    end
+    object Copy2: TMenuItem
+      Action = acEditCopy
+    end
+    object Paste2: TMenuItem
+      Action = acEditPaste
+    end
+    object N7: TMenuItem
+      Caption = '-'
+    end
+    object SelectAll2: TMenuItem
+      Action = acEditSelectAll
+    end
+    object Storeinpositionlist1: TMenuItem
+      Action = acEditAddToPosList
+    end
+  end
+  object pmHexOffset: TPopupMenu
+    Images = ilMain
+    Left = 540
+    Top = 128
+    object Hex2: TMenuItem
+      Action = acViewEditorOffsetHex
+      RadioItem = True
+    end
+    object Decimal2: TMenuItem
+      Action = acViewEditorOffsetDec
+      RadioItem = True
+    end
+    object Octal2: TMenuItem
+      Action = acViewEditorOffsetOct
+      RadioItem = True
+    end
+    object None1: TMenuItem
+      Action = acViewEditorOffsetNone
+      RadioItem = True
+    end
+    object N16: TMenuItem
+      Caption = '-'
+    end
+    object AbsoluteOffset1: TMenuItem
+      Action = acViewEditorOffsetAbsolute
+    end
+    object N12: TMenuItem
+      Caption = '-'
+    end
+    object NoEditing1: TMenuItem
+      Action = acViewReadOnlyView
+    end
+  end
+  object pmStatusSize: TPopupMenu
+    Images = ilMain
+    Left = 56
+    Top = 212
+    object Numberformat2: TMenuItem
+      Caption = 'Number format'
+      object MenuItem1: TMenuItem
+        Action = acViewNumberHex
+        RadioItem = True
+      end
+      object MenuItem2: TMenuItem
+        Action = acViewNumberDec
+        RadioItem = True
+      end
+      object MenuItem3: TMenuItem
+        Action = acViewNumberOct
+        RadioItem = True
+      end
+    end
+    object N33: TMenuItem
+      Caption = '-'
+    end
+    object CopyasDecimal1: TMenuItem
+      Caption = 'Copy'
+      Hint = 'Copy the status value to the clipboard'
+      OnClick = CopyasDecimal1Click
+    end
+  end
+  object pmStatusPosSel: TPopupMenu
+    Images = ilMain
+    Left = 140
+    Top = 212
+    object Numberformat3: TMenuItem
+      Caption = 'Number format'
+      object MenuItem12: TMenuItem
+        Action = acViewNumberHex
+        RadioItem = True
+      end
+      object MenuItem13: TMenuItem
+        Action = acViewNumberDec
+        RadioItem = True
+      end
+      object MenuItem14: TMenuItem
+        Action = acViewNumberOct
+        RadioItem = True
+      end
+    end
+    object MenuItem15: TMenuItem
+      Caption = '-'
+    end
+    object MenuItem16: TMenuItem
+      Action = acViewPositionFromEOF
+    end
+    object N47: TMenuItem
+      Caption = '-'
+    end
+    object CopyasDecimal2: TMenuItem
+      Caption = 'Copy'
+      Hint = 'Copy the status value to the clipboard'
+      OnClick = CopyasDecimal1Click
+    end
+  end
+  object pmStatusInsOVW: TPopupMenu
+    Images = ilMain
+    Left = 284
+    Top = 224
+    object Insertmode1: TMenuItem
+      Action = acViewToggleInsertMode
+    end
+    object MenuItem40: TMenuItem
+      Action = acViewReadOnlyView
+    end
+  end
+  object pmStatusTranslation: TPopupMenu
+    Images = ilMain
+    Left = 412
+    Top = 224
+    object mnPopupTranslation: TMenuItem
+      Caption = 'Character translation'
+      Enabled = False
+    end
+    object N43: TMenuItem
+      Caption = '-'
+    end
+    object N31: TMenuItem
+      Caption = '-'
+    end
+    object miUtf16LE2: TMenuItem
+      Action = acViewTranslationUTF16LE
+    end
+    object miUtf16BE2: TMenuItem
+      Action = acViewTranslationUTF16BE
+    end
+  end
+  object pmStatusRecording: TPopupMenu
+    Images = ilMain
+    Left = 180
+    Top = 296
+    object Macro1: TMenuItem
+      Caption = 'Macro'
+      Enabled = False
+    end
+    object N38: TMenuItem
+      Caption = '-'
+    end
+    object MenuItem64: TMenuItem
+      Action = acMacroRecordStart
+    end
+    object MenuItem64a: TMenuItem
+      Action = acMacroRecordRelative
+    end
+    object MenuItem65: TMenuItem
+      Action = acMacroRecordStop
+    end
+    object MenuItem66: TMenuItem
+      Action = acMacroRecordPause
+    end
+  end
+end

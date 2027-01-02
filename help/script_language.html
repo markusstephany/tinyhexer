@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tiny Hexer Script</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Tiny Hexer Script</h1>
+
+  <p><b>In this topic you will find an introduction to the Tiny Hexer Script
+  language.</b></p>
+
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+
+    <li><a href="script_types.html">Data types</a></li>
+
+    <li><a href="script_variables.html">Variables</a></li>
+
+    <li><a href="script_expressions.html">Expressions</a></li>
+
+    <li><a href="script_operators.html">Operators</a></li>
+
+    <li><a href="script_directives.html">Directives</a></li>
+
+    <li><a href="script_commands.html">Commands</a></li>
+
+    <li><a href="script_functions.html">Functions</a></li>
+
+    <li><a href="script_windows.html">Graphical User interfaces</a></li>
+  </ul><a id="overview" name="overview"></a>
+
+  <h2><a name="k1E9CA4Akw2" id="k1E9CA4Akw2"></a>Overview</h2>
+
+  <p>Tiny Hexer Script is an interpreted programming language to add
+  scripting capabilities to Tiny Hexer. Scripts are stored in text files
+  using the file extension <b>.ths</b>.<br />
+  <br />
+  Each script consists of a sequence of commands separated by line feeds
+  and/or colons (":"). Commands and functions are case insensitive. Comments
+  can be stored in a script file using the equal sign ("=") where a command could
+  begin; behind a command write := comment. A line with only _END_ ends the script, the rest of the file is ignored.<br />
+  <br />
+  The language has conditional (<a href=
+  "script_commands.html#if">IF...[ELSE...]ENDIF</a>, <a href=
+  "script_commands.html#repeat">REPEAT...UNTIL</a>, <a href=
+  "script_commands.html#while">WHILE...ENDWHILE</a>) and unconditional flow
+  control commands (<a href="script_commands.html#call">CALL</a>, <a href=
+  "script_commands.html#goto">GOTO</a> and <a href=
+  "script_commands.html#loop">LOOP</a>). Data can be stored in variables of
+  various data types (<a href="script_types.html#text">TEXT</a>, <a href=
+  "script_types.html#char">CHAR</a>, <a href="script_types.html#byte">BYTE</a>,
+  <a href="script_types.html#sigbyte">SIGBYTE</a>, <a href=
+  "script_types.html#word">WORD</a>, <a href=
+  "script_types.html#sigword">SIGWORD</a>, <a href=
+  "script_types.html#longword">LONGWORD</a>, <a href=
+  "script_types.html#siglongword">SIGLONGWORD</a>, <a href=
+  "script_types.html#qword">QWORD</a>, <a href=
+  "script_types.html#sigqword">SIGQWORD</a>, <a href=
+  "script_types.html#single">SINGLE</a>, <a href=
+  "script_types.html#double">DOUBLE</a>, <a href=
+  "script_types.html#extended">EXTENDED</a>, <a href="script_types.html#file">FILE</a> and
+  <a href="script_types.html#varref">VARREF</a>). Using the <a href=
+  "script_functions.html#call">CALL()</a> function and the <a href=
+  "script_commands.html#local">LOCAL/ENDLOCAL</a> commands you can implement
+  custom subroutine functions.<br />
+  <br />
+  <a name="tilde" id="tilde"></a>If you want to split one lengthy line into
+  multiple lines, you can use a <a name="k1E9CA4Akw3" id="k1E9CA4Akw3"></a><a name="k1E9CA4Akw4" id="k1E9CA4Akw4"></a>tilde ("~") as first character on the following line(s)
+  to tell the interpreter that this line is a continuation of the line
+  above.</p>
+
+  <p><a name="params" id="params"></a>The parameters of a command are separated by commas. A blank separates them,
+  too, if there is no operator between the two values:<br>
+  <span class="sample">MSGBOX 'Name: ' + name, 64</span> has two parameters,<br>
+  <span class="sample">FILEWRITE f "x" y</span> has three.</p>
+
+  <p>A comma is needed before a minus sign and before a parenthesis:<br>
+  <span class="sample">INC n, -1</span>, because <span class="sample">n -1</span> is a subtraction,<br>
+  <span class="sample">FILEWRITE f, (a + b)</span>, because <span class="sample">f (a + b)</span> looks like the call of
+  a function.</p>
+
+  <p>A simple Tiny Hexer Script might look like the following <i class=
+  "red">(without line numbers)</i>:</p>
+  <pre>
+<i class="red">1)</i>    = Sample Script
+<i class="red">2)</i>    <a href="script_commands.html#var">VAR</a> <a href=
+"script_variables.html">txt</a> <a href="script_types.html#text">TEXT</a>
+<i class="red">3)</i>    <a href="script_commands.html#label">@@</a>LOOP_1
+<i class="red">4)</i>    <a href=
+"script_commands.html#let">LET</a> txt = <a href=
+"script_functions.html#input">INPUT</a>("Input Query",
+<i class="red">4)</i>      ~ "Please enter some text (no text to exit)", txt)
+<i class="red">5)</i>    <a href=
+"script_commands.html#if">IF</a> txt == "":<a href=
+"script_commands.html#end">END</a>:<a href="script_commands.html#if">ENDIF</a>
+<i class="red">6)</i>    <a href=
+"script_commands.html#msgbox">MSGBOX</a> ("You entered:\r\n"+txt), 0x40
+<i class="red">7)</i>    <a href="script_commands.html#goto">GOTO</a> LOOP_1
+</pre>
+
+  <p><u><b>Description</b></u><br />
+  <br />
+  <b>Line 1)</b>: The equal sign ("=") tells Tiny Hexer to ignore the rest of
+  this line (used to store comments in the script file).<br />
+  <br />
+  <b>Line 2)</b>: The variable <b>txt</b> of data type <b>TEXT</b> is defined
+  (all variables must be defined in Tiny Hexer Script before they can be
+  used).<br />
+  <br />
+  <b>Line 3)</b>: The label <b>LOOP_1</b> is defined. Labels are used to name
+  subroutines (CALL and LOOP commands) and targets for the GOTO
+  command.<br />
+  <br />
+  <b>Line 4)</b>: The result of the function <b>INPUT(...)</b> is assigned to
+  the variable <b>txt</b>.<br />
+  <br />
+  <b>Line 5)</b>: This line consists of three commands, separated by colons.
+  The first command (<b>IF</b>) checks if the condition (<b>txt == ""</b>) is
+  met. If yes, the following command is executed. If not, the script
+  continues at the command after the <b>ENDIF</b> command. The second command
+  (<b>END</b>) tells Tiny Hexer to stop execution of the script. The third
+  command (<b>ENDIF</b>) terminates the <b>IF</b> block.<br />
+  <br />
+  <b>Line 6)</b>: The <b>MSGBOX</b> command is executed to show a message to
+  the user (the text he entered in this case).<br />
+  <br />
+  <b>Line 7)</b>: The <b>GOTO</b> command tells Tiny Hexer to continue script
+  execution at label <b>LOOP_1</b>.</p><br /></main>
+</body>
+</html>

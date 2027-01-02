@@ -1,0 +1,160 @@
+Tiny Hexer Structure
+
+Mach-O file:
+
+File: 'mach-o.big endian.bin'
+Position: 0x00000000
+
+Header
+  magic                        0xFEEDFACE  (4277009102)
+    meaning                    32 bit, big endian
+  cputype                      0x00000012  (18)
+    meaning                    PowerPC
+  cpusubtype                   0x00000000  (0)
+  filetype                     0x00000006  (6)
+    meaning                    shared library
+  ncmds                        0x0000000B  (11)
+  sizeofcmds                   0x00000220  (544)
+  flags                        0x00200085  (2097285)
+
+Load command 0
+  cmd                          0x00000001  (1)
+    meaning                    segment
+  cmdsize                      0x0000007C  (124)
+  segname                      '__TEXT'
+  vmaddr                       0x00001000  (4096)
+  vmsize                       0x00001000  (4096)
+  fileoff                      0x00000000  (0)
+  filesize                     0x00000640  (1600)
+  Data                         1600 bytes at 0x00000000
+  maxprot (1 = r, 2 = w, 4 = x) 0x00000007  (7)
+  initprot                     0x00000005  (5)
+  nsects                       0x00000001  (1)
+  flags                        0x00000000  (0)
+  Section 1
+    sectname                   '__text'
+    segname                    '__TEXT'
+    addr                       0x00001600  (5632)
+    size                       0x00000040  (64)
+    offset                     0x00000600  (1536)
+    Data                       64 bytes at 0x00000600
+    align (power of 2)         0x00000004  (4)
+    reloff                     0x00000000  (0)
+    nreloc                     0x00000000  (0)
+    flags                      0x80000400  (2147484672)
+    reserved1                  0x00000000  (0)
+    reserved2                  0x00000000  (0)
+
+Load command 1
+  cmd                          0x00000001  (1)
+    meaning                    segment
+  cmdsize                      0x0000007C  (124)
+  segname                      '__DATA'
+  vmaddr                       0x00002000  (8192)
+  vmsize                       0x00001000  (4096)
+  fileoff                      0x00000000  (0)
+  filesize                     0x00000000  (0)
+  maxprot (1 = r, 2 = w, 4 = x) 0x00000007  (7)
+  initprot                     0x00000003  (3)
+  nsects                       0x00000001  (1)
+  flags                        0x00000000  (0)
+  Section 1
+    sectname                   '__bss'
+    segname                    '__DATA'
+    addr                       0x00002000  (8192)
+    size                       0x00000020  (32)
+    offset                     0x00000000  (0)
+    align (power of 2)         0x00000003  (3)
+    reloff                     0x00000000  (0)
+    nreloc                     0x00000000  (0)
+    flags                      0x00000001  (1)
+    reserved1                  0x00000000  (0)
+    reserved2                  0x00000000  (0)
+
+Load command 2
+  cmd                          0x00000001  (1)
+    meaning                    segment
+  cmdsize                      0x00000038  (56)
+  segname                      '__LINKEDIT'
+  vmaddr                       0x00003000  (12288)
+  vmsize                       0x00001000  (4096)
+  fileoff                      0x00000640  (1600)
+  filesize                     0x0000003C  (60)
+  Data                         60 bytes at 0x00000640
+  maxprot (1 = r, 2 = w, 4 = x) 0x00000007  (7)
+  initprot                     0x00000001  (1)
+  nsects                       0x00000000  (0)
+  flags                        0x00000000  (0)
+
+Load command 3
+  cmd                          0x00000002  (2)
+    meaning                    symbol table
+  cmdsize                      0x00000018  (24)
+  symoff                       0x00000640  (1600)
+  nsyms                        0x00000001  (1)
+  Symbols                      12 bytes at 0x00000640
+  stroff                       0x00000660  (1632)
+  strsize                      0x00000014  (20)
+  Names of the symbols         20 bytes at 0x00000660
+
+Load command 4
+  cmd                          0x0000000D  (13)
+    meaning                    name of this library
+  cmdsize                      0x00000030  (48)
+  name (offset)                0x00000018  (24)
+  timestamp                    0x00000001  (1)
+    date and time              1970-01-01 00:00:01 UTC
+  current_version              0x00010203  (66051)
+    meaning                    1.2.3
+  compatibility_version        0x00010000  (65536)
+    meaning                    1.0.0
+  Name                         '@rpath/libdemo.dylib'
+
+Load command 5
+  cmd                          0x0000001B  (27)
+    meaning                    UUID
+  cmdsize                      0x00000018  (24)
+  uuid                         101112131415161718191A1B1C1D1E1F
+
+Load command 6
+  cmd                          0x00000024  (36)
+    meaning                    oldest macOS
+  cmdsize                      0x00000010  (16)
+  version                      0x000A0400  (656384)
+    meaning                    10.4.0
+  sdk                          0x000A0500  (656640)
+    meaning                    10.5.0
+
+Load command 7
+  cmd                          0x0000000C  (12)
+    meaning                    needs the library
+  cmdsize                      0x00000034  (52)
+  name (offset)                0x00000018  (24)
+  timestamp                    0x00000002  (2)
+    date and time              1970-01-01 00:00:02 UTC
+  current_version              0x05270001  (86441985)
+    meaning                    1319.0.1
+  compatibility_version        0x00010000  (65536)
+    meaning                    1.0.0
+  Name                         '/usr/lib/libSystem.B.dylib'
+
+Load command 8
+  cmd                          0x8000001C  (2147483676)
+    meaning                    folder to search for libraries
+  cmdsize                      0x0000002C  (44)
+  name (offset)                0x0000000C  (12)
+  Name                         '@executable_path/../Frameworks'
+
+Load command 9
+  cmd                          0x00000026  (38)
+    meaning                    starts of the functions
+  cmdsize                      0x00000010  (16)
+  dataoff                      0x00000678  (1656)
+  datasize                     0x00000004  (4)
+  Data                         4 bytes at 0x00000678
+
+Load command 10
+  cmd                          0x00000077  (119)
+    meaning                    unknown
+  cmdsize                      0x00000010  (16)
+  Data                         8 bytes at 0x00000234

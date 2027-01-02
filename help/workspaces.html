@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Workspaces</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="workspaces" id="workspaces"></a>Workspaces</h1>
+
+  <p><b>A workspace keeps the open files with their view and the tool windows, to open all of it again later:
+  Tools/Workspaces...</b></p>
+
+  <p><img alt="" border="0" src="data/workspaces.png" /></p>
+
+  <ul>
+    <li><b>Open</b> (or double-click): closes the open files and opens those of the workspace. What cannot be opened is listed
+    and stays in the workspace until you save it yourself.</li>
+
+    <li><b>Open in new instance</b>: in another Tiny Hexer, what is open here stays</li>
+
+    <li><b>Save</b>: writes what is open now into the selected workspace. <b>Save as new...</b>: with a new name</li>
+
+    <li><b>Rename...</b>, <b>Delete</b>: the files themselves stay as they are</li>
+
+    <li><b>Close workspace</b>: closes its files. Tool windows and position list stay, the colors are those of the settings
+    again.</li>
+
+    <li><b>The active workspace has its own default colors</b>: changes to the colors of the editor then belong to the workspace
+    only</li>
+
+    <li><b>Save the active workspace when leaving it</b>: when another one is opened, when it is closed and when Tiny Hexer
+    ends</li>
+
+    <li><b>Open the last workspace when Tiny Hexer starts</b>: if one was open at the end, no file is given at the start and no
+    other Tiny Hexer is running</li>
+  </ul>
+
+  <p>The last two work only if "Workspaces..." is ticked in Tools/Settings, page <a href=
+  "settings.html#scripts">Scripts</a>.</p>
+
+  <p>Unsaved changes are always asked for. A workspace is open only once: if another Tiny Hexer has it, that one comes to the
+  front. The title of Tiny Hexer begins with the name of the active workspace.</p>
+
+  <h2><a name="contents" id="contents"></a>What a workspace contains</h2>
+
+  <ul>
+    <li>The files, their order, the pinned tabs and the active file</li>
+
+    <li>Of each file: selection, scroll position, bookmarks, settings and colors of the view, rows of the <a href=
+    "file_map.html#filemaprows">file map</a>, place of the window</li>
+
+    <li>Drives and disk images with the sectors shown, they are opened read-only</li>
+
+    <li>Memory of processes, if exactly one program with that name is running</li>
+
+    <li>The tool windows and what is set in them, the script of the <a href="structure_viewer.html">structure viewer</a>, the
+    <a href="position_list.html">position list</a></li>
+  </ul>
+
+  <p>Not in it: new files never saved, unsaved changes, the undo list.</p>
+
+  <p>Each workspace is a text file, in a folder beside that of the settings with "workspaces" at the end of its name.</p>
+
+  <h2><a name="list" id="list"></a>The list as a tool window</h2>
+
+  <p>Tick "Workspace list" in Tools/Settings, page <a href="settings.html#scripts">Scripts</a>. Then <b>Tools/Workspace
+  list</b> shows a window with all workspaces that can be <a href="main_window.html#toolwindows">docked</a>.</p>
+
+  <ul>
+    <li>Click or Enter: opens the workspace here. Ctrl+click or Ctrl+Enter: in a new instance</li>
+
+    <li><b>Save as new...</b>, <b>Close workspace</b>: as above</li>
+
+    <li>What needs a question by the page <a href="settings.html#permissions">Permissions</a> is not opened from
+    here.</li>
+  </ul>
+</main>
+</body>
+</html>

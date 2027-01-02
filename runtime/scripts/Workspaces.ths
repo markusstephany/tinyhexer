@@ -1,0 +1,810 @@
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= keeps the open files, their view and the tool windows with their settings as a workspace
+
+OPTION TITLE, "Workspaces..."
+OPTION MENU, "tools"
+OPTION EVENT, "start, end"
+OPTION UNDO, 0
+OPTION GLOBALVARS, 1
+OPTION READTAGS, 1
+REQUIRE 'def.ths'
+REQUIRE 'gui.ths'
+
+DEF REG "HKEY_SETTINGS"
+DEF VIEWER "ToolsStructureViewer"
+= results of the window
+DEF DO_OPEN 101
+DEF DO_SAVE 102
+DEF DO_NEW 103
+DEF DO_RENAME 104
+DEF DO_DELETE 105
+DEF DO_OPENNEW 106
+DEF DO_CLOSE 107
+
+var folder text this_run text run text active text last text s text t text
+var own byte autosave byte autoopen byte ready byte ok byte
+var i sigqword j sigqword n sigqword p sigqword
+var f file g file
+var wsname text res longword target text
+= what could not be opened stays in the workspace, but not if the user saves it
+var raw text lost text
+var out text line text lines text prefix text
+var count sigqword k sigqword
+var part text key text value text missing text act longword w longword
+var kind text name text window text marks text map text view text light text dark text tools text viewscript text desc text settings text
+var start sigqword sectors sigqword sectorsize sigqword top sigqword selstart sigqword selcount sigqword
+var pinned byte isactive byte maximized byte allmax byte newown byte
+
+call DEC_TEXT_CONV
+
+folder = envparse('%SETTINGSPATH%')
+if folder == ''
+  if PARAM_COUNT == 0
+    msgbox 'Workspaces need the settings, but Tiny Hexer runs without them.', MB_ICONINFORMATION, 'Workspaces'
+  endif
+  end
+endif
+= beside the folder of the settings: that one is guarded against scripts
+folder = textcopy(folder, 1, textlen(folder) - 1) + " workspaces\\"
+
+= the active workspace is only the one of this run of the program
+this_run = envparse('%RUNID%')
+ok = regread(REG, 'run', @run)
+if run == this_run
+  ok = regread(REG, 'active', @active)
+  ok = regread(REG, 'own', @own)
+  ok = regread(REG, 'lost', @lost)
+endif
+ok = regread(REG, 'last', @last)
+ok = regread(REG, 'autosave', @autosave)
+ok = regread(REG, 'autoopen', @autoopen)
+ok = regread(REG, 'events', @run)
+ready = 0
+if run == this_run
+  ready = 1
+endif
+
+if PARAM_COUNT > 0
+  = started by "Open in new instance", or by Workspace list.ths
+  if PARAMS(0) == 'new'
+    call store_new
+  endif
+  if (PARAMS(0) == 'close') and (active != '')
+    call close_active
+  endif
+  if PARAMS(0) == 'open'
+    wsname = hex2bin(PARAMS(1))
+    if fileexists(folder + wsname + '.ini')
+      call open_once
+    endif
+  endif
+  if PARAMS(0) == 'start'
+    regwrite REG, 'events', this_run
+    = not if there are files of the command line
+    n = 0
+    i = 0
+    while i < file_count
+      f = fileopen('::window:' + dec(windows(i)), 'r')
+      if filegetprop(f, 'SourceKind') != ''
+        n = 1
+      endif
+      fileclose f
+      inc i, 1
+    endwhile
+    = only the first instance, and nothing that is open already
+    if (autoopen != 0) and (last != '') and (active == '') and (n == 0) and (envparse('%INSTANCE%') == '1')
+      wsname = last
+      if fileexists(folder + wsname + '.ini') and (instance_find(wsname) == 0)
+        call restore
+      endif
+    endif
+  endif
+  if PARAMS(0) == 'end'
+    if (autosave != 0) and (active != '')
+      wsname = active
+      call store_kept
+    endif
+    = the next start opens it only if it was open to the end, here or in another instance
+    if (active != '') or (instance_find(last) == 0)
+      regwrite REG, 'last', active
+    endif
+  endif
+  end
+endif
+
+call create_window
+@@again
+call fill_window
+res = guishowmodal('ws')
+wsname = ''
+i = guigetprop('ws.list', 'itemindex')
+if i >= 0
+  wsname = guigetitem('ws.list', i)
+endif
+if res == DO_OPEN
+  guidestroy('ws')
+  call open_once
+  end
+endif
+if res == DO_OPENNEW
+  guidestroy('ws')
+  call other_instance
+  if ok == 0
+    if instance_start('/sp "open ' + bin2hex(wsname) + '" /s "' + scriptfilename + '"') == 0
+      error 'Tiny Hexer could not be started.'
+    endif
+  endif
+  end
+endif
+if res == DO_CLOSE
+  guidestroy('ws')
+  call close_active
+  end
+endif
+if res == DO_SAVE
+  call store
+  call activate
+  goto again
+endif
+if res == DO_NEW
+  call store_new
+  goto again
+endif
+if res == DO_RENAME
+  s = wsname
+  call ask_name
+  if (s != '') and (s != wsname)
+    call rename
+  endif
+  goto again
+endif
+if res == DO_DELETE
+  if msgbox('Delete the workspace "' + wsname + '"?' + "\nThe files in it stay.", MB_YESNO or MB_ICONQUESTION, 'Workspaces') == IDYES
+    filedelete folder + wsname + '.ini'
+    if active == wsname
+      active = ''
+      instance_name = ''
+      regwrite REG, 'active', ''
+    endif
+    if last == wsname
+      last = ''
+      regwrite REG, 'last', ''
+    endif
+    wsname = ''
+  endif
+  goto again
+endif
+guidestroy('ws')
+end
+
+= --- the window
+
+@@create_window
+guicreate('FORM', 'ws', 'BorderStyle', GUI_BORDER_DIALOG, 'Caption', 'Workspaces', 'ClientWidth', 504, 'ClientHeight', 396, 'Position', GUI_FORMPOS_PARENTCENTER)
+guicreate('LISTBOX', 'ws.list', 'Left', 12, 'Top', 12, 'Width', 320, 'Height', 244, 'OnClick', 'list_click', 'OnDblClick', 'list_dblclick')
+guicreate('BUTTON', 'ws.open', 'Left', 344, 'Top', 12, 'Width', 148, 'Height', 28, 'Caption', 'Open', 'Default', 1, 'ModalResult', DO_OPEN)
+guicreate('BUTTON', 'ws.opennew', 'Left', 344, 'Top', 48, 'Width', 148, 'Height', 28, 'Caption', 'Open in new instance', 'ModalResult', DO_OPENNEW)
+guicreate('BUTTON', 'ws.save', 'Left', 344, 'Top', 84, 'Width', 148, 'Height', 28, 'Caption', 'Save', 'ModalResult', DO_SAVE)
+guicreate('BUTTON', 'ws.new', 'Left', 344, 'Top', 120, 'Width', 148, 'Height', 28, 'Caption', 'Save as new...', 'ModalResult', DO_NEW)
+guicreate('BUTTON', 'ws.rename', 'Left', 344, 'Top', 156, 'Width', 148, 'Height', 28, 'Caption', 'Rename...', 'ModalResult', DO_RENAME)
+guicreate('BUTTON', 'ws.delete', 'Left', 344, 'Top', 192, 'Width', 148, 'Height', 28, 'Caption', 'Delete', 'ModalResult', DO_DELETE)
+guicreate('BUTTON', 'ws.closews', 'Left', 344, 'Top', 228, 'Width', 148, 'Height', 28, 'Caption', 'Close workspace', 'ModalResult', DO_CLOSE)
+guicreate('STATIC', 'ws.active', 'Left', 12, 'Top', 264, 'Width', 480, 'Height', 18)
+guicreate('CHECKBOX', 'ws.own', 'Left', 12, 'Top', 286, 'Width', 480, 'Height', 20, 'Caption', 'The active workspace has its own default colors')
+guicreate('CHECKBOX', 'ws.autosave', 'Left', 12, 'Top', 310, 'Width', 480, 'Height', 20, 'Caption', 'Save the active workspace when leaving it', 'Checked', autosave)
+guicreate('CHECKBOX', 'ws.autoopen', 'Left', 12, 'Top', 334, 'Width', 480, 'Height', 20, 'Caption', 'Open the last workspace when Tiny Hexer starts', 'Checked', autoopen)
+guicreate('STATIC', 'ws.hint', 'Caption', '', 'AutoSize', 0, 'Left', 12, 'Top', 360, 'Width', 320, 'Height', 32, 'WordWrap', 1)
+guicreate('BUTTON', 'ws.close', 'Left', 344, 'Top', 358, 'Width', 148, 'Height', 28, 'Caption', 'Close', 'Cancel', 1, 'ModalResult', IDCANCEL)
+if ready == 0
+  guisetprop('ws.hint', 'Caption', 'At start and end this works only if the script is switched on in the settings, page "Scripts".')
+endif
+guisetprop('ws.autosave', 'OnClick', 'options_click')
+guisetprop('ws.autoopen', 'OnClick', 'options_click')
+if active != ''
+  wsname = active
+else
+  wsname = last
+endif
+return
+
+= wsname gets selected
+@@fill_window
+s = filelist(folder + '*.ini')
+guisetprop('ws.list', 'Items', '')
+n = 0
+if s != ''
+  n = textlinecount(s)
+endif
+i = 0
+j = -1
+while i < n
+  t = textline(s, i)
+  t = textcopy(t, 1, textlen(t) - 4)
+  guiadditem('ws.list', t)
+  if t == wsname
+    j = i
+  endif
+  inc i, 1
+endwhile
+guisetprop('ws.list', 'ItemIndex', j)
+if active == ''
+  guisetprop('ws.active', 'Caption', 'No workspace is active.')
+else
+  guisetprop('ws.active', 'Caption', 'Active: ' + active)
+endif
+guisetprop('ws.own', 'OnClick', '')
+guisetprop('ws.own', 'Checked', own)
+guisetprop('ws.own', 'Enabled', active != '')
+guisetprop('ws.closews', 'Enabled', active != '')
+guisetprop('ws.own', 'OnClick', 'own_click')
+call list_click
+return
+
+@@list_click
+ok = guigetprop('ws.list', 'ItemIndex') >= 0
+guisetprop('ws.open', 'Enabled', ok)
+= not the one that is open here
+i = guigetprop('ws.list', 'ItemIndex')
+j = 0
+if i >= 0
+  if guigetitem('ws.list', i) != active
+    j = 1
+  endif
+endif
+guisetprop('ws.opennew', 'Enabled', j)
+guisetprop('ws.save', 'Enabled', ok)
+guisetprop('ws.rename', 'Enabled', ok)
+guisetprop('ws.delete', 'Enabled', ok)
+return
+
+@@list_dblclick
+if guigetprop('ws.list', 'ItemIndex') >= 0
+  guisetprop('ws', 'ModalResult', DO_OPEN)
+endif
+return
+
+@@options_click
+autosave = guigetprop('ws.autosave', 'Checked')
+autoopen = guigetprop('ws.autoopen', 'Checked')
+regwrite REG, 'autosave', autosave
+regwrite REG, 'autoopen', autoopen
+return
+
+= from now on the colors belong to the workspace, or are those of the settings
+@@own_click
+own = guigetprop('ws.own', 'Checked')
+regwrite REG, 'own', own
+if own
+  editor_colors_light = editor_colors_light
+  editor_colors_dark = editor_colors_dark
+else
+  editor_colors_light = ''
+  editor_colors_dark = ''
+endif
+return
+
+= s: the name to start with; empty if there is none in the end
+@@ask_name
+t = s
+errorhandler no_name
+s = input('Workspaces', 'Name of the workspace', t)
+errorhandler none
+i = 1
+while i <= 9
+  if textpos(textcopy('\/:*?"<>|', i, 1), s) > 0
+    msgbox 'A name cannot contain any of these characters: \ / : * ? " < > |', MB_ICONWARNING, 'Workspaces'
+    s = ''
+    return
+  endif
+  inc i, 1
+endwhile
+if (s != '') and (textlower(s) != textlower(t))
+  if fileexists(folder + s + '.ini')
+    if msgbox('There is a workspace "' + s + '" already. Replace it?', MB_YESNO or MB_ICONQUESTION, 'Workspaces') != IDYES
+      s = ''
+    endif
+  endif
+endif
+return
+@@no_name
+s = ''
+return
+
+@@activate
+if wsname != active
+  = a new one takes the colors over
+  active = wsname
+endif
+last = wsname
+= the title shows it
+instance_name = active
+regwrite REG, 'run', this_run
+regwrite REG, 'active', active
+regwrite REG, 'own', own
+regwrite REG, 'last', last
+regwrite REG, 'lost', lost
+return
+
+= wsname gets the name s
+@@rename
+t = ''
+f = fileopen(folder + wsname + '.ini', 'r')
+n = filesize(f)
+while filepos(f) < n
+  filereadtextline f, line
+  t = t + line + "\r\n"
+endwhile
+fileclose f
+if textlower(s) == textlower(wsname)
+  filedelete folder + wsname + '.ini'
+endif
+f = fileopen(folder + s + '.ini', 'c')
+filewrite f, t
+fileclose f
+if textlower(s) != textlower(wsname)
+  filedelete folder + wsname + '.ini'
+endif
+if active == wsname
+  active = s
+  instance_name = active
+  regwrite REG, 'active', active
+endif
+if last == wsname
+  last = s
+  regwrite REG, 'last', last
+endif
+wsname = s
+return
+
+= --- writing
+
+
+= the lines of a text, each with prefix
+@@add_lines
+if lines != ''
+  count = textlinecount(lines)
+  k = 0
+  while k < count
+    line = textline(lines, k)
+    if line != ''
+      out = out + prefix + line + "\r\n"
+    endif
+    inc k, 1
+  endwhile
+endif
+return
+
+@@store_kept
+call collect
+out = out + lost
+call write_file
+return
+
+@@store_new
+s = ''
+call ask_name
+if s != ''
+  wsname = s
+  = the colors stay as they are
+  call store
+  call activate
+endif
+return
+
+@@store
+lost = ''
+call collect
+call write_file
+return
+
+@@write_file
+if foldercreate(folder) == 0
+  error 'Cannot create the folder ' + folder
+endif
+g = fileopen(folder + wsname + '.ini', 'c')
+filewrite g, out
+fileclose g
+return
+
+@@collect
+out = "; Workspace of Tiny Hexer\r\n[workspace]\r\n"
+if own
+  prefix = 'light.'
+  lines = editor_colors_light
+  call add_lines
+  prefix = 'dark.'
+  lines = editor_colors_dark
+  call add_lines
+endif
+prefix = 'tools.'
+lines = toolwindow_layout
+call add_lines
+i = 0
+while i < toolwindow_count
+  prefix = 'set.' + toolwindows(i) + '.'
+  lines = toolwindow(toolwindows(i), 'settings')
+  call add_lines
+  inc i, 1
+endwhile
+s = toolwindow(VIEWER, 'script')
+if s != ''
+  out = out + 'structure=' + s + "\r\n"
+endif
+if position_count > 0
+  out = out + "[positions]\r\n"
+  if position_desc != ''
+    prefix = 'text.'
+    lines = position_desc
+    call add_lines
+  endif
+  i = 0
+  while i < position_count
+    j = positions(i)
+    p = tag_len(@j)
+    if p < 0:p = 0:endif
+    out = out + dec(j) + '=' + dec(p) + "\r\n"
+    inc i, 1
+  endwhile
+endif
+i = 0
+while i < file_count
+  f = fileopen('::window:' + dec(windows(i)), 'r')
+  s = filegetprop(f, 'SourceKind')
+  if s != ''
+    out = out + "[file]\r\nkind=" + s + "\r\nname=" + filegetprop(f, 'SourceName') + "\r\n"
+    if s != 'file'
+      out = out + 'start=' + dec(filegetprop(f, 'SourceStart')) + "\r\ncount=" + dec(filegetprop(f, 'SourceCount')) + "\r\n"
+    endif
+    if s == 'image'
+      out = out + 'sectorsize=' + dec(filegetprop(f, 'SourceSectorSize')) + "\r\n"
+    endif
+    if windows(i) == currentwindow
+      out = out + "active=1\r\n"
+    endif
+    if filegetprop(f, 'Pinned')
+      out = out + "pinned=1\r\n"
+    endif
+    if filegetprop(f, 'Maximized')
+      out = out + "maximized=1\r\n"
+    endif
+    out = out + 'window=' + filegetprop(f, 'WindowPlace') + "\r\n"
+    out = out + 'top=' + dec(filegetprop(f, 'TopPosition')) + "\r\n"
+    out = out + 'selstart=' + dec(filegetprop(f, 'SelStart')) + "\r\n"
+    out = out + 'selcount=' + dec(filegetprop(f, 'SelCount')) + "\r\n"
+    if filegetprop(f, 'Bookmarks') != ''
+      out = out + 'bookmarks=' + filegetprop(f, 'Bookmarks') + "\r\n"
+    endif
+    if filegetprop(f, 'FileMap') != ''
+      out = out + 'filemap=' + filegetprop(f, 'FileMap') + "\r\n"
+    endif
+    prefix = 'view.'
+    lines = filegetprop(f, 'ViewSettings')
+    call add_lines
+    prefix = 'light.'
+    lines = filegetprop(f, 'ColorsLight')
+    call add_lines
+    prefix = 'dark.'
+    lines = filegetprop(f, 'ColorsDark')
+    call add_lines
+  endif
+  fileclose f
+  inc i, 1
+endwhile
+return
+
+= --- opening and closing
+
+= ok: wsname is open in another instance, that one is in front now
+@@other_instance
+ok = instance_find(wsname)
+if ok
+  msgbox 'The workspace "' + wsname + '" is open in another instance of Tiny Hexer.', MB_ICONINFORMATION, 'Workspaces'
+  ok = instance_find(wsname, 1)
+  ok = 1
+endif
+return
+
+@@open_once
+call other_instance
+if ok == 0
+  call restore
+endif
+return
+
+@@close_files
+if file_count > 0
+  !CMD.FileCloseAll
+  if file_count > 0
+    end
+  endif
+endif
+return
+
+= the files are closed, the tool windows stay
+@@close_active
+if autosave
+  wsname = active
+  call store_kept
+endif
+call close_files
+active = ''
+own = 0
+lost = ''
+editor_colors_light = ''
+editor_colors_dark = ''
+instance_name = ''
+regwrite REG, 'active', ''
+regwrite REG, 'last', ''
+regwrite REG, 'own', 0
+regwrite REG, 'lost', ''
+return
+
+= --- reading
+
+
+@@restore
+if (autosave != 0) and (active != '') and (active != wsname)
+  target = wsname
+  wsname = active
+  call store_kept
+  wsname = target
+endif
+= all of it first: afterwards the files are closed
+lines = ''
+f = fileopen(folder + wsname + '.ini', 'r')
+n = filesize(f)
+while filepos(f) < n
+  filereadtextline f, line
+  lines = lines + line + "\n"
+endwhile
+fileclose f
+if textpos('[workspace]', lines) == 0
+  error 'This is no workspace: ' + folder + wsname + '.ini'
+endif
+call close_files
+nodialogs(1)
+if position_count > 0
+  !CMD.PosList.PosListSelectAll
+  !CMD.PosList.PosListDeleteSelected
+endif
+position_desc = ''
+missing = ''
+lost = ''
+act = 0
+part = ''
+tools = ''
+viewscript = ''
+desc = ''
+settings = ''
+allmax = 0
+call clear_entry
+count = textlinecount(lines)
+k = 0
+while k < count
+  line = textline(lines, k)
+  if (line != '') and (textcopy(line, 1, 1) != ';')
+    if textcopy(line, 1, 1) == '['
+      call finish_part
+      part = line
+    else
+      raw = raw + line + "\r\n"
+      call read_line
+    endif
+  endif
+  inc k, 1
+endwhile
+call finish_part
+if (viewscript == '') and (toolwindow(VIEWER, 'script') != '')
+  !CMD.StructView.StructNew
+endif
+if (viewscript != '') and (toolwindow(VIEWER, 'script') != viewscript)
+  if fileexists(viewscript)
+    !CMD.ToolsExecuteScript viewscript
+  else
+    missing = missing + viewscript + "\n"
+  endif
+endif
+call set_settings
+if tools != ''
+  errorhandler no_layout
+  toolwindow_layout = textcopy(tools, 1, textlen(tools) - 1)
+  @@no_layout
+  errorhandler none
+endif
+if act != 0
+  currentwindow = act
+  f = fileopen('::window:' + dec(act), 'r')
+  filesetprop f, 'Maximized', allmax
+  fileclose f
+endif
+own = newown
+call activate
+nodialogs(0)
+if missing != ''
+  msgbox "These could not be opened:\n\n" + missing, MB_ICONWARNING, 'Workspaces'
+endif
+return
+
+= the lines <window>.<name>=<value>, those of a window one after the other
+@@set_settings
+if settings == ''
+  return
+endif
+count = textlinecount(settings)
+name = ''
+value = ''
+k = 0
+while k <= count
+  key = ''
+  if k < count
+    line = textline(settings, k)
+    p = textpos('.', line)
+    key = textcopy(line, 1, p - 1)
+  endif
+  if key != name
+    if name != ''
+      = the window of a script that is not there any more
+      errorhandler no_window
+      s = toolwindow(name, 'settings', value)
+      @@no_window
+      errorhandler none
+    endif
+    name = key
+    value = ''
+  endif
+  value = value + textcopy(line, p + 1, textlen(line)) + "\n"
+  inc k, 1
+endwhile
+return
+
+@@clear_entry
+raw = ''
+kind = ''
+name = ''
+window = ''
+marks = ''
+map = ''
+view = ''
+light = ''
+dark = ''
+start = 0
+sectors = 0
+sectorsize = 0
+top = 0
+selstart = 0
+selcount = 0
+pinned = 0
+isactive = 0
+maximized = 0
+return
+
+@@read_line
+p = textpos('=', line)
+if p == 0
+  = a line of the arrangement or of a text
+  p = textlen(line) + 1
+endif
+key = textcopy(line, 1, p - 1)
+value = textcopy(line, p + 1, textlen(line))
+if part == '[positions]'
+  if textcopy(line, 1, 5) == 'text.'
+    desc = desc + textcopy(line, 6, textlen(line)) + "\n"
+  else
+    position_add(sigqword(key), sigqword(value))
+  endif
+  return
+endif
+if textcopy(line, 1, 6) == 'tools.'
+  tools = tools + textcopy(line, 7, textlen(line)) + "\n"
+  return
+endif
+if textcopy(line, 1, 4) == 'set.'
+  settings = settings + textcopy(line, 5, textlen(line)) + "\n"
+  return
+endif
+if textcopy(line, 1, 5) == 'view.'
+  view = view + textcopy(line, 6, textlen(line)) + "\n"
+  return
+endif
+if textcopy(line, 1, 6) == 'light.'
+  light = light + textcopy(line, 7, textlen(line)) + "\n"
+  return
+endif
+if textcopy(line, 1, 5) == 'dark.'
+  dark = dark + textcopy(line, 6, textlen(line)) + "\n"
+  return
+endif
+if key == 'structure':viewscript = value:endif
+if key == 'kind':kind = value:endif
+if key == 'name':name = value:endif
+if key == 'window':window = value:endif
+if key == 'bookmarks':marks = value:endif
+if key == 'filemap':map = value:endif
+if key == 'start':start = sigqword(value):endif
+if key == 'count':sectors = sigqword(value):endif
+if key == 'sectorsize':sectorsize = sigqword(value):endif
+if key == 'top':top = sigqword(value):endif
+if key == 'selstart':selstart = sigqword(value):endif
+if key == 'selcount':selcount = sigqword(value):endif
+if key == 'pinned':pinned = 1:endif
+if key == 'active':isactive = 1:endif
+if key == 'maximized':maximized = 1:endif
+return
+
+= what has been read up to the next heading
+@@finish_part
+if part == '[workspace]'
+  newown = 0
+  if (light != '') or (dark != '')
+    newown = 1
+  endif
+  editor_colors_light = light
+  editor_colors_dark = dark
+endif
+if part == '[positions]'
+  if desc != ''
+    position_desc = textcopy(desc, 1, textlen(desc) - 1)
+  endif
+endif
+if part == '[file]'
+  call open_entry
+endif
+call clear_entry
+return
+
+@@open_entry
+w = 0
+errorhandler not_opened
+if kind == 'file'
+  if fileexists(name)
+    w = extern('CMD.FileOpen', name)
+  endif
+endif
+if kind == 'drive'
+  w = extern('CMD.DiskOpenDrive', name, sectors, start, 1)
+endif
+if kind == 'image'
+  if fileexists(name)
+    w = extern('CMD.DiskOpenFileAsDrive', name, sectors, start, sectorsize, 1)
+  endif
+endif
+if kind == 'process'
+  w = extern('CMD.ProcessReadMemory', name, start, sectors)
+endif
+@@not_opened
+errorhandler none
+if w == 0
+  missing = missing + name + "\n"
+  lost = lost + "[file]\r\n" + raw
+  return
+endif
+= a file that has got shorter does not take everything
+errorhandler not_set
+f = fileopen('::window:' + dec(w), 'r')
+if maximized
+  allmax = 1
+endif
+if window != ''
+  filesetprop f, 'Maximized', 0
+  filesetprop f, 'WindowPlace', window
+endif
+if view != '':filesetprop f, 'ViewSettings', view:endif
+if light != '':filesetprop f, 'ColorsLight', light:endif
+if dark != '':filesetprop f, 'ColorsDark', dark:endif
+if pinned:filesetprop f, 'Pinned', 1:endif
+if marks != '':filesetprop f, 'Bookmarks', marks:endif
+if map != '':filesetprop f, 'FileMap', map:endif
+filesetprop f, 'SelStart', selstart
+filesetprop f, 'SelCount', selcount
+filesetprop f, 'TopPosition', top
+@@not_set
+errorhandler none
+fileclose f
+if (isactive != 0) or (act == 0)
+  act = w
+endif
+return

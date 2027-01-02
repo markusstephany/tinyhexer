@@ -1,0 +1,38 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= C and Pascal with wide values: byte order, last value filled up, rows; defaults when called directly
+option globalvars, 1
+var o file f file e file data text target text w text b text
+o = fileopen(envparse('%TH_OUT%'), 'c')
+target = envparse('%TH_OUT%')+'.src'
+e = fileopen('::new', 'c')
+filewrite e, hex2bin('0102030405060708F1F2F3F4F5F6F7F8AABBCC')
+w = '16':b = 'little endian':call both
+w = '16':b = 'big endian':call both
+w = '32':b = 'little endian':call both
+w = '32':b = 'big endian':call both
+w = '64':b = 'little endian':call both
+w = '64':b = 'big endian':call both
+= a row shorter than a value
+filesetprop e, 'BytesPerRow', 6
+w = '32':b = 'big endian':call both
+filewrite o, "END\r\n"
+fileclose o
+end
+@@both
+filewrite o, "--- "+w+' '+b+"\r\n"
+!CMD.FileExport 'ex-ctable.ths', target, 0, 0, 'width='+w, 'order='+b
+call result
+!CMD.FileExport 'ex-pascal.ths', target, 0, 0, 'width='+w, 'order='+b
+call result
+return
+@@result
+f = fileopen(target)
+fileread f, data, filesize(f)
+fileclose f
+filedelete target
+filewrite o, data
+return

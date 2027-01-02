@@ -1,0 +1,125 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= conversion of ibm floating point numbers, exact
+var o file
+var r text
+var e extended
+var i4 siglongword
+var i8 sigqword
+r = ''
+e = ibm4tofloat(0x00000000)
+r = r+'i4 0x00000000='+text(e)+"\r\n"
+e = ibm4tofloat(0x41100000)
+r = r+'i4 0x41100000='+text(e)+"\r\n"
+e = ibm4tofloat(0xC1100000)
+r = r+'i4 0xC1100000='+text(e)+"\r\n"
+e = ibm4tofloat(0x40199999)
+r = r+'i4 0x40199999='+text(e)+"\r\n"
+e = ibm4tofloat(0x42640000)
+r = r+'i4 0x42640000='+text(e)+"\r\n"
+e = ibm4tofloat(0x01100000)
+r = r+'i4 0x01100000='+text(e)+"\r\n"
+e = ibm4tofloat(0x00100000)
+r = r+'i4 0x00100000='+text(e)+"\r\n"
+e = ibm4tofloat(0x7F100000)
+r = r+'i4 0x7F100000='+text(e)+"\r\n"
+e = ibm4tofloat(0x7FFFFFFF)
+r = r+'i4 0x7FFFFFFF='+text(e)+"\r\n"
+e = ibm4tofloat(0x60100000)
+r = r+'i4 0x60100000='+text(e)+"\r\n"
+e = ibm4tofloat(0x20100000)
+r = r+'i4 0x20100000='+text(e)+"\r\n"
+e = ibm4tofloat(0x41010000)
+r = r+'i4 0x41010000='+text(e)+"\r\n"
+e = ibm4tofloat(0x41001000)
+r = r+'i4 0x41001000='+text(e)+"\r\n"
+e = ibm4tofloat(0x41000001)
+r = r+'i4 0x41000001='+text(e)+"\r\n"
+e = ibm4tofloat(0x3F800001)
+r = r+'i4 0x3F800001='+text(e)+"\r\n"
+e = ibm4tofloat(0x7F800001)
+r = r+'i4 0x7F800001='+text(e)+"\r\n"
+e = ibm4tofloat(0x80000000)
+r = r+'i4 0x80000000='+text(e)+"\r\n"
+e = ibm4tofloat(0x00FFFFFF)
+r = r+'i4 0x00FFFFFF='+text(e)+"\r\n"
+e = ibm4tofloat(0x45123456)
+r = r+'i4 0x45123456='+text(e)+"\r\n"
+e = ibm8tofloat(0x0000000000000000)
+r = r+'i8 0x0000000000000000='+text(e)+"\r\n"
+e = ibm8tofloat(0x4110000000000000)
+r = r+'i8 0x4110000000000000='+text(e)+"\r\n"
+e = ibm8tofloat(0xC110000000000000)
+r = r+'i8 0xC110000000000000='+text(e)+"\r\n"
+e = ibm8tofloat(0x401999999999999A)
+r = r+'i8 0x401999999999999A='+text(e)+"\r\n"
+e = ibm8tofloat(0x41FFFFFFFFFFFFFF)
+r = r+'i8 0x41FFFFFFFFFFFFFF='+text(e)+"\r\n"
+e = ibm8tofloat(0x411FFFFFFFFFFFFF)
+r = r+'i8 0x411FFFFFFFFFFFFF='+text(e)+"\r\n"
+e = ibm8tofloat(0x410FFFFFFFFFFFFF)
+r = r+'i8 0x410FFFFFFFFFFFFF='+text(e)+"\r\n"
+e = ibm8tofloat(0x4101000000000001)
+r = r+'i8 0x4101000000000001='+text(e)+"\r\n"
+e = ibm8tofloat(0x7FFFFFFFFFFFFFFF)
+r = r+'i8 0x7FFFFFFFFFFFFFFF='+text(e)+"\r\n"
+e = ibm8tofloat(0x0010000000000000)
+r = r+'i8 0x0010000000000000='+text(e)+"\r\n"
+e = ibm8tofloat(0x7F80000000000001)
+r = r+'i8 0x7F80000000000001='+text(e)+"\r\n"
+e = ibm8tofloat(0x4110000000000008)
+r = r+'i8 0x4110000000000008='+text(e)+"\r\n"
+e = ibm8tofloat(0x4180000000000007)
+r = r+'i8 0x4180000000000007='+text(e)+"\r\n"
+i4 = floattoibm4(0)
+r = r+'f4 0='+hex(i4)+"\r\n"
+i4 = floattoibm4(1)
+r = r+'f4 1='+hex(i4)+"\r\n"
+i4 = floattoibm4(-1)
+r = r+'f4 -1='+hex(i4)+"\r\n"
+i4 = floattoibm4(0.1)
+r = r+'f4 0.1='+hex(i4)+"\r\n"
+i4 = floattoibm4(1E30)
+r = r+'f4 1E30='+hex(i4)+"\r\n"
+i4 = floattoibm4(1E38)
+r = r+'f4 1E38='+hex(i4)+"\r\n"
+i4 = floattoibm4(3.4E38)
+r = r+'f4 3.4E38='+hex(i4)+"\r\n"
+i4 = floattoibm4(1E-40)
+r = r+'f4 1E-40='+hex(i4)+"\r\n"
+i4 = floattoibm4(1E-45)
+r = r+'f4 1E-45='+hex(i4)+"\r\n"
+i4 = floattoibm4(123.456)
+r = r+'f4 123.456='+hex(i4)+"\r\n"
+i4 = floattoibm4(-0.000123)
+r = r+'f4 -0.000123='+hex(i4)+"\r\n"
+i4 = floattoibm4(65536)
+r = r+'f4 65536='+hex(i4)+"\r\n"
+i8 = floattoibm8(0)
+r = r+'f8 0='+hex(i8)+"\r\n"
+i8 = floattoibm8(1)
+r = r+'f8 1='+hex(i8)+"\r\n"
+i8 = floattoibm8(-1)
+r = r+'f8 -1='+hex(i8)+"\r\n"
+i8 = floattoibm8(0.1)
+r = r+'f8 0.1='+hex(i8)+"\r\n"
+i8 = floattoibm8(1E300)
+r = r+'f8 1E300='+hex(i8)+"\r\n"
+i8 = floattoibm8(1E-300)
+r = r+'f8 1E-300='+hex(i8)+"\r\n"
+i8 = floattoibm8(5E-324)
+r = r+'f8 5E-324='+hex(i8)+"\r\n"
+i8 = floattoibm8(1E75)
+r = r+'f8 1E75='+hex(i8)+"\r\n"
+i8 = floattoibm8(1E76)
+r = r+'f8 1E76='+hex(i8)+"\r\n"
+i8 = floattoibm8(7.2E75)
+r = r+'f8 7.2E75='+hex(i8)+"\r\n"
+i8 = floattoibm8(123.456)
+r = r+'f8 123.456='+hex(i8)+"\r\n"
+o = fileopen(envparse('%TH_OUT%'),'c')
+fileWrite o, r+"END\r\n"
+fileclose o

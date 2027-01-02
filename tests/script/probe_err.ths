@@ -1,0 +1,293 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+var o file
+var f file
+var ed file
+var x longword
+var t text
+var c char
+var d double
+o = fileopen(envparse('%TH_OUT%'),'c')
+errorhandler e_r01_open_missing
+f = fileopen('C:\__gibtsnicht__\x.bin','r')
+fileWrite o, 'r01_open_missing OK'+"\r\n"
+goto n_r01_open_missing
+@@e_r01_open_missing
+fileWrite o, 'r01_open_missing ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r01_open_missing
+errorhandler e_r02_bad_mode
+f = fileopen(envparse('%PROBE_DIR%')+'\err_a.bin','q')
+fileWrite o, 'r02_bad_mode OK'+"\r\n"
+goto n_r02_bad_mode
+@@e_r02_bad_mode
+fileWrite o, 'r02_bad_mode ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r02_bad_mode
+errorhandler e_r03_unknown_prop
+x = filegetprop(o, 'Gibtsnicht')
+fileWrite o, 'r03_unknown_prop OK'+"\r\n"
+goto n_r03_unknown_prop
+@@e_r03_unknown_prop
+fileWrite o, 'r03_unknown_prop ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r03_unknown_prop
+errorhandler e_r04_read_closed
+f = fileopen(envparse('%PROBE_DIR%')+'\err_a.bin','r')
+fileclose f
+fileread f, t, 1
+fileWrite o, 'r04_read_closed OK'+"\r\n"
+goto n_r04_read_closed
+@@e_r04_read_closed
+fileWrite o, 'r04_read_closed ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r04_read_closed
+errorhandler e_r05_write_readonly
+f = fileopen(envparse('%PROBE_DIR%')+'\err_a.bin','r')
+filewrite f, 'x'
+fileWrite o, 'r05_write_readonly OK'+"\r\n"
+goto n_r05_write_readonly
+@@e_r05_write_readonly
+fileWrite o, 'r05_write_readonly ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r05_write_readonly
+errorhandler e_r06_delete_missing
+filedelete 'C:\__gibtsnicht__\x.bin'
+fileWrite o, 'r06_delete_missing OK'+"\r\n"
+goto n_r06_delete_missing
+@@e_r06_delete_missing
+fileWrite o, 'r06_delete_missing ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r06_delete_missing
+errorhandler e_r07_read_too_much
+f = fileopen(envparse('%PROBE_DIR%')+'\err_a.bin','r')
+fileread f, t, 1000
+fileWrite o, 'r07_read_too_much OK'+"\r\n"
+goto n_r07_read_too_much
+@@e_r07_read_too_much
+fileWrite o, 'r07_read_too_much ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r07_read_too_much
+errorhandler e_r08_seek_closed
+f = fileopen(envparse('%PROBE_DIR%')+'\err_a.bin','r')
+fileclose f
+fileseek f, 0
+fileWrite o, 'r08_seek_closed OK'+"\r\n"
+goto n_r08_seek_closed
+@@e_r08_seek_closed
+fileWrite o, 'r08_seek_closed ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r08_seek_closed
+errorhandler e_r09_char_empty
+c = char('')
+fileWrite o, 'r09_char_empty OK'+"\r\n"
+goto n_r09_char_empty
+@@e_r09_char_empty
+fileWrite o, 'r09_char_empty ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r09_char_empty
+errorhandler e_r11_int_div0
+x = 0
+x = 1 / x
+fileWrite o, 'r11_int_div0 OK'+"\r\n"
+goto n_r11_int_div0
+@@e_r11_int_div0
+fileWrite o, 'r11_int_div0 ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r11_int_div0
+errorhandler e_r12_error_cmd
+error 'Eigener Fehler'
+fileWrite o, 'r12_error_cmd OK'+"\r\n"
+goto n_r12_error_cmd
+@@e_r12_error_cmd
+fileWrite o, 'r12_error_cmd ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r12_error_cmd
+errorhandler e_r13_sqrt_neg
+d = sqrt(-1.0)
+fileWrite o, 'r13_sqrt_neg OK'+"\r\n"
+goto n_r13_sqrt_neg
+@@e_r13_sqrt_neg
+fileWrite o, 'r13_sqrt_neg ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r13_sqrt_neg
+errorhandler e_r14_log0
+d = logn(0.0)
+fileWrite o, 'r14_log0 OK'+"\r\n"
+goto n_r14_log0
+@@e_r14_log0
+fileWrite o, 'r14_log0 ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r14_log0
+errorhandler e_r15_ed_selstart
+!CMD.FileNew
+ed = fileopen('::editor','w')
+filewrite ed, 'abcd'
+filesetprop ed 'SelStart' 100
+fileWrite o, 'r15_ed_selstart OK'+"\r\n"
+goto n_r15_ed_selstart
+@@e_r15_ed_selstart
+fileWrite o, 'r15_ed_selstart ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r15_ed_selstart
+errorhandler e_r16_ed_selcount
+!CMD.FileNew
+ed = fileopen('::editor','w')
+filewrite ed, 'abcd'
+filesetprop ed 'SelCount' 100
+fileWrite o, 'r16_ed_selcount OK'+"\r\n"
+goto n_r16_ed_selcount
+@@e_r16_ed_selcount
+fileWrite o, 'r16_ed_selcount ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r16_ed_selcount
+errorhandler e_r17_ed_bpr0
+!CMD.FileNew
+ed = fileopen('::editor','w')
+filesetprop ed 'BytesPerRow' 0
+fileWrite o, 'r17_ed_bpr0 OK'+"\r\n"
+goto n_r17_ed_bpr0
+@@e_r17_ed_bpr0
+fileWrite o, 'r17_ed_bpr0 ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r17_ed_bpr0
+errorhandler e_r18_ed_bpc3
+!CMD.FileNew
+ed = fileopen('::editor','w')
+filesetprop ed 'BytesPerColumn' 3
+fileWrite o, 'r18_ed_bpc3 OK'+"\r\n"
+goto n_r18_ed_bpc3
+@@e_r18_ed_bpc3
+fileWrite o, 'r18_ed_bpc3 ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r18_ed_bpc3
+errorhandler e_r19_ed_unknown
+!CMD.FileNew
+ed = fileopen('::editor','w')
+x = filegetprop(ed, 'Gibtsnicht')
+fileWrite o, 'r19_ed_unknown OK'+"\r\n"
+goto n_r19_ed_unknown
+@@e_r19_ed_unknown
+fileWrite o, 'r19_ed_unknown ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r19_ed_unknown
+errorhandler e_r20_ed_readonly_prop
+!CMD.FileNew
+ed = fileopen('::editor','w')
+filesetprop ed 'FileName' 'x'
+fileWrite o, 'r20_ed_readonly_prop OK'+"\r\n"
+goto n_r20_ed_readonly_prop
+@@e_r20_ed_readonly_prop
+fileWrite o, 'r20_ed_readonly_prop ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r20_ed_readonly_prop
+errorhandler e_r21_hex2num
+x = hex2num('xyz')
+fileWrite o, 'r21_hex2num OK'+"\r\n"
+goto n_r21_hex2num
+@@e_r21_hex2num
+fileWrite o, 'r21_hex2num ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r21_hex2num
+errorhandler e_r22_text2data
+t = text2data('abc', 5, 2)
+fileWrite o, 'r22_text2data OK'+"\r\n"
+goto n_r22_text2data
+@@e_r22_text2data
+fileWrite o, 'r22_text2data ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r22_text2data
+errorhandler e_r23_special_unknown
+f = fileopen('::gibtsnicht','r')
+fileWrite o, 'r23_special_unknown OK'+"\r\n"
+goto n_r23_special_unknown
+@@e_r23_special_unknown
+fileWrite o, 'r23_special_unknown ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r23_special_unknown
+errorhandler e_r25_shell_missing
+shell 'C:\__nicht__.exe'
+fileWrite o, 'r25_shell_missing OK'+"\r\n"
+goto n_r25_shell_missing
+@@e_r25_shell_missing
+fileWrite o, 'r25_shell_missing ERR '+dec(errornumber)+' L'+dec(errorline)+' '+textcopy(errormessage,1,textpos('exe:',errormessage)+3)+"\r\n"
+@@n_r25_shell_missing
+errorhandler e_r26_longword_text
+x = longword('abc')
+fileWrite o, 'r26_longword_text OK'+"\r\n"
+goto n_r26_longword_text
+@@e_r26_longword_text
+fileWrite o, 'r26_longword_text ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r26_longword_text
+errorhandler e_r27_ed_bpb
+!CMD.FileNew
+ed = fileopen('::editor','w')
+filesetprop ed 'BytesPerBlock' 3
+fileWrite o, 'r27_ed_bpb OK'+"\r\n"
+goto n_r27_ed_bpb
+@@e_r27_ed_bpb
+fileWrite o, 'r27_ed_bpb ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r27_ed_bpb
+errorhandler e_r28_ed_unicode_odd
+!CMD.FileOpen envparse('%PROBE_DIR%')+'\err_b.bin'
+ed = fileopen('::editor','w')
+filesetprop ed 'CharacterMode' 6
+fileWrite o, 'r28_ed_unicode_odd OK'+"\r\n"
+goto n_r28_ed_unicode_odd
+@@e_r28_ed_unicode_odd
+fileWrite o, 'r28_ed_unicode_odd ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r28_ed_unicode_odd
+errorhandler e_r29_filesize_closed
+f = fileopen(envparse('%PROBE_DIR%')+'\err_a.bin','r')
+fileclose f
+x = filesize(f)
+fileWrite o, 'r29_filesize_closed OK'+"\r\n"
+goto n_r29_filesize_closed
+@@e_r29_filesize_closed
+fileWrite o, 'r29_filesize_closed ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r29_filesize_closed
+errorhandler e_r30_browser_read
+f = fileopen('::browser','r')
+fileWrite o, 'r30_browser_read OK'+"\r\n"
+goto n_r30_browser_read
+@@e_r30_browser_read
+fileWrite o, 'r30_browser_read ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r30_browser_read
+errorhandler e_r31_textline
+t = textline('a', 5)
+fileWrite o, 'r31_textline OK'+"\r\n"
+goto n_r31_textline
+@@e_r31_textline
+fileWrite o, 'r31_textline ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r31_textline
+errorhandler e_r32_ibm
+d = ibm4tofloat(1)
+fileWrite o, 'r32_ibm OK'+"\r\n"
+goto n_r32_ibm
+@@e_r32_ibm
+fileWrite o, 'r32_ibm ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r32_ibm
+errorhandler e_r33_chr_big
+c = char(300)
+fileWrite o, 'r33_chr_big OK'+"\r\n"
+goto n_r33_chr_big
+@@e_r33_chr_big
+fileWrite o, 'r33_chr_big ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r33_chr_big
+errorhandler e_r34_round_big
+x = round(1.0e30)
+fileWrite o, 'r34_round_big OK'+"\r\n"
+goto n_r34_round_big
+@@e_r34_round_big
+fileWrite o, 'r34_round_big ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r34_round_big
+errorhandler e_r35_filewrite_closed
+f = fileopen(envparse('%PROBE_DIR%')+'\err_a.bin','r')
+fileclose f
+filewrite f, 'x'
+fileWrite o, 'r35_filewrite_closed OK'+"\r\n"
+goto n_r35_filewrite_closed
+@@e_r35_filewrite_closed
+fileWrite o, 'r35_filewrite_closed ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r35_filewrite_closed
+errorhandler e_r36_ed_fixedsize
+!CMD.FileNew
+ed = fileopen('::editor','w')
+filesetprop ed 'FixedSize' 1
+filewrite ed, 'abcd'
+fileWrite o, 'r36_ed_fixedsize OK'+"\r\n"
+goto n_r36_ed_fixedsize
+@@e_r36_ed_fixedsize
+fileWrite o, 'r36_ed_fixedsize ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r36_ed_fixedsize
+errorhandler e_r37_clipboard_fmt
+f = fileopen('::clipboard','r')
+filesetprop f 'Clipboard' 99999
+fileWrite o, 'r37_clipboard_fmt OK'+"\r\n"
+goto n_r37_clipboard_fmt
+@@e_r37_clipboard_fmt
+fileWrite o, 'r37_clipboard_fmt ERR '+dec(errornumber)+' L'+dec(errorline)+' '+errormessage+"\r\n"
+@@n_r37_clipboard_fmt
+fileWrite o, "END\r\n"
+fileclose o

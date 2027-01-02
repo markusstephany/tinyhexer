@@ -1,0 +1,15 @@
+find: Invalid hexadecimal data (010).
+find: 01020103
+find a byte: 01020103
+store: Invalid hexadecimal data (010).
+store: 01020103
+store a byte: 01020103
+replace: Invalid hexadecimal data (010).
+replace: 01020103
+replace all: Invalid hexadecimal data (010).
+replace all: 01020103
+replacement: Invalid hexadecimal data (FF F).
+replacement: 01020103
+replace with nothing: 010103
+replace a byte: FFFF03
+END

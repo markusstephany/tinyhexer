@@ -1,0 +1,24 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= text export: the file is utf-8 with a byte order mark,
+= the character column, too. prints size and hex of the file
+var o file
+var e file
+var ed file
+var fn text s text sz qword
+o = fileopen(envparse('%TH_OUT%'),'c')
+ed = fileopen('::new','c')
+filewrite ed, hex2bin('E4FC41')
+fn = envparse('%TH_OUT%')+'.txt'
+!CMD.FileExportView 'text', fn, 0
+e = fileopen(fn, 'r')
+sz = filesize(e)
+fileread e, s, sz
+fileclose e
+fileWrite o, 'plain '+dec(sz)+"\r\n"+bin2hex(s)+"\r\n"
+fileWrite o, "END\r\n"
+fileclose o
+end

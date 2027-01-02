@@ -1,0 +1,155 @@
+Tiny Hexer Structure
+
+Zip archive file structure:
+
+File: 'zip.stream.bin'
+Position: 0x00000000
+
+Local file header at 0x00000000:
+
+ DWORD HeaderSig       'PK' 0x03 0x04  (0x04034B50)
+ Word  VersionNeed     0x0014
+ Word  Flag            0x0008
+ Word  ComprMethod     0x0008
+ Word  ModifTime       0x0800
+ Word  ModifDate       0x5D9F
+ DWORD CRC32           0x00000000
+ DWORD ComprSize       0x00000000      (0 bytes)
+ DWORD UncomprSize     0x00000000      (0 bytes)
+ Word  FileNameLen     0x000A
+ Word  ExtraLen        0x0000
+
+10 byte(s) of filename 'readme.txt'
+12 byte(s) of compressed data
+
+Data descriptor at 0x00000034:
+
+ DWORD HeaderSig       'PK' 0x07 0x08  (0x08074B50)
+ DWORD CRC32           0x594248C1
+ DWORD ComprSize       0x0000000C      (12 bytes)
+ DWORD UncomprSize     0x0000012C      (300 bytes)
+
+Local file header at 0x00000044:
+
+ DWORD HeaderSig       'PK' 0x03 0x04  (0x04034B50)
+ Word  VersionNeed     0x0014
+ Word  Flag            0x0008
+ Word  ComprMethod     0x0008
+ Word  ModifTime       0x0800
+ Word  ModifDate       0x5D9F
+ DWORD CRC32           0x00000000
+ DWORD ComprSize       0x00000000      (0 bytes)
+ DWORD UncomprSize     0x00000000      (0 bytes)
+ Word  FileNameLen     0x0009
+ Word  ExtraLen        0x0000
+
+9 byte(s) of filename  'empty.txt'
+2 byte(s) of compressed data
+
+Data descriptor at 0x0000006D:
+
+ DWORD HeaderSig       'PK' 0x07 0x08  (0x08074B50)
+ DWORD CRC32           0x00000000
+ DWORD ComprSize       0x00000002      (2 bytes)
+ DWORD UncomprSize     0x00000000      (0 bytes)
+
+Local file header at 0x0000007D:
+
+ DWORD HeaderSig       'PK' 0x03 0x04  (0x04034B50)
+ Word  VersionNeed     0x0014
+ Word  Flag            0x0008
+ Word  ComprMethod     0x0008
+ Word  ModifTime       0x0800
+ Word  ModifDate       0x5D9F
+ DWORD CRC32           0x00000000
+ DWORD ComprSize       0x00000000      (0 bytes)
+ DWORD UncomprSize     0x00000000      (0 bytes)
+ Word  FileNameLen     0x000F
+ Word  ExtraLen        0x0000
+
+15 byte(s) of filename 'folder/more.txt'
+7 byte(s) of compressed data
+
+Data descriptor at 0x000000B1:
+
+ DWORD HeaderSig       'PK' 0x07 0x08  (0x08074B50)
+ DWORD CRC32           0x3A771143
+ DWORD ComprSize       0x00000007      (7 bytes)
+ DWORD UncomprSize     0x00000005      (5 bytes)
+
+Central file header at 0x000000C1:
+
+ DWORD HeaderSig       'PK' 0x01 0x02  (0x02014B50)
+ Word  VersionBy       0x0014
+ Word  VersionNeed     0x0014
+ Word  Flag            0x0008
+ Word  ComprMethod     0x0008
+ Word  ModifTime       0x0800
+ Word  ModifDate       0x5D9F
+ DWORD CRC32           0x594248C1
+ DWORD ComprSize       0x0000000C      (12 bytes)
+ DWORD UncomprSize     0x0000012C      (300 bytes)
+ Word  FileNameLen     0x000A
+ Word  ExtraLen        0x0000
+ Word  FileComLen      0x0000
+ Word  DiskStart       0x0000
+ Word  IntFileAttr     0x0000
+ DWORD ExtFileAttr     0x01800000
+ DWORD RelOfLoc        0x00000000
+
+10 byte(s) of filename 'readme.txt'
+
+Central file header at 0x000000F9:
+
+ DWORD HeaderSig       'PK' 0x01 0x02  (0x02014B50)
+ Word  VersionBy       0x0014
+ Word  VersionNeed     0x0014
+ Word  Flag            0x0008
+ Word  ComprMethod     0x0008
+ Word  ModifTime       0x0800
+ Word  ModifDate       0x5D9F
+ DWORD CRC32           0x00000000
+ DWORD ComprSize       0x00000002      (2 bytes)
+ DWORD UncomprSize     0x00000000      (0 bytes)
+ Word  FileNameLen     0x0009
+ Word  ExtraLen        0x0000
+ Word  FileComLen      0x0000
+ Word  DiskStart       0x0000
+ Word  IntFileAttr     0x0000
+ DWORD ExtFileAttr     0x01800000
+ DWORD RelOfLoc        0x00000044
+
+9 byte(s) of filename  'empty.txt'
+
+Central file header at 0x00000130:
+
+ DWORD HeaderSig       'PK' 0x01 0x02  (0x02014B50)
+ Word  VersionBy       0x0014
+ Word  VersionNeed     0x0014
+ Word  Flag            0x0008
+ Word  ComprMethod     0x0008
+ Word  ModifTime       0x0800
+ Word  ModifDate       0x5D9F
+ DWORD CRC32           0x3A771143
+ DWORD ComprSize       0x00000007      (7 bytes)
+ DWORD UncomprSize     0x00000005      (5 bytes)
+ Word  FileNameLen     0x000F
+ Word  ExtraLen        0x0000
+ Word  FileComLen      0x0000
+ Word  DiskStart       0x0000
+ Word  IntFileAttr     0x0000
+ DWORD ExtFileAttr     0x01800000
+ DWORD RelOfLoc        0x0000007D
+
+15 byte(s) of filename 'folder/more.txt'
+
+End Of Central file header at 0x0000016D:
+
+ DWORD HeaderSig       'PK' 0x05 0x06  (0x06054B50)
+ Word  ThisDiskNo      0x0000
+ Word  CDiskNo         0x0000
+ Word  CEntries        0x0003          (3 entries)
+ Word  Entries         0x0003          (3 entries)
+ DWORD CSize           0x000000AC
+ DWORD COfs            0x000000C1
+ Word  CommentLen      0x0000

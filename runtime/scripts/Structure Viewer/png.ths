@@ -1,0 +1,101 @@
+option title, "PNG image (.png)"
+=
+=	Tiny Hexer script for PNG images
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Images"
+option detect, "0: 89 50 4E 47 0D 0A 1A 0A"
+require 'structview.ths'
+
+call sv_open
+
+var p sigqword len sigqword typ text dat sigqword cnt longword more byte c byte n text a longword b longword
+call sv_need, 8
+fileread editor a
+fileread editor b
+if (a != 0x474E5089) or (b != 0x0A1A0A0D)
+  error 'This is no PNG image (the signature is missing)'
+endif
+fileseek editor, start
+call sv_browser, 'PNG image'
+sv_be = 1
+call sv_hex, 'Signature', 8
+p = start + 8
+more = 1
+cnt = 0
+while more
+  if (p + 8) > loaded
+    filewrite browser "\nThe image ends without an IEND chunk\n"
+    more = 0
+  else
+    fileseek editor, (p + 4)
+    fileread editor typ 4
+    fileseek editor, p
+    sv_t = typ
+    call sv_print
+    filewrite browser "\nChunk ",sv_o,"\n"
+    call sv_long, 'Length'
+    len = sv_v
+    call sv_text, 'Type', 4
+    dat = p + 8
+    if (dat + len + 4) > loaded
+      filewrite browser "  The chunk is longer than the file\n"
+      more = 0
+    else
+      if typ == 'IHDR': call ihdr: else
+        if len > 0
+          if (typ == 'tEXt') and (len <= 65536)
+            call sv_text, 'Text', len
+          else
+            call sv_link, 'Data', dat, len
+          endif
+        endif
+      endif
+      fileseek editor, dat
+      if (typ == 'pHYs') and (len == 9)
+        call sv_long, 'Pixels per unit, x'
+        call sv_long, 'Pixels per unit, y'
+        call sv_byte, 'Unit (1 = metre)'
+      endif
+      if (typ == 'gAMA') and (len == 4): call sv_long, 'Gamma * 100000': endif
+      if (typ == 'tIME') and (len == 7)
+        call sv_word, 'Year'
+        call sv_hex, 'Month day hour min. sec.', 5
+      endif
+      fileseek editor, (dat + len)
+      call sv_long, 'CRC'
+      p = dat + len + 4
+      cnt = cnt + 1
+      if typ == 'IEND': more = 0: endif
+    endif
+  endif
+endwhile
+filewrite browser "\n",dec(cnt)," chunk(s)\n"
+if p < loaded: call sv_link, 'Data behind the image', p, (loaded - p): endif
+call sv_close
+end
+
+@@ihdr
+if len >= 13
+  call sv_long, 'Width'
+  call sv_long, 'Height'
+  call sv_byte, 'Bit depth'
+  call sv_byte, 'Colour type'
+  n = 'invalid'
+  if sv_v == 0: n = 'greyscale': endif
+  if sv_v == 2: n = 'RGB': endif
+  if sv_v == 3: n = 'palette': endif
+  if sv_v == 4: n = 'greyscale with alpha': endif
+  if sv_v == 6: n = 'RGB with alpha': endif
+  call sv_line, '  meaning', n
+  call sv_byte, 'Compression'
+  call sv_byte, 'Filter'
+  call sv_byte, 'Interlace'
+endif
+return

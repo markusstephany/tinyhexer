@@ -1,0 +1,63 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+var o file
+var f file
+var r text
+var t text
+f = fileopen('::EDITOR','rw')
+r = "o1 ok\r\n"
+errorhandler e1
+fileseek f, 5
+r = r+"s1 ok\r\n"
+goto n1
+@@e1
+r = r+'s1 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n1
+errorhandler e2
+fileread f, t, 2
+r = r+"r1 ok\r\n"
+goto n2
+@@e2
+r = r+'r1 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n2
+errorhandler e3
+fileWrite f, 'ab'
+r = r+"w1 ok\r\n"
+goto n3
+@@e3
+r = r+'w1 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n3
+errorhandler e4
+r = r+'z1 '+dec(filesize(f))+"\r\n"
+goto n4
+@@e4
+r = r+'z1 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n4
+fileclose f
+f = fileopen('::BUFFER','rwc')
+fileWrite f, 'abc'
+fileseek f, 10
+r = r+'b1 '+dec(filesize(f))+' '+dec(filepos(f))+"\r\n"
+fileseek f, 2, 1
+r = r+'b2 '+dec(filesize(f))+' '+dec(filepos(f))+"\r\n"
+fileseek f, 0xFFFFFFFF, 2
+r = r+'b3 '+dec(filesize(f))+' '+dec(filepos(f))+"\r\n"
+fileclose f
+!CMD.FileNew
+f = fileopen('::CURRENT','rw')
+fileWrite f, 'abcd'
+fileseek f, 10
+r = r+'e1 '+dec(filesize(f))+' '+dec(filepos(f))+"\r\n"
+fileseek f, 0xFFFFFFFE, 1
+r = r+'e2 '+dec(filesize(f))+' '+dec(filepos(f))+"\r\n"
+fileclose f
+f = fileopen('::CURRENT','r')
+fileseek f, 20
+r = r+'e3 '+dec(filesize(f))+' '+dec(filepos(f))+"\r\n"
+fileclose f
+o = fileopen(envparse('%TH_OUT%'),'c')
+fileWrite o, r+"END\r\n"
+fileclose o

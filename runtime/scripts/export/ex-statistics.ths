@@ -1,0 +1,132 @@
+option title "Statistics as HTML"
+option group "Reports"
+option OPT1 "HTML files (*.html; *.htm)|*.html;*.htm|All files (*.*)|*.*"
+option OPT2 "html"
+option OPT3 "noclipboard"
+option setting, "type, choice u8|s8|u16|s16|u32|s32|u64|s64|float16|float32|float64|float80|ibm32|ibm64, u8: Type of the values"
+option setting, "order, choice Little endian|Big endian, Little endian: Byte order"
+option setting, "figures, choice Usual|All, Usual: Figures"
+option setting, "used, yesno, no: Chart only from the smallest to the largest value"
+option target, export
+
+=	export the statistics: figures, chart and byte usage as html. the statistics window uses it, too
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+require 'convert.ths'
+require 'report.ths'
+
+var lines text line text chart text n longword i longword shown text kind text part text
+var figures text section text value text name text color text i_tab longword
+
+call cv_open, 'HTML files (*.html; *.htm)|*.html;*.htm', 'html'
+if param_count < 7
+  lines = statistics(cv_start, cv_count, 'u8', '', 'mean,stddev,entropy', 0, @chart)
+else
+  = the statistics window names the figures
+  figures = params(5)
+  if figures == 'Usual':figures = 'mean,stddev,entropy':endif
+  if figures == 'All'
+    figures = 'mean,sum,stddev,entropy,median,quartiles,geomean,harmmean,mode,variance,range,minimum,maximum,distinct,chisquare'
+  endif
+  lines = statistics(cv_start, cv_count, params(3), params(4), figures, byte(params(6)), @chart)
+endif
+shown = filegetprop(cv_in, 'filename')
+if cv_count < filesize(cv_in):shown = shown+' (selection)':endif
+
+= the colors of the chart in the dark design; its light ones are in the drawing
+rp_css = <<
+.chart svg{display:block;width:100%;height:auto}
+.note{margin-top:10px;font-size:13px;color:var(--muted)}
+.figures td:first-child{padding-right:8px}
+@media screen and (prefers-color-scheme:dark){
+.chart .back{fill:var(--panel)}.chart .text{fill:var(--text)}.chart .axis{stroke:var(--text)}.chart .bar{stroke:#2b4a60}
+.line0{stroke:#e76624}.line1{stroke:#00a888}.line2{stroke:#d28e05}.line3{stroke:#e24d8b}.line4{stroke:#0aac23}
+.line5{stroke:#9887ef}.line6{stroke:#d0d0d0}}
+>>
+call cv_create
+call rp_begin, 'Statistics of '+shown
+filewrite cv_out, '<p class="muted">', numbertext(cv_count), " bytes from ", numbertext(cv_start), "</p>\r\n"
+
+n = textlinecount(lines)
+i = 0
+while i < n
+  line = textline(lines, i)
+  call next_part
+  kind = part
+  if kind == 'type'
+    call rp_heading, 'Statistical data ('+line+')'
+    filewrite cv_out, "<table class=figures>\r\n"
+  endif
+  if kind == 'figure'
+    call write_figure
+  endif
+  if kind == 'note'
+    shown = line
+  endif
+  if kind == 'byte'
+    if section != 'byte'
+      section = 'byte'
+      call write_chart
+      call rp_heading, 'Byte usage'
+      filewrite cv_out, '<table class="lines"><tr><th>Byte</th><th class="n">Count</th><th class="n">Percent</th></tr>', "\r\n"
+    endif
+    call next_part
+    filewrite cv_out, '<tr><td>', part, '</td><td class="n">'
+    call next_part
+    filewrite cv_out, part, '</td><td class="n">', line, "</td></tr>\r\n"
+  endif
+  inc i
+endwhile
+filewrite cv_out, "</table>\r\n"
+call rp_end
+call cv_close
+end
+
+= the text up to the next tab goes from line to part
+@@next_part
+i_tab = textpos("\t", line)
+if i_tab == 0
+  part = line
+  line = ''
+else
+  part = textcopy(line, 1, i_tab-1)
+  line = textcopy(line, i_tab+1)
+endif
+return
+
+@@write_figure
+call next_part
+call rp_escape, part
+name = rp_t
+call next_part
+call rp_escape, part
+value = rp_t
+call next_part
+if part != '1'
+  = no value but the reason
+  filewrite cv_out, '<tr class="none">'
+else
+  filewrite cv_out, '<tr>'
+endif
+call next_part
+color = part
+filewrite cv_out, '<td>'
+if color != ''
+  = the sample of its line in the chart
+  filewrite cv_out, '<svg width="24" height="10"><line x1="0" y1="5" x2="24" y2="5" stroke-width="2" class="line', color
+  filewrite cv_out, '" stroke="', textcopy('#f47230#00b894#f2a600#ee7fac#008a17#6a4ce2#606060', byte(color)*7+1, 7), '"'
+  if line != '0':filewrite cv_out, ' stroke-dasharray="', line, ' 4"':endif
+  filewrite cv_out, '/></svg>'
+endif
+filewrite cv_out, '</td><td>', name, '</td><td>', value, "</td></tr>\r\n"
+return
+
+@@write_chart
+filewrite cv_out, "</table>\r\n"
+if shown != '':filewrite cv_out, '<p class="note">', shown, "</p>\r\n":endif
+call rp_heading, 'Chart'
+filewrite cv_out, '<div class="chart">', chart, "</div>\r\n"
+return

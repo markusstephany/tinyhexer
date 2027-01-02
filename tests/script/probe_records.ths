@@ -1,0 +1,93 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= Intel Hex and Motorola: export of a selection, import of a part.
+= the import scripts ask in a form. nobody can answer it here, so copies run in
+= which it is filled in and checked, but not shown
+option globalvars, 1
+var o file f file dir text form text sets text src text dst text show text p longword i longword
+var hexname text data text dat text descr text
+o = fileopen(envparse('%TH_OUT%'), 'c')
+dir = extractpath(scriptfilename)
+hexname = envparse('%TH_OUT%')+'.rec'
+dat = envparse('%TH_OUT%')+'.bin'
+
+= the selection begins at 0x9000 and still fits into 16 bits
+f = fileopen(dat, 'c')
+i = 0
+@@fill
+filewrite f, byte(i)
+inc i
+if i < 0xA000:goto fill:endif
+fileclose f
+
+descr = 'x'
+while textlen(descr) < 300:descr = descr+descr:endwhile
+form = 'dlgImportIntelHex'
+src = dir+'..\import\im-intelhex.ths':dst = dir+'p_im_i.ths'
+sets = "GuiSetProp('"+form+".edOffs', 'Text', '0x9004')\r\nGuiSetProp('"+form+".edFrom', 'Text', '0x9004')\r\nGuiSetProp('"+form+".edTo', 'Text', '0x9008')"
+call patch
+form = 'dlgImportMotorola'
+src = dir+'..\import\im-motorola.ths':dst = dir+'p_im_m.ths'
+sets = "GuiSetProp('"+form+".edOffs', 'Text', '0x9004')\r\nGuiSetProp('"+form+".edFrom', 'Text', '0x9004')\r\nGuiSetProp('"+form+".edTo', 'Text', '0x9008')"
+call patch
+
+!CMD.FileOpen dat
+!CMD.EditSelect '0x9000', '+80'
+!CMD.FileExport 'ex-intelhex.ths', hexname+'1', 1, 0, 'type=None'
+!CMD.FileExport 'ex-motorola.ths', hexname+'2', 1, 0, 'type=S1/S9', 'description='+descr
+src = hexname+'1':call result
+src = hexname+'2':call result
+!CMD.FileImport hexname+'1', dir+'p_im_i.ths'
+call imported
+!CMD.FileImport hexname+'2', dir+'p_im_m.ths'
+call imported
+= the last 64 KB below 4 GB need an address record, too
+currentfile = dat
+!CMD.EditSelect '0x9000', '+4'
+!CMD.FileExport 'ex-intelhex.ths', hexname+'1', 1, 0, 'address=0xFFFF0000'
+src = hexname+'1':call result
+filewrite o, "END\r\n"
+fileclose o
+end
+
+@@patch
+f = fileopen(src)
+fileread f, data, filesize(f)
+fileclose f
+= a hidden field cannot get the focus
+@@focus
+p = textpos("'Focused', True", data)
+if p > 0
+  data = textcopy(data, 1, p-1)+"'Enabled', True"+textcopy(data, p+15)
+  goto focus
+endif
+show = "b_ok = GuiShowModal('"+form+"') == IDOK"
+f = fileopen(dst, 'c')
+@@next
+p = textpos(show, data)
+if p > 0
+  filewrite f, textcopy(data, 1, p-1)+sets+"\r\nGuiSetProp('"+form+"', 'ModalResult', IDOK)\r\ncall check_dialog\r\nb_ok = GuiGetProp('"+form+"', 'ModalResult') == IDOK"
+  data = textcopy(data, p+textlen(show))
+  goto next
+endif
+filewrite f, data
+fileclose f
+return
+
+@@result
+if not fileexists(src):filewrite o, "nothing exported\r\n":return:endif
+f = fileopen(src)
+fileread f, data, filesize(f)
+fileclose f
+filewrite o, data
+return
+
+@@imported
+f = fileopen('::current')
+fileread f, data, filesize(f)
+fileclose f
+filewrite o, 'imported '+bin2hex(data)+"\r\n"
+return

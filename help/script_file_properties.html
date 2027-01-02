@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Properties</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>File Properties</h1>
+
+  <p>&nbsp;</p>
+
+  <table summary="" cellspacing="0" border="0" class="actions">
+    <tbody>
+      <tr>
+        <td colspan="3" class="props" align="left" valign="middle">
+        <b>Properties common to all files except structure viewer browser
+        window ('::Browser' file):</b><br />
+        <br /></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props" style="white-space:nowrap" align="left" valign=
+        "middle" bgcolor="#E0E0E0"><b>Property name</b></td>
+
+        <td class="props" style="white-space:nowrap" align="left" valign=
+        "middle" bgcolor="#E0E0E0"><b>Data type</b></td>
+
+        <td class="props" align="left" valign="middle" bgcolor="#E0E0E0">
+        <b>Description</b></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw2" id="k1E9CA4Akw2"></a>Clipboard</b></td>
+
+        <td class="props2" align="left" valign="middle">SIGQWORD</td>
+
+        <td class="props2" align="left" valign="middle">On read the clipboard
+        file's format is returned (0 if the file is not a clipboard file), on
+        write a clipboard file's format is set (CF_TEXT etc.)</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw3" id="k1E9CA4Akw3"></a>Position</b></td>
+
+        <td class="props2" align="left" valign="middle">SIGQWORD</td>
+
+        <td class="props2" align="left" valign="middle">File's position
+        pointer</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw4" id="k1E9CA4Akw4"></a>Size</b></td>
+
+        <td class="props2" align="left" valign="middle">SIGQWORD</td>
+
+        <td class="props2" align="left" valign="middle">File's size</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td colspan="3" class="props" align="left" valign="middle">
+        &nbsp;</td>
+      </tr>
+
+      <tr>
+        <td colspan="3" align="left" valign="middle"><b>Properties of the
+        "<a href="structure_viewer.html">structure viewer</a>" browser window
+        ('::Browser' file):</b><br />
+        <br /></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props" style="white-space:nowrap" align="left" valign=
+        "middle" bgcolor="#E0E0E0"><b>Property name</b></td>
+
+        <td class="props" style="white-space:nowrap" align="left" valign=
+        "middle" bgcolor="#E0E0E0"><b>Data type</b></td>
+
+        <td class="props" align="left" valign="middle" bgcolor="#E0E0E0">
+        <b>Description</b></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b><a name=
+        "paccepttags" id="paccepttags"></a> <a name="k1E9CA4Akw5" id="k1E9CA4Akw5"></a>AcceptTags</b></td>
+
+        <td class="props2" align="left" valign="middle">BYTE</td>
+
+        <td class="props2" align="left" valign="middle">If set to 1, you can
+        write HTML tags to the browser window. If set to 0 (default), HTML
+        special chars are converted so they are displayed literally (e.g.
+        '&lt;' is converted to '&amp;lt;')</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b><a name="pheight"
+        id="pheight"></a> <a name="k1E9CA4Akw6" id="k1E9CA4Akw6"></a>Height</b></td>
+
+        <td class="props2" align="left" valign="middle">SIGQWORD</td>
+
+        <td class="props2" align="left" valign="middle">controls the height
+        of the browser control in the structure viewer</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b><a name="pleft"
+        id="pleft"></a> <a name="k1E9CA4Akw7" id="k1E9CA4Akw7"></a>Left</b></td>
+
+        <td class="props2" align="left" valign="middle">SIGQWORD</td>
+
+        <td class="props2" align="left" valign="middle">controls the left
+        position of the structure viewer</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b><a name="praw" id=
+        "praw"></a> <a name="k1E9CA4Akw8" id="k1E9CA4Akw8"></a>Raw</b></td>
+
+        <td class="props2" align="left" valign="middle">BYTE</td>
+
+        <td class="props2" align="left" valign="middle">If set to 1, the HTML header and footer are
+        omitted, and with them the font of fixed width: write a complete HTML document with FILEWRITE. Set it before the first
+        output. HTML tags need AcceptTags = 1 as well. Links of tagged variables work in both modes</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b><a name="ptop" id=
+        "ptop"></a> <a name="k1E9CA4Akw9" id="k1E9CA4Akw9"></a>Top</b></td>
+
+        <td class="props2" align="left" valign="middle">SIGQWORD</td>
+
+        <td class="props2" align="left" valign="middle">controls the top
+        position of the structure viewer</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b><a name="pvisible"
+        id="pvisible"></a> <a name="k1E9CA4AkwA" id="k1E9CA4AkwA"></a>Visible</b></td>
+
+        <td class="props2" align="left" valign="middle">BYTE</td>
+
+        <td class="props2" align="left" valign="middle">If set to 1, the
+        structure viewer is shown, if set to 0, it's hidden</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b><a name="pwidth"
+        id="pwidth"></a> <a name="k1E9CA4AkwB" id="k1E9CA4AkwB"></a>Width</b></td>
+
+        <td class="props2" align="left" valign="middle">SIGQWORD</td>
+
+        <td class="props2" align="left" valign="middle">controls the width of
+        the browser control in the structure viewer</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td colspan="3" class="props" align="left" valign="middle">
+        &nbsp;</td>
+      </tr>
+
+      <tr>
+        <td colspan="3" align="left" valign="middle"><b>Properties of (hex)
+        editor windows ('::New', '::Editor', '::Current',
+        '::&lt;filename&gt;' files) :</b><br />
+        <br /></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props" style="white-space:nowrap" align="left" valign=
+        "middle" bgcolor="#E0E0E0"><b>Property name</b></td>
+
+        <td class="props" style="white-space:nowrap" align="left" valign=
+        "middle" bgcolor="#E0E0E0"><b>Data type</b></td>
+
+        <td class="props" align="left" valign="middle" bgcolor="#E0E0E0">
+        <b>Description</b></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><a name="custom" id=
+        "custom"></a> <b>!<i><a name="k1E9CA4AkwC" id="k1E9CA4AkwC"></a>&lt;propname&gt;</i></b></td>
+
+        <td class="props2" align="left" valign="middle">TEXT/SIGQWORD</td>
+
+        <td class="props2" align="left" valign="middle">Custom properties,
+        used to e.g. store specific data to be used in scripts. A special
+        custom property is the <b>!Offset (SIGQWORD)</b> property, if this is
+        set to a value different from 0, the "virtual offset" is displayed in
+        the <a href="editor_window.html#editorparts">offset pane of the editor
+        window</a>. If <i>&lt;propname&gt;</i> is omitted, a list of all
+        custom properties is returned</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><a name=
+        "absoluteposition" id="absoluteposition"></a> <b><a name="k1E9CA4AkwD" id="k1E9CA4AkwD"></a>AbsolutePosition</b></td>
+
+        <td class="props2" align="left" valign="middle">SIGQWORD</td>
+
+        <td class="props2" align="left" valign="middle">If a disk/partition
+        is edited, this is the absolute position of the cursor on the whole
+        disk/partition</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle" bgcolor="#F0F0C0">
+        <a name="absolutesize" id="absolutesize"></a> <b><a name="k1E9CA4AkwE" id="k1E9CA4AkwE"></a>AbsoluteSize</b></td>
+
+        <td class="props2" align="left" valign="middle">SIGQWORD</td>
+
+        <td class="props2" align="left" valign="middle">If a disk/partition
+        is edited, this is the size of the whole disk/partition, not the size
+        of the part being edited (readonly)</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><a name=
+        "absoluteoffset" id="absoluteoffset"></a> <b>AbsoluteOffset</b></td>
+
+        <td class="props2" align="left" valign="middle">SIGQWORD</td>
+
+        <td class="props2" align="left" valign="middle">If a disk/partition
+        is edited, this is the position of the first loaded byte on the whole
+        disk/partition, otherwise 0 (readonly)</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4AkwF" id="k1E9CA4AkwF"></a>AutoBytesPerRow</b></td>
+
+        <td class="props2" align="left" valign="middle">BYTE</td>
+
+        <td class="props2" align="left" valign="middle">If set to 1, the
+        BytesPerRow value is calculated dynamically depending on the window
+        width</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw10" id="k1E9CA4Akw10"></a>BackupExtension</b></td>
+
+        <td class="props2" align="left" valign="middle">TEXT</td>
+
+        <td class="props2" align="left" valign="middle">Extension of the
+        backup filename</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="bookmarks" id="bookmarks"></a>Bookmarks</b></td>
+
+        <td class="props2" align="left" valign="middle">TEXT</td>
+
+        <td class="props2" align="left" valign="middle">All bookmarks of
+        the editor: the key, a colon and the position, with a comma between
+        the bookmarks. A "c" at the end means that it is set in the character
+        column. Example: "0:16,3:4096c". Setting it replaces all bookmarks, an
+        empty text removes them</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw11" id="k1E9CA4Akw11"></a>BytesPerBlock</b></td>
+
+        <td class="props2" align="left" valign="middle">BYTE</td>
+
+        <td class="props2" align="left" valign="middle">Number of bytes per
+        block displayed by the editor</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw12" id="k1E9CA4Akw12"></a>BytesPerColumn</b></td>
+
+        <td class="props2" align="left" valign="middle">BYTE</td>
+
+        <td class="props2" align="left" valign="middle">Number of bytes per
+        column displayed by the editor</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw13" id="k1E9CA4Akw13"></a>BytesPerRow</b></td>
+
+        <td class="props2" align="left" valign="middle">WORD</td>
+
+        <td class="props2" align="left" valign="middle">Number of bytes per
+        row displayed by the editor (1 to 256). Setting it has no effect as long as AutoBytesPerRow is 1</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw14" id="k1E9CA4Akw14"></a>CharacterMode</b></td>
+
+        <td class="props2" align="left" valign="middle">BYTE</td>
+
+        <td class="props2" align="left" valign="middle"><a href=
+        "script_functions.html#textconvert">Character mode</a> of the editor</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>Caption</b></td>
+
+        <td class="props2" align="left" valign="middle">TEXT</td>
+
+        <td class="props2" align="left" valign="middle">Title of the editor
+        window, e.g. the file name or, for a drive or a process, what has been
+        opened (readonly)</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle" bgcolor="#F0F0C0"><b>
+        <a name="k1E9CA4Akw15" id="k1E9CA4Akw15"></a>ChangeVersion</b></td>
+
+        <td class="props2" align="left" valign="middle">SIGQWORD</td>
+
+        <td class="props2" align="left" valign="middle">How many times have
+        the editor's contents be changed (can be used to check whether the
+        data has been changed during script calls etc.) (readonly)</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw16" id="k1E9CA4Akw16"></a>Col</b></td>
+
+        <td class="props2" align="left" valign="middle">LONGWORD</td>
+
+        <td class="props2" align="left" valign="middle">Editor's current
+        column. The first byte of a row is at column 2; in the hex field each digit is a column</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="colorsdark" id="colorsdark"></a>ColorsDark</b></td>
+
+        <td class="props2" align="left" valign="middle">TEXT</td>
+
+        <td class="props2" align="left" valign="middle">The colors that only this file has in the dark design, a line for each; empty if it uses the ones of the settings. Setting it to an empty text removes them. The text is only meant for keeping and setting back</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="colorslight" id="colorslight"></a>ColorsLight</b></td>
+
+        <td class="props2" align="left" valign="middle">TEXT</td>
+
+        <td class="props2" align="left" valign="middle">The same for the light design</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw17" id="k1E9CA4Akw17"></a>Colors.Background</b></td>
+
+        <td class="props2" align="left" valign="middle">LONGWORD</td>
+
+        <td class="props2" align="left" valign="middle">Editor's background
+        color (blue/green/red: 0xff0000 = blue)</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw18" id="k1E9CA4Akw18"></a>Colors.ChangedBackground</b></td>
+
+        <td class="props2" align="left" valign="middle">LONGWORD</td>
+
+        <td class="props2" align="left" valign="middle">Editor's background
+        color of modified data (Overtype mode only)</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw19" id="k1E9CA4Akw19"></a>Colors.ChangedText</b></td>
+
+        <td class="props2" align="left" valign="middle">LONGWORD</td>
+
+        <td class="props2" align="left" valign="middle">Editor's text color
+        of modified data (Overtype mode only)</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw1A" id="k1E9CA4Akw1A"></a>Colors.CurrentOffset</b></td>
+
+        <td class="props2" align="left" valign="middle">LONGWORD</td>
+
+        <td class="props2" align="left" valign="middle">Editor's text color
+        of the current line (Offset pane)</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw1B" id="k1E9CA4Akw1B"></a>Colors.CurrentOffsetBackground</b></td>
+
+        <td class="props2" align="left" valign="middle">LONGWORD</td>
+
+        <td class="props2" align="left" valign="middle">Editor's background
+        color of the current line (Offset pane)</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw1C" id="k1E9CA4Akw1C"></a>Colors.CursorFrame</b></td>
+
+        <td class="props2" align="left" valign="middle">LONGWORD</td>
+
+        <td class="props2" align="left" valign="middle">Editor's color of the
+        cursor frame</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw1D" id="k1E9CA4Akw1D"></a>Colors.EvenColumn</b></td>
+
+        <td class="props2" align="left" valign="middle">LONGWORD</td>
+
+        <td class="props2" align="left" valign="middle">Editor's text color
+        of data in even columns (Hex pane)</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw1E" id="k1E9CA4Akw1E"></a>Colors.OddColumn</b></td>
+
+        <td class="props2" align="left" valign="middle">LONGWORD</td>
+
+        <td class="props2" align="left" valign="middle">Editor's text color
+        of data in odd columns (Hex pane)</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw1F" id="k1E9CA4Akw1F"></a>Colors.Offset</b></td>
+
+        <td class="props2" align="left" valign="middle">LONGWORD</td>
+
+        <td class="props2" align="left" valign="middle">Editor's text color
+        in the offset pane</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw20" id="k1E9CA4Akw20"></a>Colors.OffsetBackGround</b></td>
+
+        <td class="props2" align="left" valign="middle">LONGWORD</td>
+
+        <td class="props2" align="left" valign="middle">Editor's background
+        color in the offset pane</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle" bgcolor="#F0F0C0"><b>
+        <a name="k1E9CA4Akw21" id="k1E9CA4Akw21"></a>CurrentValue</b></td>
+
+        <td class="props2" align="left" valign="middle">SIGQWORD</td>
+
+        <td class="props2" align="left" valign="middle">Value of the byte at
+        the current cursor position, -1 if the editor has no data
+        (readonly)</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="filemap" id="filemap"></a>FileMap</b></td>
+
+        <td class="props2" align="left" valign="middle">TEXT</td>
+
+        <td class="props2" align="left" valign="middle">How the
+        <a href="file_map.html#filemaprows">file map</a> shows this file with
+        the order "Rows": the values of a row and the position of the first one,
+        for example "640,16". 0 values: as it fits. Empty: nothing has been
+        chosen. This does not open the file map; its other settings are read
+        with <a href="script_functions.html#toolwindow">TOOLWINDOW()</a></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle" bgcolor="#F0F0C0"><b>
+        <a name="k1E9CA4Akw22" id="k1E9CA4Akw22"></a>FileName</b></td>
+
+        <td class="props2" align="left" valign="middle">TEXT</td>
+
+        <td class="props2" align="left" valign="middle">Name of the file
+        loaded in the editor (readonly)</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b><a name="fillbyte"
+        id="fillbyte"></a> <a name="k1E9CA4Akw23" id="k1E9CA4Akw23"></a>FillByte</b></td>
+
+        <td class="props2" align="left" valign="middle">BYTE</td>
+
+        <td class="props2" align="left" valign="middle">This data is used to
+        fill newly allocated memory when growing a data file</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b><a name=
+        "fixedsize" id="fixedsize"></a> <a name="k1E9CA4Akw24" id="k1E9CA4Akw24"></a>FixedSize</b></td>
+
+        <td class="props2" align="left" valign="middle">BYTE</td>
+
+        <td class="props2" align="left" valign="middle">1 if the filesize is
+        fixed (e.g. when editing disk sectors or memory blocks), 0
+        otherwise</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw25" id="k1E9CA4Akw25"></a>Font.Color</b></td>
+
+        <td class="props2" align="left" valign="middle">LONGWORD</td>
+
+        <td class="props2" align="left" valign="middle">Editor's text
+        color</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw26" id="k1E9CA4Akw26"></a>Font.Name</b></td>
+
+        <td class="props2" align="left" valign="middle">TEXT</td>
+
+        <td class="props2" align="left" valign="middle">Editor's text font
+        name</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw27" id="k1E9CA4Akw27"></a>Font.Size</b></td>
+
+        <td class="props2" align="left" valign="middle">LONGWORD</td>
+
+        <td class="props2" align="left" valign="middle">Editor's text font
+        size</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle" bgcolor="#F0F0C0"><b>
+        <a name="k1E9CA4Akw28" id="k1E9CA4Akw28"></a>HasFile</b></td>
+
+        <td class="props2" align="left" valign="middle">BYTE</td>
+
+        <td class="props2" align="left" valign="middle">1 if the data in the
+        editor has been loaded from a file, 0 otherwise (readonly)</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle" bgcolor="#C0E0E0"><b>
+        <a name="CursorPos" id="CursorPos"></a>CursorPos</b></td>
+
+        <td class="props2" align="left" valign="middle">SIGQWORD</td>
+
+        <td class="props2" align="left" valign="middle">position of the cursor.
+        Setting it leaves the selection alone, unlike SelStart; the file size as
+        value is the position behind the last byte, if InsertMode is 1</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle" bgcolor="#C0E0E0"><b>
+        <a name="k1E9CA4Akw29" id="k1E9CA4Akw29"></a>GotoEOF</b></td>
+
+        <td class="props2" align="left" valign="middle">BYTE</td>
+
+        <td class="props2" align="left" valign="middle">if set to 1, set the
+        cursor to the highest possible position, i.e. seek beyond the actual
+        file data if InsertMode is set to 1 (writeonly)</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw2A" id="k1E9CA4Akw2A"></a>InCharField</b></td>
+
+        <td class="props2" align="left" valign="middle">BYTE</td>
+
+        <td class="props2" align="left" valign="middle">1 if the cursor is
+        located in the character pane, 0 if located in the hex pane</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw2B" id="k1E9CA4Akw2B"></a>InsertMode</b></td>
+
+        <td class="props2" align="left" valign="middle">BYTE</td>
+
+        <td class="props2" align="left" valign="middle">1 if the caret is in
+        INS (insert at cursor) mode, 0 if in OVW (overwrite at cursor)
+        mode</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="maximized" id="maximized"></a>Maximized</b></td>
+
+        <td class="props2" align="left" valign="middle">BYTE</td>
+
+        <td class="props2" align="left" valign="middle">1 if the editor windows are
+        maximized, 0 otherwise. Setting it changes all editor windows</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw2C" id="k1E9CA4Akw2C"></a>Modified</b></td>
+
+        <td class="props2" align="left" valign="middle">BYTE</td>
+
+        <td class="props2" align="left" valign="middle">1 if the data in the
+        editor has been modified, 0 otherwise</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="pinned" id="pinned"></a>Pinned</b></td>
+
+        <td class="props2" align="left" valign="middle">BYTE</td>
+
+        <td class="props2" align="left" valign="middle">1 if the tab of the window
+        is pinned, 0 otherwise</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw2D" id="k1E9CA4Akw2D"></a>PrintFont.Color</b></td>
+
+        <td class="props2" align="left" valign="middle">LONGWORD</td>
+
+        <td class="props2" align="left" valign="middle">Text color when
+        printing. Only used if UseEditorFontForPrinting is 0</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw2E" id="k1E9CA4Akw2E"></a>PrintFont.Name</b></td>
+
+        <td class="props2" align="left" valign="middle">TEXT</td>
+
+        <td class="props2" align="left" valign="middle">Text font name when
+        printing. Only used if UseEditorFontForPrinting is 0</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw2F" id="k1E9CA4Akw2F"></a>PrintFont.Size</b></td>
+
+        <td class="props2" align="left" valign="middle">LONGWORD</td>
+
+        <td class="props2" align="left" valign="middle">Text font size when
+        printing. Only used if UseEditorFontForPrinting is 0</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw30" id="k1E9CA4Akw30"></a>PrintOptions.MarginBottom</b></td>
+
+        <td class="props2" align="left" valign="middle">LONGWORD</td>
+
+        <td class="props2" align="left" valign="middle">Bottom margin when
+        printing (millimeters)</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw31" id="k1E9CA4Akw31"></a>PrintOptions.MarginLeft</b></td>
+
+        <td class="props2" align="left" valign="middle">LONGWORD</td>
+
+        <td class="props2" align="left" valign="middle">Left margin when
+        printing</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw32" id="k1E9CA4Akw32"></a>PrintOptions.MarginRight</b></td>
+
+        <td class="props2" align="left" valign="middle">LONGWORD</td>
+
+        <td class="props2" align="left" valign="middle">Right margin when
+        printing</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw33" id="k1E9CA4Akw33"></a>PrintOptions.MarginTop</b></td>
+
+        <td class="props2" align="left" valign="middle">LONGWORD</td>
+
+        <td class="props2" align="left" valign="middle">Top margin when
+        printing</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw34" id="k1E9CA4Akw34"></a>PrintOptions.PageFooter</b></td>
+
+        <td class="props2" align="left" valign="middle">TEXT</td>
+
+        <td class="props2" align="left" valign="middle">Page footer text</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw35" id="k1E9CA4Akw35"></a>PrintOptions.PageHeader</b></td>
+
+        <td class="props2" align="left" valign="middle">TEXT</td>
+
+        <td class="props2" align="left" valign="middle">Page header Text</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw36" id="k1E9CA4Akw36"></a>ReadOnlyFile</b></td>
+
+        <td class="props2" align="left" valign="middle">BYTE</td>
+
+        <td class="props2" align="left" valign="middle">1 if the file has
+        been opened readonly, 0 otherwise. It can only be set to 1, 0 has no effect</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw37" id="k1E9CA4Akw37"></a>Row</b></td>
+
+        <td class="props2" align="left" valign="middle">SIGQWORD</td>
+
+        <td class="props2" align="left" valign="middle">Editor's current
+        row. The first row of data is 2</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="seconddigit" id="seconddigit"></a>SecondDigit</b></td>
+
+        <td class="props2" align="left" valign="middle">BYTE</td>
+
+        <td class="props2" align="left" valign="middle">1 if the cursor is on the second hex digit of a byte. Setting it
+        moves the cursor to that digit, the selection stays. In the character field it is always 0</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw38" id="k1E9CA4Akw38"></a>SelCount</b></td>
+
+        <td class="props2" align="left" valign="middle">SIGQWORD</td>
+
+        <td class="props2" align="left" valign="middle">Number of bytes
+        currently selected</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw39" id="k1E9CA4Akw39"></a>SelStart</b></td>
+
+        <td class="props2" align="left" valign="middle">SIGQWORD</td>
+
+        <td class="props2" align="left" valign="middle">Index of first byte
+        of the currently selected data</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle" bgcolor="#C0E0E0"><b>
+        <a name="k1E9CA4Akw3A" id="k1E9CA4Akw3A"></a>SendCharacters</b></td>
+
+        <td class="props2" align="left" valign="middle">TEXT</td>
+
+        <td class="props2" align="left" valign="middle">Send the given
+        characters to the hex editor as if they were typed manually
+        (writeonly). A character beyond ASCII (like &auml;, &euro; or a
+        Chinese character) is typed as one character, so a recorded macro
+        plays back what was typed; a character the current view cannot take
+        is refused as when typed. An escaped byte \0xhh that is not part of a
+        UTF-8 character sends the character code hh: in the character column
+        of ANSI mode this is the byte hh (with the current translation
+        applied, e.g. DOS), in UTF-16 mode the character U+00hh. Escaped bytes
+        that together form a UTF-8 character (\0xC3\0xA4) are typed as that
+        one character (&auml;).</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="sourcecount" id="sourcecount"></a>SourceCount</b></td>
+
+        <td class="props2" align="left" valign="middle">SIGQWORD</td>
+
+        <td class="props2" align="left" valign="middle">Number of sectors shown for a drive or a disk image, else the number of bytes (read only)</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="sourcekind" id="sourcekind"></a>SourceKind</b></td>
+
+        <td class="props2" align="left" valign="middle">TEXT</td>
+
+        <td class="props2" align="left" valign="middle">Where the data of the window come from: "file", "drive", "image" (a file in sector mode), "process", or empty for a new window (read only)</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="sourcename" id="sourcename"></a>SourceName</b></td>
+
+        <td class="props2" align="left" valign="middle">TEXT</td>
+
+        <td class="props2" align="left" valign="middle">The path of the file or the disk image, the device of the drive or the program file of the process (read only)</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="sourcesectorsize" id="sourcesectorsize"></a>SourceSectorSize</b></td>
+
+        <td class="props2" align="left" valign="middle">SIGQWORD</td>
+
+        <td class="props2" align="left" valign="middle">Bytes per sector of a drive or a disk image, else 0 (read only)</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="sourcestart" id="sourcestart"></a>SourceStart</b></td>
+
+        <td class="props2" align="left" valign="middle">SIGQWORD</td>
+
+        <td class="props2" align="left" valign="middle">The first sector shown of a drive or a disk image, the address in the memory of a process, else 0 (read only)</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="topposition" id="topposition"></a>TopPosition</b></td>
+
+        <td class="props2" align="left" valign="middle">SIGQWORD</td>
+
+        <td class="props2" align="left" valign="middle">Position of the first byte of the
+        first visible row. Setting it scrolls to the row of the given byte, the
+        cursor stays where it is</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="viewsettings" id="viewsettings"></a>ViewSettings</b></td>
+
+        <td class="props2" align="left" valign="middle">TEXT</td>
+
+        <td class="props2" align="left" valign="middle">All settings of the view, such as the bytes per row, the character set, the offsets and the read-only view. The text is only meant for keeping and setting back: its format may change</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="props1" align="left" valign="middle"><b>
+        <a name="windowplace" id="windowplace"></a>WindowPlace</b></td>
+
+        <td class="props2" align="left" valign="middle">TEXT</td>
+
+        <td class="props2" align="left" valign="middle">Left, top, width and
+        height of the window while it is not maximized, e.g. "20,20,600,400",
+        counted from the top left corner of the area of the editor
+        windows</td>
+      </tr>
+    </tbody>
+  </table></main>
+</body>
+</html>

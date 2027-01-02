@@ -1,0 +1,134 @@
+Tiny Hexer Structure
+
+UDF volume:
+
+File: 'udf.metadata.bin'
+Position: 0x00000000
+
+  Bytes per sector             512
+
+Recognition sequence
+  Identifier                   'BEA01'
+  Identifier                   'NSR03'
+    meaning                    UDF 2.00 or later
+  Identifier                   'TEA01'
+
+Anchor
+  Tag identifier               0x0002  (2)
+  Descriptor version           0x0003  (3)
+  Checksum                     0x13  (19)
+  Serial number                0x0001  (1)
+  CRC                          0x38E3  (14563)
+  CRC length                   0x01F0  (496)
+  Tag location                 0x00000100  (256)
+  Main descriptors, length     0x00000C00  (3072)
+  Main descriptors, sector     0x00000101  (257)
+    descriptors                3072 bytes at 0x00020200
+  Reserve descriptors, length  0x00000C00  (3072)
+  Reserve descriptors, sector  0x00000101  (257)
+    descriptors                3072 bytes at 0x00020200
+
+Primary volume descriptor
+  Tag identifier               0x0001  (1)
+  Descriptor version           0x0003  (3)
+  Checksum                     0x43  (67)
+  Serial number                0x0001  (1)
+  CRC                          0x4EFD  (20221)
+  CRC length                   0x01F0  (496)
+  Tag location                 0x00000101  (257)
+  Sequence number              0x00000001  (1)
+  Primary descriptor number    0x00000000  (0)
+  Volume identifier            'Größe Ω'
+  Volume sequence number       0x0001  (1)
+  Highest sequence number      0x0001  (1)
+  Volume set identifier        '5F3A Größe Ω'
+  Application                  '*Demo'
+  Recorded                     2026-12-30 08:15:30
+  Written by                   '*Tiny Hexer test'
+
+Partition
+  Tag identifier               0x0005  (5)
+  Descriptor version           0x0003  (3)
+  Checksum                     0x37  (55)
+  Serial number                0x0001  (1)
+  CRC                          0xF347  (62279)
+  CRC length                   0x01F0  (496)
+  Tag location                 0x00000102  (258)
+  Sequence number              0x00000002  (2)
+  Flags                        0x0001  (1)
+  Partition number             0x0000  (0)
+  Contents                     '+NSR03'
+  Access type                  0x00000004  (4)
+    meaning                    can be overwritten
+  First sector                 0x0000010E  (270)
+  Number of sectors            0x00000046  (70)
+    partition                  35840 bytes at 0x00021C00
+
+Logical volume
+  Tag identifier               0x0006  (6)
+  Descriptor version           0x0003  (3)
+  Checksum                     0x26  (38)
+  Serial number                0x0001  (1)
+  CRC                          0xDB4E  (56142)
+  CRC length                   0x01EE  (494)
+  Tag location                 0x00000103  (259)
+  Sequence number              0x00000003  (3)
+  Logical volume identifier    'Größe Ω'
+  Logical block size           0x00000200  (512)
+  Domain                       '*OSTA UDF Compliant'
+  File set, length             0x00000200  (512)
+  File set, block              0x00000000  (0)
+  File set, partition map      0x0001  (1)
+  Length of the partition maps 0x00000046  (70)
+  Number of partition maps     0x00000002  (2)
+  Partition map 0
+    Type                       0x01  (1)
+    Length                     0x06  (6)
+    Volume sequence number     0x0001  (1)
+    Partition number           0x0000  (0)
+  Partition map 1
+    Type                       0x02  (2)
+    Length                     0x40  (64)
+    Kind                       '*UDF Metadata Partition'
+    Volume sequence number     0x0001  (1)
+    Partition number           0x0000  (0)
+    Block of the metadata file 0x00000000  (0)
+    Block of its mirror        0x00000001  (1)
+
+End of the descriptors
+  Tag identifier               0x0008  (8)
+  Descriptor version           0x0003  (3)
+  Checksum                     0x02  (2)
+  Serial number                0x0001  (1)
+  CRC                          0x0000  (0)
+  CRC length                   0x01F0  (496)
+  Tag location                 0x00000104  (260)
+
+File set
+  Tag identifier               0x0100  (256)
+  Descriptor version           0x0003  (3)
+  Checksum                     0x1F  (31)
+  Serial number                0x0001  (1)
+  CRC                          0x57E2  (22498)
+  CRC length                   0x01E0  (480)
+  Tag location                 0x00000000  (0)
+  Recorded                     2026-12-30 08:15:30
+  Logical volume identifier    'Größe Ω'
+  File set identifier          'Dateien'
+  Root directory, length       0x00000200  (512)
+  Root directory, block        0x00000002  (2)
+  Root directory, map          0x0001  (1)
+    root directory             512 bytes at 0x00022800
+
+Directory '/'
+  hallo.txt                    512 bytes at 0x00024600
+    10 bytes                   10 bytes at 0x000246B0
+  größe.txt                    512 bytes at 0x00024800
+    700 bytes                  512 bytes at 0x00023200
+  Ordner/                      512 bytes at 0x00024A00
+  日本.bin                       512 bytes at 0x00024E00
+    40 bytes                   40 bytes at 0x00023800
+
+Directory '/Ordner/'
+  leer.dat                     512 bytes at 0x00024C00
+    0 bytes

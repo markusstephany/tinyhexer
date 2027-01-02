@@ -1,0 +1,98 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= Intel Hex and Motorola: files without data, empty and incomplete records.
+= the dialog is filled in, but not shown (as in probe_records)
+option globalvars, 1
+var o file f file dir text form text src text dst text show text p longword name text t text data text hexname text
+o = fileopen(envparse('%TH_OUT%'), 'c')
+dir = extractpath(scriptfilename)
+hexname = envparse('%TH_OUT%')+'.imp'
+
+form = 'dlgImportIntelHex'
+src = dir+'..\import\im-intelhex.ths':dst = dir+'p_ib_i.ths'
+call patch
+name = 'empty':t = '':call import
+name = 'only end':t = ":00000001FF\r\n":call import
+name = 'no bytes':t = ":0000000000\r\n:00000001FF\r\n":call import
+name = 'no bytes and data':t = ":0000000000\r\n:0401000041424344F1\r\n:00000001FF\r\n":call import
+name = 'checksum':t = ":040100004142434400\r\n":call import
+name = 'cut':t = ":0401000041424\r\n":call import
+name = 'half byte':t = ":040100004142434\r\n":call import
+name = 'half byte, letter':t = ":0401000041424x44F1\r\n":call import
+name = 'only a type':t = ":zz000000\r\n":call import
+name = 'spaces at the end':t = ":0401000041424344F1  \r\n:00000001FF\t\r\n  \r\n":call import
+
+form = 'dlgImportMotorola'
+src = dir+'..\import\im-motorola.ths':dst = dir+'p_ib_m.ths'
+call patch
+name = 'empty':t = '':call import
+name = 'only header':t = "S0050000686929\r\n":call import
+name = 'no bytes and data':t = "S1030000FC\r\nS107010041424344ED\r\nS9030000FC\r\n":call import
+name = 'only S1':t = "S1\r\n":call import
+name = 'half byte':t = "S10701004142434\r\n":call import
+name = 'only an amount':t = "S103\r\n":call import
+name = 'no address':t = "S90300\r\n":call import
+name = 'checksum':t = "S10701004142434400\r\n":call import
+name = 'spaces at the end':t = "S107010041424344ED \r\nS9030000FC\t \r\n":call import
+name = 'only S9':t = "S9030000FC\r\n":call import
+name = 'only S7':t = "S70500000000FA\r\n":call import
+
+form = 'hextext':dst = 'im-hextext.ths'
+name = 'plain':t = "41 42\r\n4344 4\t5\r\n\r\n46":call import
+name = 'prefixes':t = "0x41 0X42 $43\r\n0x4445":call import
+name = 'half bytes':t = "4 1 0x4 0x2\r\n43":call import
+name = 'half byte at the end':t = "41 42 4":call import
+name = 'half byte in line 2':t = "41 42\r\n4\r\n5 43":call import
+name = 'half byte in a long line':t = '4'*5001:call import
+name = 'long line':t = '4'*5000:call import
+name = 'empty':t = '':call import
+name = 'comma':t = "41 42\r\n43, 44":call import
+name = 'letter':t = '41 4G':call import
+name = 'only a prefix':t = '41 0x':call import
+name = 'prefix inside':t = '410x42':call import
+filewrite o, "END\r\n"
+fileclose o
+end
+
+@@import
+f = fileopen(hexname, 'c')
+if t != '':filewrite f, t:endif
+fileclose f
+errorhandler refused
+!CMD.FileImport hexname, dst
+errorhandler none
+f = fileopen('::current')
+fileread f, data, filesize(f)
+fileclose f
+filewrite o, form+', '+name+': '+bin2hex(data)+"\r\n"
+return
+@@refused
+errorhandler none
+filewrite o, form+', '+name+': '+errormessage+"\r\n"
+return
+
+@@patch
+f = fileopen(src)
+fileread f, data, filesize(f)
+fileclose f
+@@focus
+p = textpos("'Focused', True", data)
+if p > 0
+  data = textcopy(data, 1, p-1)+"'Enabled', True"+textcopy(data, p+15)
+  goto focus
+endif
+show = "b_ok = GuiShowModal('"+form+"') == IDOK"
+f = fileopen(dst, 'c')
+@@next
+p = textpos(show, data)
+if p > 0
+  filewrite f, textcopy(data, 1, p-1)+"GuiSetProp('"+form+"', 'ModalResult', IDOK)\r\ncall check_dialog\r\nb_ok = GuiGetProp('"+form+"', 'ModalResult') == IDOK"
+  data = textcopy(data, p+textlen(show))
+  goto next
+endif
+filewrite f, data
+fileclose f
+return

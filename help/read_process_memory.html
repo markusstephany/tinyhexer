@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Read process memory</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Read process memory</h1>
+
+  <p><b>File/Process/Read process memory... opens a part of the memory of a running program.</b></p>
+
+  <p><img alt="" border="0" src="data/read_process_memory.png" /></p>
+
+  <ul>
+    <li><b>Processes</b>, <b>Memory blocks</b>: select both, <b>Open</b> opens the block in an editor window. Blocks that
+    cannot be read are not listed.</li>
+
+    <li><b>Preview</b>: the data of the block, red if they cannot be read. <b>Show as UTF-16</b> counts for searching,
+    too.</li>
+
+    <li><b>Preview limit in MB</b>: of larger blocks (yellow) only this part is shown and searched</li>
+
+    <li><b>Open only the part up to the limit</b>: otherwise the whole block is opened</li>
+
+    <li><b>Find...</b>: searches the memory of the selected process or of all</li>
+
+    <li><b>Reload</b>: reads the list again</li>
+  </ul>
+
+  <p>Without administrator rights only a few processes can be read, and a hint with the button
+  <b>Start as administrator</b> appears. It starts a second Tiny Hexer with these rights, the files open here stay open.</p>
+</main>
+</body>
+</html>

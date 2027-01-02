@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Structure viewer</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Structure viewer</h1>
+
+  <p><b>Tools/Structure viewer shows the structure of a file as text, with links to the places in the data.</b></p>
+
+  <p><img alt="" border="0" src="data/structure_viewer.png" /></p>
+
+  <p>Open a file, switch on <b>Only matching types</b> (the funnel), and Tiny Hexer detects the format automatically.</p>
+
+  <h2><a name="buttons" id="buttons"></a>Buttons, from left to right</h2>
+
+  <ul>
+    <li><b>Clear script</b> (empty sheet): removes the script and its output</li>
+
+    <li><b>Load script...</b> (folder): runs a structure script from a file</li>
+
+    <li><b>Update</b> (round arrows): reads the data again</li>
+
+    <li><b>Cancel</b> (cross): stops a running script</li>
+
+    <li><b>Save</b> (disk): the output as text or HTML. To print it, save it as HTML.</li>
+
+    <li><b>Help</b> (question mark)</li>
+
+    <li><b>Start at offset 0</b> (four arrows): reads from the start of the file, otherwise from the cursor</li>
+
+    <li><b>Only matching types</b> (funnel): detects the format. The list has only the formats that fit the data, the most
+    precise one first; if there is only one, it runs at once. If none fits at the cursor, the start of the file is tried,
+    too.</li>
+
+    <li><b>List of formats</b>: select one, and its script runs</li>
+  </ul>
+
+  <h2><a name="output" id="output"></a>Output</h2>
+
+  <ul>
+    <li><b>Underlined texts</b>: a click selects the place in the editor</li>
+
+    <li><b>Copy</b>, <b>Select all</b>: context menu</li>
+  </ul>
+
+  <h2><a name="formats" id="formats"></a>Formats</h2>
+
+  <ul>
+    <li><b>Programs</b>: .exe and .dll (also .NET), ELF, Mach-O, Java classes</li>
+
+    <li><b>Archives</b>: .zip, .7z, .rar, .gz, .tar, .cab</li>
+
+    <li><b>Pictures</b>: .bmp, .png, .jpg, .gif, .tif, .ico, .cur, .webp</li>
+
+    <li><b>Sound and video</b>: .mp3, .mp4, .wav, .avi</li>
+
+    <li><b>Documents and data</b>: .pdf, .doc, .xls, .msi, SQLite, Windows shortcuts</li>
+
+    <li><b>3D printing</b>: .stl, .ply, .3mf, .bgcode</li>
+
+    <li><b>Disks</b>: MBR, GPT, FAT12, FAT16, FAT32, exFAT, NTFS, ext2/3/4, .iso, UDF</li>
+  </ul>
+
+  <h2><a name="own" id="own"></a>Own formats</h2>
+
+  <p>Put a <a href="script_language.html">script</a> into the folder scripts\Structure Viewer of Tiny Hexer:</p>
+
+  <ul>
+    <li><a href="script_directives.html#target">OPTION TARGET, STRUCTUREVIEWER</a> is necessary</li>
+
+    <li><a href="script_directives.html#detect">OPTION DETECT</a>: how to recognize the format, for "Only matching types"</li>
+
+    <li><a href="script_directives.html#group">OPTION GROUP</a>: the heading in the list</li>
+
+    <li><a href="script_variables.html#tag">Tagged variables</a>: make the links</li>
+
+    <li>scripts\inc\structview.ths: common parts for such scripts</li>
+  </ul>
+</main>
+</body>
+</html>

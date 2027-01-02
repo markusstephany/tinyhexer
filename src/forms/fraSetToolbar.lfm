@@ -1,0 +1,120 @@
+object ToolbarSettings: TToolbarSettings
+  Left = 0
+  Height = 520
+  Top = 0
+  Width = 660
+  ClientHeight = 520
+  ClientWidth = 660
+  Color = clBtnFace
+  ParentColor = False
+  TabOrder = 0
+  object lbSearch: TLabel
+    Left = 24
+    Top = 8
+    Caption = 'Search for a command or menu'
+    FocusControl = edSearch
+  end
+  object edSearch: TTHEdit
+    Left = 24
+    Top = 28
+    Width = 192
+    Height = 23
+    TabOrder = 0
+    OnChange = edSearchChange
+  end
+  object lbAvailable: TLabel
+    Left = 24
+    Top = 64
+    Caption = 'Available buttons'
+    FocusControl = lvAvailable
+  end
+  object lvAvailable: TTHListView
+    Left = 24
+    Top = 84
+    Width = 192
+    Height = 412
+    Anchors = [akTop, akLeft, akBottom]
+    Columns = <
+      item
+        Width = -2
+      end>
+    HideSelection = False
+    ReadOnly = True
+    RowSelect = True
+    ShowColumnHeaders = False
+    TabOrder = 1
+    ViewStyle = vsReport
+    OnSelectItem = ListSelectItem
+    OnDblClick = btnAddClick
+  end
+  object btnAdd: TTHButton
+    Left = 228
+    Top = 84
+    Width = 96
+    Height = 32
+    Caption = 'Add'
+    TabOrder = 2
+    OnClick = btnAddClick
+  end
+  object btnRemove: TTHButton
+    Left = 228
+    Top = 122
+    Width = 96
+    Height = 32
+    Caption = 'Remove'
+    TabOrder = 3
+    OnClick = btnRemoveClick
+  end
+  object lbCurrent: TLabel
+    Left = 336
+    Top = 64
+    Caption = 'Current buttons'
+    FocusControl = lvCurrent
+  end
+  object lvCurrent: TTHListView
+    Left = 336
+    Top = 84
+    Width = 192
+    Height = 412
+    Anchors = [akTop, akLeft, akBottom]
+    Columns = <
+      item
+        Width = -2
+      end>
+    HideSelection = False
+    ReadOnly = True
+    RowSelect = True
+    ShowColumnHeaders = False
+    TabOrder = 4
+    ViewStyle = vsReport
+    OnSelectItem = ListSelectItem
+    OnDblClick = btnRemoveClick
+  end
+  object btnUp: TTHButton
+    Left = 540
+    Top = 84
+    Width = 96
+    Height = 32
+    Caption = 'Move up'
+    TabOrder = 5
+    OnClick = btnUpClick
+  end
+  object btnDown: TTHButton
+    Left = 540
+    Top = 122
+    Width = 96
+    Height = 32
+    Caption = 'Move down'
+    TabOrder = 6
+    OnClick = btnDownClick
+  end
+  object btnReset: TTHButton
+    Left = 540
+    Top = 160
+    Width = 96
+    Height = 32
+    Caption = 'Reset'
+    TabOrder = 7
+    OnClick = btnResetClick
+  end
+end

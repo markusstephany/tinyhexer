@@ -1,0 +1,84 @@
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= common part of the export scripts for source code: a table with one line for each row of
+= the editor. needs convert.ths before it. the settings of the script:
+=   params(3): bits for each value, 8, 16, 32 or 64
+=   params(4): byte order, "Big endian" or another text
+= usage:
+=   call src_open:= after cv_open: src_unit, src_values
+=   call src_table, 'before each number', 'behind each number'
+= the last value is filled up with 0 bytes
+
+= bytes of a value, number of values, values in a line
+var src_unit byte src_big byte src_values sigqword src_row longword src_width byte
+var src_done sigqword src_i longword src_data text src_n text src_before text src_behind text src_v qword src_len byte
+var src_space text
+src_space = '                    '
+goto src_begin
+
+@@src_open
+src_unit = 1
+src_big = 0
+if param_count > 4
+  src_unit = byte(params(3)) / 8
+  src_big = textlower(params(4)) == 'big endian'
+endif
+src_width = 3
+if src_unit == 2:src_width = 5:endif
+if src_unit == 4:src_width = 10:endif
+if src_unit == 8:src_width = 20:endif
+src_values = (cv_count+src_unit-1) / src_unit
+src_row = filegetprop(cv_in, 'BytesPerRow') / src_unit
+if src_row == 0:src_row = 1:endif
+number_radix = 10
+number_prefix = ''
+number_suffix = ''
+return
+
+@@src_table
+pop src_behind
+pop src_before
+src_done = 0
+while src_done < src_values
+  showprogress src_values, src_done
+  filewrite cv_out, "    "
+  src_i = 0
+  while (src_i < src_row) and (src_done < src_values)
+    call src_value
+    inc src_i
+    inc src_done
+    filewrite cv_out, textcopy(src_space, 1, src_width-textlen(src_n)), src_before, src_n, src_behind
+    if src_done < src_values:filewrite cv_out, ', ':endif
+  endwhile
+  filewrite cv_out, "\r\n"
+endwhile
+return
+
+@@src_value
+if src_unit == 1
+  fileread cv_in, src_len
+  src_n = text(src_len)
+  return
+endif
+src_len = src_unit
+if (src_done+1)*src_unit > cv_count:src_len = cv_count mod src_unit:endif
+fileread cv_in, src_data, src_len
+while textlen(src_data) < src_unit
+  concat src_data, char(0)
+endwhile
+if src_big
+  if src_unit == 2:src_v = text2databe(src_data, 0, -WORD_DATA):endif
+  if src_unit == 4:src_v = text2databe(src_data, 0, -DWORD_DATA):endif
+  if src_unit == 8:src_v = text2databe(src_data, 0, -QWORD_DATA):endif
+else
+  if src_unit == 2:src_v = text2data(src_data, 0, -WORD_DATA):endif
+  if src_unit == 4:src_v = text2data(src_data, 0, -DWORD_DATA):endif
+  if src_unit == 8:src_v = text2data(src_data, 0, -QWORD_DATA):endif
+endif
+src_n = text(src_v)
+return
+
+@@src_begin

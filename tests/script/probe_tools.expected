@@ -1,0 +1,21 @@
+split: 
+probe_tools.txt.sp.00000001 ABCDEF
+probe_tools.txt.sp.00000002 GHIJKL
+probe_tools.txt.sp.00000003 MNOPQR
+probe_tools.txt.sp.00000004 ST
+probe_tools.txt.sp.00000001|probe_tools.txt.sp.00000002|probe_tools.txt.sp.00000003|probe_tools.txt.sp.00000004|
+xor 11 bytes from 2: 65 66 99 100 101 102 103 104 105 106 107 108 109 78 79 80 81 82 83 84 
+xor to the end: 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 80 83 82 85 
+fill 1: 65 254 255 0 1 2 71 72 73 74 75 76 77 78 79 80 81 82 83 84 
+fill 2: 65 255 255 1 0 3 0 72 73 74 75 76 77 78 79 80 81 82 83 84 
+fill 4: 65 1 0 0 0 1 1 0 0 74 75 76 77 78 79 80 81 82 83 84 
+fill 8: 65 255 255 255 255 255 255 255 255 0 0 0 0 0 0 0 0 82 83 84 
+random: 20 65 66 67 68 80 81 82 83 84 
+size +3: 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 46 46 46 
+size -15: 65 66 67 68 69 
+size 7: 65 66 67 68 69 70 71 
+offset: 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 27 28 
+Jump forward: 6
+Jump forward: 12
+Jump backward: 6
+END

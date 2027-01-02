@@ -1,0 +1,23 @@
+Tiny Hexer Structure
+
+MP4 or QuickTime file:
+
+File: 'mp4.huge.bin'
+Position: 0x00000000
+
+Box 'ftyp'
+  Size                         0x00000018  (24)
+  Type                         'ftyp'
+  Data                         16 bytes at 0x00000008
+  Brand                        'isom'
+  Version                      0x00000000  (0)
+  Compatible with              ''
+  Compatible with              ''
+
+Box 'mvhd'
+  Size                         0x00000001  (1)
+  Type                         'mvhd'
+  Size, 64 bit                 0x7FFFFFFFFFFFFFEC  (9223372036854775788)
+  Data                         9223372036854775772 bytes at 0x00000028
+
+2 boxes

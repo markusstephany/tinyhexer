@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Value editor</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Value editor</h1>
+
+  <p><b>Tools/Value editor shows the data at the cursor as a number, date, character or single bits and changes them.</b></p>
+
+  <p><img alt="" border="0" src="data/value_editor.png" /></p>
+
+  <ul>
+    <li><b>Type</b>: integers, floating point numbers, characters, dates, GUID, decimal, BCD</li>
+
+    <li><b>Big endian</b>: highest byte first (Motorola), otherwise lowest first (Intel)</li>
+
+    <li><b>Value</b>: type a new one. A character in quotes ("A"), an expression after = (<code>=PI//2</code>), also INF,
+    -INF and NAN. The context menu has "Copy as Hex".</li>
+
+    <li><b>Radix</b>: octal, decimal or hexadecimal, for integers and characters</li>
+
+    <li><b>Bits</b>: a click changes a bit, filled is 1. Context menu: <b>Switch current byte</b>, <b>Switch all bytes</b>,
+    <b>Clear current byte</b>, <b>Clear all bytes</b>; switching changes each bit from 0 to 1 and back.</li>
+
+    <li><b>Apply</b>: writes the value</li>
+
+    <li><b>Find</b>: opens <a href="find_replace.html">Find</a> with this value</li>
+
+    <li><b>&lt;&lt;</b>, <b>&gt;&gt;</b>: one value back or forward; <b>&lt;</b>, <b>&gt;</b>: one byte</li>
+
+    <li><b>?</b>: this help</li>
+  </ul>
+
+  <p>In the field <b>Value</b>, Up and Down apply the change and go one value back or forward, with Shift one byte.</p>
+
+  <h2><a name="types" id="types"></a>Notes on the types</h2>
+
+  <ul>
+    <li><b>Dates</b>: <code>yyyy-mm-dd hh:nn:ss</code>, FILETIME and OLE also with fractions of a second. Unix time and
+    FILETIME are UTC. DOS times have steps of two seconds.</li>
+
+    <li><b>Decimal</b>: in two byte orders, as in .NET files and as in memory (OLE). All places are shown, 1.50 is not
+    1.5.</li>
+
+    <li><b>BCD</b>: two digits in each byte; with 80 bits 18 digits and a sign (x87)</li>
+
+    <li><b>Floating point</b>: shown exact or short, see Tools/Settings, page <a href="settings.html">General</a></li>
+
+    <li><b>128 bits, decimal, BCD</b>: only values that fit exactly are taken</li>
+  </ul>
+</main>
+</body>
+</html>

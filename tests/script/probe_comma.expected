@@ -1,0 +1,6 @@
+push, end: 0 8
+rest: 7
+push, between: 8 0
+rest: 7
+9 5 ab
+call: 0 1

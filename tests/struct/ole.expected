@@ -1,0 +1,63 @@
+Tiny Hexer Structure
+
+OLE compound file:
+
+File: 'ole.bin'
+Position: 0x00000000
+
+  Signature                    D0CF11E0A1B11AE1
+  Class id                     {00000000-0000-0000-0000-000000000000}
+  Version, minor               0x003E  (62)
+  Version, major               0x0003  (3)
+  Byte order (FFFE = little)   0xFFFE  (65534)
+  Sector size, power of 2      0x0009  (9)
+  Mini sector size, power of 2 0x0006  (6)
+  Reserved                     000000000000
+  Sectors of the directory     0x00000000  (0)
+  Sectors of the FAT           0x00000001  (1)
+  First sector, directory      0x00000001  (1)
+  Transaction                  0x00000000  (0)
+  Smallest normal stream       0x00001000  (4096)
+  First sector, mini FAT       0x00000002  (2)
+  Sectors of the mini FAT      0x00000001  (1)
+  First sector, list of FATs   0xFFFFFFFE  (4294967294)
+  Sectors of the list of FATs  0x00000000  (0)
+
+Entry 0
+  Name                         'Root Entry'
+  Type                         0x05  (5)
+    meaning                    root
+  First entry inside           0x00000001  (1)
+  Class id                     {00000000-0000-0000-0000-000000000000}
+  Changed                      0x01DA16C1AA268000  (133444160000000000)
+    date and time              2023-11-14 06:13:20 UTC
+  First sector                 0x00000003  (3)
+  Size                         0x00000040  (64)
+    first sector               64 bytes at 0x00000800
+
+Entry 1
+  Name                         'Big stream'
+  Type                         0x02  (2)
+    meaning                    stream
+  First sector                 0x00000004  (4)
+  Size                         0x00001000  (4096)
+    first sector               512 bytes at 0x00000A00
+
+Entry 2
+  Name                         'small'
+  Type                         0x02  (2)
+    meaning                    stream
+  First sector                 0x00000000  (0)
+  Size                         0x00000005  (5)
+    first sector               in the mini stream
+
+Entry 3
+  Name                         'Folder'
+  Type                         0x01  (1)
+    meaning                    storage (folder)
+  First entry inside           0x00000002  (2)
+  Class id                     {00000000-0000-0000-0000-000000000000}
+  Changed                      0x01DA16C1AA268000  (133444160000000000)
+    date and time              2023-11-14 06:13:20 UTC
+
+4 entries

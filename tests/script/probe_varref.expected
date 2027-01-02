@@ -1,0 +1,27 @@
+goto nil: ERR 7 Type mismatch
+goto ref: ok n=7
+goto ref char: ERR 1 "x" is an invalid integer
+goto ref file: ERR 7 Type mismatch
+goto ref ref: ERR 7 Type mismatch
+goto file: ERR 7 Type mismatch
+select nil: ERR 7 Type mismatch
+ask nil: ERR 7 Type mismatch
+ask kinds: ERR 7 Type mismatch
+ask number: ERR 7 Type mismatch
+ask file: ERR 7 Type mismatch
+max: ERR 7 Type mismatch
+abs: ERR 7 Type mismatch
+sin nil: ERR 7 Type mismatch
+sum: ERR 7 Type mismatch
+sum2: ERR 7 Type mismatch
+guiexists: ERR 7 Type mismatch
+guicreate: ERR 7 Type mismatch
+gettag: ERR 7 Type mismatch
+msg: ERR 7 Type mismatch
+logwrite: ERR 7 Type mismatch
+poscount: ERR 7 Type mismatch
+positions: ERR 7 Type mismatch
+deref nil: ERR 7 Type mismatch
+fileread nil: ERR 7 Type mismatch
+textcut nil: ERR 7 Type mismatch
+goto after: ok n=7

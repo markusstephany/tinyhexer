@@ -1,0 +1,672 @@
+object dlgCalc: TdlgCalc
+  Left = 319
+  Top = 244
+  Position = poDefaultPosOnly
+  BorderStyle = bsToolWindow
+  Caption = 'Calculator'
+  ClientHeight = 273
+  ClientWidth = 320
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  KeyPreview = True
+  ScreenSnap = True
+  OnActivate = FormActivate
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnKeyDown = FormKeyDown
+  OnKeyPress = FormKeyPress
+  OnShow = FormShow
+  PixelsPerInch = 96
+  object Shape1: TShape
+    Left = 8
+    Top = 8
+    Width = 304
+    Height = 34
+    Pen.Color = $00E5E5E5
+    Shape = stRoundRect
+  end
+  object btnNum0: TTHButton
+    Left = 8
+    Top = 199
+    Width = 36
+    Height = 30
+    Inset = 1
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    ParentFont = False
+    TabStop = False
+    Tag = 16
+    Caption = '0'
+    OnClick = NumberButtonClick
+  end
+  object btnNum6: TTHButton
+    Left = 80
+    Top = 169
+    Width = 36
+    Height = 30
+    Inset = 1
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    ParentFont = False
+    TabStop = False
+    Tag = 20
+    Caption = '6'
+    OnClick = NumberButtonClick
+  end
+  object btnNum7: TTHButton
+    Left = 116
+    Top = 169
+    Width = 36
+    Height = 30
+    Inset = 1
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    ParentFont = False
+    TabStop = False
+    Tag = 20
+    Caption = '7'
+    OnClick = NumberButtonClick
+  end
+  object btnNum8: TTHButton
+    Left = 8
+    Top = 139
+    Width = 36
+    Height = 30
+    Inset = 1
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    ParentFont = False
+    TabStop = False
+    Tag = 22
+    Caption = '8'
+    OnClick = NumberButtonClick
+  end
+  object btnNum9: TTHButton
+    Left = 44
+    Top = 139
+    Width = 36
+    Height = 30
+    Inset = 1
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    ParentFont = False
+    TabStop = False
+    Tag = 22
+    Caption = '9'
+    OnClick = NumberButtonClick
+  end
+  object btnNum5: TTHButton
+    Left = 44
+    Top = 169
+    Width = 36
+    Height = 30
+    Inset = 1
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    ParentFont = False
+    TabStop = False
+    Tag = 20
+    Caption = '5'
+    OnClick = NumberButtonClick
+  end
+  object btnNum2: TTHButton
+    Left = 80
+    Top = 199
+    Width = 36
+    Height = 30
+    Inset = 1
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    ParentFont = False
+    TabStop = False
+    Tag = 20
+    Caption = '2'
+    OnClick = NumberButtonClick
+  end
+  object btnNum1: TTHButton
+    Left = 44
+    Top = 199
+    Width = 36
+    Height = 30
+    Inset = 1
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    ParentFont = False
+    TabStop = False
+    Tag = 16
+    Caption = '1'
+    OnClick = NumberButtonClick
+  end
+  object btnNum3: TTHButton
+    Left = 116
+    Top = 199
+    Width = 36
+    Height = 30
+    Inset = 1
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    ParentFont = False
+    TabStop = False
+    Tag = 20
+    Caption = '3'
+    OnClick = NumberButtonClick
+  end
+  object btnNum4: TTHButton
+    Left = 8
+    Top = 169
+    Width = 36
+    Height = 30
+    Inset = 1
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    ParentFont = False
+    TabStop = False
+    Tag = 20
+    Caption = '4'
+    OnClick = NumberButtonClick
+  end
+  object csbSign: TTHButton
+    Left = 160
+    Top = 199
+    Width = 36
+    Height = 30
+    Kind = bkSubtle
+    Inset = 1
+    Font.Height = -11
+    ParentFont = False
+    TabStop = False
+    Caption = '+/-'
+    OnClick = csbSignClick
+  end
+  object csbEq: TTHButton
+    Left = 196
+    Top = 199
+    Width = 72
+    Height = 30
+    Kind = bkAccent
+    Inset = 1
+    Font.Height = -16
+    ParentFont = False
+    TabStop = False
+    Caption = '='
+    OnClick = csbEqClick
+  end
+  object btnNumA: TTHButton
+    Left = 80
+    Top = 139
+    Width = 36
+    Height = 30
+    Inset = 1
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    ParentFont = False
+    TabStop = False
+    Tag = 23
+    Caption = 'A'
+    OnClick = NumberButtonClick
+  end
+  object btnNumB: TTHButton
+    Left = 116
+    Top = 139
+    Width = 36
+    Height = 30
+    Inset = 1
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    ParentFont = False
+    TabStop = False
+    Tag = 23
+    Caption = 'B'
+    OnClick = NumberButtonClick
+  end
+  object btnNumC: TTHButton
+    Left = 8
+    Top = 109
+    Width = 36
+    Height = 30
+    Inset = 1
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    ParentFont = False
+    TabStop = False
+    Tag = 23
+    Caption = 'C'
+    OnClick = NumberButtonClick
+  end
+  object btnNumD: TTHButton
+    Left = 44
+    Top = 109
+    Width = 36
+    Height = 30
+    Inset = 1
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    ParentFont = False
+    TabStop = False
+    Tag = 23
+    Caption = 'D'
+    OnClick = NumberButtonClick
+  end
+  object btnNumE: TTHButton
+    Left = 80
+    Top = 109
+    Width = 36
+    Height = 30
+    Inset = 1
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    ParentFont = False
+    TabStop = False
+    Tag = 23
+    Caption = 'E'
+    OnClick = NumberButtonClick
+  end
+  object btnNumF: TTHButton
+    Left = 116
+    Top = 109
+    Width = 36
+    Height = 30
+    Inset = 1
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    ParentFont = False
+    TabStop = False
+    Tag = 23
+    Caption = 'F'
+    OnClick = NumberButtonClick
+  end
+  object csbInv: TTHButton
+    Left = 232
+    Top = 139
+    Width = 36
+    Height = 30
+    Kind = bkSubtle
+    Inset = 1
+    Font.Height = -11
+    ParentFont = False
+    TabStop = False
+    Caption = 'Not'
+    OnClick = csbInvClick
+  end
+  object csbOpenBrace: TTHButton
+    Left = 160
+    Top = 109
+    Width = 36
+    Height = 30
+    Kind = bkSubtle
+    Inset = 1
+    Font.Height = -11
+    ParentFont = False
+    TabStop = False
+    Caption = '('
+    OnClick = csbOpenBraceClick
+  end
+  object csbCloseBrace: TTHButton
+    Left = 196
+    Top = 109
+    Width = 36
+    Height = 30
+    Kind = bkSubtle
+    Inset = 1
+    Font.Height = -11
+    ParentFont = False
+    TabStop = False
+    Caption = ')'
+    OnClick = csbCloseBraceClick
+  end
+  object csbDiv: TTHButton
+    Left = 276
+    Top = 109
+    Width = 36
+    Height = 30
+    Kind = bkSubtle
+    Inset = 1
+    Font.Height = -14
+    ParentFont = False
+    TabStop = False
+    Caption = '/'
+    OnClick = csbPlusClick
+  end
+  object csbMul: TTHButton
+    Left = 276
+    Top = 139
+    Width = 36
+    Height = 30
+    Kind = bkSubtle
+    Inset = 1
+    Font.Height = -14
+    ParentFont = False
+    TabStop = False
+    Caption = '*'
+    OnClick = csbPlusClick
+  end
+  object csbMinus: TTHButton
+    Left = 276
+    Top = 169
+    Width = 36
+    Height = 30
+    Kind = bkSubtle
+    Inset = 1
+    Font.Height = -14
+    ParentFont = False
+    TabStop = False
+    Caption = '-'
+    OnClick = csbPlusClick
+  end
+  object csbPlus: TTHButton
+    Left = 276
+    Top = 199
+    Width = 36
+    Height = 30
+    Kind = bkSubtle
+    Inset = 1
+    Font.Height = -14
+    ParentFont = False
+    TabStop = False
+    Caption = '+'
+    OnClick = csbPlusClick
+  end
+  object csbAnd: TTHButton
+    Left = 160
+    Top = 169
+    Width = 36
+    Height = 30
+    Kind = bkSubtle
+    Inset = 1
+    Font.Height = -11
+    ParentFont = False
+    TabStop = False
+    Caption = 'And'
+    OnClick = csbPlusClick
+  end
+  object csbOr: TTHButton
+    Left = 196
+    Top = 169
+    Width = 36
+    Height = 30
+    Kind = bkSubtle
+    Inset = 1
+    Font.Height = -11
+    ParentFont = False
+    TabStop = False
+    Caption = 'Or'
+    OnClick = csbPlusClick
+  end
+  object csbXor: TTHButton
+    Left = 232
+    Top = 169
+    Width = 36
+    Height = 30
+    Kind = bkSubtle
+    Inset = 1
+    Font.Height = -11
+    ParentFont = False
+    TabStop = False
+    Caption = 'Xor'
+    OnClick = csbPlusClick
+  end
+  object csbLeft: TTHButton
+    Left = 160
+    Top = 139
+    Width = 36
+    Height = 30
+    Kind = bkSubtle
+    Inset = 1
+    Font.Height = -11
+    ParentFont = False
+    TabStop = False
+    Caption = '<<'
+    OnClick = csbPlusClick
+  end
+  object csbRight: TTHButton
+    Left = 196
+    Top = 139
+    Width = 36
+    Height = 30
+    Kind = bkSubtle
+    Inset = 1
+    Font.Height = -11
+    ParentFont = False
+    TabStop = False
+    Caption = '>>'
+    OnClick = csbPlusClick
+  end
+  object csbMod: TTHButton
+    Left = 232
+    Top = 109
+    Width = 36
+    Height = 30
+    Kind = bkSubtle
+    Inset = 1
+    Font.Height = -11
+    ParentFont = False
+    TabStop = False
+    Caption = 'Mod'
+    OnClick = csbPlusClick
+  end
+  object btnBack: TTHButton
+    Left = 160
+    Top = 79
+    Width = 72
+    Height = 26
+    Kind = bkFlat
+    Inset = 1
+    Font.Height = -11
+    ParentFont = False
+    TabStop = False
+    Caption = 'Back'
+    OnClick = btnBackClick
+  end
+  object csbCE: TTHButton
+    Left = 232
+    Top = 79
+    Width = 36
+    Height = 26
+    Kind = bkFlat
+    Inset = 1
+    Font.Height = -11
+    ParentFont = False
+    TabStop = False
+    Caption = 'CE'
+    OnClick = csbCEClick
+  end
+  object csbC: TTHButton
+    Left = 276
+    Top = 79
+    Width = 36
+    Height = 26
+    Kind = bkFlat
+    Inset = 1
+    Font.Height = -11
+    ParentFont = False
+    TabStop = False
+    Caption = 'C'
+    OnClick = csbCClick
+  end
+  object csbMC: TTHButton
+    Left = 8
+    Top = 79
+    Width = 36
+    Height = 26
+    Kind = bkFlat
+    Inset = 1
+    Font.Height = -11
+    ParentFont = False
+    TabStop = False
+    Caption = 'MC'
+    OnClick = csbMCClick
+  end
+  object csbMR: TTHButton
+    Left = 44
+    Top = 79
+    Width = 36
+    Height = 26
+    Kind = bkFlat
+    Inset = 1
+    Font.Height = -11
+    ParentFont = False
+    TabStop = False
+    Caption = 'MR'
+    OnClick = csbMRClick
+  end
+  object csbMS: TTHButton
+    Left = 80
+    Top = 79
+    Width = 36
+    Height = 26
+    Kind = bkFlat
+    Inset = 1
+    Font.Height = -11
+    ParentFont = False
+    TabStop = False
+    Caption = 'MS'
+    OnClick = csbMSClick
+  end
+  object csbMPlus: TTHButton
+    Left = 116
+    Top = 79
+    Width = 36
+    Height = 26
+    Kind = bkFlat
+    Inset = 1
+    Font.Height = -11
+    ParentFont = False
+    TabStop = False
+    Caption = 'M+'
+    OnClick = csbMPlusClick
+  end
+  object edDisplay: TLabel
+    Left = 18
+    Top = 8
+    Width = 284
+    Height = 34
+    Font.Color = clWindowText
+    Font.Height = -18
+    Font.Name = 'Consolas'
+    ParentFont = False
+    Alignment = taRightJustify
+    AutoSize = False
+    Caption = '0'
+    ParentShowHint = False
+    PopupMenu = PopupMenu1
+    ShowHint = True
+    Transparent = True
+    Layout = tlCenter
+  end
+  object lbSign: TLabel
+    Left = 18
+    Top = 8
+    Width = 30
+    Height = 34
+    Font.Color = clWindowText
+    Font.Height = -12
+    Font.Name = 'Consolas'
+    ParentFont = False
+    AutoSize = False
+    Caption = '(-)'
+    Transparent = True
+    Layout = tlCenter
+    Visible = False
+  end
+  object cbRadix: TTHComboBox
+    Left = 8
+    Top = 50
+    Width = 64
+    Height = 23
+    Style = csDropDownList
+    ItemIndex = 0
+    TabOrder = 1
+    TabStop = False
+    Text = 'Hex'
+    OnChange = cbRadixChange
+    Items.Strings = (
+      'Hex'
+      'Dec'
+      'Oct'
+      'Bin')
+  end
+  object cbDataSize: TTHComboBox
+    Left = 76
+    Top = 50
+    Width = 172
+    Height = 23
+    Style = csDropDownList
+    TabOrder = 2
+    TabStop = False
+    OnChange = cbDataSizeChange
+  end
+  object cbMemory: TTHComboBox
+    Left = 256
+    Top = 50
+    Width = 56
+    Height = 23
+    Style = csDropDownList
+    ItemIndex = 0
+    TabOrder = 0
+    TabStop = False
+    Text = 'M0'
+    OnChange = cbMemoryChange
+    Items.Strings = (
+      'M0'
+      'M1'
+      'M2'
+      'M3'
+      'M4'
+      'M5'
+      'M6'
+      'M7')
+  end
+  object PopupMenu1: TPopupMenu
+    Left = 236
+    Top = 72
+    object Copy1: TMenuItem
+      Caption = 'Copy'
+      Hint = 'Copy value to clipboard'
+      OnClick = Copy1Click
+    end
+    object Paste1: TMenuItem
+      Caption = 'Paste'
+      Hint = 'Paste value from clipboard'
+      OnClick = Paste1Click
+    end
+  end
+  object btnOK: TTHButton
+    Left = 160
+    Top = 239
+    Width = 74
+    Height = 26
+    Enabled = False
+    ModalResult = 1
+    OnClick = btnOKClick
+    TabOrder = 46
+  end
+  object btnCancel: TTHButton
+    Left = 238
+    Top = 239
+    Width = 74
+    Height = 26
+    Cancel = True
+    Enabled = False
+    ModalResult = 2
+    OnClick = Cancel1Click
+    TabOrder = 47
+  end
+end

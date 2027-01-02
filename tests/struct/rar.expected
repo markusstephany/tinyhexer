@@ -1,0 +1,89 @@
+Tiny Hexer Structure
+
+RAR archive:
+
+File: 'rar.bin'
+Position: 0x00000000
+
+  Signature (version 5)        526172211A070100
+
+Block 1
+  CRC                          0x355EDEDC  (895409884)
+  Size of the header           3
+  Kind                         1
+    meaning                    archive
+  Flags                        0
+  Flags of the archive         4
+    solid                      yes
+
+Block 2
+  CRC                          0x6C42BC1A  (1816312858)
+  Size of the header           26
+  Kind                         2
+    meaning                    file
+  Flags                        2
+  Size of the data             5
+  Flags of the file            6
+  Size                         5
+  Attributes                   32
+  Changed (seconds from 1970)  0x6B347540  (1798600000)
+    date and time              2026-12-30 03:06:40 UTC
+  CRC of the file              0x3610A686  (907060870)
+  Compression                  0
+    meaning                    stored
+  Made with                    0
+    meaning                    Windows
+  Length of the name           9
+  Name                         'hallo.txt'
+  Data                         5 bytes at 0x0000002F
+
+Block 3
+  CRC                          0xF9B5E3FC  (4189447164)
+  Size of the header           43
+  Kind                         2
+    meaning                    file
+  Flags                        3
+  Size of the extra part       4
+  Size of the data             200
+  Flags of the file            6
+  Size                         70000
+  Attributes                   32
+  Changed (seconds from 1970)  0x6B347540  (1798600000)
+    date and time              2026-12-30 03:06:40 UTC
+  CRC of the file              0xED086180  (3976749440)
+  Compression                  1408
+    meaning                    normal
+  Made with                    0
+    meaning                    Windows
+  Length of the name           17
+  Name                         'größe/daten.bin'
+  Extra part                   4 bytes at 0x00000060
+  Data                         200 bytes at 0x00000064
+
+Block 4
+  CRC                          0x6D34E4D7  (1832182999)
+  Size of the header           19
+  Kind                         2
+    meaning                    file
+  Flags                        0
+  Flags of the file            3
+  Size                         0
+    folder                     yes
+  Attributes                   16
+  Changed (seconds from 1970)  0x6B347540  (1798600000)
+    date and time              2026-12-30 03:06:40 UTC
+  Compression                  0
+    meaning                    stored
+  Made with                    0
+    meaning                    Windows
+  Length of the name           7
+  Name                         'größe'
+
+Block 5
+  CRC                          0x353AB219  (893039129)
+  Size of the header           3
+  Kind                         5
+    meaning                    end of the archive
+  Flags                        0
+
+5 blocks

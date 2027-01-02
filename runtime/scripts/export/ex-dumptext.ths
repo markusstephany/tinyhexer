@@ -1,0 +1,62 @@
+option title "Hex dump as text"
+option group "Hex dump"
+option OPT1 "Text files (*.txt)|*.txt|All files (*.*)|*.*"
+option OPT2 "txt"
+option target, export
+
+=	export the rows as the editor shows them as text (utf-8)
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+require 'convert.ths'
+
+var row longword done sigqword at sigqword left sigqword tick byte clip byte width longword space text offset text line text
+
+call cv_open, 'Text files (*.txt)|*.txt', 'txt'
+call cv_create
+row = filegetprop(cv_in, 'BytesPerRow')
+space = '                                                                                '
+= the last offset is the longest one
+width = textlen(viewrow('offset', cv_start+cv_count-1, 1))
+clip = textlower(cv_name) == '::clipboard'
+if clip
+  = unicode text
+  filesetprop cv_out, 'Clipboard', 13
+else
+  filewrite cv_out, hex2bin('EFBBBF')
+endif
+line = viewrow('ruler', cv_start, row)
+if textchop(line) != ''
+  line = line+' - '+viewrow('rulertext', cv_start, row)
+  if width > 0:line = textcopy(space, 1, width+2)+line:endif
+  line = line+"\r\n"
+  call write
+  offset = '-'
+  while textlen(offset) < textlen(line)
+    concat offset, offset
+  endwhile
+  line = textcopy(offset, 1, textlen(line)-2)+"\r\n"
+  call write
+endif
+while done < cv_count
+  at = cv_start+done
+  left = cv_count-done
+  line = viewrow('hex', at, left)+' - '+viewrow('text', at, left)+"\r\n"
+  if width > 0
+    offset = viewrow('offset', at, 1)
+    line = textcopy(space, 1, width-textlen(offset))+offset+': '+line
+  endif
+  call write
+  inc done, row
+  inc tick
+  if not tick:showprogress cv_count, done:endif
+endwhile
+call cv_close
+end
+
+@@write
+if clip:line = textconvert(line, TEXTCONVERT_UTF8, TEXTCONVERT_UTF16LE):endif
+filewrite cv_out, line
+return

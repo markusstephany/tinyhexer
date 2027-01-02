@@ -1,0 +1,36 @@
+Tiny Hexer Structure
+
+Bitmap Graphic structure:
+
+File: 'bmp.bin'
+Position: 0x00000000
+
+struct tagBITMAPFILEHEADER {
+  WORD   bfType        'BM'            (0x4D42);
+  DWORD  bfSize        0x00000046;
+  WORD   bfReserved1   0x0000;
+  WORD   bfReserved2   0x0000;
+  DWORD  bfOffbits     0x0000003E;
+}
+
+struct tagBITMAPINFOHEADER {
+  DWORD biSize         0x00000028;
+  LONG  biWidth        0x0000000A      (10);
+  LONG  biHeight       0x00000002      (2);
+  WORD  biPlanes       0x0001;
+  WORD  biBitCount     0x0001;         (1);
+  DWORD biCompression  0x00000000;
+  DWORD biSizeImage    0x00000008;
+  LONG  biXPPerMeter   0x00000B13      (2835);
+  LONG  biYPPerMeter   0x00000B13      (2835);
+  DWORD biClrUsed      0x00000002;
+  DWORD biClrImportant 0x00000000;
+}
+
+Color table (2 colors):
+=====================================================
+
+INDEX          BLUE    GREEN   RED     RES.
+
+  0)           10      20      30      00
+  1)           F0      E0      D0      00

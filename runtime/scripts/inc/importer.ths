@@ -1,0 +1,109 @@
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= common part of the import scripts: reads lines, writes the data. usage:
+=   option title, "..."
+=   option target, import
+=   require 'importer.ths'
+=   call im_open
+=   repeat
+=     call im_line:= the next line in im_text
+=     ...
+=     call im_add, data
+=   until im_end
+=   call im_write
+= the data are kept until im_write: a wrong line leaves the current file as it is. im_write
+= replaces all data of the current file and asks before; not if the script got a third
+= parameter 1 (behind source and target).
+=   call im_error, 'message':= stops with the number of the line
+
+require 'def.ths'
+
+option GlobalVars, 1
+
+var im_in file im_out file im_name text im_target text im_text text im_end byte im_size sigqword
+var im_lineno longword im_data text im_part text im_new text im_tick byte
+= virtual offset for a new window
+var im_offset sigqword
+var im_old sigqword im_fixed byte im_ask byte
+goto im_begin
+
+@@im_open
+im_target = '::new'
+im_ask = 1
+if param_count > 2:im_ask = params(2) != '1':endif
+if param_count > 0
+  im_name = params(0)
+  if param_count > 1:im_target = params(1):endif
+else
+  im_name = askopenfilename('Choose file to import', 'All files (*.*)|*.*')
+endif
+im_in = fileopen(im_name)
+im_size = filegetprop(im_in, 'size')
+im_end = im_size == 0
+return
+
+@@im_line
+im_text = ''
+if im_end:return:endif
+filereadtextline im_in im_text
+inc im_lineno
+= byte order mark of utf-8
+if (im_lineno == 1) and (textcopy(im_text, 1, 3) == hex2bin('EFBBBF')):im_text = textcopy(im_text, 4):endif
+im_end = filepos(im_in) >= im_size
+inc im_tick
+if not im_tick:showprogress im_size, filepos(im_in):endif
+return
+
+@@im_add
+pop im_new
+concat im_part, im_new
+if textlen(im_part) > 0x40000
+  concat im_data, im_part
+  im_part = ''
+endif
+return
+
+@@im_error
+pop im_new
+error 'Line '+dec(im_lineno)+': '+im_new
+return
+
+@@im_write
+fileclose im_in
+concat im_data, im_part
+if im_data == '':error 'There are no data to import':endif
+if im_target != '::new':call im_check:endif
+im_out = fileopen(im_target, 'c')
+= room at once
+filesetprop im_out, 'size', textlen(im_data)
+fileseek im_out, 0
+filewrite im_out, im_data
+if (im_target == '::new') and (im_offset != 0):filesetprop im_out, '!Offset', im_offset:endif
+fileclose im_out
+showprogress 100
+return
+
+= before the first change: may the data of the current file go?
+@@im_check
+im_out = fileopen(im_target)
+im_old = filegetprop(im_out, 'size')
+im_fixed = filegetprop(im_out, 'NoSizeChange')
+if im_fixed and (im_old != textlen(im_data))
+  error 'The size of this window is fixed: it has '+dec(im_old)+' bytes, the import has '+dec(textlen(im_data))+'. Nothing was changed'
+endif
+if im_old == 0:im_ask = 0:endif
+= a new window as it was opened
+if not (im_fixed or filegetprop(im_out, 'HasFile') or filegetprop(im_out, 'Modified')):im_ask = 0:endif
+fileclose im_out
+if im_ask
+  if nodialogs
+    error 'Nobody can answer here whether all data of the current window may be replaced. Use "1" as the last parameter of the import to replace them. Nothing was changed'
+  endif
+  if msgbox('Replace all data of the current window ('+dec(im_old)+' bytes) with the imported data ('+dec(textlen(im_data))+' bytes)?', MB_YESNO or MB_ICONWARNING or MB_DEFBUTTON2) != IDYES:end:endif
+endif
+return
+
+@@im_begin

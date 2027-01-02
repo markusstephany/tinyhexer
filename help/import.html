@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Import</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Import</h1>
+
+  <p><b>File/Import reads data written in another format, from a file or from the clipboard, into a new window or into the
+  current file.</b></p>
+
+  <p><img alt="" border="0" src="data/import.png" /></p>
+
+  <ul>
+    <li><b>Import...</b>, <b>Import from clipboard...</b>: into a new window</li>
+
+    <li><b>Import to current file...</b>, <b>Import from clipboard to current file...</b>: see <a href="#current">below</a></li>
+  </ul>
+
+  <p>The format is chosen by the extension of the file, if an import script knows it. Otherwise select it under <b>Format</b>.</p>
+
+  <h2><a name="formats" id="formats"></a>Formats</h2>
+
+  <ul>
+    <li><b>Hex dump</b>: dumps of Tiny Hexer (File/Export), <b>xxd</b>, <b>hexdump -C</b> and <b>od -t x1</b>. The character
+    column is skipped. The first address becomes the virtual offset of the new window. Missing rows are filled with the fill
+    byte of the editor (255 in a new window), a line with * repeats the row before it.</li>
+
+    <li><b>Hex text</b>: hexadecimal numbers without addresses</li>
+
+    <li><b>Base64</b>: also URL-safe (- and _ instead of + and /), data URLs and the parts of a PEM file</li>
+
+    <li><b>Intel Hex</b> (.hex, .int), <b>Motorola S-record</b> (.srec, .mot, .mhx): a dialog asks for the <b>import range</b>
+    of the addresses, and for a new file also for the <b>virtual offset</b> (the address of its first byte) and the <b>fill
+    byte</b> for gaps.</li>
+  </ul>
+
+  <p>If a line of a hex dump, hex text or Base64 is wrong, a message shows its number and nothing is changed.</p>
+
+  <h2><a name="current" id="current"></a>Into the current file</h2>
+
+  <ul>
+    <li>Hex dump, hex text and Base64 replace <b>all</b> data, after a question. If the size is fixed (drives, images, process
+    memory), the imported data must have exactly this size.</li>
+
+    <li>Intel Hex and S-record replace only the bytes at their addresses.</li>
+  </ul>
+
+  <h2><a name="opt" id="opt"></a>Own formats</h2>
+
+  <p>Each format is a <a href="script_language.html">script</a> in the folder scripts\import of Tiny Hexer. Own ones need these
+  directives:</p>
+
+  <ul>
+    <li><a href="script_directives.html#target">OPTION TARGET, IMPORT</a></li>
+
+    <li><a href="script_directives.html#opt15">OPTION TITLE</a>: the name in the list, <b>OPT2</b>: the file extensions</li>
+
+    <li><a href="script_directives.html#group">OPTION GROUP</a>: the heading in the list</li>
+  </ul>
+</main>
+</body>
+</html>

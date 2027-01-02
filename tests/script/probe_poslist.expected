@@ -1,0 +1,28 @@
+a100=0
+a50=0
+a100 doppelt=1
+a100,5=2
+a100,2=2
+a50,0 doppelt=0
+a200,3=4
+a0=0
+a-5=0
+amax=7
+count=8
+0: -5
+1: 0
+2: 50
+3: 100
+4: 100
+5: 100
+6: 200
+7: 9223372036854775807
+desc=Beschreibung
+shifted: 84 184
+shifted: 68 168
+shifted: 84 184
+shifted: 1084 1184
+shifted: 0 100
+"abc" is an invalid integer
+shifted: 0 100
+END

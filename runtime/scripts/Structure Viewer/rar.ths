@@ -1,0 +1,251 @@
+option title, "RAR archive (.rar)"
+=
+=	Tiny Hexer script for the headers of RAR archives, version 1.5 to 4 and 5
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Archives"
+option detect, "0: 'Rar!' 1A 07 00"
+option detect, "0: 'Rar!' 1A 07 01 00"
+require 'structview.ths'
+
+call sv_open
+
+var d longword w word b byte p sigqword q sigqword cnt longword kind sigqword flags sigqword fflags sigqword siz sigqword more byte n text limit longword nxt sigqword v sigqword shift byte t text k sigqword extra sigqword dat sigqword
+limit = 1000
+call sv_need, 7
+fileread editor d
+fileread editor w
+fileread editor b
+if (d != 0x21726152) or ((w != 0x071A) or (b > 1))
+  error 'This is no RAR archive (it does not begin with "Rar!")'
+endif
+fileseek editor, start
+call sv_browser, 'RAR archive'
+cnt = 0
+more = 1
+if b == 0
+  call sv_hex, 'Signature (version 1.5 to 4)', 7
+  p = start + 7
+else
+  call sv_hex, 'Signature (version 5)', 8
+  p = start + 8
+endif
+while more
+  if p >= avail
+    more = 0
+  else
+    if (p + 7) > loaded
+      filewrite browser "\nThe data ends too early, or the drive window holds too few sectors\n"
+      more = 0
+    else
+      if cnt == limit
+        filewrite browser "\n"
+        call sv_link, 'More blocks', p, 7
+        more = 0
+      else
+        cnt = cnt + 1
+        filewrite browser "\nBlock ",dec(cnt),"\n"
+        fileseek editor, p
+        if b == 0: call old: else: call new: endif
+        if nxt <= p
+          filewrite browser "  The size is wrong\n"
+          more = 0
+        endif
+        p = nxt
+      endif
+    endif
+  endif
+endwhile
+filewrite browser "\n",dec(cnt)," blocks\n"
+call sv_close
+end
+
+= a block of version 1.5 to 4
+@@old
+call sv_word, 'CRC'
+call sv_byte, 'Kind'
+kind = sv_v
+n = 'unknown'
+if kind == 0x73: n = 'archive': endif
+if kind == 0x74: n = 'file': endif
+if kind == 0x75: n = 'comment': endif
+if kind == 0x76: n = 'extra information': endif
+if kind == 0x77: n = 'part': endif
+if kind == 0x78: n = 'recovery record': endif
+if kind == 0x79: n = 'signature': endif
+if kind == 0x7A: n = 'service data': endif
+if kind == 0x7B: n = 'end of the archive': endif
+call sv_line, '  meaning', n
+call sv_word, 'Flags'
+flags = sv_v
+call sv_word, 'Size of the header'
+siz = sv_v
+if siz < 7
+  nxt = 0
+  return
+endif
+nxt = p + siz
+if kind == 0x73
+  if (flags and 1) != 0: call sv_line, '  part', 'of several volumes': endif
+  if (flags and 8) != 0: call sv_line, '  solid', 'yes': endif
+  if (flags and 0x80) != 0
+    call sv_line, '  encrypted', 'the headers that follow'
+    more = 0
+  endif
+endif
+if kind == 0x7B
+  more = 0
+  return
+endif
+if (kind == 0x74) or (kind == 0x7A)
+  call sv_long, 'Packed size'
+  siz = sv_v
+  call sv_long, 'Size'
+  call sv_byte, 'Made with'
+  call system, (sv_v - 2)
+  call sv_long, 'CRC of the file'
+  call sv_word, 'Time'
+  v = sv_v
+  call sv_word, 'Date'
+  call sv_line, '  date and time', data2value(data2text(word(v)) + data2text(word(sv_v)), DOSTIME_VALUE, 'invalid')
+  call sv_byte, 'Version to unpack * 10'
+  call sv_byte, 'Method'
+  call method, (sv_v - 0x30)
+  call sv_word, 'Length of the name'
+  v = sv_v
+  call sv_long, 'Attributes'
+  if (flags and 0x100) != 0
+    call sv_long, 'Packed size, upper half'
+    siz = siz + (sv_v << 32)
+    call sv_long, 'Size, upper half'
+  endif
+  = in utf-8 if there is no zero in it; behind a zero it follows in a packed form
+  q = filepos(editor)
+  call sv_need, v
+  k = 0
+  sv_b = 1
+  while (k < v) and (sv_b != 0)
+    fileread editor sv_b
+    if sv_b != 0: k = k + 1: endif
+  endwhile
+  fileseek editor, q
+  sv_cs = TEXTCONVERT_DOS8
+  if ((flags and 0x200) != 0) and (k == v): sv_cs = 0: endif
+  call sv_text, 'Name', k
+  sv_cs = 0
+  if (flags and 4) != 0: call sv_line, '  encrypted', 'yes': endif
+  if siz > 0: call sv_link, 'Packed data', nxt, siz: endif
+  nxt = nxt + siz
+else
+  if (flags and 0x8000) != 0
+    call sv_long, 'Size of the data'
+    nxt = nxt + sv_v
+  endif
+endif
+return
+
+= a block of version 5: most numbers have 7 bits in a byte, the lowest first
+@@new
+call sv_long, 'CRC'
+call number, 'Size of the header'
+nxt = filepos(editor) + v
+call number, 'Kind'
+kind = v
+n = 'unknown'
+if kind == 1: n = 'archive': endif
+if kind == 2: n = 'file': endif
+if kind == 3: n = 'service data': endif
+if kind == 4: n = 'encryption of the headers': endif
+if kind == 5: n = 'end of the archive': endif
+call sv_line, '  meaning', n
+call number, 'Flags'
+flags = v
+extra = 0
+dat = 0
+if (flags and 1) != 0
+  call number, 'Size of the extra part'
+  extra = v
+endif
+if (flags and 2) != 0
+  call number, 'Size of the data'
+  dat = v
+endif
+if kind == 1
+  call number, 'Flags of the archive'
+  fflags = v
+  if (fflags and 1) != 0: call sv_line, '  part', 'of several volumes': endif
+  if (fflags and 4) != 0: call sv_line, '  solid', 'yes': endif
+  if (fflags and 2) != 0: call number, 'Number of the volume': endif
+endif
+if (kind == 2) or (kind == 3)
+  call number, 'Flags of the file'
+  fflags = v
+  call number, 'Size'
+  if (fflags and 1) != 0: call sv_line, '  folder', 'yes': endif
+  call number, 'Attributes'
+  if (fflags and 2) != 0
+    call sv_long, 'Changed (seconds from 1970)'
+    call sv_time, UNIX64_VALUE
+  endif
+  if (fflags and 4) != 0: call sv_long, 'CRC of the file': endif
+  call number, 'Compression'
+  call method, ((v >> 7) and 7)
+  call number, 'Made with'
+  call system, v
+  call number, 'Length of the name'
+  call sv_text, 'Name', v
+endif
+if extra > 0: call sv_link, 'Extra part', (nxt - extra), extra: endif
+if dat > 0: call sv_link, 'Data', nxt, dat: endif
+nxt = nxt + dat
+if kind == 4
+  filewrite browser "  All headers that follow are encrypted\n"
+  more = 0
+endif
+if kind == 5: more = 0: endif
+return
+
+= name: v = a number of version 5
+@@number
+pop t
+v = 0
+shift = 0
+q = filepos(editor)
+repeat
+  call sv_need, 1
+  fileread editor sv_b
+  v = v + (sigqword(sv_b and 0x7F) << shift)
+  shift = shift + 7
+until (sv_b < 0x80) or (shift > 56)
+sv_o = dec(v)
+tagvar sv_o, q, (filepos(editor) - q)
+call sv_line, t, sv_o
+return
+
+@@method
+pop v
+n = 'unknown'
+if v == 0: n = 'stored': endif
+if v == 1: n = 'fastest': endif
+if v == 2: n = 'fast': endif
+if v == 3: n = 'normal': endif
+if v == 4: n = 'good': endif
+if v == 5: n = 'best': endif
+call sv_line, '  meaning', n
+return
+
+= 0: windows, 1: unix, 3 with the old numbers less 2: unix, too
+@@system
+pop v
+n = 'another system'
+if v == 0: n = 'Windows': endif
+if v == 1: n = 'Unix': endif
+if v == -2: n = 'MS-DOS': endif
+call sv_line, '  meaning', n
+return

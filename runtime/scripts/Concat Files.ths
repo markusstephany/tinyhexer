@@ -1,0 +1,57 @@
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+option title, "Concat file fragments"
+
+DEF __AOC__ "Concat files: Choose control file"
+DEF __AOF__ "Control files (*.dat)|*.dat"
+DEF __ERRF1__ "Cannot open "
+DEF __ERRF2__ ""
+= concat files (file.01, ...02,...)
+
+var fname text, path text, filer text, datt text curline dword
+var lenlf dword, pos dword, file1 file, ed file, dat file lines dword
+
+fname = askopenfilename(__AOC__, __AOF__):= get data file
+path = extractpath(fname)
+file1 = fileopen(fname)
+fileread file1 fname
+= edited by hand it may lack the last line break, or have others
+fname = textchop(fname, 't')+"\n"
+datt = fname
+fileclose file1
+lines = 0
+lenlf = textlen("\n")
+@@L0
+pos = textpos("\n", datt)
+inc lines 1
+datt = textcopy(datt, pos+lenlf)
+if (datt != '') 
+  goto L0
+endif
+
+curline = 0
+ed = fileopen('::new', 'c')
+@@L
+pos = textpos("\n", fname)
+filer = path+textchop(textcopy(fname, 1, pos-1), 't')
+fname = textcopy(fname, pos+lenlf)
+if not fileexists(filer) 
+  error __ERRF1__,filer,__ERRF2__
+endif
+
+dat = fileopen(filer)
+fileread dat datt filesize(dat)
+fileclose dat
+
+filewrite ed datt
+showprogress lines, curline
+inc curline 1
+
+if fname != '' 
+  goto L
+endif
+showprogress 100
+

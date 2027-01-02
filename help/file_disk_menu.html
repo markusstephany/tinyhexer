@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>File/Disk menu</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>File/Disk menu</h1>
+
+  <ul>
+    <li><a name="k1E9CA4Akw2" id="k1E9CA4Akw2"></a><b>Open drive</b> (Shift+Alt+D): see <a href="open_drive.html">Open
+    drive/partition</a></li>
+
+    <li><a name="opendiskimage" id="opendiskimage"></a><a name="k1E9CA4Akw3" id="k1E9CA4Akw3"></a><b>Open disk image or
+    large file as drive</b>: see <a href="open_disk_image.html">Open disk image/large file</a></li>
+
+    <li><a name="k1E9CA4Akw4" id="k1E9CA4Akw4"></a><b>Load first sector</b>, <a name="k1E9CA4Akw5"
+    id="k1E9CA4Akw5"></a><b>Load previous sector</b> (Shift+F7), <a name="k1E9CA4Akw6" id="k1E9CA4Akw6"></a><b>Load next
+    sector</b> (Shift+F8), <a name="k1E9CA4Akw7" id="k1E9CA4Akw7"></a><b>Load last sector</b></li>
+
+    <li><a name="goto_sector" id="goto_sector"></a><a name="k1E9CA4Akw8" id="k1E9CA4Akw8"></a><b>Goto sector/position</b>:
+    <code>9</code>: sector 9; <code>+9</code>, <code>-9</code>: from the current one; <code>&gt;9</code>: from the last one;
+    <code>!4711</code>: position in bytes</li>
+
+    <li><a name="writechanges" id="writechanges"></a><a name="k1E9CA4Akw9" id="k1E9CA4Akw9"></a><b>Write changes</b>: writes
+    the changed sectors to the drive</li>
+  </ul>
+
+  <h2><a name="writing" id="writing"></a>Writing to a drive</h2>
+
+  <p><i class="red">There is no backup. Windows can change the same sectors in the meantime, and a wrong sector can make all
+  files of the drive unreadable.</i></p>
+
+  <p>Windows refuses writing to a volume in use (a drive letter), except its boot sectors. Tiny Hexer then asks whether to
+  unmount it for the time of writing. This works only if no program has files open there, so never for the drive Windows
+  runs from. Scripts and AI tools are not asked, they get an error.</p>
+</main>
+</body>
+</html>

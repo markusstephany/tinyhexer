@@ -1,0 +1,133 @@
+object AiToolsSettings: TAiToolsSettings
+  Left = 0
+  Height = 520
+  Top = 0
+  Width = 660
+  ClientHeight = 520
+  ClientWidth = 660
+  Color = clBtnFace
+  ParentColor = False
+  TabOrder = 0
+  object cbEnabled: TCheckBox
+    Left = 24
+    Top = 8
+    Caption = 'Let AI tools (Claude Code, Claude Desktop, ...) use Tiny Hexer'
+    TabOrder = 0
+    OnClick = cbEnabledClick
+  end
+  object lbPort: TLabel
+    Left = 24
+    Top = 40
+    Caption = 'Port (on 127.0.0.1 only)'
+    FocusControl = edPort
+  end
+  object edPort: TTHEdit
+    Left = 24
+    Top = 60
+    Width = 100
+    Height = 23
+    NumbersOnly = True
+    MaxLength = 5
+    TabOrder = 1
+    OnChange = edPortChange
+  end
+  object lbToken: TLabel
+    Left = 24
+    Top = 96
+    Caption = 'Access key'
+    FocusControl = edToken
+  end
+  object edToken: TTHEdit
+    Left = 24
+    Top = 116
+    Width = 500
+    Height = 23
+    ParentColor = True
+    ReadOnly = True
+    TabOrder = 2
+  end
+  object btnNewKey: TTHButton
+    Left = 536
+    Top = 112
+    Width = 100
+    Height = 32
+    Caption = 'New key'
+    TabOrder = 3
+    OnClick = btnNewKeyClick
+  end
+  object lbStatus: TLabel
+    Left = 24
+    Top = 152
+    Width = 612
+    AutoSize = False
+    Caption = ''
+    WordWrap = True
+    Height = 36
+  end
+  object lbConnect: TLabel
+    Left = 24
+    Top = 194
+    Caption = 'Connect an AI tool (copies to the clipboard)'
+  end
+  object btnCopyCode: TTHButton
+    Left = 24
+    Top = 214
+    Width = 300
+    Height = 32
+    Caption = 'Command for Claude Code'
+    TabOrder = 4
+    OnClick = btnCopyCodeClick
+  end
+  object btnCopyDesktop: TTHButton
+    Left = 336
+    Top = 214
+    Width = 300
+    Height = 32
+    Caption = 'Entry for Claude Desktop'
+    TabOrder = 5
+    OnClick = btnCopyDesktopClick
+  end
+  object lbScripts: TLabel
+    Left = 24
+    Top = 262
+    Caption = 'Scripts that AI tools can use as a tool'
+    FocusControl = lvScripts
+  end
+  object lvScripts: TTHListView
+    Left = 24
+    Top = 282
+    Width = 612
+    Height = 172
+    Checkboxes = True
+    Columns = <    
+      item
+        Caption = 'Tool'
+        Width = 150
+      end    
+      item
+        Caption = 'Script'
+        Width = 150
+      end    
+      item
+        AutoSize = True
+        Caption = 'What it does'
+        Width = 290
+      end>
+    HideSelection = False
+    ReadOnly = True
+    RowSelect = True
+    TabOrder = 6
+    ViewStyle = vsReport
+    OnCustomDrawItem = lvScriptsCustomDrawItem
+    OnItemChecked = lvScriptsItemChecked
+  end
+  object lbScriptsNote: TLabel
+    Left = 24
+    Top = 462
+    Width = 612
+    Height = 36
+    AutoSize = False
+    Caption = 'What a script does outside the editor asks as for AI tools (page "Permissions"). Connected AI tools see a change after they connect again.'
+    WordWrap = True
+  end
+end

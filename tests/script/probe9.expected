@@ -1,0 +1,12 @@
+o1 ok
+s1 ERR 69 No current editor
+r1 ERR 69 No current editor
+w1 ERR 69 No current editor
+z1 ERR 69 No current editor
+b1 10 10
+b2 12 12
+b3 4294967307 4294967307
+e1 10 10
+e2 4294967304 4294967304
+e3 4294967304 20
+END

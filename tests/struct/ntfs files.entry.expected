@@ -1,0 +1,127 @@
+Tiny Hexer Structure
+
+NTFS file entry:
+
+File: 'ntfs files.entry.bin'
+Position: 0x00000000
+
+File entry
+  Signature                    'FILE'
+  Offset of the check values   0x0030  (48)
+  Number of check values       0x0003  (3)
+  Log file number              0x0000000000001234  (4660)
+  Sequence number              0x0001  (1)
+  Number of names              0x0001  (1)
+  Offset of the attributes     0x0038  (56)
+  Flags                        0x0001  (1)
+    meaning                    in use
+  Bytes used                   0x000001C0  (448)
+  Bytes reserved               0x00000400  (1024)
+  Base entry                   0x0000000000000000  (0)
+    entry                      0
+  Next attribute number        0x0005  (5)
+  Entry number                 0x00000008  (8)
+
+Attribute $STANDARD_INFORMATION
+  Type                         0x00000010  (16)
+  Length                       0x00000060  (96)
+  Outside of the entry         0x00  (0)
+  Length of the name           0x00  (0)
+  Offset of the name           0x0018  (24)
+  Flags                        0x0000  (0)
+  Number                       0x0000  (0)
+  Length of the value          0x00000048  (72)
+  Offset of the value          0x0018  (24)
+  Indexed                      0x0000  (0)
+  Created                      0x01DD980ACA2CA000  (134430736000000000)
+    date and time              2026-12-30 03:06:40 UTC
+  Changed                      0x01DD980ACAC53680  (134430736010000000)
+    date and time              2026-12-30 03:06:41 UTC
+  Entry changed                0x01DD980ACA2CA000  (134430736000000000)
+    date and time              2026-12-30 03:06:40 UTC
+  Read                         0x01DD980ACA2CA000  (134430736000000000)
+    date and time              2026-12-30 03:06:40 UTC
+  File attributes              0x00000020  (32)
+    meaning                    archive
+  Highest version              0x00000000  (0)
+  Version                      0x00000000  (0)
+  Class                        0x00000000  (0)
+  Owner                        0x00000000  (0)
+  Security number              0x00000100  (256)
+  Quota used                   0x0000000000000000  (0)
+  Change journal number        0x0000000000001267  (4711)
+
+Attribute $FILE_NAME
+  Type                         0x00000030  (48)
+  Length                       0x00000070  (112)
+  Outside of the entry         0x00  (0)
+  Length of the name           0x00  (0)
+  Offset of the name           0x0018  (24)
+  Flags                        0x0000  (0)
+  Number                       0x0000  (0)
+  Length of the value          0x00000054  (84)
+  Offset of the value          0x0018  (24)
+  Indexed                      0x0001  (1)
+  Directory                    0x0005000000000005  (1407374883553285)
+    entry                      5
+  Created                      0x01DD980ACA2CA000  (134430736000000000)
+    date and time              2026-12-30 03:06:40 UTC
+  Changed                      0x01DD980ACA2CA000  (134430736000000000)
+    date and time              2026-12-30 03:06:40 UTC
+  Entry changed                0x01DD980ACA2CA000  (134430736000000000)
+    date and time              2026-12-30 03:06:40 UTC
+  Read                         0x01DD980ACA2CA000  (134430736000000000)
+    date and time              2026-12-30 03:06:40 UTC
+  Reserved size                0x0000000000000400  (1024)
+  Size                         0x0000000000000016  (22)
+  File attributes              0x00000020  (32)
+    meaning                    archive
+  Kind of link                 0x00000000  (0)
+  Length of the name           0x09  (9)
+  Kind of name                 0x03  (3)
+    meaning                    Windows and DOS
+  Name                         'notiz.txt'
+
+Attribute $OBJECT_ID
+  Type                         0x00000040  (64)
+  Length                       0x00000028  (40)
+  Outside of the entry         0x00  (0)
+  Length of the name           0x00  (0)
+  Offset of the name           0x0018  (24)
+  Flags                        0x0000  (0)
+  Number                       0x0000  (0)
+  Length of the value          0x00000010  (16)
+  Offset of the value          0x0018  (24)
+  Indexed                      0x0000  (0)
+  Object                       {03020100-0504-0706-0809-0A0B0C0D0E0F}
+
+Attribute $DATA
+  Type                         0x00000080  (128)
+  Length                       0x00000030  (48)
+  Outside of the entry         0x00  (0)
+  Length of the name           0x00  (0)
+  Offset of the name           0x0018  (24)
+  Flags                        0x0000  (0)
+  Number                       0x0000  (0)
+  Length of the value          0x00000016  (22)
+  Offset of the value          0x0018  (24)
+  Indexed                      0x0000  (0)
+  Value                        22 bytes at 0x00000148
+
+Attribute $DATA 'Zone.Identifier'
+  Type                         0x00000080  (128)
+  Length                       0x00000058  (88)
+  Outside of the entry         0x00  (0)
+  Length of the name           0x0F  (15)
+  Offset of the name           0x0018  (24)
+  Flags                        0x0000  (0)
+  Number                       0x0000  (0)
+  Length of the value          0x0000001A  (26)
+  Offset of the value          0x0038  (56)
+  Indexed                      0x0000  (0)
+  Value                        26 bytes at 0x00000198
+
+Following entries
+  Ein sehr langer Name über das Ende des Sektors hinaus, damit die Prüfwerte zählen.txt 1024 bytes at 0x00000400
+  Bilder/                      1024 bytes at 0x00000800
+  lücke.dat  (deleted)         1024 bytes at 0x00000C00

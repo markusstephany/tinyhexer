@@ -1,0 +1,138 @@
+Tiny Hexer Structure
+
+FAT root directory:
+
+File: 'fatdir.fat32.bin'
+Position: 0x00000000
+
+  File system                  FAT32
+  First cluster                2
+
+Entry 1
+  Volume label                 'VOLUME'
+  Attributes                   0x08  (8)
+    meaning                    volume label
+  Changed                      2023-11-14 22:13:20
+
+Entry 2
+  Long name                    'A longer näme.txt'
+  Name                         'ALONGE~1'
+  Extension                    'TXT'
+  Attributes                   0x20  (32)
+    meaning                    archive
+  Changed                      2023-11-14 22:13:20
+  First cluster                2
+  Size                         0x0000000D  (13)
+  First cluster                13 bytes at 0x00000400
+
+Entry 3
+  Name                         'SUB'
+  Extension                    ''
+  Attributes                   0x10  (16)
+    meaning                    folder
+  Changed                      2023-11-14 22:13:20
+  First cluster                3
+  Size                         0x00000000  (0)
+  Entries of the folder        32 bytes at 0x00000600
+
+Entry 4
+  Name                         'FILL'
+  Extension                    'DAT'
+  Attributes                   0x20  (32)
+    meaning                    archive
+  Changed                      2023-11-14 22:13:20
+  First cluster                0
+  Size                         0x00000000  (0)
+
+Entry 5
+  Name                         'FILL'
+  Extension                    'DAT'
+  Attributes                   0x20  (32)
+    meaning                    archive
+  Changed                      2023-11-14 22:13:20
+  First cluster                0
+  Size                         0x00000000  (0)
+
+Entry 6
+  Name                         'FILL'
+  Extension                    'DAT'
+  Attributes                   0x20  (32)
+    meaning                    archive
+  Changed                      2023-11-14 22:13:20
+  First cluster                0
+  Size                         0x00000000  (0)
+
+Entry 7
+  Name                         'FILL'
+  Extension                    'DAT'
+  Attributes                   0x20  (32)
+    meaning                    archive
+  Changed                      2023-11-14 22:13:20
+  First cluster                0
+  Size                         0x00000000  (0)
+
+Entry 8
+  Name                         'FILL'
+  Extension                    'DAT'
+  Attributes                   0x20  (32)
+    meaning                    archive
+  Changed                      2023-11-14 22:13:20
+  First cluster                0
+  Size                         0x00000000  (0)
+
+Entry 9
+  Name                         'FILL'
+  Extension                    'DAT'
+  Attributes                   0x20  (32)
+    meaning                    archive
+  Changed                      2023-11-14 22:13:20
+  First cluster                0
+  Size                         0x00000000  (0)
+
+Entry 10
+  Name                         'FILL'
+  Extension                    'DAT'
+  Attributes                   0x20  (32)
+    meaning                    archive
+  Changed                      2023-11-14 22:13:20
+  First cluster                0
+  Size                         0x00000000  (0)
+
+Entry 11
+  Name                         'FILL'
+  Extension                    'DAT'
+  Attributes                   0x20  (32)
+    meaning                    archive
+  Changed                      2023-11-14 22:13:20
+  First cluster                0
+  Size                         0x00000000  (0)
+
+Entry 12
+  Name                         'FILL'
+  Extension                    'DAT'
+  Attributes                   0x20  (32)
+    meaning                    archive
+  Changed                      2023-11-14 22:13:20
+  First cluster                0
+  Size                         0x00000000  (0)
+
+Entry 13
+  Name                         'FILL'
+  Extension                    'DAT'
+  Attributes                   0x20  (32)
+    meaning                    archive
+  Changed                      2023-11-14 22:13:20
+  First cluster                0
+  Size                         0x00000000  (0)
+
+Entry 14
+  Name                         'LAST'
+  Extension                    'TXT'
+  Attributes                   0x20  (32)
+    meaning                    archive
+  Changed                      2023-11-14 22:13:20
+  First cluster                5
+  Size                         0x00000003  (3)
+  First cluster                3 bytes at 0x00000A00
+
+14 entries, 1 deleted

@@ -1,0 +1,22 @@
+0 1 0x0000000000000003
+1 0x0000000000000005
+2 0x0000000000000000 0x0000000000000000
+3 0
+4 ERR 1 Unknown GUI element class "BLUBB"
+5 ERR 1 Range check error
+30 memo 0x0000000000000002 a
+b
+10 l get ERR 1 Index 5 is out of range for GUI element "g1.l"
+11 l set ERR 1 Index 5 is out of range for GUI element "g1.l"
+12 l del ERR 1 Index 5 is out of range for GUI element "g1.l"
+13 c get ERR 1 Index 5 is out of range for GUI element "g1.c"
+14 c set ERR 1 Index 5 is out of range for GUI element "g1.c"
+15 c del ERR 1 Index 5 is out of range for GUI element "g1.c"
+16 m get ERR 1 Index 5 is out of range for GUI element "g1.m"
+17 m set ERR 1 Index 5 is out of range for GUI element "g1.m"
+18 m del ERR 1 Index 5 is out of range for GUI element "g1.m"
+19 r get ERR 1 Index 5 is out of range for GUI element "g1.r"
+20 r set ERR 1 Index 5 is out of range for GUI element "g1.r"
+21 r del ERR 1 Index 5 is out of range for GUI element "g1.r"
+22 modal 2
+END

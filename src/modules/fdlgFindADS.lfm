@@ -1,0 +1,144 @@
+object dlgFindADS: TdlgFindADS
+  Left = 422
+  Top = 127
+  BorderStyle = bsDialog
+  Caption = 'Alternate data streams'
+  ClientHeight = 478
+  ClientWidth = 620
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Position = poOwnerFormCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  PixelsPerInch = 96
+  object Label1: TLabel
+    Left = 20
+    Top = 20
+    Width = 400
+    Height = 15
+    Caption = 'Directory to search for alternate data streams:'
+  end
+  object cbDir: TTHEdit
+    Left = 20
+    Top = 40
+    Width = 486
+    Height = 28
+    OnChange = cbDirChange
+    OnKeyPress = cbDirKeyPress
+    TabOrder = 0
+  end
+  object btnSelectDir: TTHButton
+    Left = 512
+    Top = 40
+    Width = 88
+    Height = 28
+    OnClick = btnSelectDirClick
+    Caption = 'Browse...'
+  end
+  object lbFiles: TLabel
+    Left = 20
+    Top = 118
+    Width = 580
+    Height = 15
+    AutoSize = False
+    Visible = False
+  end
+  object cbRecurse: TCheckBox
+    AutoSize = False
+    Left = 20
+    Top = 80
+    Width = 240
+    Height = 20
+    Caption = 'Recurse subdirectories'
+    Enabled = False
+    TabOrder = 1
+  end
+  object lvStreams: TTHListView
+    Left = 20
+    Top = 138
+    Width = 580
+    Height = 220
+    Columns = <
+      item
+        AutoSize = True
+        Caption = 'File name'
+      end
+      item
+        AutoSize = True
+        Caption = 'Stream name'
+      end
+      item
+        Alignment = taRightJustify
+        AutoSize = True
+        Caption = 'Stream size'
+      end>
+    HideSelection = False
+    MultiSelect = True
+    ReadOnly = True
+    RowSelect = True
+    TabOrder = 2
+    ViewStyle = vsReport
+    OnSelectItem = lvStreamsSelectItem
+  end
+  object btnFind: TTHButton
+    Height = 32
+    Width = 140
+    Top = 74
+    Left = 460
+    Caption = 'Find streams'
+    Enabled = False
+    OnClick = btnFindClick
+    TabOrder = 3
+  end
+  object btnOpen: TTHButton
+    Height = 32
+    Width = 140
+    Top = 370
+    Left = 20
+    Caption = 'Edit stream data'
+    Enabled = False
+    OnClick = btnOpenClick
+    TabOrder = 5
+  end
+  object btnDelete: TTHButton
+    Height = 32
+    Width = 96
+    Top = 370
+    Left = 166
+    Caption = 'Delete'
+    Enabled = False
+    OnClick = btnDeleteClick
+    TabOrder = 6
+  end
+  object btnSave: TTHButton
+    Height = 32
+    Width = 332
+    Top = 370
+    Left = 268
+    Caption = 'Save current file in Tiny Hexer to this stream'
+    Enabled = False
+    OnClick = btnSaveClick
+    TabOrder = 7
+  end
+  object pnFooter: TTHFooter
+    Left = 0
+    Top = 414
+    Width = 620
+    Height = 64
+    TabOrder = 8
+    object btnClose: TTHButton
+      Cancel = True
+      ModalResult = 2
+      OnClick = btnCloseClick
+      TabOrder = 4
+    end
+    object btnHelp: TTHButton
+      TabOrder = 5
+      Tag = 1
+    end
+  end
+end

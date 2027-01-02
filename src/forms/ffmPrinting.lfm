@@ -1,0 +1,475 @@
+object fmPrinting: TfmPrinting
+  Left = 343
+  Top = 260
+  ActiveControl = btnPrint
+  AutoScroll = False
+  BorderIcons = [biSystemMenu, biMaximize]
+  Caption = 'Print'
+  Position = poOwnerFormCenter
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  PixelsPerInch = 96
+  ClientHeight = 660
+  ClientWidth = 900
+  Color = clBtnFace
+  Constraints.MinHeight = 480
+  Constraints.MinWidth = 700
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  object Panel2: TPanel
+    Left = 304
+    Top = 0
+    Width = 596
+    Height = 596
+    Align = alClient
+    BevelOuter = bvNone
+    ParentColor = True
+    TabOrder = 1
+    object Panel4: TPanel
+      Left = 0
+      Top = 0
+      Width = 596
+      Height = 41
+      Align = alTop
+      BevelOuter = bvNone
+      ParentColor = True
+      TabOrder = 0
+      Visible = False
+      object Label2: TLabel
+        Left = 0
+        Top = 0
+        Width = 596
+        Height = 24
+        Align = alClient
+        Tag = 200
+        Alignment = taCenter
+        Layout = tlCenter
+      end
+      object ProgressBar1: TTHProgressBar
+        Left = 0
+        Top = 24
+        Width = 596
+        Height = 17
+        Align = alBottom
+        BorderSpacing.Right = 16
+        Tag = 200
+      end
+    end
+    object sbPreview: TScrollBox
+      Left = 0
+      Top = 41
+      Width = 596
+      Height = 507
+      Align = alClient
+      BorderStyle = bsNone
+      Color = $00E8E8E8
+      ParentColor = False
+      TabOrder = 1
+      OnResize = sbPreviewResize
+      object imgPreview: TImage
+        Left = 8
+        Top = 8
+        Width = 41
+        Height = 33
+      end
+    end
+    object Panel1: TPanel
+      Left = 0
+      Top = 548
+      Width = 596
+      Height = 48
+      Align = alBottom
+      BevelOuter = bvNone
+      ParentColor = True
+      TabOrder = 2
+      OnResize = Panel1Resize
+      object btnPrevPage: TTHButton
+        Left = 200
+        Top = 8
+        Width = 32
+        Height = 32
+        Caption = '<'
+        TabOrder = 0
+        Tag = -1
+        ShowHint = True
+        Hint = 'Previous page'
+        OnClick = btnPageClick
+      end
+      object lbPage: TLabel
+        Left = 236
+        Top = 8
+        Width = 140
+        Height = 32
+        Alignment = taCenter
+        AutoSize = False
+        Layout = tlCenter
+      end
+      object btnNextPage: TTHButton
+        Left = 380
+        Top = 8
+        Width = 32
+        Height = 32
+        Caption = '>'
+        TabOrder = 1
+        Tag = 1
+        ShowHint = True
+        Hint = 'Next page'
+        OnClick = btnPageClick
+      end
+      object btnZoom: TTHButton
+        Left = 484
+        Top = 8
+        Width = 90
+        Height = 32
+        Caption = '100 %'
+        TabOrder = 2
+        Anchors = [akTop, akRight]
+        ShowHint = True
+        Hint = 'Zoom (100 %, 200 %, 400 %)'
+        OnClick = btnZoomClick
+      end
+    end
+  end
+  object sbSettings: TScrollBox
+    Left = 0
+    Top = 0
+    Width = 304
+    Height = 596
+    Align = alLeft
+    BorderStyle = bsNone
+    HorzScrollBar.Visible = False
+    Color = clBtnFace
+    ParentColor = False
+    TabOrder = 0
+    object pnMain: TPanel
+      Left = 0
+      Top = 0
+      Width = 304
+      Height = 400
+      Align = alTop
+      BevelOuter = bvNone
+      ParentColor = True
+      TabOrder = 0
+      object lbPrinter: TTHHeading
+        Left = 24
+        Top = 12
+        Caption = 'Printer'
+        FocusControl = cbPrinter
+      end
+      object cbPrinter: TTHComboBox
+        Left = 24
+        Top = 34
+        Width = 252
+        Height = 28
+        Style = csDropDownList
+        ItemHeight = 13
+        TabOrder = 0
+        OnSelect = cbPrinterSelect
+      end
+      object btnPrinter: TTHButton
+        Left = 22
+        Top = 68
+        Width = 150
+        Height = 32
+        Caption = 'Printer properties...'
+        TabOrder = 1
+        OnClick = btnPrinterClick
+      end
+      object hdOutput: TTHHeading
+        Left = 24
+        Top = 116
+        Caption = 'Output'
+      end
+      object lbOrientation: TLabel
+        Left = 24
+        Top = 138
+        Caption = 'Orientation'
+        FocusControl = cbOrientation
+      end
+      object cbOrientation: TTHComboBox
+        Left = 24
+        Top = 156
+        Width = 252
+        Height = 28
+        Style = csDropDownList
+        ItemHeight = 13
+        TabOrder = 2
+        OnSelect = cbOrientationSelect
+      end
+      object lbCopies: TLabel
+        Left = 24
+        Top = 194
+        Caption = 'Copies'
+        FocusControl = edCopies
+      end
+      object edCopies: TTHEdit
+        Left = 24
+        Top = 212
+        Width = 70
+        Height = 23
+        TabOrder = 3
+        NumbersOnly = True
+        MaxLength = 3
+        Text = '1'
+        OnChange = edCopiesChange
+        OnExit = edCopiesExit
+      end
+      object udCopies: TTHUpDown
+        Left = 94
+        Top = 212
+        Width = 17
+        Height = 23
+        TabOrder = 4
+        Associate = edCopies
+        Min = 1
+        Max = 999
+        Position = 1
+      end
+      object lbPages: TLabel
+        Left = 24
+        Top = 246
+        Caption = 'Pages'
+        FocusControl = cbPages
+      end
+      object cbPages: TTHComboBox
+        Left = 24
+        Top = 264
+        Width = 252
+        Height = 28
+        Style = csDropDownList
+        ItemHeight = 13
+        TabOrder = 5
+        OnSelect = cbPagesSelect
+      end
+      object lbColorMode: TLabel
+        Left = 24
+        Top = 302
+        Caption = 'Color mode'
+        FocusControl = cbColorMode
+      end
+      object cbColorMode: TTHComboBox
+        Left = 24
+        Top = 320
+        Width = 252
+        Height = 28
+        Style = csDropDownList
+        ItemHeight = 13
+        TabOrder = 6
+        OnSelect = cbColorModeSelect
+      end
+      object btnMore: TTHButton
+        Left = 16
+        Top = 364
+        Width = 130
+        Height = 32
+        Caption = 'More settings'
+        TabOrder = 7
+        Kind = bkHeading
+        OnClick = btnMoreClick
+      end
+    end
+    object pnMore: TPanel
+      Left = 0
+      Top = 400
+      Width = 304
+      Height = 488
+      Align = alTop
+      BevelOuter = bvNone
+      ParentColor = True
+      TabOrder = 1
+      Visible = False
+      object hdPage: TTHHeading
+        Left = 24
+        Top = 6
+        Caption = 'Page'
+      end
+      object lbPaper: TLabel
+        Left = 24
+        Top = 30
+        Caption = 'Paper size'
+        FocusControl = cbPaper
+      end
+      object cbPaper: TTHComboBox
+        Left = 24
+        Top = 48
+        Width = 252
+        Height = 28
+        Style = csDropDownList
+        ItemHeight = 13
+        TabOrder = 0
+        OnSelect = cbPaperSelect
+      end
+      object lbHeadMargins: TLabel
+        Left = 24
+        Top = 88
+        Caption = 'Margins in millimeters'
+      end
+      object lbMarginTop: TLabel
+        Left = 24
+        Top = 108
+        Caption = 'Top'
+        FocusControl = edMarginTop
+      end
+      object edMarginTop: TTHEdit
+        Left = 24
+        Top = 126
+        Width = 122
+        Height = 23
+        TabOrder = 1
+        OnChange = edMarginTopChange
+      end
+      object lbMarginBottom: TLabel
+        Left = 154
+        Top = 108
+        Caption = 'Bottom'
+        FocusControl = edMarginBottom
+      end
+      object edMarginBottom: TTHEdit
+        Left = 154
+        Top = 126
+        Width = 122
+        Height = 23
+        TabOrder = 2
+        OnChange = edMarginTopChange
+      end
+      object lbMarginLeft: TLabel
+        Left = 24
+        Top = 156
+        Caption = 'Left'
+        FocusControl = edMarginLeft
+      end
+      object edMarginLeft: TTHEdit
+        Left = 24
+        Top = 174
+        Width = 122
+        Height = 23
+        TabOrder = 3
+        OnChange = edMarginTopChange
+      end
+      object lbMarginRight: TLabel
+        Left = 154
+        Top = 156
+        Caption = 'Right'
+        FocusControl = edMarginRight
+      end
+      object edMarginRight: TTHEdit
+        Left = 154
+        Top = 174
+        Width = 122
+        Height = 23
+        TabOrder = 4
+        OnChange = edMarginTopChange
+      end
+      object hdContent: TTHHeading
+        Left = 24
+        Top = 212
+        Caption = 'Content'
+      end
+      object lbFont: TLabel
+        Left = 24
+        Top = 236
+        Caption = 'Font'
+      end
+      object edFont: TTHEdit
+        Left = 24
+        Top = 258
+        Width = 166
+        Height = 23
+        TabOrder = 5
+        ReadOnly = True
+        TabStop = False
+      end
+      object btnFont: TTHButton
+        Left = 196
+        Top = 253
+        Width = 82
+        Height = 32
+        Caption = 'Change...'
+        TabOrder = 6
+        OnClick = btnFontClick
+      end
+      object cbHLSel: TCheckBox
+        Left = 24
+        Top = 298
+        Caption = 'Highlight the selection'
+        TabOrder = 7
+        OnClick = cbHLSelClick
+      end
+      object cbRuler: TCheckBox
+        Left = 24
+        Top = 324
+        Caption = 'Print the ruler'
+        TabOrder = 8
+        OnClick = cbRulerClick
+      end
+      object hdHeadFoot: TTHHeading
+        Left = 24
+        Top = 356
+        Caption = 'Header and footer'
+      end
+      object Label3: TLabel
+        Left = 24
+        Top = 380
+        Caption = 'Page header'
+        FocusControl = edPageHeader
+      end
+      object edPageHeader: TTHEdit
+        Left = 24
+        Top = 398
+        Width = 252
+        Height = 23
+        TabOrder = 9
+        OnChange = edPageHeaderChange
+      end
+      object Label4: TLabel
+        Left = 24
+        Top = 432
+        Caption = 'Page footer'
+        FocusControl = edPageFooter
+      end
+      object edPageFooter: TTHEdit
+        Left = 24
+        Top = 450
+        Width = 252
+        Height = 23
+        TabOrder = 10
+        OnChange = edPageHeaderChange
+      end
+    end
+  end
+  object pnFooter: TTHFooter
+    Left = 0
+    Top = 596
+    Width = 900
+    Height = 64
+    TabOrder = 2
+    object btnPrint: TTHButton
+      Caption = 'Print'
+      Default = True
+      TabOrder = 0
+      OnClick = btnPrintClick
+    end
+    object btnCancel: TTHButton
+      Tag = 200
+      Cancel = True
+      TabOrder = 1
+      OnClick = btnCancelClick
+    end
+    object btnHelp_1: TTHButton
+      Caption = 'Help'
+      TabOrder = 2
+      Tag = 1
+      OnClick = btnHelp_1Click
+    end
+  end
+  object FontDialog1: TFontDialog
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'MS Sans Serif'
+    Options = [fdEffects, fdFixedPitchOnly]
+    Left = 412
+    Top = 64
+  end
+end

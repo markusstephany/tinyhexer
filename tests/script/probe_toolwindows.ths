@@ -1,0 +1,82 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= ask for tool windows: names, state, side, in front
+var o file
+var i longword
+var n text
+var r text
+var s text
+r = ''
+i = 0
+while i < toolwindow_count
+  n = toolwindows(i)
+  r = r+n+' '+toolwindow(n,'state')+"\r\n"
+  inc i, 1
+endwhile
+r = r+'dahinter: "'+toolwindows(toolwindow_count)+'"'+"\r\n"
+n = 'toolsCALCULATOR'
+r = r+toolwindow(n,'title')+' "'+toolwindow(n,'side')+'" '+toolwindow(n,'front')+"\r\n"
+!CMD.ToolsCalculator 1
+r = r+toolwindow(n,'state')+' '+toolwindow(n,'side')+' '+toolwindow(n,'front')+"\r\n"
+!CMD.ToolsStructureViewer 1
+r = r+toolwindow(n,'state')+' '+toolwindow(n,'side')+' '+toolwindow(n,'front')+"\r\n"
+!CMD.ToolsStructureViewer 0
+r = r+toolwindow(n,'state')+' '+toolwindow(n,'side')+' '+toolwindow(n,'front')+"\r\n"
+!CMD.ToolsCalculator 0
+r = r+toolwindow(n,'state')+' "'+toolwindow(n,'side')+'" '+toolwindow(n,'front')+"\r\n"
+errorhandler e1
+n = toolwindow('gibtesnicht','state')
+@@e1
+r = r+errormessage+"\r\n"
+errorhandler e2
+n = toolwindow('ToolsCalculator','gibtesnicht')
+@@e2
+r = r+errormessage+"\r\n"
+= the whole arrangement: set, read, back
+r = r+toolwindow_layout+"\r\n"
+toolwindow_layout = 'R300:[TdlgCalc,TfmStructView*]|AB200:[TfmPosList]#TdlgCalc;TfmStructView;TfmPosList'
+i = 0
+while i < 3
+  n = toolwindows(i)
+  r = r+n+' '+toolwindow(n,'state')+' '+toolwindow(n,'side')+' '+toolwindow(n,'front')+"\r\n"
+  inc i, 1
+endwhile
+s = toolwindow_layout
+!CMD.ToolsCalculator 0
+r = r+textcopy(s, textpos('#',s), 100)+"\r\n"
+toolwindow_layout = '#'
+r = r+toolwindow_layout+"\r\n"
+toolwindow_layout = s
+n = 'nein'
+if toolwindow_layout == s
+  n = 'ja'
+endif
+r = r+'wie vorher: '+n+"\r\n"
+errorhandler e3
+toolwindow_layout = 'falsch'
+@@e3
+r = r+errormessage+"\r\n"
+= nonsense changes nothing, a place outside comes onto the screen
+s = toolwindow_layout
+errorhandler e4
+toolwindow_layout = 'Labc:[TdlgCalc]#TdlgCalc'
+@@e4
+r = r+dec(errornumber)+"\r\n"
+n = 'nein'
+if toolwindow_layout == s
+  n = 'ja'
+endif
+r = r+'unveraendert: '+n+"\r\n"
+toolwindow_layout = 'AB200:[TfmPosList]#TdlgCalc:50000,50000,50300,50300;TfmPosList'
+r = r+toolwindow('ToolsCalculator','state')+"\r\n"
+n = 'nein'
+if (textpos('50000', toolwindow_layout) == 0) and (textpos('AB200:[TfmPosList]', toolwindow_layout) != 0)
+  n = 'ja'
+endif
+r = r+'auf dem Bildschirm: '+n+"\r\n"
+o = fileopen(envparse('%TH_OUT%'),'c')
+filewrite o, r
+fileclose o

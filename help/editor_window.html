@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Editor window</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Editor window</h1>
+
+  <p><b>Shows the data of one file, drive or process as bytes and as characters.</b></p>
+
+  <a name="editorparts" id="editorparts"></a>
+
+  <p><img alt="" border="0" src="data/editor.png" /></p>
+
+  <ul>
+    <li><b>Ruler bar</b>: index of the bytes in the row</li>
+
+    <li><b>Offset pane</b>: position of the first byte of each row. Its context menu changes the number format.</li>
+
+    <li><b>Hexadecimal field</b>: the bytes</li>
+
+    <li><b>Character field</b>: the same bytes as characters of the <a href="view_menu.html#charactertranslation">character
+    set</a></li>
+
+    <li><b>Cursor</b>: a line in insert mode, a block in overwrite mode. A dotted frame shows the same place in the other
+    field.</li>
+
+    <li><b>Bookmarks</b>: the number of a bookmark beside its row</li>
+  </ul>
+
+  <h2><a name="keyboard" id="keyboard"></a><a name="k1E9CA4Akw2" id="k1E9CA4Akw2"></a>Keyboard</h2>
+
+  <ul>
+    <li><b>Tab</b>, <b>Ctrl+T</b>: switches between hexadecimal and character field</li>
+
+    <li><b>Insert</b>: switches between insert and overwrite mode</li>
+
+    <li><b>Shift</b> and the keys that move the cursor: selects</li>
+
+    <li><b>Ctrl+Shift+1</b> to <b>9</b>: sets a bookmark of this file. <b>Ctrl+1</b> to <b>9</b>: goes there</li>
+  </ul>
+
+  <p>Menu commands: see <a href="settings.html#shortcuts">Shortcuts</a>.</p>
+
+  <h2><a name="mouse" id="mouse"></a><a name="k1E9CA4Akw3" id="k1E9CA4Akw3"></a>Mouse</h2>
+
+  <ul>
+    <li><b>Drag</b>: selects. To the right of the last column the whole row is selected, below the last row everything up to
+    the end.</li>
+
+    <li><b>Drag a selection</b>: moves or copies it to another place, another editor window or another program</li>
+
+    <li><b>Ctrl and wheel</b>: changes the number of bytes per row</li>
+
+    <li><b>Right click</b>: undo, redo, cut, copy, paste, select all, store in position list, and entries of <a href="script_directives.html#menu">scripts</a>. In the offset
+    pane: number format, absolute offset, no editing</li>
+
+    <li><b>Files from the Explorer</b>: drop them on the toolbar or the status bar to open them</li>
+  </ul>
+</main>
+</body>
+</html>

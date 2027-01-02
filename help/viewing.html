@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Viewing and navigating</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Viewing and navigating</h1>
+
+  <h2><a name="characters" id="characters"></a>Character sets</h2>
+
+  <p><b>View/<a href="view_menu.html#charactertranslation">Character translation</a></b>: how the character pane reads the
+  bytes, for example Windows, DOS, EBCDIC, UTF-8, UTF-16 or a <a href="character_table.html">table of your own</a>. It
+  changes only the view. To change the data, use <a href="convert.html">Edit/Convert...</a></p>
+
+  <h2><a name="goto" id="goto"></a>Going to a position</h2>
+
+  <p><b>Edit/Goto...</b> (Ctrl+G), decimal or hexadecimal with <code>0x</code>:</p>
+
+  <ul>
+    <li><code>100</code>: from the start of the file</li>
+
+    <li><code>+100</code>, <code>-100</code>: from the cursor</li>
+
+    <li><code>&gt;100</code>: from the end of the file</li>
+
+    <li><code>!100</code>: virtual offset, if the first byte of the window has another address than 0</li>
+  </ul>
+
+  <h2><a name="bookmarks" id="bookmarks"></a>Bookmarks</h2>
+
+  <ul>
+    <li><b>In a file</b>: Ctrl+Shift+1 to 9 sets one of nine, Ctrl+1 to 9 goes there. They are kept for each file.</li>
+
+    <li><b>For all files</b>: Bookmarks/Add bookmark... (Ctrl+D) keeps position and selection with a name, see <a
+    href="bookmarks_menu.html">Bookmarks menu</a>.</li>
+
+    <li><b>Any number of places</b>: Edit/Store in position list, see <a href="position_list.html">Position list</a></li>
+  </ul>
+
+  <h2><a name="windows" id="windows"></a>Between windows</h2>
+
+  <ul>
+    <li><b>Edit/Search tools/Find editor</b>: finds an open file by a part of its name, see <a
+    href="editor_finder.html">Editor finder</a></li>
+
+    <li><b>View/<a href="view_menu.html#synchronize">Synchronize...</a></b>: two windows scroll together. Shift+Tab switches
+    between them.</li>
+  </ul>
+
+  <h2><a name="look" id="look"></a>Look</h2>
+
+  <ul>
+    <li>Bytes per row: Ctrl and the mouse wheel</li>
+
+    <li>Columns, font, colors: <a href="editor_settings.html">Tools/Editor settings...</a> (Ctrl+Alt+O)</li>
+
+    <li><b>View/No editing</b>: protects the data from changes by mouse and keyboard</li>
+  </ul>
+</main>
+</body>
+</html>

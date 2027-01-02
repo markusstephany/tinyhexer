@@ -1,0 +1,42 @@
+# Lazarus / FPC build output
+lib/
+backup/
+*.compiled
+*.o
+*.ppu
+*.a
+*.exe
+*.dbg
+*.lps
+*.rsj
+*.res
+# resources of the program and its components (the other *.res are made by lazarus)
+!src/res/*.res
+!src/res/*.RES
+!src/components/*.RES
+
+# Python
+__pycache__/
+*.pyc
+
+*.log
+
+# built program and run time files
+/bin/
+/bin64/
+*.ths
+# the scripts that come with the program
+!/runtime/scripts/**/*.ths
+# the script probes
+!/tests/script/**/*.ths
+
+# scripts and settings next to testorig (copies from bin)
+tests/orig/*.ths
+tests/orig/*.hlt
+
+# release files of tools\package.ps1
+/dist/
+
+# build output of the user interface tests
+/tests/ui/bin/
+/tests/ui/obj/

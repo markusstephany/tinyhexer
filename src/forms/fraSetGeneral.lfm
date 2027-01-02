@@ -1,0 +1,100 @@
+object GeneralSettings: TGeneralSettings
+  Left = 0
+  Height = 368
+  Top = 0
+  Width = 660
+  ClientHeight = 368
+  ClientWidth = 660
+  Color = clBtnFace
+  ParentColor = False
+  TabOrder = 0
+  object lbHeadStartup: TLabel
+    Left = 24
+    Top = 8
+    Caption = 'Startup'
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    Font.Style = []
+    ParentFont = False
+  end
+  object cbNewWindow: TCheckBox
+    Left = 24
+    Top = 36
+    Caption = 'Open a new editor window at startup'
+    TabOrder = 0
+  end
+  object cbMultiInst: TCheckBox
+    Left = 24
+    Top = 64
+    Caption = 'Allow multiple instances'
+    TabOrder = 1
+  end
+  object cbExplorerIntegration: TCheckBox
+    Left = 24
+    Top = 92
+    Caption = 'Explorer integration'
+    TabOrder = 2
+  end
+  object lbHeadWindows: TLabel
+    Left = 24
+    Top = 132
+    Caption = 'Windows'
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    Font.Style = []
+    ParentFont = False
+  end
+  object cbMaximizeChildren: TCheckBox
+    Left = 24
+    Top = 160
+    Caption = 'Maximize new editor windows'
+    TabOrder = 3
+  end
+  object cbSynchronizeDoTile: TCheckBox
+    Left = 24
+    Top = 188
+    Caption = 'Tile windows vertically when syncing views'
+    TabOrder = 4
+  end
+  object cbWheelZoom: TCheckBox
+    Left = 24
+    Top = 216
+    Caption = 'Use the mouse wheel for zooming'
+    TabOrder = 5
+  end
+  object cbNotify: TCheckBox
+    Left = 24
+    Top = 244
+    Caption = 'Notify me when a dialog waits and Tiny Hexer is in the background'
+    TabOrder = 6
+  end
+  object lbHeadNumbers: TLabel
+    Left = 24
+    Top = 284
+    Caption = 'Numbers'
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    Font.Style = []
+    ParentFont = False
+  end
+  object lbFloats: TLabel
+    Left = 24
+    Top = 312
+    Caption = 'Floating point numbers'
+    FocusControl = cbFloats
+  end
+  object cbFloats: TTHComboBox
+    Left = 24
+    Top = 332
+    Width = 240
+    Items.Strings = (
+      'Exact (2.79999995231628418)'
+      'Short (2.8)'
+    )
+    TabOrder = 7
+    Style = csDropDownList
+  end
+end

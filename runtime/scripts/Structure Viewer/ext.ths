@@ -1,0 +1,116 @@
+option title, "ext2/ext3/ext4 superblock"
+=
+=	Tiny Hexer script for the superblock of ext2, ext3 and ext4 volumes
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Drives and file systems"
+option detect, "0x438: 53 EF; 0x44C: 00/01 00 00 00"
+require 'structview.ths'
+
+call sv_open
+
+var sb sigqword bs sigqword blocks sigqword perblk sigqword perino sigqword first sigqword compat sigqword incompat sigqword ro sigqword
+var groups sigqword dsz sigqword rev sigqword n text
+sb = start + 1024
+if (sb + 1024) > loaded
+  error 'The data ends too early, or the drive window holds too few sectors (the superblock is at offset 1024)'
+endif
+fileseek editor, (sb + 56)
+fileread editor sv_w
+if sv_w != 0xEF53
+  error 'This is no ext2, ext3 or ext4 volume (the magic number 0xEF53 is missing)'
+endif
+call sv_browser, 'ext2/ext3/ext4 superblock'
+fileseek editor, sb
+filewrite browser "Superblock\n"
+call sv_long, 's_inodes_count'
+call sv_long, 's_blocks_count'
+blocks = sv_v
+call sv_long, 's_r_blocks_count'
+call sv_long, 's_free_blocks_count'
+call sv_long, 's_free_inodes_count'
+call sv_long, 's_first_data_block'
+first = sv_v
+call sv_long, 's_log_block_size'
+bs = sv_v
+call sv_long, 's_log_cluster_size'
+call sv_long, 's_blocks_per_group'
+perblk = sv_v
+call sv_long, 's_clusters_per_group'
+call sv_long, 's_inodes_per_group'
+perino = sv_v
+call sv_long, 's_mtime (Unix time)'
+call sv_long, 's_wtime (Unix time)'
+call sv_word, 's_mnt_count'
+call sv_word, 's_max_mnt_count'
+call sv_word, 's_magic'
+call sv_word, 's_state'
+call sv_word, 's_errors'
+call sv_word, 's_minor_rev_level'
+call sv_long, 's_lastcheck (Unix time)'
+call sv_long, 's_checkinterval'
+call sv_long, 's_creator_os'
+call sv_long, 's_rev_level'
+rev = sv_v
+call sv_word, 's_def_resuid'
+call sv_word, 's_def_resgid'
+compat = 0
+incompat = 0
+ro = 0
+dsz = 32
+if rev >= 1
+  call sv_long, 's_first_ino'
+  call sv_word, 's_inode_size'
+  call sv_word, 's_block_group_nr'
+  call sv_long, 's_feature_compat'
+  compat = sv_v
+  call sv_long, 's_feature_incompat'
+  incompat = sv_v
+  call sv_long, 's_feature_ro_compat'
+  ro = sv_v
+  call uuid, 's_uuid'
+  call sv_text, 's_volume_name', 16
+  call sv_text, 's_last_mounted', 64
+endif
+if (incompat and 0x80) != 0
+  fileseek editor, (sb + 254)
+  call sv_word, 's_desc_size'
+  if sv_v >= 32: dsz = sv_v: endif
+  fileseek editor, (sb + 336)
+  call sv_long, 's_blocks_count_hi'
+  blocks = blocks + (sv_v << 32)
+endif
+
+n = 'ext2'
+if (compat and 4) != 0: n = 'ext3': endif
+if ((incompat and 0x2C0) != 0) or ((ro and 0x78) != 0): n = 'ext4': endif
+filewrite browser "\nVolume layout\n"
+call sv_line, 'File system (by features)', n
+if (bs > 6) or (perblk == 0)
+  filewrite browser "\nThe size of a block or group is invalid.\n"
+else
+  bs = 1024 << bs
+  groups = (((blocks - first) + perblk) - 1) / perblk
+  call sv_line, 'Bytes per block', dec(bs)
+  call sv_size, 'Size', (blocks * bs)
+  call sv_line, 'Block groups', dec(groups)
+  call sv_link, 'Group descriptors', (start + ((first + 1) * bs)), (groups * dsz)
+endif
+call sv_close
+end
+
+= the uuid is stored in the order it is written
+@@uuid
+call sv_name
+sv_p = filepos(editor)
+fileread editor sv_t, 16
+sv_o = textlower(textcopy(data2valuebe(sv_t, GUID_VALUE), 2, 36))
+tagvar sv_o, sv_p, 16
+filewrite browser sv_o,"\n"
+return

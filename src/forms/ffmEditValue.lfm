@@ -1,0 +1,248 @@
+object fmEditValue: TfmEditValue
+  Left = 462
+  Top = 209
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsToolWindow
+  Caption = 'Value editor'
+  ClientHeight = 190
+  ClientWidth = 360
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Position = poDefault
+  ScreenSnap = True
+  OnActivate = FormActivate
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  PixelsPerInch = 96
+  object Label1: TLabel
+    Left = 8
+    Top = 12
+    FocusControl = cbDataType
+    Caption = 'Type'
+  end
+  object cbDataType: TTHComboBox
+    Left = 56
+    Top = 8
+    Width = 200
+    TabOrder = 0
+    Style = csDropDownList
+    ItemHeight = 13
+    OnSelect = cbDataTypeClick
+  end
+  object cbBigEndian: TCheckBox
+    Left = 264
+    Top = 10
+    TabOrder = 1
+    Caption = 'Big endian'
+    OnClick = cbBigEndianClick
+  end
+  object Label2: TLabel
+    Left = 8
+    Top = 40
+    Caption = 'Value'
+  end
+  object Label4: TLabel
+    Left = 264
+    Top = 40
+    Caption = 'Radix'
+  end
+  object cbBase: TTHComboBox
+    Left = 300
+    Top = 36
+    Width = 52
+    TabOrder = 3
+    Style = csDropDownList
+    ItemHeight = 13
+    ItemIndex = 2
+    Text = '16'
+    OnSelect = cbBaseClick
+    Items.Strings = (
+      '8'
+      '10'
+      '16')
+  end
+  object Label3: TLabel
+    Left = 8
+    Top = 68
+    FocusControl = ScrollBox1
+    Caption = 'Bits'
+  end
+  object ScrollBox1: TScrollBox
+    Left = 56
+    Top = 64
+    Width = 296
+    Height = 84
+    VertScrollBar.Visible = False
+    TabOrder = 4
+    OnContextPopup = ScrollBox1ContextPopup
+    PopupMenu = PopupMenu1
+    object pbBits: TPaintBox
+      Left = 0
+      Top = 0
+      Width = 105
+      Height = 65
+      Align = alLeft
+      Font.Color = clWindowText
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = pbBitsClick
+      OnMouseMove = pbBitsMouseMove
+      OnPaint = pbBitsPaint
+    end
+  end
+  object btnMinus: TTHButton
+    Left = 56
+    Top = 156
+    Width = 32
+    Height = 26
+    Caption = '<<'
+    ShowHint = True
+    Hint = 'Back by the data size'
+    TabOrder = 5
+    OnClick = btnMinusClick
+  end
+  object btnMinus1: TTHButton
+    Left = 90
+    Top = 156
+    Width = 32
+    Height = 26
+    Caption = '<'
+    ShowHint = True
+    Hint = 'Back by one byte'
+    TabOrder = 6
+    OnClick = btnMinus1Click
+  end
+  object btnPlus1: TTHButton
+    Left = 124
+    Top = 156
+    Width = 32
+    Height = 26
+    Caption = '>'
+    ShowHint = True
+    Hint = 'Forward by one byte'
+    TabOrder = 7
+    OnClick = btnPlus1Click
+  end
+  object btnPlus: TTHButton
+    Left = 158
+    Top = 156
+    Width = 32
+    Height = 26
+    Caption = '>>'
+    ShowHint = True
+    Hint = 'Forward by the data size'
+    TabOrder = 8
+    OnClick = btnPlusClick
+  end
+  object btnFind: TTHButton
+    Left = 196
+    Top = 156
+    Width = 50
+    Height = 26
+    TabOrder = 9
+  end
+  object btnHelp_1: TTHButton
+    Left = 250
+    Top = 156
+    Width = 26
+    Height = 26
+    Caption = '?'
+    Hint = 'Help'
+    ShowHint = True
+    HelpType = htKeyword
+    TabOrder = 10
+    OnClick = btnHelp_1Click
+  end
+  object btnApply: TTHButton
+    Left = 280
+    Top = 156
+    Width = 72
+    Height = 26
+    Caption = 'Apply'
+    Hint = 'Apply changes'
+    ShowHint = True
+    TabOrder = 11
+    OnClick = btnApplyClick
+  end
+  object PopupMenu1: TPopupMenu
+    OnPopup = PopupMenu1Popup
+    Left = 152
+    Top = 12
+    object Switchcurrentbyte1: TMenuItem
+      Caption = 'Switch current byte'
+      OnClick = Switchcurrentbyte1Click
+    end
+    object Switchallbytes1: TMenuItem
+      Caption = 'Switch all bytes'
+      OnClick = Switchallbytes1Click
+    end
+    object N2: TMenuItem
+      Caption = '-'
+    end
+    object Clearcurrentbyte1: TMenuItem
+      Caption = 'Clear current byte'
+      OnClick = Clearcurrentbyte1Click
+    end
+    object Clearallbytes1: TMenuItem
+      Caption = 'Clear all bytes'
+      OnClick = Clearallbytes1Click
+    end
+  end
+  object ActionList1: TActionList
+    Left = 168
+    Top = 88
+    object acEditValueSearch: TAction
+      Category = 'EditValue'
+      Caption = 'Find'
+      Hint = 'Search for the current value'
+      ImageIndex = 9
+      OnExecute = acEditValueSearchExecute
+      OnUpdate = acEditValueSearchUpdate
+    end
+  end
+  object EditPopup: TPopupMenu
+    OnPopup = EditPopupPopup
+    Left = 216
+    Top = 28
+    object Undo1: TMenuItem
+      Caption = 'Undo'
+      OnClick = Undo1Click
+    end
+    object N1: TMenuItem
+      Caption = '-'
+    end
+    object Cut1: TMenuItem
+      Caption = 'Cut'
+      OnClick = Cut1Click
+    end
+    object Copy1: TMenuItem
+      Caption = 'Copy'
+      OnClick = Copy1Click
+    end
+    object CopyasHex1: TMenuItem
+      Caption = 'Copy as Hex'
+      OnClick = CopyasHex1Click
+    end
+    object Paste1: TMenuItem
+      Caption = 'Paste'
+      OnClick = Paste1Click
+    end
+    object Delete1: TMenuItem
+      Caption = 'Delete'
+      OnClick = Delete1Click
+    end
+    object N3: TMenuItem
+      Caption = '-'
+    end
+    object SelectAll1: TMenuItem
+      Caption = 'Select All'
+      OnClick = SelectAll1Click
+    end
+  end
+end

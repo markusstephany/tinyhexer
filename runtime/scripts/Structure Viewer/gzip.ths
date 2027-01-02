@@ -1,0 +1,68 @@
+option title, "Gzip archive (.gz)"
+=
+=	Tiny Hexer script for gzip archives
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Archives"
+option detect, "0: 1F 8B 08"
+require 'structview.ths'
+
+call sv_open
+
+var a word fl byte p sigqword n text
+call sv_need, 10
+fileread editor a
+if a != 0x8B1F
+  error 'This is no gzip archive (it does not begin with 1F 8B)'
+endif
+fileseek editor, start
+call sv_browser, 'gzip archive'
+call sv_hex, 'Signature', 2
+call sv_byte, 'Compression'
+n = 'unknown'
+if sv_v == 8: n = 'deflate': endif
+call sv_line, '  meaning', n
+call sv_byte, 'Flags'
+fl = byte(sv_v)
+if (fl and 1) != 0: call sv_line, '', '01  probably text': endif
+if (fl and 2) != 0: call sv_line, '', '02  checksum of the header': endif
+if (fl and 4) != 0: call sv_line, '', '04  extra field': endif
+if (fl and 8) != 0: call sv_line, '', '08  file name': endif
+if (fl and 16) != 0: call sv_line, '', '10  comment': endif
+call sv_long, 'Time (seconds since 1970)'
+call sv_byte, 'Extra flags'
+call sv_byte, 'System'
+n = 'unknown'
+if sv_v == 0: n = 'FAT (DOS, Windows)': endif
+if sv_v == 3: n = 'Unix': endif
+if sv_v == 7: n = 'Macintosh': endif
+if sv_v == 11: n = 'NTFS': endif
+call sv_line, '  meaning', n
+if (fl and 4) != 0
+  call sv_word, 'Length of the extra field'
+  call sv_link, 'Extra field', filepos(editor), sv_v
+  call sv_skip, sv_v
+endif
+if (fl and 8) != 0: call sv_zero, 'File name': endif
+if (fl and 16) != 0: call sv_zero, 'Comment': endif
+if (fl and 2) != 0: call sv_word, 'Checksum of the header': endif
+p = filepos(editor)
+filewrite browser "\n"
+if (loaded == avail) and ((loaded - p) >= 8)
+  call sv_link, 'Compressed data', p, (loaded - p - 8)
+  fileseek editor, (loaded - 8)
+  filewrite browser "\nLast 8 bytes of the file\n"
+  call sv_long, 'CRC-32 of the content'
+  call sv_long, 'Size of the content mod 2^32'
+else
+  call sv_link, 'Compressed data from', p, 0
+  filewrite browser "\nThe end of the file is missing or not loaded\n"
+endif
+call sv_close
+end

@@ -1,0 +1,196 @@
+option title, "ELF program (.so, .o, .elf)"
+=
+=	Tiny Hexer script for ELF programs and libraries (Linux)
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Programs"
+option detect, "0: 7F 'ELF' 01/02 01/02"
+require 'structview.ths'
+
+call sv_open
+
+var cls byte dat byte typ sigqword mach sigqword n text a longword
+var phoff sigqword phsz sigqword phnum sigqword shoff sigqword shsz sigqword shnum sigqword stridx sigqword
+var i sigqword p sigqword o sigqword s sigqword stro sigqword strs sigqword name sigqword
+call sv_need, 52
+fileread editor a
+if a != 0x464C457F
+  error 'This is no ELF file (the signature is missing)'
+endif
+fileread editor cls
+fileread editor dat
+if ((cls != 1) and (cls != 2)) or ((dat != 1) and (dat != 2))
+  error 'The class or byte order of this ELF file is invalid'
+endif
+fileseek editor, start
+call sv_browser, 'ELF file'
+if dat == 2: sv_be = 1: endif
+filewrite browser "Header\n"
+call sv_hex, 'Signature', 4
+call sv_byte, 'Class'
+n = '32 bit'
+if cls == 2: n = '64 bit': endif
+call sv_line, '  meaning', n
+call sv_byte, 'Data'
+n = 'little endian'
+if dat == 2: n = 'big endian': endif
+call sv_line, '  meaning', n
+call sv_byte, 'Version of the header'
+call sv_byte, 'OS/ABI'
+call sv_byte, 'ABI version'
+fileseek editor, (start + 16)
+call sv_word, 'e_type'
+n = 'unknown'
+if sv_v == 1: n = 'object file': endif
+if sv_v == 2: n = 'program': endif
+if sv_v == 3: n = 'shared library or position independent program': endif
+if sv_v == 4: n = 'core dump': endif
+call sv_line, '  meaning', n
+call sv_word, 'e_machine'
+n = 'unknown'
+if sv_v == 3: n = 'x86': endif
+if sv_v == 8: n = 'MIPS': endif
+if sv_v == 20: n = 'PowerPC': endif
+if sv_v == 21: n = 'PowerPC 64': endif
+if sv_v == 40: n = 'ARM': endif
+if sv_v == 62: n = 'x86-64': endif
+if sv_v == 183: n = 'ARM 64': endif
+if sv_v == 243: n = 'RISC-V': endif
+call sv_line, '  meaning', n
+call sv_long, 'e_version'
+call addr, 'e_entry'
+call addr, 'e_phoff'
+phoff = sv_v
+call addr, 'e_shoff'
+shoff = sv_v
+call sv_long, 'e_flags'
+call sv_word, 'e_ehsize'
+call sv_word, 'e_phentsize'
+phsz = sv_v
+call sv_word, 'e_phnum'
+phnum = sv_v
+call sv_word, 'e_shentsize'
+shsz = sv_v
+call sv_word, 'e_shnum'
+shnum = sv_v
+call sv_word, 'e_shstrndx'
+stridx = sv_v
+filewrite browser "\n"
+if phnum > 0: call sv_link, 'Program headers', (start + phoff), (phnum * phsz): endif
+if shnum > 0: call sv_link, 'Section headers', (start + shoff), (shnum * shsz): endif
+
+if ((phoff > 0) and (phoff < loaded)) and (((phoff + (phnum * phsz)) + start) <= loaded) and (phsz >= 32)
+  i = 0
+  while i < phnum
+    p = (start + phoff) + (i * phsz)
+    fileseek editor, p
+    filewrite browser "\nProgram header ",dec(i),"\n"
+    call sv_long, 'p_type'
+    call segtype
+    call sv_line, '  meaning', n
+    if cls == 2: call sv_long, 'p_flags (4 = r, 2 = w, 1 = x)': endif
+    call addr, 'p_offset'
+    o = sv_v
+    call addr, 'p_vaddr'
+    call addr, 'p_paddr'
+    call addr, 'p_filesz'
+    s = sv_v
+    call addr, 'p_memsz'
+    if cls == 1: call sv_long, 'p_flags (4 = r, 2 = w, 1 = x)': endif
+    call addr, 'p_align'
+    if s > 0: call sv_link, 'Data', (start + o), s: endif
+    i = i + 1
+  endwhile
+endif
+
+if ((shoff > 0) and (shoff < loaded)) and (((shoff + (shnum * shsz)) + start) <= loaded) and (shsz >= 40)
+  = the table with the names of the sections
+  stro = 0
+  strs = 0
+  if stridx < shnum
+    p = (start + shoff) + (stridx * shsz)
+    if cls == 2
+      fileseek editor, (p + 24)
+      call getquad
+      stro = sv_v
+      call getquad
+      strs = sv_v
+    else
+      fileseek editor, (p + 16)
+      call getlong
+      stro = sv_v
+      call getlong
+      strs = sv_v
+    endif
+    if (stro < 0) or ((strs < 0) or (((start + stro) + strs) > loaded)): strs = 0: endif
+  endif
+  i = 0
+  while i < shnum
+    p = (start + shoff) + (i * shsz)
+    fileseek editor, p
+    call getlong
+    name = sv_v
+    n = ''
+    if name < strs
+      fileseek editor, (start + stro + name)
+      fileread editor n
+    endif
+    sv_t = n
+    call sv_print
+    fileseek editor, p
+    filewrite browser "\nSection ",dec(i),"  ",sv_o,"\n"
+    call sv_long, 'sh_name'
+    call sv_long, 'sh_type'
+    typ = sv_v
+    call addr, 'sh_flags (1 = w, 4 = x)'
+    call addr, 'sh_addr'
+    call addr, 'sh_offset'
+    o = sv_v
+    call addr, 'sh_size'
+    s = sv_v
+    = type 8 (.bss) has no data in the file
+    if (s > 0) and ((typ != 8) and (typ != 0)): call sv_link, 'Data', (start + o), s: endif
+    i = i + 1
+  endwhile
+endif
+call sv_close
+end
+
+= an address or offset: 4 or 8 bytes
+@@addr
+if cls == 2
+  call sv_quad
+else
+  call sv_long
+endif
+return
+
+@@getlong
+if sv_be: filereadbe editor sv_d: else: fileread editor sv_d: endif
+sv_v = sv_d
+return
+
+@@getquad
+if sv_be: filereadbe editor sv_q: else: fileread editor sv_q: endif
+sv_v = sv_q
+return
+
+@@segtype
+n = 'unknown'
+if sv_v == 0: n = 'unused': endif
+if sv_v == 1: n = 'LOAD, loaded into memory': endif
+if sv_v == 2: n = 'DYNAMIC, dynamic linking': endif
+if sv_v == 3: n = 'INTERP, path of the loader': endif
+if sv_v == 4: n = 'NOTE': endif
+if sv_v == 6: n = 'PHDR, the program headers': endif
+if sv_v == 7: n = 'TLS, thread local storage': endif
+if sv_v == 0x6474E550: n = 'GNU_EH_FRAME, exception handling': endif
+if sv_v == 0x6474E551: n = 'GNU_STACK, rights of the stack': endif
+if sv_v == 0x6474E552: n = 'GNU_RELRO, read-only after relocation': endif
+return

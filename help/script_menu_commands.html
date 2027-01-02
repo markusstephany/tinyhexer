@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Command Actions</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Command Actions</h1>
+
+  <p><b>These are the CMD sub commands you can use with the <a href=
+  "script_commands.html#extern">EXTERN</a> tiny hexer script command to execute
+  menu actions via tiny hexer script.</b></p>
+
+  <table summary="" cellspacing="0" border="0" class="actions" width="100%">
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle" bgcolor="#E0E0E0">
+        <b>Command name</b></td>
+
+        <td class="actions" align="left" valign="middle" bgcolor="#E0E0E0">
+        <b>Parameters</b></td>
+
+        <td class="actions" align="left" valign="middle" bgcolor="#E0E0E0">
+        <b>Description</b></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw2" id="k1E9CA4Akw2"></a>CMD.BookmarkAdd</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Add current position
+        to bookmarks</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw3" id="k1E9CA4Akw3"></a>CMD.BookmarkEdit</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Change stored
+        bookmarks</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw4" id="k1E9CA4Akw4"></a>CMD.CompareCompareEditor</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">TEXT</span> FileName</td>
+
+        <td class="actions" align="left" valign="middle">Compare the editor
+        file to another open file, byte by byte at the same offsets: after inserted or
+        deleted bytes everything counts as different. FileName is the full path, for a window without a file its title. The
+        result is in COMPARE_COUNT, COMPARE_START() and COMPARE_END(); the script Enumerate Differences.ths lists it. To find
+        inserted or deleted bytes, a script has to compare the data itself.</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw5" id="k1E9CA4Akw5"></a>CMD.CompareCompareFile</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">TEXT</span> FileName</td>
+
+        <td class="actions" align="left" valign="middle">Compare the editor
+        file to a file on disk</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw6" id="k1E9CA4Akw6"></a>CMD.CompareCompareSelEditor</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">TEXT</span> FileName</td>
+
+        <td class="actions" align="left" valign="middle">Compare the editor's
+        selection to a another open file</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw7" id="k1E9CA4Akw7"></a>CMD.CompareCompareSelFile</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">TEXT</span> FileName</td>
+
+        <td class="actions" align="left" valign="middle">Compare the editor's
+        selection to a file on disk</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw8" id="k1E9CA4Akw8"></a>CMD.CompareCompareSimilarity</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">TEXT</span> FileName [, <span class=
+        "scriptident">SIGBYTE</span>|<span class=
+        "scriptident">TEXT</span> DataType [, <span class=
+        "scriptident">EXTENDED</span> Bias [, <span class=
+        "scriptident">BYTE</span> DoCompareSelectionOnly [, <span class=
+        "scriptident">BYTE</span> DoTreatDataAsBigEndian]]]]</td>
+
+        <td class="actions" align="left" valign="middle">Compare the editor
+        file to another open file by using a "bias" value. DataType is a
+        number such as WORD, -1 (IBM double), -2 (IBM single) or a name: "u8",
+        "s8", "u16", "s16", "u32", "s32", "u64", "s64", "float16", "float32",
+        "float64", "float80", "ibm32", "ibm64"</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw9" id="k1E9CA4Akw9"></a>CMD.CompareNext</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Navigate to the next
+        block of differences</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4AkwA" id="k1E9CA4AkwA"></a>CMD.ComparePrevious</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Navigate to the
+        previous block of differences</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4AkwB" id="k1E9CA4AkwB"></a>CMD.CompareReset</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Clear the comparison
+        result buffer</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4AkwC" id="k1E9CA4AkwC"></a>CMD.CompareShowDiffs</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">BYTE</span> DoHilight</td>
+
+        <td class="actions" align="left" valign="middle">Highlight bytes that
+        differed in comparison</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4AkwD" id="k1E9CA4AkwD"></a>CMD.DiskFirstSector</b></td>
+
+        <td class="actions" align="left" valign="middle">[<span class="scriptident">TEXT</span> Answer]</td>
+
+        <td class="actions" align="left" valign="middle">Load first sector
+        from disk, see <a href="#answers">Answers</a></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4AkwE" id="k1E9CA4AkwE"></a>CMD.DiskGotoSectorPosition</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">SIGQWORD</span> SectorNumber [, <span class="scriptident">TEXT</span> Answer]</td>
+
+        <td class="actions" align="left" valign="middle">Load a specific
+        sector from disk, see <a href="#answers">Answers</a></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4AkwF" id="k1E9CA4AkwF"></a>CMD.DiskLastSector</b></td>
+
+        <td class="actions" align="left" valign="middle">[<span class="scriptident">TEXT</span> Answer]</td>
+
+        <td class="actions" align="left" valign="middle">Load last sector
+        from disk, see <a href="#answers">Answers</a></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw10" id="k1E9CA4Akw10"></a>CMD.DiskNextSector</b></td>
+
+        <td class="actions" align="left" valign="middle">[<span class="scriptident">TEXT</span> Answer]</td>
+
+        <td class="actions" align="left" valign="middle">Load next sector
+        from disk, see <a href="#answers">Answers</a></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw11" id="k1E9CA4Akw11"></a>CMD.DiskOpenDrive</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">TEXT</span> PartitionOrDrive [, <span class=
+        "scriptident">LONGWORD</span> AmountOfSectors [, <span class=
+        "scriptident">SIGQWORD</span> StartSector [, <span class=
+        "scriptident">BYTE</span> ReadOnly]]]</td>
+
+        <td class="actions" align="left" valign="middle">Open a hard disk,
+        floppy or CDRom</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw12" id="k1E9CA4Akw12"></a>CMD.DiskOpenFileAsDrive</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">TEXT</span> ImageFileName [, <span class=
+        "scriptident">LONGWORD</span> AmountOfSectors [, <span class=
+        "scriptident">SIGQWORD</span> StartSector [, <span class=
+        "scriptident">LONGWORD</span> BytesPerSector [, <span class=
+        "scriptident">BYTE</span> ReadOnly]]]]</td>
+
+        <td class="actions" align="left" valign="middle">Open a disk image or
+        large file in sector mode</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw13" id="k1E9CA4Akw13"></a>CMD.DiskPreviousSector</b></td>
+
+        <td class="actions" align="left" valign="middle">[<span class="scriptident">TEXT</span> Answer]</td>
+
+        <td class="actions" align="left" valign="middle">Load previous sector
+        from disk, see <a href="#answers">Answers</a></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw14" id="k1E9CA4Akw14"></a>CMD.DiskWriteSector</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Write changes back
+        to disk</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw15" id="k1E9CA4Akw15"></a>CMD.EditAddToPosList</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Add the current
+        position to the position list</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw16" id="k1E9CA4Akw16"></a>CMD.EditConvert</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">TEXT</span> TranslationFrom, <span class=
+        "scriptident">TEXT</span> TranslationTo [, <span class=
+        "scriptident">BYTE</span> DoConvertSelectionOnly [, <span class="scriptident">BYTE</span> DoAllowOddSize]]</td>
+
+        <td class="actions" align="left" valign="middle">Convert data. The names of the
+        character sets are "Windows", "Dos 8 bits", "ASCII 7 bits", "Macintosh", "EBCDIC codepage 38", "Custom translation",
+        "UTF-8", "UTF-16 (little endian)" and "UTF-16 (big endian)". To swap the byte order: "SWAP" and then "WORD", "DWORD" or
+        "QWORD". With another name the dialog is shown. With DoAllowOddSize=1 it does not ask if the size does not fit the byte
+        order. Sample: <code>!CMD.EditConvert "Windows", "UTF-8"</code></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw17" id="k1E9CA4Akw17"></a>CMD.EditCopy</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Copy selection to
+        clipboard</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw18" id="k1E9CA4Akw18"></a>CMD.EditCut</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Cut selection to
+        clipboard</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw19" id="k1E9CA4Akw19"></a>CMD.EditDelete</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Delete the current
+        selection</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw1A" id="k1E9CA4Akw1A"></a>CMD.EditDeleteNibble</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Delete a half byte
+        (nibble) at the current position</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="EditExtractStrings" id="EditExtractStrings"></a>CMD.EditExtractStrings</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">BYTE</span> DoShow<br />
+        or: <span class="scriptident">STRING</span> Charset[, <span class=
+        "scriptident">INT64</span> MinLength[, <span class=
+        "scriptident">STRING</span> Chars[, <span class=
+        "scriptident">STRING</span> StartChars[, <span class=
+        "scriptident">INT64</span> Start[, <span class=
+        "scriptident">INT64</span> Length[, <span class=
+        "scriptident">INT64</span> MaxResults[, <span class=
+        "scriptident">BYTE</span> Sort]]]]]]]</td>
+
+        <td class="actions" align="left" valign="middle">With 1 or 0, or
+        without parameters: show/hide the window <a href=
+        "strings.html">Strings</a>, which
+        lists the texts in the current file. Otherwise the window is shown and
+        searches at once. The parameters are those of <a href=
+        "script_functions.html#extractstrings">EXTRACTSTRINGS()</a>; the character set
+        is a name here (&quot;ascii+utf16&quot;, &quot;utf16&quot;, &quot;utf8&quot;,
+        &quot;ascii&quot;, &quot;ansi&quot;, &quot;dos&quot;, &quot;mac&quot;,
+        &quot;ebcdic&quot;, &quot;custom&quot; or &quot;editor&quot;). An empty
+        parameter stands for its default. The window stops after 100000 texts,
+        its button &quot;Continue&quot; searches on.</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw53" id="k1E9CA4Akw53"></a>CMD.EditFindEditor</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">BYTE</span> DoShow</td>
+
+        <td class="actions" align="left" valign="middle">Show/Hide the editor
+        finder</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw1B" id="k1E9CA4Akw1B"></a>CMD.EditFindNext</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Repeat most recent
+        find action, in the same direction and range</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" height="75" align="left" valign="middle">
+        <a name="editfindreplace" id="editfindreplace"></a> <b>
+        <a name="k1E9CA4Akw1C" id="k1E9CA4Akw1C"></a>CMD.EditFindReplace</b></td>
+
+        <td class="actions" height="75" align="left" valign="middle">
+        <span class="scriptident">TEXT</span> FindReplaceWhat, <span class=
+        "scriptident">BYTE</span> DoIgnoreCase, <span class=
+        "scriptident">BYTE</span> DoFindTextOrRegEx [, <span class=
+        "scriptident">TEXT</span> Wildcard [, <span class=
+        "scriptident">TEXT</span> Replacement, <span class=
+        "scriptident">BYTE</span> DoReplaceText, <span class=
+        "scriptident">BYTE</span> DoReplaceAll [, <span class=
+        "scriptident">TEXT</span> FindCharset [, <span class=
+        "scriptident">TEXT</span> ReplaceCharset [, <span class="scriptident">BYTE</span> DoSearchAllSectors [, <span class=
+        "scriptident">BYTE</span> WildcardIsCharacter [, <span class="scriptident">BYTE</span> Backwards [, <span class=
+        "scriptident">BYTE</span> OnlyInSelection [, <span class="scriptident">BYTE</span> WrapAround]]]]]]]]]</td>
+
+        <td class="actions" height="75" align="left" valign="middle">Find
+        (and replace) text or data; if DoFindTextOrRegEx=2, do a regular
+        expression search. Leave the place of Replacement empty (or give a
+        value of the type NONE) to find
+        only; an empty text ("") replaces by nothing.<br />
+        <br />
+        FindCharset and ReplaceCharset are the character sets of the two
+        texts in the data: a TEXTCONVERT_... value (see <a href=
+        "script_functions.html#textconvert">TEXTCONVERT()</a>), a name as in the
+        <a href="view_menu.html#charactertranslation">character
+        translation</a> menu, or WIN, DOS, ASC, MAC, BCD, Cust. Without them
+        the texts are ANSI. Sample, find in DOS text:<br />
+        <code>!CMD.EditFindReplace "&auml;", 1, 1, , , , , "DOS"</code><br />
+        <br />
+        With DoSearchAllSectors=1 the search in a drive goes on in the next sectors without asking.<br />
+        <br />
+        The wildcard stands for one byte, with WildcardIsCharacter=1 for one character of the text, which has two
+        bytes in UTF-16 text.<br />
+        <br />
+        Backwards, OnlyInSelection and WrapAround are the check marks of the <a href="find_replace.html#backwards">dialog</a>; without
+        them they are off. Sample, find the last "ab" of the selected bytes:<br />
+        <code>!CMD.EditFindReplace "ab", 0, 1, , , , , , , , , 1, 1</code></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" height="75" align="left" valign="middle">
+        <a name="editfindstore" id="editfindstore"></a> <b>
+        <a name="k1E9CA4Akw1D" id="k1E9CA4Akw1D"></a>CMD.EditFindStore</b></td>
+
+        <td class="actions" height="75" align="left" valign="middle">
+        <span class="scriptident">TEXT</span> DataToFind, <span class=
+        "scriptident">BYTE</span> DoIgnoreCase, <span class=
+        "scriptident">BYTE</span> DoFindTextOrRegEx [, <span class=
+        "scriptident">TEXT</span> Wildcard [, <span class=
+        "scriptident">BYTE</span> DoSearchWholeDisk [, <span class=
+        "scriptident">BYTE</span> DoOverwriteCurrentList [, <span class=
+        "scriptident">TEXT</span> FindCharset [, <span class=
+        "scriptident">BYTE</span> WildcardIsCharacter [, <span class="scriptident">BYTE</span> OnlyInSelection]]]]]]</td>
+
+        <td class="actions" height="75" align="left" valign="middle">Find all
+        occurrences of a data in a document and store the results in the
+        position list. If DoFindTextOrRegEx=2, do a regular expression
+        search. FindCharset, WildcardIsCharacter and OnlyInSelection are the same as for
+        <a href="#editfindreplace">CMD.EditFindReplace</a>; without FindCharset the
+        text is ANSI. Sample: see <a href=
+        "script_functions.html#askfindoptions">ASKFINDOPTIONS()</a></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw1E" id="k1E9CA4Akw1E"></a>CMD.EditGoto</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">LONGWORD</span> Position</td>
+
+        <td class="actions" align="left" valign="middle">Goto position</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw1F" id="k1E9CA4Akw1F"></a>CMD.EditInsertNibble</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Insert a half byte
+        (nibble) at the current position</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw20" id="k1E9CA4Akw20"></a>CMD.EditPaste</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Paste clipboard
+        contents</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw21" id="k1E9CA4Akw21"></a>CMD.EditPasteToNew</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Paste clipboard
+        contents into a new editor window</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw22" id="k1E9CA4Akw22"></a>CMD.EditRedo</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Revoke last
+        undo</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b><a name="editreplacebytes" id="editreplacebytes"></a>CMD.EditReplaceBytes</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class="scriptident">SIGQWORD</span> Position, <span class="scriptident">TEXT</span> Bytes</td>
+
+        <td class="actions" align="left" valign="middle">Replace the bytes at a position and go there. The bytes are hex digits, spaces between them are allowed: <code>!CMD.EditReplaceBytes 0x10, "3F 80"</code>. In sectors and the memory of a process the position counts from the start of the loaded data</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw23" id="k1E9CA4Akw23"></a>CMD.EditSelect</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">LONGWORD</span> SelStart, <span class=
+        "scriptident">LONGWORD</span> SelEnd</td>
+
+        <td class="actions" align="left" valign="middle">Enter start and end
+        position of the selection. SelEnd is the last selected byte: 0, 0 selects one byte</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw24" id="k1E9CA4Akw24"></a>CMD.EditSelectAll</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Select all</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw25" id="k1E9CA4Akw25"></a>CMD.EditUndo</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Undo last
+        modification</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw26" id="k1E9CA4Akw26"></a>CMD.EditUndoClearBuffer</b></td>
+
+        <td class="actions" align="left" valign="middle">[<span class="scriptident">BYTE</span> DoSkipConfirmation]</td>
+
+        <td class="actions" align="left" valign="middle">Clear the current
+        file's Undo buffer. A script is one undo step itself, so the command is only available after <code>OPTION UNDO, 0</code></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw27" id="k1E9CA4Akw27"></a>CMD.FileClose</b></td>
+
+        <td class="actions" align="left" valign="middle">[<span class=
+        "scriptident">TEXT</span> FileName [, <span class="scriptident">TEXT</span> Answer]]</td>
+
+        <td class="actions" align="left" valign="middle">Close the current
+        window (or the window named <i>FileName</i>), see <a href="#answers">Answers</a></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw28" id="k1E9CA4Akw28"></a>CMD.FileCloseAll</b></td>
+
+        <td class="actions" align="left" valign="middle">[<span class="scriptident">TEXT</span> Answer]</td>
+
+        <td class="actions" align="left" valign="middle">Close all editor
+        windows, see <a href="#answers">Answers</a></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.FileCloseAllButActive</b></td>
+
+        <td class="actions" align="left" valign="middle">[<span class="scriptident">TEXT</span> Answer]</td>
+
+        <td class="actions" align="left" valign="middle">Close all editor windows except the active one, see <a href="#answers">Answers</a></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.FileCloseAllButPinned</b></td>
+
+        <td class="actions" align="left" valign="middle">[<span class="scriptident">TEXT</span> Answer]</td>
+
+        <td class="actions" align="left" valign="middle">Close all editor windows whose tab is not pinned, see <a href="#answers">Answers</a></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.FileCloseAllLeft</b></td>
+
+        <td class="actions" align="left" valign="middle">[<span class="scriptident">TEXT</span> Answer]</td>
+
+        <td class="actions" align="left" valign="middle">Close the editor windows left of the active tab of the window bar, see <a href="#answers">Answers</a></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.FileCloseAllRight</b></td>
+
+        <td class="actions" align="left" valign="middle">[<span class="scriptident">TEXT</span> Answer]</td>
+
+        <td class="actions" align="left" valign="middle">Close the editor windows right of the active tab of the window bar, see <a href="#answers">Answers</a></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.FileCloseAllUnchanged</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Close all editor windows without unsaved changes</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw29" id="k1E9CA4Akw29"></a>CMD.FileExit</b></td>
+
+        <td class="actions" align="left" valign="middle">[<span class="scriptident">TEXT</span> Answer]</td>
+
+        <td class="actions" align="left" valign="middle">Close, see <a href="#answers">Answers</a></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" height="43" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw2A" id="k1E9CA4Akw2A"></a>CMD.FileExport</b></td>
+
+        <td class="actions" height="43" align="left" valign="middle">
+        <span class="scriptident">TEXT</span> ExportScriptName, <span class=
+        "scriptident">TEXT</span> FileName [, <span class=
+        "scriptident">BYTE</span> DoOnlySelection, <span class=
+        "scriptident">BYTE</span> DoToClipboard [, <span class=
+        "scriptident">TEXT</span> ScriptParams...]</td>
+
+        <td class="actions" height="43" align="left" valign="middle">Export
+        file or current selection to disk or clipboard. ExportScriptName: a script
+        with its path or the file name of one in scripts\export. ScriptParams: the <a href=
+        "script_directives.html#setting">settings</a> of the script as 'name=value'; a script without
+        settings gets them as they are. Without parameters the <a href=
+        "export.html">dialog</a> is shown</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="fileexportview" id="fileexportview"></a>CMD.FileExportView</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">TEXT</span> Format, <span class=
+        "scriptident">TEXT</span> FileName [, <span class=
+        "scriptident">BYTE</span> DoOnlySelection]</td>
+
+        <td class="actions" align="left" valign="middle">Export the rows as the
+        editor shows them. Format: 'html' or 'text' (UTF-8), written by ex-dumphtml.ths and
+        ex-dumptext.ths in scripts\export; FileName '::clipboard': to the clipboard. If DoOnlySelection is omitted, a selection
+        is used if there is one; without a selection all data are exported. Without
+        parameters the <a href="export.html">dialog</a> is shown</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw2B" id="k1E9CA4Akw2B"></a>CMD.FileImport</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">TEXT</span> FileName, <span class=
+        "scriptident">TEXT</span> ImportScriptName [, <span class=
+        "scriptident">TEXT</span> ScriptParams...]</td>
+
+        <td class="actions" align="left" valign="middle">Import data from a
+        file in a specific format to a new document</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw2C" id="k1E9CA4Akw2C"></a>CMD.FileImportCurrent</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">TEXT</span> FileName, <span class=
+        "scriptident">TEXT</span> ImportScriptName [, <span class=
+        "scriptident">TEXT</span> ScriptParams...]</td>
+
+        <td class="actions" align="left" valign="middle">Import data from a
+        file in a specific format to the current document. Hex dump, Base64 and hex text replace all its data and ask
+        before; with "1" as ScriptParams they do not ask. Without it they fail in AI tools and with /BATCH, where nobody
+        can answer</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw2D" id="k1E9CA4Akw2D"></a>CMD.FileImportCurrentFromClipboard</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">TEXT</span> ImportScriptName [, <span class=
+        "scriptident">TEXT</span> ScriptParams...]</td>
+
+        <td class="actions" align="left" valign="middle">Import data from in
+        a specific format from the clipboard to the current document. Hex dump, Base64 and hex text replace all its data and ask
+        before; with "1" as ScriptParams they do not ask. Without it they fail in AI tools and with /BATCH, where nobody
+        can answer</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw2E" id="k1E9CA4Akw2E"></a>CMD.FileImportFromClipboard</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">TEXT</span> ImportScriptName [, <span class=
+        "scriptident">TEXT</span> ScriptParams...]</td>
+
+        <td class="actions" align="left" valign="middle">Import data from in
+        a specific format from the clipboard to a new document</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw2F" id="k1E9CA4Akw2F"></a>CMD.FileInsertFile</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">TEXT</span> FileName</td>
+
+        <td class="actions" align="left" valign="middle">Insert the contents
+        of a different file</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw30" id="k1E9CA4Akw30"></a>CMD.FileInsertPartialFile</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">TEXT</span> FileName, <span class=
+        "scriptident">LONGWORD</span> StartPos, <span class=
+        "scriptident">LONGWORD</span> EndPos</td>
+
+        <td class="actions" align="left" valign="middle">Insert the partial
+        (from StartPos to EndPos) contents of a different file</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw31" id="k1E9CA4Akw31"></a>CMD.FileNew</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">New file</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw32" id="k1E9CA4Akw32"></a>CMD.FileNewAdvanced</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">LONGWORD</span> DataSize [, <span class=
+        "scriptident">BYTE</span> FillByte [, <span class=
+        "scriptident">BYTE</span> Translation [, <span class=
+        "scriptident">BYTE</span> InsertMode | FixedFileSize [, <span class=
+        "scriptident">BYTE</span> SwapNibbles]]]]</td>
+
+        <td class="actions" align="left" valign="middle">New file with
+        specific properties</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw33" id="k1E9CA4Akw33"></a>CMD.FileOpen</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">TEXT</span> FileNames [, , <span class="scriptident">TEXT</span> Answer]</td>
+
+        <td class="actions" align="left" valign="middle">Open one or more
+        files (multiple files must be separated by char(13) and/or
+        char(10)), see <a href="#answers">Answers</a></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw34" id="k1E9CA4Akw34"></a>CMD.FileOpenGroup</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">TEXT</span> GroupFileName</td>
+
+        <td class="actions" align="left" valign="middle">Open a group of
+        files (*.thgroup)</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw35" id="k1E9CA4Akw35"></a>CMD.FilePasteOverFile</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">TEXT</span> FileName, <span class=
+        "scriptident">LONGWORD</span> Position [, <span class=
+        "scriptident">BYTE</span> SelectionOnly]</td>
+
+        <td class="actions" align="left" valign="middle">Paste the current
+        data/selection over an existing file at position Position</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw36" id="k1E9CA4Akw36"></a>CMD.FilePrint</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">BYTE</span> DoPrintAutomatically</td>
+
+        <td class="actions" align="left" valign="middle">Print data</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw38" id="k1E9CA4Akw38"></a>CMD.FileProperties</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Show the "File
+        properties" window</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw39" id="k1E9CA4Akw39"></a>CMD.FileReload</b></td>
+
+        <td class="actions" align="left" valign="middle">[<span class=
+        "scriptident">BYTE</span> DoSkipConfirmation]</td>
+
+        <td class="actions" align="left" valign="middle">Reload the current
+        file, the shown sectors of a drive or the memory of a process and discard all changes</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw3A" id="k1E9CA4Akw3A"></a>CMD.FileReopenCleanup</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Remove not existing
+        files from this menu</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw3B" id="k1E9CA4Akw3B"></a>CMD.FileSave</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Save file</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw3C" id="k1E9CA4Akw3C"></a>CMD.FileSaveAs</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">TEXT</span> FileName</td>
+
+        <td class="actions" align="left" valign="middle">Save file under a
+        different name</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="filesavecopyas" id="filesavecopyas"></a>CMD.FileSaveCopyAs</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">TEXT</span> FileName</td>
+
+        <td class="actions" align="left" valign="middle">Save the data as another
+        file. The window keeps its name, its target and its unsaved changes</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw3D" id="k1E9CA4Akw3D"></a>CMD.FileSaveGroup</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">TEXT</span> GroupFileName [, <span class=
+        "scriptident">BYTE</span> DoSaveAllOpenFiles]</td>
+
+        <td class="actions" align="left" valign="middle">Save a file group (*.thgroup).
+        If DoSaveAllFiles is set to 1, you are not prompted for selection of
+        the files in the group but all open files are put in the group</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw3E" id="k1E9CA4Akw3E"></a>CMD.FileSaveSelection</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">TEXT</span> FileName</td>
+
+        <td class="actions" align="left" valign="middle">Save the current
+        selection to disk</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw3F" id="k1E9CA4Akw3F"></a>CMD.FileStatistics</b></td>
+
+        <td class="actions" align="left" valign="middle">[<span class=
+        "scriptident">TEXT</span> ExportFileName [, <span class=
+        "scriptident">BYTE</span> DoCloseDialog]]</td>
+
+        <td class="actions" align="left" valign="middle">Show file statistics
+        and possibly export them to a HTML file. In scripts of an AI tool and
+        in /BATCH mode the window closes by itself after the export, also
+        without DoCloseDialog; without ExportFileName it is not shown</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw40" id="k1E9CA4Akw40"></a>CMD.HelpAbout</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Show the About
+        box</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw41" id="k1E9CA4Akw41"></a>CMD.HelpIndex</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Display the help
+        index</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw43" id="k1E9CA4Akw43"></a>CMD.HelpScriptReference</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Show the Tiny Hexer
+        Script reference help index</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw72" id="k1E9CA4Akw72"></a>CMD.HelpLog</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Show the <a href=
+        "log.html">log window</a></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw44" id="k1E9CA4Akw44"></a>CMD.HelpVersionHistory</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Show Tiny Hexer's
+        version history</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw45" id="k1E9CA4Akw45"></a>CMD.MacroRecordPause</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">BYTE</span> DoPauseMacro</td>
+
+        <td class="actions" align="left" valign="middle">Pause/Resume macro
+        recording</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="macrorecordrelative" id="macrorecordrelative"></a>CMD.MacroRecordRelative</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Start recording a
+        macro that begins in the window that is active when it is played</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw46" id="k1E9CA4Akw46"></a>CMD.MacroRecordStart</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Start recording a
+        macro that begins in this window, by its title</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw47" id="k1E9CA4Akw47"></a>CMD.MacroRecordStop</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">TEXT</span> TargetScriptFileName</td>
+
+        <td class="actions" align="left" valign="middle">Stop recording a
+        tiny hexer script macro and save it to a file</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="commandpalette" id="commandpalette"></a>CMD.ToolsCommandPalette</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Show the <a href="command_palette.html">command palette</a> (not in
+        scripts of AI tools)</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw4A" id="k1E9CA4Akw4A"></a>CMD.ToolsEditorSettings</b></td>
+
+        <td class="actions" align="left" valign="middle">page: layout, colors or highlights (optional, default: the page shown last)</td>
+
+        <td class="actions" align="left" valign="middle">Show the
+        <a href="editor_settings.html">editor settings</a></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw4B" id="k1E9CA4Akw4B"></a>CMD.ToolsSettings</b></td>
+
+        <td class="actions" align="left" valign="middle">page: general, files, editing, chartable, toolbar, menus, shortcuts, keyboard, scripts, aitools or permissions (optional, default: the page shown last; aitools and permissions are not available to AI tools)</td>
+
+        <td class="actions" align="left" valign="middle">Show the
+        <a href="settings.html">settings</a></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw4E" id="k1E9CA4Akw4E"></a>CMD.ProcessReadMemory</b></td>
+
+        <td class="actions" align="left" valign="middle">[<span class=
+        "scriptident">TEXT</span> Process, <span class=
+        "scriptident">QWORD</span> Address [, <span class=
+        "scriptident">SIGQWORD</span> Size [, <span class=
+        "scriptident">BYTE</span> UTF16]]]</td>
+
+        <td class="actions" align="left" valign="middle">Open the memory of a
+        process in an editor window. Process is its number or the name of its
+        program file (like 'notepad.exe'), if only one process has it. If Size
+        is omitted or 0, the data go up to the end of the memory block that
+        contains the address, but not beyond the limit set in the dialog. Without
+        parameters the "Read process memory" dialog is shown</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw4F" id="k1E9CA4Akw4F"></a>CMD.ProcessWriteMemory</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Show the "Write
+        process memory" dialog</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw50" id="k1E9CA4Akw50"></a>CMD.ToolsCalculator</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">BYTE</span> DoShow</td>
+
+        <td class="actions" align="left" valign="middle">Show/Hide the
+        internal calculator</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw52" id="k1E9CA4Akw52"></a>CMD.ToolsExecuteScript</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">TEXT</span> ScriptFileName [, <span class=
+        "scriptident">TEXT</span> Parameters...]</td>
+
+        <td class="actions" align="left" valign="middle">Load and execute an
+        Tiny Hexer Script</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="ToolsFileMap" id="ToolsFileMap"></a>CMD.ToolsFileMap</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">BYTE</span> DoShow</td>
+
+        <td class="actions" align="left" valign="middle">Show/Hide the
+        <a href="file_map.html">file map</a></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw54" id="k1E9CA4Akw54"></a>CMD.ToolsManageADS</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Display the dialog
+        for managing Alternate Data Streams</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><a name=
+        "toolsposlist" id="toolsposlist"></a> <b><a name="k1E9CA4Akw55" id="k1E9CA4Akw55"></a>CMD.ToolsPosList</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">BYTE</span> DoShow</td>
+
+        <td class="actions" align="left" valign="middle">Show/Hide the
+        position list</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw56" id="k1E9CA4Akw56"></a>CMD.ToolsScriptsRescan</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Rebuild up the
+        Tools/Scripts menu entries from Tiny Hexer's scripts directory</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw57" id="k1E9CA4Akw57"></a>CMD.ToolsStatusWindow</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">BYTE</span> DoShow</td>
+
+        <td class="actions" align="left" valign="middle">Show/Hide the status
+        window tool</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw58" id="k1E9CA4Akw58"></a>CMD.ToolsStructureViewer</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">BYTE</span> DoShow</td>
+
+        <td class="actions" align="left" valign="middle">Show/Hide the
+        structure viewer</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw59" id="k1E9CA4Akw59"></a>CMD.ToolsValueEditor</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">BYTE</span> DoShow</td>
+
+        <td class="actions" align="left" valign="middle">Show/Hide the value
+        editor</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw5A" id="k1E9CA4Akw5A"></a>CMD.ViewEditorOffsetAbsolute</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">BYTE</span> DoShowAbsoluteOffset</td>
+
+        <td class="actions" align="left" valign="middle">Switch offset
+        display between absolute offset addresses and sector/memory block
+        relative addresses when editing disk sectors/memory blocks</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw5B" id="k1E9CA4Akw5B"></a>CMD.ViewEditorOffsetDec</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Decimal offset</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw5C" id="k1E9CA4Akw5C"></a>CMD.ViewEditorOffsetHex</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Hexadecimal
+        offset</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw5D" id="k1E9CA4Akw5D"></a>CMD.ViewEditorOffsetNone</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">No offset</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw5E" id="k1E9CA4Akw5E"></a>CMD.ViewEditorOffsetOct</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Octal offset</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b><a name="viewhighlightvalues" id="viewhighlightvalues"></a>CMD.ViewHighlightValues</b></td>
+
+        <td class="actions" align="left" valign="middle">[<span class="scriptident">BYTE</span> DoHighlight]</td>
+
+        <td class="actions" align="left" valign="middle">Switch the highlighting of values on or off, without the parameter the other way than now</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw5F" id="k1E9CA4Akw5F"></a>CMD.ViewNumberDec</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Show decimal
+        numbers</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw60" id="k1E9CA4Akw60"></a>CMD.ViewNumberHex</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Show hexadecimal
+        numbers</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw61" id="k1E9CA4Akw61"></a>CMD.ViewNumberOct</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Show octal
+        numbers</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw62" id="k1E9CA4Akw62"></a>CMD.ViewPositionFromEOF</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">BYTE</span> DoViewFromEOF</td>
+
+        <td class="actions" align="left" valign="middle">Switch on/off
+        position display relative to the end of the file</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw63" id="k1E9CA4Akw63"></a>CMD.ViewReadOnlyView</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">BYTE</span> DoViewReadOnly</td>
+
+        <td class="actions" align="left" valign="middle">View files, do not
+        allow to edit</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw64" id="k1E9CA4Akw64"></a>CMD.ViewSynchronize</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">BYTE</span> DoSynchronize | <span class=
+        "scriptident">TEXT</span> WindowToSynchronize [, <span class=
+        "scriptident">SIGQWORD</span> SynchronizeOffset]</td>
+
+        <td class="actions" align="left" valign="middle">Start/stop editor
+        view synchronization</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw65" id="k1E9CA4Akw65"></a>CMD.ViewToggleInsertMode</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">BYTE</span> DoEnableInsertMode</td>
+
+        <td class="actions" align="left" valign="middle">Switch to
+        Insert/Overwrite mode</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw66" id="k1E9CA4Akw66"></a>CMD.ViewTranslationASCII7bits</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Switch to ASCII 7
+        bits character mode</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw67" id="k1E9CA4Akw67"></a>CMD.ViewTranslationCustomTranslation</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Switch to user
+        defined character mode</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw68" id="k1E9CA4Akw68"></a>CMD.ViewTranslationDos8bits</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Switch to 8 bits DOS
+        character mode</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw69" id="k1E9CA4Akw69"></a>CMD.ViewTranslationEBCDICCodepage38</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Switch to EBCDIC
+        codepage 38 character mode</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw6A" id="k1E9CA4Akw6A"></a>CMD.ViewTranslationMacintosh</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Switch to
+        Macintosh&trade; character mode</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw6B" id="k1E9CA4Akw6B"></a>CMD.ViewTranslationUTF16BE</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">BYTE</span> DoViewUTF16</td>
+
+        <td class="actions" align="left" valign="middle">Switch UTF-16 (big
+        endian) on/off</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw6C" id="k1E9CA4Akw6C"></a>CMD.ViewTranslationUTF16LE</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">BYTE</span> DoViewUTF16</td>
+
+        <td class="actions" align="left" valign="middle">Switch UTF-16
+        (little endian) on/off</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="viewtranslationutf8" id="viewtranslationutf8"></a>CMD.ViewTranslationUTF8</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Switch to
+        <a href="view_menu.html#utf8">UTF-8</a> character mode</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw6D" id="k1E9CA4Akw6D"></a>CMD.ViewTranslationWindows</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Switch to Windows
+        (i.e. native, unconverted) character mode</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.ViewToolBar</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">BYTE</span> DoShow</td>
+
+        <td class="actions" align="left" valign="middle">Toggle the toolbar</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.ViewThemeSystem</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Use the design set in Windows (light or dark)</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.ViewThemeLight</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Use the light design</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.ViewThemeDark</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Use the dark design</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw6E" id="k1E9CA4Akw6E"></a>CMD.ViewWindowBar</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class=
+        "scriptident">BYTE</span> DoShow</td>
+
+        <td class="actions" align="left" valign="middle">Toggle the window
+        bar</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw6F" id="k1E9CA4Akw6F"></a>CMD.WindowCascade</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Cascade windows</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.WindowPinTab</b></td>
+
+        <td class="actions" align="left" valign="middle">[<span class="scriptident">BYTE</span> DoPin]</td>
+
+        <td class="actions" align="left" valign="middle">Pin or unpin the tab of the active window, without the parameter the other way than now</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.FileOpenFolder</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Show the file of the active window in the explorer</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.FileCopyPath</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Copy the full path of the active window's file to the clipboard</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.FileCopyName</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Copy the name of the active window's file to the clipboard</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.WindowSortName</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Sort the tabs of the window bar by name (a second time: reversed)</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.WindowSortPath</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Sort the tabs of the window bar by path</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.WindowSortType</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Sort the tabs of the window bar by file type</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.WindowSortSize</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Sort the tabs of the window bar by size</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.WindowSortTime</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Sort the tabs of the window bar by modification time</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw70" id="k1E9CA4Akw70"></a>CMD.WindowTileH</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Tile windows
+        horizontally</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>
+        <a name="k1E9CA4Akw71" id="k1E9CA4Akw71"></a>CMD.WindowTileV</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Tile windows
+        vertically</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2><a name="windowcommands" id="windowcommands"></a>Commands of tool windows</h2>
+
+  <p>These commands belong to the tool windows. They are available when the window has been shown once since the start of Tiny
+  Hexer, also if it is hidden again. Otherwise show it first, for example with <code>!CMD.ToolsPosList 1</code>.</p>
+
+  <table summary="" cellspacing="0" border="0" class="actions" width="100%">
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.EditValue.EditValueSearch</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Value editor: opens Find with the current value</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.FileMap.Copy</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">File map: copies the picture to the clipboard</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.FileMap.Recalc</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">File map: draws the picture again from the current data</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.FileMap.SavePng</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class="scriptident">TEXT</span> FileName</td>
+
+        <td class="actions" align="left" valign="middle">File map: saves the picture as PNG file</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.FileMap.ShowAll</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">File map: shows the whole file again</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.FileMap.StartAtCursor</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">File map: begins the picture at the cursor or the selection (only with "Rows")</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.PosList.PosListCopy</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Position list: copies the selected positions to the clipboard</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.PosList.PosListDeleteSelected</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Position list: removes the selected positions from the list</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.PosList.PosListLoad</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class="scriptident">TEXT</span> FileName, <span class="scriptident">TEXT</span> Answer</td>
+
+        <td class="actions" align="left" valign="middle">Position list: loads a list, see <a href="#answers">Answers</a></td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.PosList.PosListSave</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class="scriptident">TEXT</span> FileName</td>
+
+        <td class="actions" align="left" valign="middle">Position list: saves the list, as .thpl, .html or text</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.PosList.PosListSelectAll</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Position list: selects all positions</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.PosList.PosListShiftSelected</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class="scriptident">SIGQWORD</span> Offset</td>
+
+        <td class="actions" align="left" valign="middle">Position list: adds Offset to the selected positions</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.StructView.StructCancelUpdate</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Structure viewer: cancels the running script</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.StructView.StructCopy</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Structure viewer: copies the selected output to the clipboard</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.StructView.StructHelp</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Structure viewer: shows its help</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.StructView.StructLoadScript</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class="scriptident">TEXT</span> FileName</td>
+
+        <td class="actions" align="left" valign="middle">Structure viewer: loads a structure script and runs it</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.StructView.StructMatchingTypes</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Structure viewer: switches "Only matching types"</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.StructView.StructNew</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Structure viewer: removes the script and its output</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.StructView.StructSaveOutput</b></td>
+
+        <td class="actions" align="left" valign="middle"><span class="scriptident">TEXT</span> FileName</td>
+
+        <td class="actions" align="left" valign="middle">Structure viewer: saves the output as HTML or text</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.StructView.StructSelectAll</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Structure viewer: selects the whole output</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.StructView.StructStartAtZero</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Structure viewer: switches "Start at offset 0"</td>
+      </tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <td class="actionsl" align="left" valign="middle"><b>CMD.StructView.StructUpdate</b></td>
+
+        <td class="actions" align="left" valign="middle">-</td>
+
+        <td class="actions" align="left" valign="middle">Structure viewer: reads the data again</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2><a name="answers" id="answers"></a>Answers</h2>
+
+  <p>Some commands ask before they go on. A script can give the answer as a parameter:</p>
+
+  <ul>
+    <li>Commands that close windows or read other sectors: <code>"discard"</code> drops unsaved changes,
+    <code>"save"</code> saves them. It counts for all windows the command closes. For data without a file, for a
+    drive and for the memory of a process <code>"save"</code> asks as the Save command does.</li>
+    <li>CMD.FileOpen, if the file is open already: <code>"copy"</code> opens a copy of it, <code>"switch"</code> goes to its
+    window.</li>
+    <li>CMD.PosList.PosListLoad (second parameter), if there are positions already: <code>"replace"</code> or
+    <code>"append"</code>.</li>
+  </ul>
+
+  <p>Without the parameter the user is asked; in batch mode and in scripts of AI tools the answer is No or Cancel. Any other
+  word causes an error before the command does anything. The parameters do not answer questions about
+  <a href="settings.html#permissions">permissions</a>.</p>
+
+  <pre>= close all windows and drop what was changed
+!CMD.FileCloseAll "discard"
+
+= save and close the current window: the comma leaves out the first parameter, the name
+!CMD.FileClose , "save"</pre></main>
+</body>
+</html>

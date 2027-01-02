@@ -1,0 +1,54 @@
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= Example of a script that runs automatically on events (OPTION EVENT).
+= Switch it on in the settings, page "Scripts", then open a WAV or an EXE file.
+=
+= WAV: two bytes per column (one 16 bit sample), 16 bytes per row, the cursor on
+=      the first sample of the "data" chunk
+= EXE/DLL: the cursor on the PE header
+
+option title, "Arrange the view by file type"
+option event, "open"
+
+var f file typ text len longword p sigqword size sigqword more byte pos longword
+
+f = FILEOPEN('::current')
+size = FILESIZE(f)
+
+if FILEDETECT("0: 'RIFF'; 8: 'WAVE'", '::current')
+  filesetprop f, 'BytesPerColumn', 2
+  filesetprop f, 'BytesPerRow', 16
+  = walk the chunks up to "data"
+  p = 12
+  more = 1
+  while more
+    if (p + 8) > size
+      more = 0
+    else
+      fileseek f, p
+      fileread f typ 4
+      fileread f, len
+      if typ == 'data'
+        filesetprop f, 'CursorPos', p + 8
+        more = 0
+      else
+        p = p + 8 + len
+        if odd(len): p = p + 1: endif
+      endif
+    endif
+  endwhile
+endif
+
+= the position of the PE header is at 0x3C
+if FILEDETECT("0: 'MZ'; 0x3C: ?? ?? ?? ??", '::current')
+  fileseek f, 0x3C
+  fileread f, pos
+  if pos < size
+    filesetprop f, 'CursorPos', pos
+  endif
+endif
+
+fileclose f

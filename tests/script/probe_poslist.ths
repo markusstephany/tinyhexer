@@ -1,0 +1,84 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= position list: inserting, order, duplicates
+option globalvars, 1
+var o file
+var r text
+var i sigqword
+var k sigqword
+var n longword
+r = ''
+i = position_add(100)
+r = r+'a100='+dec(i)+"\r\n"
+i = position_add(50)
+r = r+'a50='+dec(i)+"\r\n"
+i = position_add(100)
+r = r+'a100 doppelt='+dec(i)+"\r\n"
+i = position_add(100, 5)
+r = r+'a100,5='+dec(i)+"\r\n"
+i = position_add(100, 2)
+r = r+'a100,2='+dec(i)+"\r\n"
+i = position_add(50, 0)
+r = r+'a50,0 doppelt='+dec(i)+"\r\n"
+i = position_add(200, 3)
+r = r+'a200,3='+dec(i)+"\r\n"
+i = position_add(0)
+r = r+'a0='+dec(i)+"\r\n"
+i = position_add(-5)
+r = r+'a-5='+dec(i)+"\r\n"
+i = position_add(9223372036854775807)
+r = r+'amax='+dec(i)+"\r\n"
+n = position_count
+r = r+'count='+dec(n)+"\r\n"
+k = 0
+while k < n
+  r = r+dec(k)+': '+dec(positions(k))+"\r\n"
+  inc k, 1
+endwhile
+position_desc = 'Beschreibung'
+r = r+'desc='+position_desc+"\r\n"
+= move, only the selected ones: all
+!CMD.ToolsPosList 1
+!CMD.PosList.PosListSelectAll
+!CMD.PosList.PosListDeleteSelected
+i = position_add(100, 5)
+i = position_add(200)
+!CMD.PosList.PosListSelectAll
+!CMD.PosList.PosListShiftSelected -16
+call show
+!CMD.PosList.PosListShiftSelected '-16'
+call show
+!CMD.PosList.PosListShiftSelected '+0x10'
+call show
+!CMD.PosList.PosListShiftSelected 1000
+call show
+k = -1084
+!CMD.PosList.PosListShiftSelected k
+call show
+errorhandler wrong
+!CMD.PosList.PosListShiftSelected 'abc'
+goto noerror
+@@wrong
+r = r+errormessage+"\r\n"
+@@noerror
+errorhandler none
+call show
+= without a value it asks, there are no dialogs here
+errorhandler asked
+!CMD.PosList.PosListShiftSelected
+goto finish
+@@asked
+r = r+errormessage+"\r\n"
+@@finish
+errorhandler none
+o = fileopen(envparse('%TH_OUT%'),'c')
+fileWrite o, r+"END\r\n"
+fileclose o
+end
+
+@@show
+r = r+'shifted: '+dec(positions(0))+' '+dec(positions(1))+"\r\n"
+return

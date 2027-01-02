@@ -1,0 +1,616 @@
+option title, "UDF volume (.iso)"
+=
+=	Tiny Hexer script for UDF volumes (DVD, Blu-ray, memory cards)
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Drives and file systems"
+option detect, "0x80000: 02 00 02/03 00; 0x8000c: 00 01 00 00"
+option detect, "0x20000: 02 00 02/03 00; 0x2000c: 00 01 00 00"
+option detect, "0x100000: 02 00 02/03 00; 0x10000c: 00 01 00 00"
+require 'structview.ths'
+
+call sv_open
+
+var bs sigqword p sigqword q sigqword n text i sigqword j sigqword k sigqword id sigqword limit sigqword
+var seqpos sigqword seqlen sigqword done byte tagid word tagsum byte sum word tagloc longword
+= partitions: number, first block. maps: kind (1 normal, 2 metadata, 0 unknown),
+= number, block of the metadata file. meta: block and number of its parts
+var parts file nparts sigqword maps file nmaps sigqword meta file nmeta sigqword
+var lbs sigqword fslen sigqword fsblock sigqword fspart sigqword
+var bp_p sigqword bp_b sigqword bp_i sigqword bp_a sigqword bp_c sigqword bp_k sigqword bp_n sigqword
+var wide file
+= directories still to list: position of the entry and name
+var dirs file names file ndirs sigqword dir sigqword path text data file size sigqword kind byte cnt sigqword
+var fp sigqword ftype byte fsize sigqword ea sigqword al sigqword adkind word at sigqword aend sigqword first sigqword firstlen sigqword
+var ch byte fl byte iul word ilen longword iblock longword ipart word dp sigqword
+limit = 1000
+parts = fileopen('::buffer', 'c')
+maps = fileopen('::buffer', 'c')
+meta = fileopen('::buffer', 'c')
+dirs = fileopen('::buffer', 'c')
+names = fileopen('::buffer', 'c')
+nparts = 0
+nmaps = 0
+nmeta = 0
+lbs = 0
+fslen = 0
+
+= the anchor is in sector 256; the size of the sectors is unknown
+bs = 0
+i = 512
+while i <= 4096
+  if bs == 0
+    call descriptor, (start + (256 * i))
+    if (tagid == 2) and (tagloc == 256): bs = i: endif
+  endif
+  i = i * 2
+endwhile
+if bs == 0
+  error 'This is no UDF volume, or sector 256 with its anchor is not loaded'
+endif
+call sv_browser, 'UDF volume'
+call sv_line, 'Bytes per sector', dec(bs)
+call recognition
+
+p = start + (256 * bs)
+filewrite browser "\nAnchor\n"
+fileseek editor, p
+call tagfields
+call sv_long, 'Main descriptors, length'
+seqlen = sv_v
+call sv_long, 'Main descriptors, sector'
+seqpos = start + (sv_v * bs)
+call sv_link, '  descriptors', seqpos, seqlen
+call sv_long, 'Reserve descriptors, length'
+j = sv_v
+call sv_long, 'Reserve descriptors, sector'
+call sv_link, '  descriptors', (start + (sv_v * bs)), j
+
+i = 0
+done = 0
+while (done == 0) and ((i * bs) < seqlen)
+  p = seqpos + (i * bs)
+  call descriptor, p
+  if tagid == 0
+    done = 1
+  else
+    filewrite browser "\n"
+    call tagname
+    filewrite browser n,"\n"
+    fileseek editor, p
+    call tagfields
+    if tagid == 1: call primary: endif
+    if tagid == 5: call partition: endif
+    if tagid == 6: call logical: endif
+    if tagid == 8: done = 1: endif
+  endif
+  i = i + 1
+endwhile
+call files
+call sv_close
+end
+
+= position: tagid = kind of the descriptor there, 0 = none
+@@descriptor
+pop sv_c
+tagid = 0
+if (sv_c < 0) or ((sv_c + 512) > loaded): return: endif
+fileseek editor, sv_c
+sum = 0
+j = 0
+while j < 16
+  fileread editor sv_b
+  if j == 4: tagsum = sv_b: else: sum = sum + sv_b: endif
+  j = j + 1
+endwhile
+if byte(sum and 255) != tagsum: return: endif
+fileseek editor, sv_c
+fileread editor tagid
+fileseek editor, (sv_c + 12)
+fileread editor tagloc
+return
+
+@@tagname
+n = 'Descriptor ' + dec(tagid)
+if tagid == 1: n = 'Primary volume descriptor': endif
+if tagid == 3: n = 'Volume descriptor pointer': endif
+if tagid == 4: n = 'Implementation use': endif
+if tagid == 5: n = 'Partition': endif
+if tagid == 6: n = 'Logical volume': endif
+if tagid == 7: n = 'Unallocated space': endif
+if tagid == 8: n = 'End of the descriptors': endif
+return
+
+@@tagfields
+call sv_word, 'Tag identifier'
+call sv_word, 'Descriptor version'
+call sv_byte, 'Checksum'
+call sv_skip, 1
+call sv_word, 'Serial number'
+call sv_word, 'CRC'
+call sv_word, 'CRC length'
+call sv_long, 'Tag location'
+return
+
+= the descriptors from offset 32768 on name the version
+@@recognition
+filewrite browser "\nRecognition sequence\n"
+q = start + 32768
+i = 0
+while i < 16
+  if (q + 6) > loaded: return: endif
+  fileseek editor, (q + 1)
+  fileread editor n 5
+  if n == ''
+    return
+  endif
+  j = 0
+  if (n == 'BEA01') or (n == 'TEA01'): j = 1: endif
+  if (n == 'NSR02') or (n == 'NSR03'): j = 1: endif
+  if (n == 'CD001') or (n == 'BOOT2'): j = 1: endif
+  if j == 0: return: endif
+  fileseek editor, (q + 1)
+  call sv_text, 'Identifier', 5
+  if n == 'NSR02': call sv_line, '  meaning', 'UDF up to 1.50': endif
+  if n == 'NSR03': call sv_line, '  meaning', 'UDF 2.00 or later': endif
+  if n == 'CD001': call sv_line, '  meaning', 'also an ISO 9660 volume': endif
+  if n == 'TEA01': return: endif
+  = always 2048 bytes, or one sector if that is larger
+  if bs > 2048: q = q + bs: else: q = q + 2048: endif
+  i = i + 1
+endwhile
+return
+
+= name, length of the field: the last byte is the length of the text
+@@dstring
+pop k
+call sv_name
+q = filepos(editor)
+call sv_need, k
+fileseek editor, ((q + k) - 1)
+fileread editor sv_b
+sv_t = ''
+if (sv_b > 1) and (sv_b < k): call cstext, q, sv_b: endif
+call sv_print
+tagvar sv_o, q, k
+filewrite browser sv_o,"\n"
+fileseek editor, (q + k)
+return
+
+= position, length: sv_t = the text; the first byte says whether it has 8 or 16 bits
+@@cstext
+pop sv_c
+pop sv_p
+sv_q = sv_c
+sv_t = ''
+if sv_q < 2: return: endif
+fileseek editor, sv_p
+fileread editor sv_ch
+fileread editor sv_t, (sv_q - 1)
+call csconvert
+return
+
+@@csconvert
+if sv_ch == 16
+  sv_t = textconvert(sv_t, TEXTCONVERT_UTF16BE, TEXTCONVERT_UTF8)
+else
+  = 8 bits: the first 256 characters of unicode
+  wide = fileopen('::buffer', 'c')
+  j = 1
+  while j <= textlen(sv_t)
+    sv_b = byte(char(textcopy(sv_t, j, 1)))
+    sv_w = sv_b
+    filewrite wide sv_w
+    j = j + 1
+  endwhile
+  fileseek wide, 0
+  fileread wide sv_t, ((j - 1) * 2)
+  sv_t = textconvert(sv_t, TEXTCONVERT_UTF16LE, TEXTCONVERT_UTF8)
+endif
+return
+
+= name: the identifier of a program or standard
+@@regid
+pop n
+call sv_skip, 1
+call sv_text, n, 23
+call sv_skip, 8
+return
+
+= name: a date and time
+@@timestamp
+call sv_name
+call sv_need, 12
+q = filepos(editor)
+fileread editor sv_w
+fileread editor sv_w
+sv_t = dec(sv_w) + '-'
+j = 0
+while j < 5
+  fileread editor sv_b
+  call sv_two, sv_b
+  if j == 0: sv_t = sv_t + '-': endif
+  if j == 1: sv_t = sv_t + ' ': endif
+  if (j == 2) or (j == 3): sv_t = sv_t + ':': endif
+  j = j + 1
+endwhile
+sv_o = sv_t
+tagvar sv_o, q, 12
+filewrite browser sv_o,"\n"
+fileseek editor, (q + 12)
+return
+
+@@primary
+call sv_long, 'Sequence number'
+call sv_long, 'Primary descriptor number'
+call dstring, 'Volume identifier', 32
+call sv_word, 'Volume sequence number'
+call sv_word, 'Highest sequence number'
+fileseek editor, (p + 72)
+call dstring, 'Volume set identifier', 128
+fileseek editor, (p + 344)
+call regid, 'Application'
+call timestamp, 'Recorded'
+call regid, 'Written by'
+return
+
+@@partition
+call sv_long, 'Sequence number'
+call sv_word, 'Flags'
+call sv_word, 'Partition number'
+id = sv_v
+call regid, 'Contents'
+fileseek editor, (p + 184)
+call sv_long, 'Access type'
+n = 'unknown'
+if sv_v == 1: n = 'read only': endif
+if sv_v == 2: n = 'can be written once': endif
+if sv_v == 3: n = 'can be erased and written': endif
+if sv_v == 4: n = 'can be overwritten': endif
+call sv_line, '  meaning', n
+call sv_long, 'First sector'
+filewrite parts id
+filewrite parts sv_v
+nparts = nparts + 1
+k = start + (sv_v * bs)
+call sv_long, 'Number of sectors'
+call sv_link, '  partition', k, (sv_v * bs)
+return
+
+@@logical
+call sv_long, 'Sequence number'
+fileseek editor, (p + 84)
+call dstring, 'Logical volume identifier', 128
+call sv_long, 'Logical block size'
+lbs = sv_v
+call regid, 'Domain'
+call sv_long, 'File set, length'
+fslen = sv_v
+call sv_long, 'File set, block'
+fsblock = sv_v
+call sv_word, 'File set, partition map'
+fspart = sv_v
+call sv_skip, 6
+call sv_long, 'Length of the partition maps'
+call sv_long, 'Number of partition maps'
+nmaps = sv_v
+if nmaps > 16: nmaps = 16: endif
+fileseek maps, 0
+q = p + 440
+k = 0
+while k < nmaps
+  if (q + 6) > loaded: nmaps = k: return: endif
+  fileseek editor, q
+  filewrite browser "  Partition map ",dec(k),"\n"
+  call sv_byte, '  Type'
+  j = sv_v
+  call sv_byte, '  Length'
+  at = sv_v
+  bp_k = 0
+  bp_a = 0
+  bp_c = 0
+  if (j == 1) and (at == 6)
+    call sv_word, '  Volume sequence number'
+    call sv_word, '  Partition number'
+    bp_k = 1
+    bp_a = sv_v
+  endif
+  if (j == 2) and (at == 64)
+    call sv_skip, 2
+    call regid, '  Kind'
+    n = sv_t
+    call sv_word, '  Volume sequence number'
+    call sv_word, '  Partition number'
+    bp_a = sv_v
+    if n == '*UDF Metadata Partition'
+      call sv_long, '  Block of the metadata file'
+      bp_c = sv_v
+      bp_k = 2
+      call sv_long, '  Block of its mirror'
+    endif
+  endif
+  filewrite maps bp_k
+  filewrite maps bp_a
+  filewrite maps bp_c
+  if at < 6: nmaps = k: endif
+  q = q + at
+  k = k + 1
+endwhile
+return
+
+= partition map, block: bp_n = the position, -1: unknown
+@@blockpos
+pop bp_b
+pop bp_p
+bp_n = 0 - 1
+if (bp_p < 0) or (bp_p >= nmaps): return: endif
+fileseek maps, (bp_p * 24)
+fileread maps bp_k
+fileread maps bp_p
+if bp_k == 0: return: endif
+if bp_k == 2
+  = the blocks of the metadata file one after the other
+  bp_i = 0
+  bp_k = 0
+  fileseek meta, 0
+  while (bp_i < nmeta) and (bp_k == 0)
+    fileread meta bp_a
+    fileread meta bp_c
+    if bp_b < bp_c
+      bp_b = bp_a + bp_b
+      bp_k = 1
+    else
+      bp_b = bp_b - bp_c
+    endif
+    bp_i = bp_i + 1
+  endwhile
+  if bp_k == 0: return: endif
+endif
+call partpos
+return
+
+= bp_n = the position of block bp_b in the partition with the number bp_p
+@@partpos
+bp_n = 0 - 1
+fileseek parts, 0
+bp_i = 0
+while bp_i < nparts
+  fileread parts bp_a
+  fileread parts bp_c
+  if bp_a == bp_p: bp_n = (start + (bp_c * bs)) + (bp_b * lbs): endif
+  bp_i = bp_i + 1
+endwhile
+return
+
+= position: reads a file entry: ftype, fsize, and where its parts are listed: at
+= to aend, their kind in adkind. fp = its position, -1: there is none
+@@entry
+pop fp
+call descriptor, fp
+if (tagid != 261) and (tagid != 266)
+  fp = 0 - 1
+  return
+endif
+fileseek editor, (fp + 27)
+fileread editor ftype
+fileseek editor, (fp + 34)
+fileread editor adkind
+adkind = adkind and 7
+fileseek editor, (fp + 56)
+fileread editor fsize
+at = fp + 168
+if tagid == 266: at = fp + 208: endif
+fileseek editor, at
+fileread editor sv_d
+ea = sv_d
+fileread editor sv_d
+al = sv_d
+at = (at + 8) + ea
+aend = at + al
+if (al > lbs) or (aend > loaded): aend = at: endif
+return
+
+= next part of the file: first, firstlen = position and length, -1: no more. map
+= in fspart2
+var fspart2 sigqword
+@@nextpart
+first = 0 - 1
+firstlen = 0
+if adkind == 3
+  = the data are in the entry itself
+  if at < aend
+    first = at
+    firstlen = fsize
+    if firstlen > (aend - at): firstlen = aend - at: endif
+    at = aend
+  endif
+  return
+endif
+if (adkind != 0) and (adkind != 1): return: endif
+if (at + 8) > aend: return: endif
+fileseek editor, at
+fileread editor sv_d
+firstlen = sv_d and 0x3FFFFFFF
+if (firstlen == 0) or ((sv_d >> 30) != 0): return: endif
+fileread editor sv_d
+at = at + 8
+sv_q = fspart2
+if adkind == 1
+  fileread editor sv_w
+  sv_q = sv_w
+  at = at + 8
+endif
+bp_b = sv_d
+call blockpos, sv_q, bp_b
+first = bp_n
+return
+
+@@files
+if (lbs == 0) or ((fslen == 0) or (nmaps == 0)): return: endif
+= the parts of the metadata file; it lies in a normal partition
+k = 0
+while k < nmaps
+  fileseek maps, (k * 24)
+  fileread maps bp_k
+  fileread maps bp_p
+  fileread maps bp_b
+  if (bp_k == 2) and (nmeta == 0)
+    id = bp_p
+    call partpos
+    call entry, bp_n
+    if fp >= 0
+      while (at + 8) <= aend
+        fileseek editor, at
+        fileread editor sv_d
+        i = (sv_d and 0x3FFFFFFF) / lbs
+        fileread editor sv_d
+        j = sv_d
+        if i > 0
+          filewrite meta j
+          filewrite meta i
+          nmeta = nmeta + 1
+        endif
+        at = at + 8
+      endwhile
+    endif
+  endif
+  k = k + 1
+endwhile
+call blockpos, fspart, fsblock
+p = bp_n
+call descriptor, p
+if tagid != 256
+  filewrite browser "\nThe file set is not loaded or damaged\n"
+  return
+endif
+filewrite browser "\nFile set\n"
+fileseek editor, p
+call tagfields
+call timestamp, 'Recorded'
+fileseek editor, (p + 112)
+call dstring, 'Logical volume identifier', 128
+fileseek editor, (p + 304)
+call dstring, 'File set identifier', 32
+fileseek editor, (p + 400)
+call sv_long, 'Root directory, length'
+call sv_long, 'Root directory, block'
+fsblock = sv_v
+call sv_word, 'Root directory, map'
+call blockpos, sv_v, fsblock
+if bp_n < 0: return: endif
+call sv_link, '  root directory', bp_n, lbs
+filewrite dirs bp_n
+filewrite dirs sv_v
+filewrite names '/',char(0)
+ndirs = 1
+dir = 0
+dp = 0
+cnt = 0
+while (dir < ndirs) and (cnt < limit)
+  fileseek dirs, (dir * 16)
+  fileread dirs p
+  fileread dirs fspart2
+  fileseek names, dp
+  fileread names path
+  dp = filepos(names)
+  sv_t = path
+  call sv_print
+  filewrite browser "\nDirectory ",sv_o,"\n"
+  call entry, p
+  if fp < 0
+    filewrite browser "  Its entry is not loaded or damaged\n"
+  else
+    call directory
+  endif
+  dir = dir + 1
+endwhile
+if dir < ndirs: filewrite browser "\nMore directories are not shown\n": endif
+return
+
+= the names in the directory: its parts are put together first
+@@directory
+data = fileopen('::buffer', 'c')
+size = 0
+call nextpart
+while first >= 0
+  if ((first + firstlen) > loaded) or ((size + firstlen) > 1048576)
+    filewrite browser "  A part of the directory is not loaded\n"
+    at = aend
+  else
+    fileseek editor, first
+    fileread editor n longword(firstlen)
+    filewrite data n
+    size = size + firstlen
+  endif
+  call nextpart
+endwhile
+if size > fsize: size = fsize: endif
+q = 0
+while (q + 38) <= size
+  if cnt >= limit
+    filewrite browser "  ... more entries are not shown\n"
+    return
+  endif
+  fileseek data, q
+  fileread data sv_w
+  if sv_w != 257: return: endif
+  fileseek data, (q + 18)
+  fileread data ch
+  fileread data fl
+  fileread data ilen
+  fileread data iblock
+  fileread data ipart
+  fileseek data, (q + 36)
+  fileread data iul
+  = without the parent and without deleted entries
+  if ((fl > 1) and ((ch and 12) == 0)) and (((q + 38) + (iul + fl)) <= size)
+    fileseek data, ((q + 38) + iul)
+    fileread data sv_ch
+    fileread data sv_t, (fl - 1)
+    call csconvert
+    n = sv_t
+    call blockpos, ipart, iblock
+    k = bp_n
+    call entry, k
+    call sv_print
+    n = textcopy(sv_o, 2, textlen(sv_o) - 2)
+    if (ch and 2) != 0
+      if fp >= 0
+        filewrite dirs k
+        i = ipart
+        filewrite dirs i
+        fileseek names, filesize(names)
+        filewrite names path,sv_t,'/',char(0)
+        ndirs = ndirs + 1
+      endif
+      n = n + '/'
+    endif
+    if fp < 0
+      call sv_line, n, 'its entry is not loaded or damaged'
+    else
+      call sv_link, n, fp, lbs
+      if (ch and 2) == 0
+        i = fspart2
+        fspart2 = ipart
+        k = fsize
+        call nextpart
+        fspart2 = i
+        n = '  ' + dec(k) + ' bytes'
+        if first >= 0
+          call sv_link, n, first, firstlen
+        else
+          filewrite browser "  ",n,"\n"
+        endif
+      endif
+    endif
+    cnt = cnt + 1
+  endif
+  q = q + (((((38 + iul) + fl) + 3) / 4) * 4)
+endwhile
+return

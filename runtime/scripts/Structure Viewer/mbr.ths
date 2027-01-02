@@ -1,0 +1,83 @@
+option title, "MBR partition table"
+=
+=	Tiny Hexer script for the partition table in the first sector of a disk
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Drives and file systems"
+option detect, "446: 00/80; 450: !00/EE; 462: 00/80; 478: 00/80; 494: 00/80; 510: 55 AA"
+= the first entry is empty, one behind it is not
+option detect, "446: 00/80; 450: 00; 462: 00/80; 478: 00/80; 494: 00/80; 510: 55 AA; 466: !00/EE"
+option detect, "446: 00/80; 450: 00; 462: 00/80; 478: 00/80; 494: 00/80; 510: 55 AA; 482: !00/EE"
+option detect, "446: 00/80; 450: 00; 462: 00/80; 478: 00/80; 494: 00/80; 510: 55 AA; 498: !00/EE"
+require 'structview.ths'
+
+call sv_open
+
+var i byte typ byte lba sigqword cnt sigqword flag byte p sigqword n text
+call sv_need, 512
+fileseek editor, (start + 510)
+fileread editor sv_w
+if sv_w != 0xAA55
+  error 'This is no MBR (the signature 0xAA55 is missing)'
+endif
+fileseek editor, start
+call sv_browser, 'MBR partition table'
+call sv_link, 'Boot code', start, 440
+fileseek editor, (start + 440)
+call sv_long, 'DiskSignature'
+call sv_word, 'CopyProtected'
+
+i = 1
+while i <= 4
+  p = start + 446 + ((i - 1) * 16)
+  fileseek editor, (p + 4)
+  fileread editor typ
+  fileseek editor, p
+  filewrite browser "\nPartition ",dec(i),"\n"
+  if typ == 0
+    filewrite browser "  unused\n"
+  else
+    call sv_byte, 'Status (0x80 = active)'
+    call sv_hex, 'First sector (CHS)', 3
+    call sv_byte, 'Type'
+    call typename
+    call sv_line, '  meaning', n
+    call sv_hex, 'Last sector (CHS)', 3
+    call sv_long, 'First sector (LBA)'
+    lba = sv_v
+    call sv_long, 'Sectors'
+    cnt = sv_v
+    call sv_size, 'Size (512 bytes per sector)', (cnt * 512)
+    call sv_link, 'Boot sector of the partition', (start + (lba * 512)), 512
+  endif
+  i = i + 1
+endwhile
+filewrite browser "\n"
+fileseek editor, (start + 510)
+call sv_word, 'Signature'
+call sv_close
+end
+
+@@typename
+n = 'unknown'
+if (typ == 0x01) or ((typ == 0x04) or ((typ == 0x06) or (typ == 0x0E))): n = 'FAT12/FAT16': endif
+if (typ == 0x05) or (typ == 0x0F): n = 'extended partition (its table is in its first sector)': endif
+if typ == 0x07: n = 'NTFS or exFAT': endif
+if (typ == 0x0B) or (typ == 0x0C): n = 'FAT32': endif
+if typ == 0x27: n = 'Windows recovery': endif
+if typ == 0x42: n = 'Windows dynamic disk': endif
+if typ == 0x82: n = 'Linux swap': endif
+if typ == 0x83: n = 'Linux': endif
+if typ == 0x8E: n = 'Linux LVM': endif
+if typ == 0xA5: n = 'FreeBSD': endif
+if typ == 0xAF: n = 'macOS HFS+': endif
+if typ == 0xEE: n = 'protective entry, the disk has a GPT': endif
+if typ == 0xEF: n = 'EFI system partition': endif
+if typ == 0xFD: n = 'Linux RAID': endif
+return

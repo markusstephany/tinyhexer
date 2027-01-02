@@ -1,0 +1,47 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= unicode: file names outside of cp 1252, and data with bytes of the ansi
+= code page (E4 = ä, 80 = €). the script file is utf-8
+var o file
+var f file
+var fn text s text r text sz qword st dword c qword
+o = fileopen(envparse('%TH_OUT%'),'c')
+fn = envparse('%TH_OUT%')+'.Жук_äö€.bin'
+f = fileopen(fn, 'c')
+filewrite f, 'xx'+hex2bin('E480')+'yy'
+fileclose f
+fileWrite o, 'exists='+dec(fileexists(fn))+"\r\n"
+f = fileopen(fn, 'r')
+sz = filesize(f)
+fileread f, s, 6
+fileclose f
+fileWrite o, 'size='+dec(sz)+' data='+bin2hex(s)+"\r\n"
+st = 0
+c = -1
+r = FILECHECKSUM('CRC32', fn, st, c)
+fileWrite o, 'crc32='+r+"\r\n"
+!CMD.FileOpen fn
+f = fileopen('::current', 'r')
+s = filegetprop(f, 'caption')
+fileclose f
+if s == fn : fileWrite o, "caption=same\r\n" : else : fileWrite o, 'caption='+s+"\r\n" : endif
+s = envparse('%TH_OUT%')+'.Жук.txt'
+!CMD.FileExportView 'text', s, 0
+f = fileopen(s, 'r')
+fileread f, r, filesize(f)
+fileclose f
+fileWrite o, 'plain='+bin2hex(r)+"\r\n"
+s = envparse('%TH_OUT%')+'.Жук.htm'
+!CMD.FileExportView 'html', s, 0
+fileWrite o, 'html='+dec(fileexists(s))+"\r\n"
+fileWrite o, 'upper='+textupper('äöüß€жук')+"\r\n"
+fileWrite o, 'lower='+textlower('ÄÖÜ€ЖУК')+"\r\n"
+fileWrite o, 'len='+dec(textlen('ä€'))+"\r\n"
+filedelete (fn)
+fileWrite o, 'deleted='+dec(1-fileexists(fn))+"\r\n"
+fileWrite o, "END\r\n"
+fileclose o
+end

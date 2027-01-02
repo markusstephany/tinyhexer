@@ -1,0 +1,368 @@
+object dlgFindReplace: TdlgFindReplace
+  Left = 375
+  Top = 334
+  BorderStyle = bsDialog
+  Caption = 'Find'
+  ClientHeight = 300
+  ClientWidth = 560
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Position = poOwnerFormCenter
+  ScreenSnap = True
+  OnActivate = FormActivate
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnShow = FormShow
+  object pnFind: TPanel
+    Left = 0
+    Top = 0
+    Width = 560
+    Height = 180
+    Align = alTop
+    AutoSize = True
+    BevelOuter = bvNone
+    ParentColor = True
+    TabOrder = 0
+    object Label1: TLabel
+      AnchorSideLeft.Control = pnFind
+      AnchorSideTop.Control = pnFind
+      Left = 20
+      Top = 18
+      BorderSpacing.Left = 20
+      BorderSpacing.Top = 18
+      Caption = 'Find what'
+      FocusControl = cbFind
+    end
+    object cbFind: TTHComboBox
+      AnchorSideLeft.Control = pnFind
+      AnchorSideTop.Control = Label1
+      AnchorSideTop.Side = asrBottom
+      AnchorSideRight.Control = pnFind
+      AnchorSideRight.Side = asrBottom
+      Left = 20
+      Top = 38
+      Width = 520
+      Anchors = [akTop, akLeft, akRight]
+      BorderSpacing.Left = 20
+      BorderSpacing.Top = 4
+      BorderSpacing.Right = 20
+      TabOrder = 0
+      OnChange = cbFindChange
+      OnSelect = cbFindClick
+    end
+    object pnModeFind: TPanel
+      AnchorSideLeft.Control = pnFind
+      AnchorSideTop.Control = cbFind
+      AnchorSideTop.Side = asrBottom
+      AnchorSideRight.Control = pnFind
+      AnchorSideRight.Side = asrBottom
+      Left = 20
+      Top = 72
+      Width = 520
+      Height = 28
+      Anchors = [akTop, akLeft, akRight]
+      BorderSpacing.Left = 20
+      BorderSpacing.Top = 10
+      BorderSpacing.Right = 20
+      BevelOuter = bvNone
+      ParentColor = True
+      TabOrder = 1
+      object Label3: TLabel
+        AnchorSideTop.Control = pnModeFind
+        AnchorSideTop.Side = asrCenter
+        Left = 0
+        Top = 6
+        Caption = 'Text mode'
+        FocusControl = cbModeFind
+      end
+      object cbModeFind: TTHComboBox
+        AnchorSideTop.Control = pnModeFind
+        AnchorSideTop.Side = asrCenter
+        Left = 80
+        Top = 2
+        Width = 240
+        Style = csDropDownList
+        TabOrder = 0
+        OnChange = cbModeFindChange
+      end
+      object cbTypeFind: TTHComboBox
+        AnchorSideTop.Control = pnModeFind
+        AnchorSideTop.Side = asrCenter
+        Left = 80
+        Top = 2
+        Width = 240
+        Style = csDropDownList
+        DropDownCount = 16
+        TabOrder = 1
+        OnChange = cbTypeFindChange
+      end
+      object cbBigEndian: TCheckBox
+        AnchorSideTop.Control = pnModeFind
+        AnchorSideTop.Side = asrCenter
+        Left = 340
+        Top = 5
+        Caption = 'Big endian'
+        TabOrder = 2
+        OnClick = cbRegExpClick
+      end
+    end
+    object cbFindText: TCheckBox
+      AnchorSideLeft.Control = pnFind
+      AnchorSideTop.Control = pnModeFind
+      AnchorSideTop.Side = asrBottom
+      Left = 20
+      Top = 116
+      BorderSpacing.Left = 20
+      BorderSpacing.Top = 14
+      Caption = 'Find text'
+      TabOrder = 2
+      OnClick = cbFindTextClick
+    end
+    object cbNoCase: TCheckBox
+      AnchorSideLeft.Control = cbFindText
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = cbFindText
+      Left = 120
+      Top = 116
+      BorderSpacing.Left = 28
+      Caption = 'Ignore case'
+      TabOrder = 3
+      OnClick = cbRegExpClick
+    end
+    object cbRegExp: TCheckBox
+      AnchorSideLeft.Control = cbNoCase
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = cbFindText
+      Left = 240
+      Top = 116
+      BorderSpacing.Left = 28
+      Caption = 'Regular expression'
+      TabOrder = 4
+      OnClick = cbRegExpClick
+    end
+    object cbUseWildcard: TCheckBox
+      AnchorSideLeft.Control = pnFind
+      AnchorSideTop.Control = edWildcard
+      AnchorSideTop.Side = asrCenter
+      Left = 20
+      Top = 148
+      BorderSpacing.Left = 20
+      Caption = 'Use wildcard'
+      TabOrder = 5
+      OnClick = cbRegExpClick
+    end
+    object edWildcard: TTHEdit
+      AnchorSideLeft.Control = cbUseWildcard
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = cbFindText
+      AnchorSideTop.Side = asrBottom
+      Left = 120
+      Top = 144
+      Width = 48
+      BorderSpacing.Left = 8
+      BorderSpacing.Top = 10
+      TabOrder = 6
+      OnChange = cbRegExpClick
+    end
+    object cbWildcardIsChar: TCheckBox
+      AnchorSideLeft.Control = edWildcard
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = edWildcard
+      AnchorSideTop.Side = asrCenter
+      Left = 188
+      Top = 148
+      BorderSpacing.Left = 20
+      Caption = 'Wildcard matches a whole character'
+      TabOrder = 7
+      OnClick = cbRegExpClick
+    end
+    object cbBackwards: TCheckBox
+      AnchorSideLeft.Control = pnFind
+      AnchorSideTop.Control = edWildcard
+      AnchorSideTop.Side = asrBottom
+      Left = 20
+      Top = 178
+      BorderSpacing.Left = 20
+      BorderSpacing.Top = 12
+      BorderSpacing.Bottom = 20
+      Caption = 'Backwards'
+      TabOrder = 8
+    end
+    object cbInSelection: TCheckBox
+      AnchorSideLeft.Control = cbBackwards
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = edWildcard
+      AnchorSideTop.Side = asrBottom
+      Left = 130
+      Top = 178
+      BorderSpacing.Left = 28
+      BorderSpacing.Top = 12
+      BorderSpacing.Bottom = 20
+      Caption = 'Only in selection'
+      TabOrder = 9
+    end
+    object cbWrap: TCheckBox
+      AnchorSideLeft.Control = cbInSelection
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = edWildcard
+      AnchorSideTop.Side = asrBottom
+      Left = 270
+      Top = 178
+      BorderSpacing.Left = 28
+      BorderSpacing.Top = 12
+      BorderSpacing.Bottom = 20
+      Caption = 'Wrap around'
+      TabOrder = 10
+    end
+  end
+  object pnReplace: TPanel
+    Left = 0
+    Top = 180
+    Width = 560
+    Height = 130
+    Align = alTop
+    AutoSize = True
+    BevelOuter = bvNone
+    ParentColor = True
+    TabOrder = 1
+    Visible = False
+    object Label2: TLabel
+      AnchorSideLeft.Control = pnReplace
+      AnchorSideTop.Control = pnReplace
+      Left = 20
+      Top = 2
+      BorderSpacing.Left = 20
+      BorderSpacing.Top = 2
+      Caption = 'Replace with'
+      FocusControl = cbReplace
+    end
+    object cbReplace: TTHComboBox
+      AnchorSideLeft.Control = pnReplace
+      AnchorSideTop.Control = Label2
+      AnchorSideTop.Side = asrBottom
+      AnchorSideRight.Control = pnReplace
+      AnchorSideRight.Side = asrBottom
+      Left = 20
+      Top = 22
+      Width = 520
+      Anchors = [akTop, akLeft, akRight]
+      BorderSpacing.Left = 20
+      BorderSpacing.Top = 4
+      BorderSpacing.Right = 20
+      TabOrder = 0
+      OnChange = cbReplaceChange
+      OnSelect = cbReplaceClick
+      OnEnter = cbReplaceEnter
+      OnExit = cbReplaceExit
+    end
+    object pnModeReplace: TPanel
+      AnchorSideLeft.Control = pnReplace
+      AnchorSideTop.Control = cbReplace
+      AnchorSideTop.Side = asrBottom
+      AnchorSideRight.Control = pnReplace
+      AnchorSideRight.Side = asrBottom
+      Left = 20
+      Top = 72
+      Width = 520
+      Height = 28
+      Anchors = [akTop, akLeft, akRight]
+      BorderSpacing.Left = 20
+      BorderSpacing.Top = 10
+      BorderSpacing.Right = 20
+      BevelOuter = bvNone
+      ParentColor = True
+      TabOrder = 1
+      object Label4: TLabel
+        AnchorSideTop.Control = pnModeReplace
+        AnchorSideTop.Side = asrCenter
+        Left = 0
+        Top = 6
+        Caption = 'Text mode'
+        FocusControl = cbModeReplace
+      end
+      object cbModeReplace: TTHComboBox
+        AnchorSideTop.Control = pnModeReplace
+        AnchorSideTop.Side = asrCenter
+        Left = 80
+        Top = 2
+        Width = 240
+        Style = csDropDownList
+        TabOrder = 0
+      end
+      object cbTypeReplace: TTHComboBox
+        AnchorSideTop.Control = pnModeReplace
+        AnchorSideTop.Side = asrCenter
+        Left = 80
+        Top = 2
+        Width = 240
+        Style = csDropDownList
+        DropDownCount = 16
+        TabOrder = 1
+        OnChange = cbTypeFindChange
+      end
+    end
+    object cbReplaceText: TCheckBox
+      AnchorSideLeft.Control = pnReplace
+      AnchorSideTop.Control = pnModeReplace
+      AnchorSideTop.Side = asrBottom
+      Left = 20
+      Top = 100
+      BorderSpacing.Left = 20
+      BorderSpacing.Top = 14
+      BorderSpacing.Bottom = 20
+      Caption = 'Replacement is text'
+      TabOrder = 2
+      OnClick = cbReplaceTextClick
+    end
+  end
+  object pnFooter: TTHFooter
+    Left = 0
+    Top = 236
+    Width = 560
+    Height = 64
+    TabOrder = 2
+    object btnFind: TTHButton
+      Caption = 'Find'
+      Default = True
+      TabOrder = 0
+      OnClick = btnFindClick
+    end
+    object btnReplace: TTHButton
+      Caption = 'Replace'
+      Enabled = False
+      ModalResult = 1
+      TabOrder = 1
+      Visible = False
+      OnClick = btnReplaceClick
+    end
+    object btnReplaceAll: TTHButton
+      Caption = 'Replace all'
+      Enabled = False
+      ModalResult = 1
+      TabOrder = 2
+      Visible = False
+      OnClick = btnReplaceAllClick
+    end
+    object btnClose: TTHButton
+      Caption = '&Close'
+      Cancel = True
+      ModalResult = 2
+      TabOrder = 3
+      OnClick = btnCloseClick
+    end
+    object btnHelp_NoH: TTHButton
+      Tag = 1
+      Caption = 'Help'
+      TabOrder = 4
+      OnClick = btnHelp_NoHClick
+    end
+    object btnReplaceShow: TTHButton
+      Tag = 1
+      Caption = 'Replace...'
+      TabOrder = 5
+      OnClick = btnReplaceShowClick
+    end
+  end
+end

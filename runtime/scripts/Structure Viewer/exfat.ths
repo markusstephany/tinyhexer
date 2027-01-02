@@ -1,0 +1,73 @@
+option title, "exFAT boot sector"
+=
+=	Tiny Hexer script for the boot sector of exFAT volumes
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Drives and file systems"
+option detect, "3: 'EXFAT   '"
+require 'structview.ths'
+
+call sv_open
+
+var oem text bps sigqword spc sigqword fat sigqword fatlen sigqword heap sigqword clusters sigqword root sigqword
+call sv_need, 512
+fileseek editor, (start + 3)
+fileread editor oem 8
+if oem != 'EXFAT   '
+  error 'This is no exFAT boot sector (the name is not "EXFAT")'
+endif
+fileseek editor, start
+call sv_browser, 'exFAT boot sector'
+filewrite browser "Boot sector\n"
+call sv_hex, 'JumpBoot', 3
+call sv_text, 'FileSystemName', 8
+call sv_line, 'MustBeZero', '53 bytes'
+call sv_skip, 53
+call sv_quad, 'PartitionOffset'
+call sv_quad, 'VolumeLength'
+call sv_long, 'FatOffset'
+fat = sv_v
+call sv_long, 'FatLength'
+fatlen = sv_v
+call sv_long, 'ClusterHeapOffset'
+heap = sv_v
+call sv_long, 'ClusterCount'
+clusters = sv_v
+call sv_long, 'FirstClusterOfRootDirectory'
+root = sv_v
+call sv_long, 'VolumeSerialNumber'
+call sv_word, 'FileSystemRevision'
+call sv_word, 'VolumeFlags'
+call sv_byte, 'BytesPerSectorShift'
+bps = sv_v
+call sv_byte, 'SectorsPerClusterShift'
+spc = sv_v
+call sv_byte, 'NumberOfFats'
+call sv_byte, 'DriveSelect'
+call sv_byte, 'PercentInUse'
+fileseek editor, (start + 510)
+call sv_word, 'BootSignature'
+
+= the specification allows 512 to 4096 bytes and clusters up to 32 MB
+if ((bps < 9) or (bps > 12)) or ((bps + spc) > 25)
+  filewrite browser "\nThe size of a sector or cluster is invalid.\n"
+else
+  bps = 1 << bps
+  spc = 1 << spc
+  filewrite browser "\nVolume layout\n"
+  call sv_line, 'Bytes per sector', dec(bps)
+  call sv_line, 'Bytes per cluster', dec(bps * spc)
+  call sv_link, 'First FAT', (start + (fat * bps)), (fatlen * bps)
+  call sv_link, 'Clusters', (start + (heap * bps)), ((clusters * spc) * bps)
+  if root >= 2
+    call sv_link, 'Root directory (1st cluster)', (start + ((heap + ((root - 2) * spc)) * bps)), (spc * bps)
+  endif
+endif
+call sv_close
+end

@@ -1,0 +1,139 @@
+object MenuSettings: TMenuSettings
+  Left = 0
+  Height = 520
+  Top = 0
+  Width = 660
+  ClientHeight = 520
+  ClientWidth = 660
+  Color = clBtnFace
+  ParentColor = False
+  TabOrder = 0
+  object lbHead: TLabel
+    Left = 24
+    Top = 8
+    Caption = 'Menus'
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    Font.Style = []
+    ParentFont = False
+  end
+  object cbUseMRU: TCheckBox
+    Left = 24
+    Top = 36
+    Caption = 'Show recent files (File/Reopen)'
+    TabOrder = 0
+  end
+  object btnClearMRU: TTHButton
+    Left = 460
+    Top = 30
+    Width = 176
+    Anchors = [akTop, akRight]
+    Height = 32
+    Caption = 'Clear files...'
+    OnClick = btnClearMRUClick
+    TabOrder = 1
+  end
+  object cbUseToolsMenu: TCheckBox
+    Left = 24
+    Top = 64
+    Caption = 'Show the tools listed below'
+    TabOrder = 2
+  end
+  object cbUseScripts: TCheckBox
+    Left = 24
+    Top = 92
+    Caption = 'Show the menu Tools/Scripts'
+    TabOrder = 3
+  end
+  object lbHeadTools: TLabel
+    Left = 24
+    Top = 132
+    Caption = 'Tools'
+    FocusControl = lvTools
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    Font.Style = []
+    ParentFont = False
+  end
+  object lvTools: TTHListView
+    Left = 24
+    Top = 160
+    Width = 424
+    Height = 336
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    Columns = <
+      item
+        Width = -2
+      end>
+    HideSelection = False
+    ReadOnly = True
+    RowSelect = True
+    ShowColumnHeaders = False
+    TabOrder = 4
+    ViewStyle = vsReport
+    OnSelectItem = lvToolsSelectItem
+    OnDblClick = lvToolsDblClick
+  end
+  object btnNew: TTHButton
+    Left = 460
+    Top = 160
+    Width = 176
+    Height = 32
+    Anchors = [akTop, akRight]
+    Caption = 'New...'
+    TabOrder = 5
+    OnClick = btnNewClick
+  end
+  object btnEdit: TTHButton
+    Left = 460
+    Top = 198
+    Width = 176
+    Height = 32
+    Anchors = [akTop, akRight]
+    Caption = 'Edit...'
+    TabOrder = 6
+    OnClick = lvToolsDblClick
+  end
+  object btnUp: TTHButton
+    Left = 460
+    Top = 236
+    Width = 176
+    Height = 32
+    Anchors = [akTop, akRight]
+    Caption = 'Move up'
+    TabOrder = 7
+    OnClick = btnUpClick
+  end
+  object btnDown: TTHButton
+    Left = 460
+    Top = 274
+    Width = 176
+    Height = 32
+    Anchors = [akTop, akRight]
+    Caption = 'Move down'
+    TabOrder = 8
+    OnClick = btnDownClick
+  end
+  object btnDelete: TTHButton
+    Left = 460
+    Top = 312
+    Width = 176
+    Height = 32
+    Anchors = [akTop, akRight]
+    Caption = 'Delete'
+    TabOrder = 9
+    OnClick = btnDeleteClick
+  end
+  object btnClearTools: TTHButton
+    Left = 460
+    Top = 350
+    Width = 176
+    Height = 32
+    Anchors = [akTop, akRight]
+    Caption = 'Clear all'
+    TabOrder = 10
+    OnClick = btnClearToolsClick
+  end
+end

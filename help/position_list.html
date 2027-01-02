@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Position list</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Position list</h1>
+
+  <p><b>Tools/Position list: a list of places in the data. Double-click or Enter goes there.</b></p>
+
+  <p><img alt="" border="0" src="data/position_list.png" /></p>
+
+  <h2><a name="fill" id="fill"></a>Filling the list</h2>
+
+  <ul>
+    <li><b>Edit/Store in position list</b>: the cursor or the selection</li>
+
+    <li><b>Edit/Search tools/Find all and store...</b> (Ctrl+Shift+F): all hits of a search</li>
+
+    <li><a href="strings.html">Strings</a>, context menu <b>Add to position list</b></li>
+  </ul>
+
+  <h2><a name="use" id="use"></a>Using it</h2>
+
+  <ul>
+    <li><b>Load...</b> (folder), <b>Save...</b> (disk): as list (.thpl), text or HTML. To print it, save it as HTML.</li>
+
+    <li><b>Description</b>: saved with the list</li>
+
+    <li><b>Shift...</b> (context menu): adds a number to the selected positions</li>
+
+    <li><b>Copy</b>, <b>Select all</b>, <b>Delete</b> (context menu)</li>
+  </ul>
+
+  <p>The number in parentheses is the length of the selection.</p>
+
+  <h2><a name="scripts" id="scripts"></a>In scripts</h2>
+
+  <ul>
+    <li><code>!CMD.PosList.PosListLoad 'c:\list.thpl', "replace"</code>: the second parameter is the <a
+    href="script_menu_commands.html#answers">answer</a> if the list is not empty</li>
+
+    <li><code>!CMD.PosList.PosListShiftSelected -16</code></li>
+
+    <li>When saving, the extension decides: .thpl, .html, any other for text</li>
+  </ul>
+</main>
+</body>
+</html>

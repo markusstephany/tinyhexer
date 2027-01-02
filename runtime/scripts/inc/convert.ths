@@ -1,0 +1,120 @@
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= common part of the export scripts: the data to export, the new file, records with
+= addresses. usage:
+=   option title, "..."
+=   option target, export
+=   require 'convert.ths'
+=   call cv_open, 'Text files (*.txt)|*.txt', 'txt'
+=   ... (questions)
+=   call cv_create
+=   ... (reads from cv_in, writes to cv_out)
+=   call cv_close
+= the script gets the name of the new file, the first byte and the number of bytes
+= (cv_name, cv_start, cv_count), then the values of its settings: params(3) and so on.
+= without parameters the user is asked for the name, and all data are exported
+
+require 'def.ths'
+
+option GlobalVars, 1
+
+var cv_in file cv_out file cv_name text cv_start sigqword cv_count sigqword
+= for the records: next byte and its address, bytes that are left, bytes read
+var cv_addr sigqword cv_left sigqword cv_written sigqword
+= bytes of a record at most, a record does not go over a border of 64 KB
+var cv_max longword cv_border byte
+= cv_skip = 1: records without the byte cv_skipbyte
+var cv_skip byte cv_skipbyte char
+= the record: its address and bytes, '' behind the last one
+var cv_at sigqword cv_data text
+var cv_n longword cv_i longword cv_len longword cv_sum byte cv_filter text cv_ext text cv_c char
+goto cv_begin
+
+@@cv_open
+pop cv_ext
+pop cv_filter
+if param_count > 0
+  cv_name = params(0)
+else
+  cv_name = asksavefilename('Export to', cv_filter+'|All files (*.*)|*.*', cv_ext)
+endif
+cv_in = fileopen('::current', 'r')
+cv_start = 0
+cv_count = filesize(cv_in)
+if param_count > 2
+  cv_start = sigqword(params(1))
+  cv_count = sigqword(params(2))
+endif
+fileseek cv_in, cv_start
+return
+
+@@cv_create
+cv_out = fileopen(cv_name, 'c')
+return
+
+@@cv_close
+fileclose cv_out
+fileclose cv_in
+showprogress 100
+return
+
+= address of the first byte (text, '': as in the editor), byte to be left out (text,
+= '': none), 1 for records that end at a border of 64 KB
+@@cv_records
+pop cv_border
+pop cv_data
+cv_skip = cv_data != ''
+if cv_skip:cv_skipbyte = char(byte(cv_data)):endif
+pop cv_data
+if cv_data == ''
+  cv_addr = filegetprop(cv_in, '!Offset')+cv_start
+else
+  cv_addr = sigqword(cv_data)
+endif
+cv_left = cv_count
+cv_written = 0
+cv_max = 32
+return
+
+= reads the next record
+@@cv_record
+showprogress cv_count, cv_written
+@@cv_again
+cv_data = ''
+if cv_left <= 0:return:endif
+cv_at = cv_addr
+cv_n = cv_max
+if cv_border and (cv_n > (0x10000-(cv_at and 0xFFFF))):cv_n = 0x10000-(cv_at and 0xFFFF):endif
+if cv_n > cv_left:cv_n = cv_left:endif
+fileread cv_in, cv_data, cv_n
+if cv_skip
+  = the byte ends the record, it is read, too
+  cv_i = textpos(cv_skipbyte, cv_data)
+  if cv_i > 0
+    fileseek cv_in, sigqword(cv_i)-cv_n, file_current
+    cv_n = cv_i
+    cv_data = textcopy(cv_data, 1, cv_i-1)
+  endif
+endif
+inc cv_addr, cv_n
+inc cv_left, -sigqword(cv_n)
+if cv_data == '':goto cv_again:endif
+inc cv_written, textlen(cv_data)
+return
+
+= sum of the bytes of a text, in cv_sum
+@@cv_checksum
+pop cv_ext
+cv_sum = 0
+cv_len = textlen(cv_ext)
+cv_i = 0
+while cv_i < cv_len
+  inc cv_sum, text2databe(cv_ext, cv_i, -BYTE_DATA)
+  inc cv_i
+endwhile
+return
+
+@@cv_begin

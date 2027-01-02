@@ -1,0 +1,155 @@
+option title, "Tar archive (.tar)"
+=
+=	Tiny Hexer script for tar archives
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Archives"
+option detect, "257: 'ustar'"
+option detect, "100: 20/30-37 20/30-37 20/30-37 20/30-37 20/30-37 20/30-37; 107: 00; 148: 20/30-37 20/30-37 20/30-37 20/30-37 20/30-37 20/30-37 00/20 00/20/30-37"
+require 'structview.ths'
+
+call sv_open
+
+var p sigqword cnt longword more byte typ text n text sum longword chk sigqword siz sigqword k longword u8 byte
+var oc sigqword m text blk text
+= archives can be very long: at most so many entries, the rest is one jump away
+var limit longword
+limit = 1000
+
+call sv_need, 512
+p = start
+call check
+if sum != chk
+  error 'This is no tar archive (the checksum of the first header is wrong)'
+endif
+call sv_browser, 'tar archive'
+more = 1
+cnt = 0
+while more
+  if (p + 512) > loaded
+    filewrite browser "\nThe archive ends without an empty block\n"
+    more = 0
+  else
+    call check
+    if (sum == 256)
+      filewrite browser "\n"
+      call sv_link, 'End of the archive', p, 512
+      more = 0
+    else
+      if sum != chk
+        filewrite browser "\nNo header at 0x",hex(p, 0, 8)," (wrong checksum)\n"
+        more = 0
+      else
+        if cnt == limit
+          filewrite browser "\n"
+          call sv_link, 'More entries', p, 512
+          more = 0
+        else
+          call entry
+        endif
+      endif
+    endif
+  endif
+endwhile
+filewrite browser "\n",dec(cnt)," entries\n"
+call sv_close
+end
+
+= sum = sum of the bytes of the header at p, the checksum itself counted as
+= blanks; chk = the checksum there
+@@check
+fileseek editor, (p + 148)
+call octal, 8
+chk = oc
+fileseek editor, p
+fileread editor blk 512
+sum = 256
+k = 1
+while k <= 512
+  if (k < 149) or (k > 156): sum = sum + byte(char(textcopy(blk, k, 1))): endif
+  k = k + 1
+endwhile
+return
+
+= length: oc = the octal number there; a first byte of 0x80 means binary, high
+= byte first
+@@octal
+pop k
+oc = 0
+fileread editor u8
+if u8 == 0x80
+  while k > 1
+    fileread editor u8
+    oc = (oc * 256) + u8
+    k = k - 1
+  endwhile
+else
+  while k > 0
+    if (u8 >= 48) and (u8 <= 55): oc = (oc * 8) + (u8 - 48): endif
+    k = k - 1
+    if k > 0: fileread editor u8: endif
+  endwhile
+endif
+return
+
+@@entry
+cnt = cnt + 1
+filewrite browser "\nEntry ",dec(cnt),"\n"
+fileseek editor, p
+call sv_text, 'Name', 100
+call sv_text, 'Mode (octal)', 8
+call sv_text, 'User (octal)', 8
+call sv_text, 'Group (octal)', 8
+fileseek editor, (p + 124)
+call octal, 12
+siz = oc
+fileseek editor, (p + 124)
+if textcopy(blk, 125, 1) == char(0x80)
+  call sv_hex, 'Size (binary)', 12
+else
+  call sv_text, 'Size (octal)', 12
+endif
+call sv_line, '  decimal', dec(siz)
+call sv_text, 'Time (octal, since 1970)', 12
+call sv_text, 'Checksum (octal)', 8
+call sv_text, 'Type', 1
+typ = textcopy(blk, 157, 1)
+n = 'unknown'
+if (typ == '0') or (typ == char(0)): n = 'file': endif
+if typ == '1': n = 'hard link': endif
+if typ == '2': n = 'symbolic link': endif
+if typ == '3': n = 'character device': endif
+if typ == '4': n = 'block device': endif
+if typ == '5': n = 'folder': endif
+if typ == '6': n = 'pipe': endif
+if typ == '7': n = 'contiguous file': endif
+if typ == 'g': n = 'pax attributes for all entries': endif
+if typ == 'x': n = 'pax attributes for the next entry': endif
+if typ == 'L': n = 'GNU long name of the next entry': endif
+if typ == 'K': n = 'GNU long link name of the next entry': endif
+call sv_line, '  meaning', n
+if textcopy(blk, 158, 1) != char(0): call sv_text, 'Link to', 100: endif
+if textcopy(blk, 258, 5) == 'ustar'
+  fileseek editor, (p + 257)
+  call sv_text, 'Format', 8
+  call sv_text, 'User name', 32
+  call sv_text, 'Group name', 32
+  if textcopy(blk, 346, 1) != char(0)
+    fileseek editor, (p + 345)
+    call sv_text, 'Folder before the name', 155
+  endif
+endif
+= links and folders have no data, whatever their size says
+if ((typ >= '1') and (typ <= '6')): siz = 0: endif
+p = p + 512
+if siz > 0
+  call sv_link, 'Data', p, siz
+  p = p + (((siz + 511) / 512) * 512)
+endif
+return

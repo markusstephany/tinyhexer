@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Export</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Export</h1>
+
+  <p><b>File/Export... writes the data of the current window in another format to a file or the clipboard.</b></p>
+
+  <h2><a name="formats" id="formats"></a>Formats</h2>
+
+  <ul>
+    <li><b>Hex dump as HTML</b>, <b>Hex dump as text</b>: the rows as the editor shows them, with its bytes per row, number
+    format and character set. HTML has the colors of the editor, text is UTF-8.</li>
+
+    <li><b>C</b>, <b>Pascal</b>: a table in source code. Settings: bits of each value and byte order. An incomplete last value is
+    filled with 0, the comment above the table has the real number of bytes.</li>
+
+    <li><b>Intel Hex</b>, <b>Motorola S-record</b>: for firmware. Settings: kind of the records, address of the first byte
+    (otherwise that of the editor with its virtual offset), description (S-record), and "Leave out this byte value", for example
+    255 for the empty parts of an EPROM.</li>
+
+    <li><b>Base64</b>: settings for the length of the lines, the URL-safe alphabet and a data URL</li>
+
+    <li><b>Hex text</b>: hexadecimal numbers only</li>
+
+    <li><b>Statistics as HTML</b>: a report with the <a href="statistics.html">statistics</a>, not to the clipboard</li>
+  </ul>
+
+  <h2><a name="settings" id="settings"></a>Options</h2>
+
+  <ul>
+    <li><b>Selection only</b>: only the selected bytes</li>
+
+    <li><b>Copy to the clipboard instead of a file</b></li>
+
+    <li>Settings of the format: numbers in decimal or hexadecimal (0x20). They are remembered for each format, except what
+    belongs to the file, such as an address.</li>
+  </ul>
+
+  <p>What a format cannot do is gray. Esc cancels a running export, the file is incomplete then. In scripts: <a href=
+  "script_menu_commands.html#k1E9CA4Akw2A">CMD.FileExport</a>.</p>
+
+  <h2><a name="opt" id="opt"></a>Own formats</h2>
+
+  <p>Each format is a <a href="script_language.html">script</a> in the folder scripts\export of Tiny Hexer. Own ones need these
+  directives:</p>
+
+  <ul>
+    <li><a href="script_directives.html#target">OPTION TARGET, EXPORT</a></li>
+
+    <li><a href="script_directives.html#opt15">OPTION TITLE</a>: the name in the list, <b>OPT1</b>: the filter of the save dialog,
+    <b>OPT2</b>: the file extension, <b>OPT3</b>: what the script cannot do ("noselection", "noclipboard" or both)</li>
+
+    <li><a href="script_directives.html#group">OPTION GROUP</a>: the heading in the list</li>
+
+    <li><a href="script_directives.html#setting">OPTION SETTING</a>: a setting of the format</li>
+  </ul>
+
+  <p>The script gets these parameters: file name ("::clipboard" for the clipboard), start position, number of bytes, then the
+  values of its settings. The look of the HTML pages is in scripts\inc\report.ths.</p>
+</main>
+</body>
+</html>

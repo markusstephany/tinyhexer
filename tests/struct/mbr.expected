@@ -1,0 +1,40 @@
+Tiny Hexer Structure
+
+MBR partition table:
+
+File: 'mbr.bin'
+Position: 0x00000000
+
+  Boot code                    440 bytes at 0x00000000
+  DiskSignature                0x12345678  (305419896)
+  CopyProtected                0x0000  (0)
+
+Partition 1
+  Status (0x80 = active)       0x80  (128)
+  First sector (CHS)           202100
+  Type                         0x07  (7)
+    meaning                    NTFS or exFAT
+  Last sector (CHS)            FEFFFF
+  First sector (LBA)           0x00000001  (1)
+  Sectors                      0x00000001  (1)
+  Size (512 bytes per sector)  512 bytes
+  Boot sector of the partition 512 bytes at 0x00000200
+
+Partition 2
+  Status (0x80 = active)       0x00  (0)
+  First sector (CHS)           000000
+  Type                         0x83  (131)
+    meaning                    Linux
+  Last sector (CHS)            000000
+  First sector (LBA)           0x00000800  (2048)
+  Sectors                      0x00064000  (409600)
+  Size (512 bytes per sector)  200 MB
+  Boot sector of the partition 512 bytes at 0x00100000
+
+Partition 3
+  unused
+
+Partition 4
+  unused
+
+  Signature                    0xAA55  (43605)

@@ -1,0 +1,48 @@
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+option title, "Add offset to file data"
+
+DEF __XD1__ "Add offset to file"
+DEF __XD2__ "Enter start position"
+DEF __XD3__  "Enter count"
+DEF __XD4__ "Enter offset byte value"
+= add an offset to a file's contents
+
+option globalvars 1
+var start sigqword count sigqword offset byte editorf file val byte oldpos sigqword rest dword
+
+editorf = fileopen('::current', 'rw')
+number_radix = 10
+number_prefix = ''
+number_suffix = ''
+start = sigqword(input(__XD1__,__XD2__,text(filegetprop(editorf, 'selstart'))))
+if filegetprop(editorf, 'selcount') == 0
+  count = filesize(editorf) - start
+else
+  count = filegetprop(editorf, 'selcount')
+endif
+count = sigqword(input(__XD1__, __XD3__, Text(count)))
+offset = byte(input(__XD1__,__XD4__,'128'))
+
+fileseek editorf start
+loop schleife count
+showprogress 100, 100
+fileclose editorf
+end
+
+@@schleife
+oldpos = filepos(editorf)
+fileread editorf val
+fileseek editorf oldpos
+val = val + offset
+filewrite editorf val
+showprogress count+start, filepos(editorf)-start
+return
+
+
+
+
+

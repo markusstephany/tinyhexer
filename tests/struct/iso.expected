@@ -1,0 +1,40 @@
+Tiny Hexer Structure
+
+ISO 9660 volume descriptors:
+
+File: 'iso.bin'
+Position: 0x00000000
+
+Descriptor: primary volume descriptor
+  Type                         0x01  (1)
+  Identifier                   'CD001'
+  Version                      0x01  (1)
+  System identifier            'LINUX'
+  Volume identifier            'TESTDISK'
+  Volume space size            0x00000014  (20)
+  Volume set size              0x0001  (1)
+  Volume sequence number       0x0001  (1)
+  Logical block size           0x0800  (2048)
+  Path table size              0x0000000A  (10)
+  Path table (little endian)   0x00000013  (19)
+    path table                 10 bytes at 0x00009800
+  Root directory, first block  0x00000012  (18)
+  Root directory, size         0x00000800  (2048)
+    root directory             2048 bytes at 0x00009000
+  Volume set                   ''
+  Publisher                    'STEPHANYS'
+  Data preparer                ''
+  Application                  ''
+  Created                      '2026122912000000'
+  Modified                     '2026122912000000'
+
+Descriptor: end of the descriptors
+  Type                         0xFF  (255)
+  Identifier                   'CD001'
+  Version                      0x01  (1)
+
+Root directory (primary)
+  ./                           2048 bytes at 0x00009000
+  ../                          2048 bytes at 0x00009000
+  README.TXT;1                 13 bytes at 0x00009800
+  SUB/                         2048 bytes at 0x00009000

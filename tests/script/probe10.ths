@@ -1,0 +1,36 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+var o file
+var f file
+var t text
+!CMD.FileOpen envparse('%PROBE_DIR%')+'\cmpA.bin'
+!CMD.MacroRecordStart
+!CMD.EditGoto '5'
+!CMD.EditGoto '+2'
+!CMD.EditSelect '3', '+4'
+!CMD.ViewToggleInsertMode
+!CMD.ViewReadOnlyView
+!CMD.ViewReadOnlyView
+!CMD.BookmarkAdd 'Mark "1"'
+!CMD.ViewTranslationUTF16LE
+!CMD.ViewTranslationUTF16LE
+!CMD.MacroRecordPause
+!CMD.EditGoto '1'
+!CMD.MacroRecordPause
+!CMD.EditGoto '>0'
+!CMD.EditConvert 'SWAP', 'WORD', 0
+!CMD.ViewWindowBar
+!CMD.ViewWindowBar
+!CMD.FileNewAdvanced 32, 65, 2, 1, 0
+!CMD.EditGoto '7'
+!CMD.MacroRecordStop envparse('%TH_OUT%')+'.mac'
+f = fileopen(envparse('%TH_OUT%')+'.mac','r')
+fileread f, t, filesize(f)
+fileclose f
+o = fileopen(envparse('%TH_OUT%'),'c')
+fileWrite o, t
+fileWrite o, "END\r\n"
+fileclose o

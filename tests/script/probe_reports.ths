@@ -1,0 +1,50 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= hex dump as html and text, and statistics: what follows the head of the page, without the chart
+option globalvars, 1
+var o file f file e file data text target text i longword lines text chart text
+o = fileopen(envparse('%TH_OUT%'), 'c')
+target = envparse('%TH_OUT%')+'.htm'
+e = fileopen('::new', 'c')
+filewrite e, 'a<&>b', hex2bin('00FFE4'), 'abcdefghijklmn'
+filesetprop e, 'BytesPerRow', 8
+!CMD.FileExport 'ex-dumphtml.ths', target, 0, 0
+call result, '<pre', '</pre>'
+!CMD.EditSelect '6', '+10'
+!CMD.FileExport 'ex-dumphtml.ths', target, 1, 0
+call result, '<pre', '</pre>'
+!CMD.FileExport 'ex-dumptext.ths', target, 1, 0
+call result, '', ''
+= utf-16: nothing behind the selection
+filesetprop e, 'CharsetId', 6
+!CMD.EditSelect '8', '+4'
+!CMD.FileExport 'ex-dumphtml.ths', target, 1, 0
+call result, '<pre', '</pre>'
+!CMD.FileExport 'ex-statistics.ths', target, 0, 0, 'type=u16', 'order=Big endian', 'figures=All'
+call result, '<h2', '<div'
+call result, '<table class="lines"', '0x02'
+!CMD.FileExport 'ex-statistics.ths', target, 1, 0
+call result, '<h2', '<div'
+lines = statistics(0, -1, 'u8', '', 'mean', 0, @chart)
+filewrite o, textline(lines, 2), ' ', textlinecount(lines), ' ', textpos('<svg', chart), "\r\n"
+errorhandler wrong
+lines = statistics(20, 5)
+@@wrong
+filewrite o, errormessage, "\r\n"
+filewrite o, "END\r\n"
+fileclose o
+end
+@@result
+var from text to text
+pop to
+pop from
+f = fileopen(target)
+fileread f, data, filesize(f)
+fileclose f
+if from != '':data = textcopy(data, textpos(from, data)):endif
+if to != '':data = textcopy(data, 1, textpos(to, data)-1):endif
+filewrite o, "---\r\n", data, "\r\n"
+return

@@ -1,0 +1,57 @@
+object dlgPasteFormat: TdlgPasteFormat
+  Left = 341
+  Top = 193
+  BorderStyle = bsDialog
+  Caption = 'Select data format'
+  ClientHeight = 316
+  ClientWidth = 400
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  OnShow = FormShow
+  Position = poOwnerFormCenter
+  PixelsPerInch = 96
+  object lvFormats: TTHListView
+    Left = 20
+    Top = 18
+    Width = 360
+    Height = 186
+    TabOrder = 0
+    Columns = <
+      item
+        Width = -2
+      end>
+    HideSelection = False
+    ReadOnly = True
+    RowSelect = True
+    ShowColumnHeaders = False
+    ViewStyle = vsReport
+    OnDblClick = lvFormatsDblClick
+    OnSelectItem = lvFormatsSelectItem
+  end
+  object cbHexText: TCheckBox
+    Left = 20
+    Top = 217
+    Caption = 'Hex text'
+    TabOrder = 1
+  end
+  object pnFooter: TTHFooter
+    Left = 0
+    Top = 252
+    Width = 400
+    Height = 64
+    TabOrder = 2
+    object btnOK: TTHButton
+      Default = True
+      Enabled = False
+      ModalResult = 1
+      TabOrder = 0
+    end
+    object btnCancel: TTHButton
+      Cancel = True
+      ModalResult = 2
+      TabOrder = 1
+    end
+  end
+end

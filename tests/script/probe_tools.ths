@@ -1,0 +1,260 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= the tool scripts of the package with fixed answers instead of their questions
+option globalvars, 1
+var o file f file dir text name text data text src text dst text i longword s text b byte ed file
+name = envparse('%TH_OUT%')
+o = fileopen(name, 'c')
+dir = extractpath(scriptfilename)
+dst = dir+'p_tools.ths'
+f = fileopen(name+'.bin', 'c'):i = 0
+while i < 20
+  filewrite f, byte(i + 65)
+  i = i + 1
+endwhile
+fileclose f
+= split
+src = 'Split File':call load
+s = "input(__SF1__,__SF2__, '65536')":call need
+data = textreplace(data, s, "'06'")
+s = 'asksavefilename(__SF3__)':call need
+data = textreplace(data, s, "'"+name+".sp'")
+filewrite o, 'split: '
+!CMD.FileOpen name+'.bin'
+call go
+call parts
+= xor 11 bytes from 2
+src = 'XOR Data':call load
+s = "input(__XD1__,__XD2__,text(filegetprop(editorf, 'selstart')))":call need
+data = textreplace(data, s, "'02'")
+s = 'input(__XD1__, __XD3__, Text(count))':call need
+data = textreplace(data, s, "'11'")
+s = "input(__XD1__,__XD4__,'255')":call need
+data = textreplace(data, s, "'32'")
+filewrite o, 'xor 11 bytes from 2: '
+!CMD.FileOpen name+'.bin'
+call go
+call show
+= xor to the end
+src = 'XOR Data':call load
+s = "input(__XD1__,__XD2__,text(filegetprop(editorf, 'selstart')))":call need
+data = textreplace(data, s, "'16'")
+s = 'input(__XD1__, __XD3__, Text(count))':call need
+data = textreplace(data, s, "Text(count)")
+s = "input(__XD1__,__XD4__,'255')":call need
+data = textreplace(data, s, "'01'")
+filewrite o, 'xor to the end: '
+!CMD.FileOpen name+'.bin'
+call go
+call show
+= fill 1
+src = 'Fill Data':call load
+s = "input(__FF1__,__FF2__,text(filegetprop(editorf, 'selstart')))":call need
+data = textreplace(data, s, "'01'")
+s = 'input(__FF1__, __FF3__, "1")':call need
+data = textreplace(data, s, "'01'")
+s = 'input(__FF1__, __FF4__, Text(count/size))':call need
+data = textreplace(data, s, "'05'")
+s = "input(__FF1__,__FF5__,'0')":call need
+data = textreplace(data, s, "'254'")
+s = "input(__FF1__,__FF6__,'1')":call need
+data = textreplace(data, s, "'01'")
+filewrite o, 'fill 1: '
+!CMD.FileOpen name+'.bin'
+call go
+call show
+= fill 2
+src = 'Fill Data':call load
+s = "input(__FF1__,__FF2__,text(filegetprop(editorf, 'selstart')))":call need
+data = textreplace(data, s, "'01'")
+s = 'input(__FF1__, __FF3__, "1")':call need
+data = textreplace(data, s, "'02'")
+s = 'input(__FF1__, __FF4__, Text(count/size))':call need
+data = textreplace(data, s, "'03'")
+s = "input(__FF1__,__FF5__,'0')":call need
+data = textreplace(data, s, "'65535'")
+s = "input(__FF1__,__FF6__,'1')":call need
+data = textreplace(data, s, "'02'")
+filewrite o, 'fill 2: '
+!CMD.FileOpen name+'.bin'
+call go
+call show
+= fill 4
+src = 'Fill Data':call load
+s = "input(__FF1__,__FF2__,text(filegetprop(editorf, 'selstart')))":call need
+data = textreplace(data, s, "'01'")
+s = 'input(__FF1__, __FF3__, "1")':call need
+data = textreplace(data, s, "'04'")
+s = 'input(__FF1__, __FF4__, Text(count/size))':call need
+data = textreplace(data, s, "'02'")
+s = "input(__FF1__,__FF5__,'0')":call need
+data = textreplace(data, s, "'01'")
+s = "input(__FF1__,__FF6__,'1')":call need
+data = textreplace(data, s, "'256'")
+filewrite o, 'fill 4: '
+!CMD.FileOpen name+'.bin'
+call go
+call show
+= fill 8
+src = 'Fill Data':call load
+s = "input(__FF1__,__FF2__,text(filegetprop(editorf, 'selstart')))":call need
+data = textreplace(data, s, "'01'")
+s = 'input(__FF1__, __FF3__, "1")':call need
+data = textreplace(data, s, "'08'")
+s = 'input(__FF1__, __FF4__, Text(count/size))':call need
+data = textreplace(data, s, "'02'")
+s = "input(__FF1__,__FF5__,'0')":call need
+data = textreplace(data, s, "'-1'")
+s = "input(__FF1__,__FF6__,'1')":call need
+data = textreplace(data, s, "'01'")
+filewrite o, 'fill 8: '
+!CMD.FileOpen name+'.bin'
+call go
+call show
+= random
+src = 'Random Fill':call load
+s = "input(__RF1__,__RF2__,text(filegetprop(editorf, 'selstart')))":call need
+data = textreplace(data, s, "'04'")
+s = 'input(__RF1__, __RF3__, Text(count))':call need
+data = textreplace(data, s, "'11'")
+filewrite o, 'random: '
+!CMD.FileOpen name+'.bin'
+call go
+call outer
+= size +3
+src = 'Resize File':call load
+s = 'input(__RF2__, __RF3__, text(oldsize))':call need
+data = textreplace(data, s, "'+3'")
+s = 'input(__RF2__, __RF4__, text(fillbt))':call need
+data = textreplace(data, s, "'46'")
+filewrite o, 'size +3: '
+!CMD.FileOpen name+'.bin'
+call go
+call show
+= size -15
+src = 'Resize File':call load
+s = 'input(__RF2__, __RF3__, text(oldsize))':call need
+data = textreplace(data, s, "'-15'")
+s = 'input(__RF2__, __RF4__, text(fillbt))':call need
+data = textreplace(data, s, "'46'")
+filewrite o, 'size -15: '
+!CMD.FileOpen name+'.bin'
+call go
+call show
+= size 7
+src = 'Resize File':call load
+s = 'input(__RF2__, __RF3__, text(oldsize))':call need
+data = textreplace(data, s, "'07'")
+s = 'input(__RF2__, __RF4__, text(fillbt))':call need
+data = textreplace(data, s, "'46'")
+filewrite o, 'size 7: '
+!CMD.FileOpen name+'.bin'
+call go
+call show
+= offset
+src = 'addoffsettodata':call load
+s = "input(__XD1__,__XD2__,text(filegetprop(editorf, 'selstart')))":call need
+data = textreplace(data, s, "'18'")
+s = 'input(__XD1__, __XD3__, Text(count))':call need
+data = textreplace(data, s, "'02'")
+s = "input(__XD1__,__XD4__,'128')":call need
+data = textreplace(data, s, "'200'")
+filewrite o, 'offset: '
+!CMD.FileOpen name+'.bin'
+call go
+call show
+= without settings the jump scripts ask for the offset each time
+!CMD.FileOpen name+'.bin'
+src = 'Jump forward':call jump:call jump
+src = 'Jump backward':call jump
+filewrite o, "END\r\n"
+fileclose o
+end
+
+@@load
+f = fileopen(dir+'..\'+src+'.ths')
+fileread f, data, filesize(f)
+fileclose f
+return
+
+= the question must still be there, else the script would wait for an answer
+@@need
+if textpos(s, data) == 0
+  filewrite o, 'not found in ', src, ': ', s, "\r\n"
+  fileclose o
+  end
+endif
+return
+
+@@jump
+call load
+s = 'INPUTNUMBER(__SJO1__)':call need
+data = textreplace(data, s, '6')
+call go
+ed = fileopen('::current')
+filewrite o, src, ': ', dec(filegetprop(ed, 'AbsolutePosition')), "\r\n"
+fileclose ed
+return
+
+@@go
+f = fileopen(dst, 'c'):filewrite f, data:fileclose f
+errorhandler failed
+!CMD.ToolsExecuteScript dst
+errorhandler none
+return
+@@failed
+errorhandler none
+filewrite o, 'error ', errormessage, ' '
+return
+
+= the bytes of the current window, which is closed
+@@show
+ed = fileopen('::current'):i = filesize(ed)
+fileseek ed 0
+while i > 0
+  fileread ed, b
+  filewrite o, dec(b), ' '
+  i = i - 1
+endwhile
+filewrite o, "\r\n"
+filesetprop ed, 'modified', 0
+fileclose ed
+!CMD.FileClose
+return
+
+= only what is not random
+@@outer
+ed = fileopen('::current')
+filewrite o, dec(filesize(ed)), ' '
+i = 0
+fileseek ed 0
+while i < 20
+  fileread ed, b
+  if (i < 4) or (i > 14)
+    filewrite o, dec(b), ' '
+  endif
+  i = i + 1
+endwhile
+filewrite o, "\r\n"
+filesetprop ed, 'modified', 0
+fileclose ed
+!CMD.FileClose
+return
+
+@@parts
+filewrite o, "\r\n"
+i = 1
+while i < 5
+  s = name+'.sp.0000000'+dec(i)
+  filewrite o, extractname(s), ' '
+  f = fileopen(s):fileread f, data, filesize(f):fileclose f
+  filewrite o, data, "\r\n"
+  i = i + 1
+endwhile
+f = fileopen(name+'.sp.dat'):fileread f, data, filesize(f):fileclose f
+filewrite o, textreplace(data, "\n", '|'), "\r\n"
+!CMD.FileClose
+return

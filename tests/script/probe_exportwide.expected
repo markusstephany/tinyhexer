@@ -1,0 +1,168 @@
+--- 16 little endian
+/*	table exported by Tiny Hexer
+	filename: Untitled1
+	position 0, 19 bytes	 */
+
+
+#include <stdint.h>
+
+uint16_t const TABLE[10] =
+{
+      513,  1027,  1541,  2055, 62193, 62707, 63221, 63735, 
+    48042,   204
+  };
+(*
+  table exported by Tiny Hexer
+  filename: Untitled1
+  position 0, 19 bytes	 *)
+
+const TABLE: array [0..9] of Word =
+(
+      513,  1027,  1541,  2055, 62193, 62707, 63221, 63735, 
+    48042,   204
+  );
+--- 16 big endian
+/*	table exported by Tiny Hexer
+	filename: Untitled1
+	position 0, 19 bytes	 */
+
+
+#include <stdint.h>
+
+uint16_t const TABLE[10] =
+{
+      258,   772,  1286,  1800, 61938, 62452, 62966, 63480, 
+    43707, 52224
+  };
+(*
+  table exported by Tiny Hexer
+  filename: Untitled1
+  position 0, 19 bytes	 *)
+
+const TABLE: array [0..9] of Word =
+(
+      258,   772,  1286,  1800, 61938, 62452, 62966, 63480, 
+    43707, 52224
+  );
+--- 32 little endian
+/*	table exported by Tiny Hexer
+	filename: Untitled1
+	position 0, 19 bytes	 */
+
+
+#include <stdint.h>
+
+uint32_t const TABLE[5] =
+{
+      67305985,  134678021, 4109628145, 4177000181, 
+      13417386
+  };
+(*
+  table exported by Tiny Hexer
+  filename: Untitled1
+  position 0, 19 bytes	 *)
+
+const TABLE: array [0..4] of LongWord =
+(
+      67305985,  134678021, 4109628145, 4177000181, 
+      13417386
+  );
+--- 32 big endian
+/*	table exported by Tiny Hexer
+	filename: Untitled1
+	position 0, 19 bytes	 */
+
+
+#include <stdint.h>
+
+uint32_t const TABLE[5] =
+{
+      16909060,   84281096, 4059231220, 4126603256, 
+    2864434176
+  };
+(*
+  table exported by Tiny Hexer
+  filename: Untitled1
+  position 0, 19 bytes	 *)
+
+const TABLE: array [0..4] of LongWord =
+(
+      16909060,   84281096, 4059231220, 4126603256, 
+    2864434176
+  );
+--- 64 little endian
+/*	table exported by Tiny Hexer
+	filename: Untitled1
+	position 0, 19 bytes	 */
+
+
+#include <stdint.h>
+
+uint64_t const TABLE[3] =
+{
+      578437695752307201ULL, 17940079176890708721ULL, 
+                13417386ULL
+  };
+(*
+  table exported by Tiny Hexer
+  filename: Untitled1
+  position 0, 19 bytes	 *)
+
+const TABLE: array [0..2] of QWord =
+(
+      578437695752307201, 17940079176890708721, 
+                13417386
+  );
+--- 64 big endian
+/*	table exported by Tiny Hexer
+	filename: Untitled1
+	position 0, 19 bytes	 */
+
+
+#include <stdint.h>
+
+uint64_t const TABLE[3] =
+{
+       72623859790382856ULL, 17434265340928784376ULL, 
+    12302651107464708096ULL
+  };
+(*
+  table exported by Tiny Hexer
+  filename: Untitled1
+  position 0, 19 bytes	 *)
+
+const TABLE: array [0..2] of QWord =
+(
+       72623859790382856, 17434265340928784376, 
+    12302651107464708096
+  );
+--- 32 big endian
+/*	table exported by Tiny Hexer
+	filename: Untitled1
+	position 0, 19 bytes	 */
+
+
+#include <stdint.h>
+
+uint32_t const TABLE[5] =
+{
+      16909060, 
+      84281096, 
+    4059231220, 
+    4126603256, 
+    2864434176
+  };
+(*
+  table exported by Tiny Hexer
+  filename: Untitled1
+  position 0, 19 bytes	 *)
+
+const TABLE: array [0..4] of LongWord =
+(
+      16909060, 
+      84281096, 
+    4059231220, 
+    4126603256, 
+    2864434176
+  );
+END

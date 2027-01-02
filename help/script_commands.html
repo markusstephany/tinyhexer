@@ -1,0 +1,3018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tiny Hexer Script: Commands</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Tiny Hexer Script: Commands</h1>
+
+  <p><b>This page shows all available Tiny Hexer Script commands. Note: Most <a href="script_functions.html">functions</a>
+  can be used like commands, i. e. functions which have no equally named
+  command counterpart can be used as first keyword in a script line, with the parenthesis right after the name (in this
+  case the function's result is discarded).</b></p>
+
+  <div id="buttonm">
+    <a href="#extern" class="buttonsq">!</a> <a href="#label" class=
+    "buttonsq">@</a> <a href="#c" class="buttonsq">C</a> <a href="#d" class=
+    "buttonsq">D</a> <a href="#e" class="buttonsq">E</a> <a href="#f" class=
+    "buttonsq">F</a> <a href="#g" class="buttonsq">G</a> <a href="#i" class=
+    "buttonsq">I</a> <a href="#l" class="buttonsq">L</a> <a href="#m" class=
+    "buttonsq">M</a> <a href="#o" class="buttonsq">O</a> <a href="#p" class=
+    "buttonsq">P</a> <a href="#r" class="buttonsq">R</a> <a href="#s" class=
+    "buttonsq">S</a> <a href="#t" class="buttonsq">T</a> <a href="#v" class=
+    "buttonsq">V</a> <a href="#w" class="buttonsq">W</a>
+  </div><a id="c" name="c"></a> <a id="call" name="call"></a>
+
+  <div class="scriptcmd">
+    <!--L02call//-->CALL&nbsp;<span class="scriptident">target</span> [,
+    <span class="scriptident">param1</span>, <span class=
+    "scriptident">param2</span>...]
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">target</span>: the name of a <a href=
+    "#label">label</a> or <a href="#local">local label</a> in the current
+    script<br />
+    <span class="scriptident">param</span>1/2...: optional <a href=
+    "script_expressions.html">expressions</a> that are pushed to the stack
+  </div>
+
+  <p id="call0" style="display:block"><a href="#call" class="smaller"
+  onclick="More('call');">more...</a></p>
+
+  <p id="call1" class="displaynone"><a href="#call" class="smaller" onclick=
+  "Collapse('call');">less...</a></p>
+
+  <div id="call2" class="displaynone">
+    <div class="scrtxt">
+      <b>CALL</b> continues script execution at the position marked with the
+      label <span class="scriptident">target</span> after storing the current
+      command position internally. The RETURN or ENDLOCAL commands are used
+      to finish a LABEL or LOCAL subroutine, respectively. After calling a
+      subroutine, script execution continues at the command following the
+      CALL command.<br />
+      <br />
+      The CALL command can have optional parameters that are pushed to the
+      stack. The subroutine can retrieve those parameters using the POP
+      command. (<b>Note</b>: Because the stack is a LIFO, the first POP in a
+      subroutine returns the last parameter, the second POP returns the last
+      but one parameter...). The called sub block can retrieve the number of
+      parameters pushed to the stack by reading the ARGC special variable.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="script_functions.html#call">CALL()</a> function,
+      <a href="#label">LABEL</a>, <a href="#local">LOCAL...ENDLOCAL</a>,
+      <a href="#return">RETURN</a>, <a href="#loop">LOOP</a>, <a href=
+      "script_variables.html#argc">ARGC</a> special variable, <a href=
+      "#goto">GOTO</a>, <a href="#push">PUSH</a>, <a href="#pop">POP</a>,
+      <a href="script_directives.html#globalvars">OPTION GLOBALVARS</a>
+      directive.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+VAR t1 TEXT,  t2 TEXT
+
+= pushes 'first', than 'second' to the stack and calls the label concat
+<b class="scriptsmpl">CALL concat, "first", "second"</b>
+
+= use the END command to avoid running into the subroutine again
+END
+
+LABEL concat
+POP t1
+= t1 now contains 'second' (the last parameter pushed to the stack)
+
+POP t2
+= t2 now contains 'first' (the last-but-one parameter pushed to the stack)
+
+= displays the message 'second first' !!!
+MSGBOX t1+" "+t2
+
+= return from the subroutine to the command following the CALL
+RETURN
+</pre>
+    </div>
+  </div><a id="concat" name="concat"></a>
+
+  <div class="scriptcmd">
+    <!--L02concat//-->CONCAT&nbsp;<span class="scriptident">textvar</span>,
+    <span class="scriptident">textexpr</span>
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">textvar</span>: the name of a <a href=
+    "script_types.html#text">text</a> <a href="script_variables.html">variable</a><br />
+    <span class="scriptident">textexpr</span>: an <a href=
+    "script_expressions.html">expression</a> of type <a href=
+    "script_types.html#text">text</a>
+  </div>
+
+  <p id="concat0" style="display:block"><a href="#concat" class="smaller"
+  onclick="More('concat');">more...</a></p>
+
+  <p id="concat1" class="displaynone"><a href="#concat" class="smaller"
+  onclick="Collapse('concat');">less...</a></p>
+
+  <div id="concat2" class="displaynone">
+    <div class="scrtxt">
+      <b>CONCAT</b> concats the value of the text-type expression
+      <span class="scriptident">textexpr</span> to the text already stored in
+      the text-type variable <span class="scriptident">textvar</span>.
+      (<b>Note</b>: The CONCAT command is faster than the text-type '+'
+      operator.)
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="script_operators.html#text">text-type '+'
+      operator</a>, <a href="#inc">INC</a>.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+VAR txt TEXT
+
+= variable txt is set to the text 'foo'.
+LET txt = "foo"
+
+<b class="scriptsmpl">CONCAT txt, "bar"</b>
+= variable txt now contains the text 'foobar'.
+</pre>
+    </div>
+  </div><a id="copytags" name="copytags"></a>
+
+  <div class="scriptcmd">
+    <!--L02copytags//-->COPYTAGS&nbsp;<span class=
+    "scriptident">targetvar</span>, <span class=
+    "scriptident">sourcevar</span>
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">targetvar</span> and <span class=
+    "scriptident">sourcevar</span>: <a href="script_variables.html">variable</a>
+    names
+  </div>
+
+  <p id="copytags0" style="display:block"><a href="#copytags" class="smaller"
+  onclick="More('copytags');">more...</a></p>
+
+  <p id="copytags1" class="displaynone"><a href="#copytags" class="smaller"
+  onclick="Collapse('copytags');">less...</a></p>
+
+  <div id="copytags2" class="displaynone">
+    <div class="scrtxt">
+      The <b>COPYTAGS</b> command is used to assign the tag of variable
+      <span class="scriptident">sourcevar</span> to variable <span class=
+      "scriptident">targetvar</span>.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="script_variables.html#tag">Variable tagging</a>,
+      <a href="#tagvar">TAGVAR</a>, <a href=
+      "script_functions.html#tag_pos">TAG_POS()</a> function, <a href=
+      "script_functions.html#tag_len">TAG_LEN()</a> function, <a href=
+      "script_directives.html#readtags">OPTION READTAGS</a> directive.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+VAR foo TEXT, bar TEXT, tagstorage TEXT
+
+= sets the tag_pos field of the variable foo to 2000 and the tag_len field to 4
+TAGVAR foo, 2000, 4
+
+= copies the tag of the variable foo to the variable bar
+<b class="scriptsmpl">COPYTAGS bar, foo</b>
+
+= enable decimal number to text conversion
+NUMBER_PREFIX=''
+NUMBER_SUFFIX=''
+NUMBER_RADIX=10
+
+= assigns the tag_pos field of bar to the variable tagstorage
+LET tagstorage = TEXT(TAG_POS(@bar))
+
+= displays the tag_pos field of variable bar
+MSGBOX ("The Tag position of bar is: "+tagstorage)
+</pre>
+    </div>
+  </div><a id="d" name="d"></a> <a id="debug" name="debug"></a>
+
+  <div class="scriptcmd">
+    <!--L02debug//-->DEBUG&nbsp;<span class="scriptident">value</span>
+  </div>
+
+  <p>Does nothing. It is a place to set a breakpoint if you run Tiny Hexer in
+  the debugger. It needs one parameter, which is ignored.</p><a id="def" name="def"></a>
+
+  <div class="scriptcmd">
+    <!--L02def//-->DEF&nbsp;<span class="scriptident">name</span>
+    <span class="scriptident">value</span>
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">name</span>: a valid identifier name<br />
+    <span class="scriptident">value</span>: an expression
+  </div>
+
+  <p id="def0" style="display:block"><a href="#def" class="smaller" onclick=
+  "More('def');">more...</a></p>
+
+  <p id="def1" class="displaynone"><a href="#def" class="smaller" onclick=
+  "Collapse('def');">less...</a></p>
+
+  <div id="def2" class="displaynone">
+    <div class="scrtxt">
+      The <b>DEF</b> preprocessor statement is used to give certain
+      expressions or values descriptive names (similar to #define in the C
+      programming language). After assigning a descriptive <span class=
+      "scriptident">name</span> to a <span class="scriptident">value</span>,
+      this name stands for the value in the script.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+= tell Tiny Hexer Script to substitute all literal occurrences of FOOBAR with 'Foo/Bar'
+= and all literal occurrences of MYMESSAGE with FOOBAR+'/whatsoever'
+<b class="scriptsmpl">DEF FOOBAR 'Foo/Bar'</b>
+<b class="scriptsmpl">DEF MYMESSAGE FOOBAR + '/Whatsoever'</b>
+
+= show if it works
+MSGBOX MYMESSAGE
+</pre>
+    </div>
+  </div><a id="dllfunc" name="dllfunc"></a>
+
+  <div class="scriptcmd">
+    <!--L02dllfunc//-->DLLFUNC&nbsp;<span class="scriptident">name</span>
+    <span class="scriptident">dllname</span> [name <span class=
+    "scriptident">funcname</span> | index <span class=
+    "scriptident">funcindex</span>] [out <span class=
+    "scriptident">outvartype</span>] [in [<span class=
+    "scriptident">@</span>]<span class="scriptident">invartype1</span> [,
+    [<span class="scriptident">@</span>]<span class=
+    "scriptident">invartype2</span>...]]
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">name</span>: a valid identifier name<br />
+    <span class="scriptident">dllname</span>: the name of a dynamic link
+    library containing the function<br />
+    <span class="scriptident">funcname</span>: the optional name of the
+    function as it is called in the dll<br />
+    <span class="scriptident">funcindex</span>: the optional index to the
+    function in the dll<br />
+    <span class="scriptident">outvartype</span>, <span class=
+    "scriptident">invartype1</span>, <span class=
+    "scriptident">invartype2</span>...: optional <a href=
+    "script_types.html">types</a> of return value of the function and calling
+    parameters<br />
+  </div>
+
+  <p id="dllfunc0" style="display:block"><a href="#dllfunc" class="smaller"
+  onclick="More('dllfunc');">more...</a></p>
+
+  <p id="dllfunc1" class="displaynone"><a href="#dllfunc" class="smaller"
+  onclick="Collapse('dllfunc');">less...</a></p>
+
+  <div id="dllfunc2" class="displaynone">
+    <div class="scrtxt">
+      The <b>DLLFUNC</b> preprocessor statement is used to declare
+      <b>stdcall</b> functions stored in dynamic link libraries so they can
+      be executed from within Tiny Hexer Script. After declaring a function
+      from a dll, that function can be used like builtin functions in the
+      script using the <span class="scriptident">name</span>
+      identifier.<br />
+      <span class="scriptident">dllname</span> is the name of the dynamic
+      link library where the function resides.<br />
+      <br />
+      The optional <b>name</b> <span class="scriptident">funcname</span> or
+      <b>index</b> <span class="scriptident">funcindex</span> parameters are
+      used to define functions using different names in the script and the
+      library.<br />
+      <br />
+      The optional <b>out</b> <span class="scriptident">outvartype</span>
+      parameter tells the scripting engine the type of the data the function
+      returns. If no outvartype is specified, the engine assumes a
+      <i>void</i> function (that is a procedure) is to be called. The
+      following data types are supported: <a href=
+      "script_types.html#text">TEXT</a> (assumes LPCHAR), <a href=
+      "script_types.html#char">CHAR</a>, <a href="script_types.html#byte">BYTE</a>,
+      <a href="script_types.html#word">WORD</a>, <a href=
+      "script_types.html#longword">LONGWORD</a>, <a href=
+      "script_types.html#sigbyte">SIGBYTE</a>, <a href=
+      "script_types.html#sigword">SIGWORD</a>, <a href=
+      "script_types.html#siglongword">SIGLONGWORD</a> and <a href=
+      "script_types.html#structure">structures</a>.<br />
+      <br />
+      The optional <b>in</b> <span class="scriptident">invartype</span>
+      parameters tell the scripting engine the type of the data to pass to
+      the function. If no invartypes are specified, the engine assumes that
+      no parameters should be passed to the function. The following data
+      types are supported: <a href="script_types.html#text">TEXT</a>, <a href=
+      "script_types.html#word">WORD</a>, <a href=
+      "script_types.html#longword">LONGWORD</a>, <a href=
+      "script_types.html#single">SINGLE</a>, <a href=
+      "script_types.html#sigword">SIGWORD</a>, <a href=
+      "script_types.html#siglongword">SIGLONGWORD</a>, <a href=
+      "script_types.html#structure">structures</a> (by Value) and <a href=
+      "script_types.html#text">TEXT</a>, <a href="script_types.html#char">CHAR</a>,
+      <a href="script_types.html#byte">BYTE</a>, <a href=
+      "script_types.html#word">WORD</a>, <a href=
+      "script_types.html#longword">LONGWORD</a>, <a href=
+      "script_types.html#qword">QWORD</a>, <a href=
+      "script_types.html#sigqword">SIGQWORD</a>, <a href=
+      "script_types.html#double">DOUBLE</a>, <a href=
+      "script_types.html#single">SINGLE</a>, <a href=
+      "script_types.html#extended">EXTENDED</a>, <a href=
+      "script_types.html#sigbyte">SIGBYTE</a>, <a href=
+      "script_types.html#sigword">SIGWORD</a>, <a href=
+      "script_types.html#siglongword">SIGLONGWORD</a>, <a href=
+      "script_types.html#structure">structures</a> (by Reference). To
+      distinguish by value parameters from by reference parameters, prefix
+      the by reference (pointer to the data) type declarations by an at sign
+      (<b>@</b>).<br />
+      <br />
+      <b>Notes</b>: To use data types unknown to Tiny Hexer Script (like
+      WinAPI structures), you can use either "static" TEXT type parameters,
+      that is TEXT parameters with a specific length (usually the size of the
+      corresponding native structure) or STRUCTUREs. To define static TEXT
+      parameters, tell DLLFUNC the size of the structure by using the suffix
+      <b>[<i>size</i>]</b> to the TEXT type.<br />
+      <br />
+      Structures and TEXT and CHAR parameters are always pushed as data
+      pointers (by reference) on the stack, the difference between byval and
+      byref (the latter one with <b>@</b> prefix) is that an unique amount of
+      memory is allocated for byref TEXT parameters. The function gets what the variable contains, a static TEXT or a
+      structure is filled up with zero bytes to its size; a longer TEXT is an error.<br />
+      <br />
+      <b>Permission</b>: a function of a DLL can do everything that Tiny Hexer
+      can do. Tiny Hexer asks at the first call; the answer is for all DLL
+      calls until the script ends. Other scripts that it runs, and forms that
+      are still open after its end, ask again. If the answer is no, the script
+      ends, <a href="#errorhandler">ERRORHANDLER</a> does not catch it. In
+      <a href="command_line.html">/BATCH</a> mode and in scripts of an AI tool (MCP
+      server), DLL calls are not allowed.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+= use WINAPI functions and structures to get and show the creation date/time of a selected file
+= used WINAPI functions and structures:
+= FindFirstFileA, FindCloseA, _WIN32_FIND_DATAA, _FILETIME
+= FileTimeToLocalFileTime, FileTimeToSystemTime, _SYSTEMTIME
+= GetTimeFormat, GetDateFormat
+
+STRUCTURE _SYSTEMTIME
+~  wYear WORD
+~  wMonth WORD
+~  wDayOfWeek WORD
+~  wDay WORD
+~  wHour WORD
+~  wMinute WORD
+~  wSecond WORD
+~  wMilliseconds WORD
+
+STRUCTURE _FILETIME dwLowDateTime LONGWORD dwHighDateTime LONGWORD
+
+STRUCTURE _WIN32_FIND_DATAA
+~  dwFileAttributes LONGWORD
+~  ftCreationTime _FILETIME
+~  ftLastAccessTime _FILETIME
+~  ftLastWriteTime _FILETIME
+~  nFileSizeHigh LONGWORD
+~  nFileSizeLow LONGWORD
+~  dwReserved0 LONGWORD
+~  dwReserved1 LONGWORD
+~  cFileName TEXT[260]
+~  cAlternateFileName TEXT[14]
+~  ! TEXT[2] := memory alignment
+
+
+<b class=
+"scriptsmpl">DLLFUNC FindFirstFile kernel32.dll name FindFirstFileA out LONGWORD in TEXT @_WIN32_FIND_DATAA
+DLLFUNC FindClose kernel32.dll out LONGWORD in LONGWORD
+DLLFUNC FileTimeToLocalFileTime kernel32.dll in _FILETIME @_FILETIME out LONGWORD
+DLLFUNC FileTimeToSystemTime kernel32.dll out LONGWORD in _FILETIME @_SYSTEMTIME
+DLLFUNC GetTimeFormat kernel32.dll name GetTimeFormatA in DWORD DWORD _SYSTEMTIME TEXT @TEXT SIGLONGWORD out SIGLONGWORD
+DLLFUNC GetDateFormat kernel32.dll name GetDateFormatA in DWORD DWORD _SYSTEMTIME TEXT @TEXT SIGLONGWORD out SIGLONGWORD</b>
+
+= select the file
+VAR filename TEXT
+filename = ASKOPENFILENAME("Select a file", "All Files (*.*)|*.*")
+
+= try to get the file record
+VAR findrec _WIN32_FIND_DATAA findhandle LONGWORD
+findhandle = FINDFIRSTFILE(filename, @findrec)
+IF findhandle == 0xffffffff
+  ERROR "Cannot find record for file "+filename
+ENDIF
+
+= close the FindFirstFile handle
+FINDCLOSE(findhandle)
+
+= get the "Creation time" _FILETIME record in the findrec structure
+VAR filetime _FILETIME
+filetime = findrec~ftCreationTime
+
+= convert the filetime to a local filetime
+VAR lfiletime _FILETIME
+IF (NOT FileTimeToLocalFileTime(filetime, @lfiletime))
+  ERROR "Cannot convert file time to local filetime"
+ENDIF
+
+= convert the local filetime to a _SYSTEMTIME
+VAR systemtime _SYSTEMTIME
+IF (NOT FileTimeToSystemTime(lfiletime, @systemtime))
+  ERROR "Cannot convert file time to systemtime"
+ENDIF
+
+
+LOCAL SystemtimeToString:= convert a _SYSTEMTIME to a date/time string
+  = params in _SYSTEMTIME out text
+  VAR in _SYSTEMTIME out TEXT temp TEXT nil NONE len SIGLONGWORD
+  POP in
+  temp = (CHAR(0)+CHAR(0)) * 128:= prepare a buffer
+  len = GetDateFormat(1 &lt;&lt; 10 ,0, in, nil, @temp, 256)
+  IF (len == 0)
+    ERROR "Cannot convert date to string"
+  ENDIF
+  out = TEXTCHOP(TEXTCOPY(temp, 1, len))+' '
+  temp = (CHAR(0)+CHAR(0)) * 128:= prepare a buffer
+  len = GetTimeFormat(1 &gt;&gt; 10 ,0, in, nil, @temp, 256)
+  IF (len == 0)
+    ERROR "Cannot convert time to string"
+  ENDIF
+  CONCAT out TEXTCHOP(TEXTCOPY(temp, 1, len))
+  RETURN out
+ENDLOCAL
+
+
+
+= convert the resulting systemtime to a text string
+VAR timestring TEXT
+timestring = #SystemTimeToString(systemtime)
+
+= show result message
+MSGBOX ("The file "+filename+" has been created on "+timestring)
+</pre>
+    </div>
+  </div><a id="e" name="e"></a>
+   <a id="end" name="end"></a>
+
+  <div class="scriptcmdnp">
+    <!--L02end//-->END</div>
+
+  <p id="end0" style="display:block"><a href="#end" class="smaller" onclick=
+  "More('end');">more...</a></p>
+
+  <p id="end1" class="displaynone"><a href="#end" class="smaller" onclick=
+  "Collapse('end');">less...</a></p>
+
+  <div id="end2" class="displaynone">
+    <div class="scrtxt">
+      The <b>END</b> command is used to stop script execution.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+VAR foo TEXT
+
+<b class="scriptsmpl">END</b>
+= script execution is terminated at this position
+
+LET foo = "bar"
+= this command is never executed
+</pre>
+    </div>
+  </div><a id="error" name="error"></a>
+
+  <div class="scriptcmd">
+    <!--L02error//-->ERROR&nbsp;<span class="scriptident">textexpr</span>
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">textexpr</span>: an <a href=
+    "script_expressions.html">expression</a> of type <a href=
+    "script_types.html#text">text</a>
+  </div>
+
+  <p id="error0" style="display:block"><a href="#error" class="smaller"
+  onclick="More('error');">more...</a></p>
+
+  <p id="error1" class="displaynone"><a href="#error" class="smaller"
+  onclick="Collapse('error');">less...</a></p>
+
+  <div id="error2" class="displaynone">
+    <div class="scrtxt">
+      The <b>ERROR</b> command displays an error message <span class=
+      "scriptident">textexpr</span> and terminates script execution.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+VAR dividend LONGWORD divisor LONGWORD quotient LONGWORD
+
+= enter divisor and dividend
+LET dividend = LONGWORD(INPUT('Enter dividend:'))
+LET divisor = LONGWORD(INPUT('Enter divisor:'))
+
+IF ((divisor == 0) OR (dividend == 0))
+  = throw an errror message and terminate the script
+  <b class=
+"scriptsmpl">ERROR "Neither dividend nor divisor must be zero!"</b>
+ELSE
+  LET quotient = dividend / divisor:= calculate quotient
+
+  = enable decimal number to text conversion
+  NUMBER_PREFIX=''
+  NUMBER_SUFFIX=''
+  NUMBER_RADIX=10
+
+  MSGBOX ("Result: "+TEXT(quotient))
+ENDIF
+</pre>
+    </div>
+  </div><a id="errorhandler" name="errorhandler"></a>
+
+  <div class="scriptcmd">
+    <!--L02errorhandler//-->ERRORHANDLER&nbsp;<span class=
+    "scriptident">target</span> | NONE
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">target</span>: name of a <a href=
+    "#label">label</a> in the current script (or the special value
+    <b>NONE</b> to disable error handling)
+  </div>
+
+  <p id="errorhandler0" style="display:block"><a href="#errorhandler" class=
+  "smaller" onclick="More('errorhandler');">more...</a></p>
+
+  <p id="errorhandler1" class="displaynone"><a href="#errorhandler" class=
+  "smaller" onclick="Collapse('errorhandler');">less...</a></p>
+
+  <div id="errorhandler2" class="displaynone">
+    <div class="scrtxt">
+      The <b>ERRORHANDLER</b> command allows to continue script execution at
+      the label <span class="scriptident">target</span> if an error occurs.
+      If the argument <b>NONE</b> is passed to the command, error handling is
+      disabled, so the script will be terminated on error (default).<br />
+      <br />
+      (<b>Note</b>: if an error occurs at script execution and the label
+      <span class="scriptident">target</span> is called, error handling is
+      automatically disabled to avoid possible infinite recursions caused by
+      errors in the handler itself)<br />
+      <br />
+      (<b>Note</b>: a command or function that is not allowed, because you
+      answered no to the question of Tiny Hexer or because a setting forbids
+      it, always ends the script; <b>ERRORHANDLER</b> does not catch it.
+      Otherwise a script could simply go on after your no)
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="script_variables.html#errorline">ERRORLINE</a>,
+      <a href="script_variables.html#errormessage">ERRORMESSAGE</a> and <a href=
+      "script_variables.html#errornumber">ERRORNUMBER</a> special variables.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+REQUIRE 'def.ths'
+
+VAR a LONGWORD, b LONGWORD
+
+<b class="scriptsmpl">ERRORHANDLER errorlabel</b>
+
+= if an invalid numerical value is entered, the script is continued at
+= the @errorlabel position
+@@inputa:a= LONGWORD(INPUT('enter number 1'))
+@@inputb:b= LONGWORD(INPUT('enter number 2'))
+
+MSGBOX TEXT(a+b)
+
+= force an error message
+a = "this does not work, since a is a numerical variable!"
+
+END
+
+@@errorlabel
+
+= exit if cancel command has been invoked
+IF (ERRORNUMBER == ERROR_ABORT):END:ENDIF
+
+<b class="scriptsmpl">ERRORHANDLER errorlabel</b>:= reenable error handler
+
+= if error occurred in line  9 (@@inputa...), goto @@inputa,
+= if error occurred in line 10 (@@inputb...), goto @@inputb
+IFGOTO ERRORLINE, 9, inputa, 10, inputb
+
+= show error message and exit otherwise
+<b class="scriptsmpl">ERRORHANDLER NONE</b>
+ERROR ERRORMESSAGE
+</pre>
+    </div>
+  </div>
+  <a id="extern" name="extern"></a>
+
+  <div class="scriptcmd">
+    <!--L02extern"EXTERN"//-->EXTERN '<span class=
+    "scriptident">cmdname</span>' [, <span class="scriptident">param1</span>,
+    <span class="scriptident">param2</span>...]<br />
+    <!--L02extern//-->!<span class="scriptident">cmdname</span> [<span class=
+    "scriptident">param1</span>, <span class="scriptident">param2</span>...]
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">cmdname</span>: the name of the external
+    command to execute<br />
+    <span class="scriptident">param</span>1/2...: optional <a href=
+    "script_expressions.html">expressions</a> passed to the external command
+  </div>
+
+  <p id="extern0" style="display:block"><a href="#extern" class="smaller"
+  onclick="More('extern');">more...</a></p>
+
+  <p id="extern1" class="displaynone"><a href="#extern" class="smaller"
+  onclick="Collapse('extern');">less...</a></p>
+
+  <div id="extern2" class="displaynone">
+    <div class="scrtxt">
+      <b>EXTERN</b> (alias <b>!</b>) is used to execute commands external to
+      Tiny Hexer Script. It activates items of the Tiny Hexer main menu.<br />
+      <br />
+      To execute a main menu entry, prefix the name of the menu command by
+      '<i>CMD.</i>'. Some of the commands can make use of additional
+      parameters (like a filename for the <i>CMD.FileOpen</i> command).<br />
+      <br />
+      <a href="script_menu_commands.html">List of menu commands and their
+      parameters</a><br />
+      <br />
+      As a function <a href="script_functions.html#extern">EXTERN()</a> returns the number of the window that the
+      command has opened.<br />
+      <br />
+      After <b>!</b><span class="scriptident">cmdname</span> the first parameter follows a blank, without a
+      comma. A comma there leaves out the first parameter:
+      <span class="sample">!CMD.FileClose , "save"</span>.<br />
+      <br />
+      In scripts of an AI tool (MCP server) and in /BATCH mode, the forms
+      that menu commands open are not shown: they count as Cancel,
+      and the log gets a line DIALOG: ... naming the form and the command
+      (<i>!CMD.name</i>). Pass the values as
+      parameters there, see <a href="script_functions.html#nodialogs">NODIALOGS()</a>.
+    </div>
+
+    <div class="scriptsmplh">
+      Menu command execution samples:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+= open a file in Tiny Hexer
+<b class="scriptsmpl">EXTERN "CMD.FileOpen", 'c:\cmldr'</b>
+= alternative
+<b class="scriptsmpl">!CMD.FileOpen 'c:\boot.ini'</b>
+
+= open a new editor window
+<b class="scriptsmpl">!CMD.FileNew</b>
+</pre>
+    </div>
+  </div><a id="f" name="f"></a> <a id="fileclose" name="fileclose"></a>
+
+  <div class="scriptcmd">
+    <!--L02fileclose//-->FILECLOSE&nbsp;<span class="scriptident">file</span>
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">file</span>: a <a href=
+    "script_variables.html">variable</a> of type <a href=
+    "script_types.html#file">FILE</a>
+  </div>
+
+  <p id="fileclose0" style="display:block"><a href="#fileclose" class=
+  "smaller" onclick="More('fileclose');">more...</a></p>
+
+  <p id="fileclose1" class="displaynone"><a href="#fileclose" class="smaller"
+  onclick="Collapse('fileclose');">less...</a></p>
+
+  <div id="fileclose2" class="displaynone">
+    <div class="scrtxt">
+      The <b>FILECLOSE</b> command is used to close a file previously opened
+      by FILEOPEN.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="script_functions.html#fileopen">FILEOPEN()</a>
+      function, <a href="#fileread">FILEREAD</a>, <a href=
+      "#filewrite">FILEWRITE</a>.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+VAR f FILE, line TEXT
+
+LET f = FILEOPEN('c:\autoexec.bat', 'r')
+= opens the file c:\autoexec.bat for reading
+
+FILEREADTEXTLINE f, line
+= reads a line of text from the file
+
+<b class="scriptsmpl">FILECLOSE f</b>
+= closes the file handle
+
+MSGBOX ("Line: "+line)
+= displays the line
+</pre>
+    </div>
+  </div><a id="filedelete" name="filedelete"></a>
+
+  <div class="scriptcmd">
+    <!--L02filedelete//-->FILEDELETE&nbsp;<span class=
+    "scriptident">filename</span> [, <span class="scriptident">flags</span>]
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">filename</span>: an <a href=
+    "script_expressions.html">expression</a> of type <a href=
+    "script_types.html#text">TEXT</a><br />
+    <span class="scriptident">flags</span>: an optional <a href=
+    "script_expressions.html">expression</a> of type <a href=
+    "script_types.html#text">BYTE</a>
+  </div>
+
+  <p id="filedelete0" style="display:block"><a href="#filedelete" class=
+  "smaller" onclick="More('filedelete');">more...</a></p>
+
+  <p id="filedelete1" class="displaynone"><a href="#filedelete" class=
+  "smaller" onclick="Collapse('filedelete');">less...</a></p>
+
+  <div id="filedelete2" class="displaynone">
+    <div class="scrtxt">
+      Use the <b>FILEDELETE</b> command to delete the file <span class=
+      "scriptident">filename</span>.<br />
+      <br />
+      The optional <span class="scriptident">flags</span> parameter tells
+      Tiny Hexer Script whether it should raise an error if the file to be
+      deleted does not exist or cannot be deleted. If bit 0 (= value 1) of
+      the <span class="scriptident">flags</span> parameter is not set, an
+      error is raised if the file does not exist. If bit 1 (= value 2) is not
+      set, an error is raised if the file cannot be deleted. Set <span class=
+      "scriptident">flags</span> to 3 to suppress all errors, set it to 0
+      (default) to check both conditions.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+= tries to delete the file, an error is raised if the file does not exist or cannot be deleted
+<b class="scriptsmpl">FILEDELETE 'c:\test.tmp'</b>
+
+= tries to delete the file, don't care if the file does exist or can be deleted
+<b class="scriptsmpl">FILEDELETE 'c:\test.tmp', 3</b>
+</pre>
+    </div>
+  </div>
+  <a id="fileread" name="fileread"></a>
+
+  <div class="scriptcmd">
+    <!--L02fileread//-->FILEREAD&nbsp;<span class="scriptident">file</span>,
+    <span class="scriptident">buffer</span> [, <span class=
+    "scriptident">count</span>]
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">file</span>: a <a href=
+    "script_variables.html">variable</a> of type <a href=
+    "script_types.html#file">FILE</a><br />
+    <span class="scriptident">buffer</span>: a <a href=
+    "script_variables.html">variable</a> of type TEXT, CHAR or any numeric type<br />
+    <span class="scriptident">count</span>: an optional <a href=
+    "script_expressions.html">expression</a> of type <a href=
+    "script_types.html#longword">LONGWORD</a>
+  </div>
+
+  <p id="fileread0" style="display:block"><a href="#fileread" class="smaller"
+  onclick="More('fileread');">more...</a></p>
+
+  <p id="fileread1" class="displaynone"><a href="#fileread" class="smaller"
+  onclick="Collapse('fileread');">less...</a></p>
+
+  <div id="fileread2" class="displaynone">
+    <div class="scrtxt">
+      Use the <b>FILEREAD</b> command to read data from the file <span class=
+      "scriptident">file</span> into the variable <span class=
+      "scriptident">buffer</span>.<br />
+      <br />
+      The optional <span class="scriptident">count</span> parameter tells
+      Tiny Hexer Script how many bytes of data are to be read. If this
+      parameter is omitted, the type of <span class=
+      "scriptident">buffer</span> defines the amount of data to be read
+      (BYTE, CHAR: 1 Byte, WORD: 2 Bytes, LONGWORD: 4 Bytes, SIGQWORD: 8 Bytes, other numbers: their size, TEXT: reads from the file until EOF or a 0x00 byte is
+      found). With count a TEXT gets that many bytes, also those with the value 0x00.<br />
+      <br />
+      If less data than expected has been read from the file, an error is
+      raised. To avoid those errors (or if the exact amount of data that
+      should be read from the file is unknown), use the FILEREAD() function
+      instead of the command.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="script_functions.html#fileread">FILEREAD()</a>
+      function, <a href="#filewrite">FILEWRITE</a>, <a href=
+      "script_functions.html#fileopen">FILEOPEN()</a> function, <a href=
+      "#fileclose">FILECLOSE</a>, <a href=
+      "#filereadtextline">FILEREADTEXTLINE</a>.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+VAR f FILE, wholedata TEXT
+
+LET f = FILEOPEN('c:\autoexec.bat', 'r')
+= opens the file c:\autoexec.bat for reading
+
+<b class="scriptsmpl">FILEREAD f, wholedata</b>
+= reads all text from the file (only if no 0x00 byte is in the file)
+
+FILECLOSE f
+= closes the file handle
+
+MSGBOX ("Contents: "+wholedata)
+= displays the contents
+</pre>
+    </div>
+  </div><a id="filereadbe" name="filereadbe"></a>
+
+  <div class="scriptcmd">
+    <!--L02filereadbe//-->FILEREADBE&nbsp;<span class=
+    "scriptident">file</span>, <span class="scriptident">buffer</span>
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">file</span>: a <a href=
+    "script_variables.html">variable</a> of type <a href=
+    "script_types.html#file">FILE</a><br />
+    <span class="scriptident">buffer</span>: a <a href=
+    "script_variables.html">variable</a> of type TEXT, CHAR or any numeric type
+  </div>
+
+  <p id="filereadbe0" style="display:block"><a href="#filereadbe" class=
+  "smaller" onclick="More('filereadbe');">more...</a></p>
+
+  <p id="filereadbe1" class="displaynone"><a href="#filereadbe" class=
+  "smaller" onclick="Collapse('filereadbe');">less...</a></p>
+
+  <div id="filereadbe2" class="displaynone">
+    <div class="scrtxt">
+      Use the <b>FILEREADBE</b> command to read data from the file
+      <span class="scriptident">file</span> into the variable <span class=
+      "scriptident">buffer</span> if the file's contents are stored in BIG
+      ENDIAN format (e.g. on Motorola CPUs).<br />
+      <br />
+      The type of <span class="scriptident">buffer</span> defines the amount
+      of data to be read (BYTE, CHAR: 1 Byte, WORD: 2 Bytes, LONGWORD: 4
+      Bytes, SIGQWORD: 8 Bytes, TEXT: reads from the file until EOF or a 0x00
+      byte is found).<br />
+      <br />
+      If <span class="scriptident">buffer</span> is a number of more than one byte, the data is swapped after reading (e.g. LONGWORD = Byte 0
+      becomes Byte 3, Byte 1 becomes Byte 2, Byte 2 becomes Byte 1 and Byte 3
+      becomes Byte 0). On other data types, the command is similar to the
+      FILEREAD command (except for the missing count parameter).<br />
+      <br />
+      If less data than expected has been read from the file, an error is
+      raised. To avoid those errors (or if the exact amount of data that
+      should be read from the file is unknown), use the FILEREADBE() function
+      instead of the command.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="script_functions.html#filereadbe">FILEREADBE()</a>
+      function, <a href="#filewritebe">FILEWRITEBE</a>, <a href=
+      "#fileread">FILEREAD</a>.
+    </div>
+  </div>
+  <a id="filereadtextline" name="filereadtextline"></a>
+
+  <div class="scriptcmd">
+    <!--L02filereadtextline//-->FILEREADTEXTLINE&nbsp;<span class=
+    "scriptident">file</span>, <span class="scriptident">txtbuffer</span> [,
+    <span class="scriptident">breakonwhitespace</span>]
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">file</span>: a <a href=
+    "script_variables.html">variable</a> of type <a href=
+    "script_types.html#file">FILE</a><br />
+    <span class="scriptident">txtbuffer</span>: a <a href=
+    "script_variables.html">variable</a> of type <a href=
+    "script_types.html#text">TEXT</a><br />
+    <span class="scriptident">breakonwhitespace</span>: an optional <a href=
+    "script_expressions.html">expression</a> of type <a href=
+    "script_types.html#byte">BYTE</a>
+  </div>
+
+  <p id="filereadtextline0" style="display:block"><a href="#filereadtextline"
+  class="smaller" onclick="More('filereadtextline');">more...</a></p>
+
+  <p id="filereadtextline1" class="displaynone"><a href="#filereadtextline"
+  class="smaller" onclick="Collapse('filereadtextline');">less...</a></p>
+
+  <div id="filereadtextline2" class="displaynone">
+    <div class="scrtxt">
+      Use the <b>FILEREADTEXTLINE</b> command to read one line of text data
+      from the file <span class="scriptident">file</span> into the text
+      variable <span class="scriptident">txtbuffer</span>.<br />
+      <br />
+      The end of a line is marked using 0x0a, 0x0d, 0x0a+0x0d or 0x0d+0x0a
+      characters. Those line separators are cut off from <span class=
+      "scriptident">txtbuffer</span>.<br />
+      <br />
+      If the optional parameter <span class=
+      "scriptident">breakonwhitespace</span> is set to <b>1</b>, all
+      characters less than 0x20 act as line separators. Those line separators
+      are cut off from <span class="scriptident">txtbuffer</span>.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="#fileread">FILEREAD</a>.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+VAR f FILE, line TEXT
+
+LET f = FILEOPEN('c:\autoexec.bat', 'r')
+= opens the file c:\autoexec.bat for reading
+
+<b class="scriptsmpl">FILEREADTEXTLINE f, line</b>
+= reads a line of text from the file
+
+FILECLOSE f
+= closes the file handle
+
+MSGBOX ("Line: "+line)
+= displays the line
+</pre>
+    </div>
+  </div>
+  <a id="fileseek" name="fileseek"></a>
+
+  <div class="scriptcmd">
+    <!--L02fileseek//-->FILESEEK&nbsp;<span class="scriptident">file</span>,
+    <span class="scriptident">position</span> [, <span class=
+    "scriptident">origin</span>]
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">file</span>: a <a href=
+    "script_variables.html">variable</a> of type <a href=
+    "script_types.html#file">FILE</a><br />
+    <span class="scriptident">position</span>: an <a href=
+    "script_expressions.html">expression</a> of type <a href=
+    "script_types.html#sigqword">SIGQWORD</a>, may be negative with <span class="scriptident">origin</span> 1 and 2<br />
+    <span class="scriptident">origin</span>: an optional <a href=
+    "script_expressions.html">expression</a> of type <a href=
+    "script_types.html#longword">LONGWORD</a>
+  </div>
+
+  <p id="fileseek0" style="display:block"><a href="#fileseek" class="smaller"
+  onclick="More('fileseek');">more...</a></p>
+
+  <p id="fileseek1" class="displaynone"><a href="#fileseek" class="smaller"
+  onclick="Collapse('fileseek');">less...</a></p>
+
+  <div id="fileseek2" class="displaynone">
+    <div class="scrtxt">
+      Use the <b>FILESEEK</b> command to move the position pointer of file
+      <span class="scriptident">file</span> to position <span class=
+      "scriptident">position</span> manually. FILEREAD... and FILEWRITE
+      automatically adjust a file's position pointer to the following byte.
+      Using FILESEEK you can randomly access data in a file.<br />
+      <br />
+      If the optional parameter <span class="scriptident">origin</span> is
+      present, the way of calculating the new position changes. Setting
+      <span class="scriptident">origin</span> to 0 (= FILE_BEGIN) sets the
+      position pointer of the file to the absolute value <span class=
+      "scriptident">position</span> (default). Setting it to 1 (=
+      FILE_CURRENT) adds the value of <span class=
+      "scriptident">position</span> to the current position. Setting it to 2
+      (= FILE_END) set the file's position pointer to the value of
+      <span class="scriptident">position</span> + the file's size.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="script_functions.html#filesize">FILESIZE()</a>,
+      <a href="script_functions.html#filepos">FILEPOS()</a>.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+VAR f FILE, line TEXT, fpos LONGWORD, fname TEXT
+
+LET fname = 'c:\dttest.txt'
+
+IF FILEEXISTS(fname)
+  = open the file for reading and writing
+  LET f = FILEOPEN(fname, 'rw')
+ELSE
+  = create the file
+  LET f = FILEOPEN(fname, 'c')
+ENDIF
+
+= get current date and time
+LET line = ENVPARSE('%date% - %time%')
+
+= set the file pointer to the file's end
+<b class="scriptsmpl">FILESEEK f, 0, 2</b>
+
+= append date/time string to the file
+FILEWRITE f, (line+"\r\n")
+
+FILECLOSE f
+= closes the file handle
+</pre>
+    </div>
+  </div>
+  <a id="filesetprop" name="filesetprop"></a>
+
+  <div class="scriptcmd">
+    <!--L02filesetprop//-->FILESETPROP&nbsp;<span class=
+    "scriptident">file</span>, <span class="scriptident">property</span>,
+    <span class="scriptident">value</span>
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">file</span>: a <a href=
+    "script_variables.html">variable</a> of type <a href=
+    "script_types.html#file">FILE</a><br />
+    <span class="scriptident">property</span>: an <a href=
+    "script_expressions.html">expression</a> of type <a href=
+    "script_types.html#text">TEXT</a><br />
+    <span class="scriptident">value</span>: an <a href=
+    "script_expressions.html">expression</a>
+  </div>
+
+  <p id="filesetprop0" style="display:block"><a href="#filesetprop" class=
+  "smaller" onclick="More('filesetprop');">more...</a></p>
+
+  <p id="filesetprop1" class="displaynone"><a href="#filesetprop" class=
+  "smaller" onclick="Collapse('filesetprop');">less...</a></p>
+
+  <div id="filesetprop2" class="displaynone">
+    <div class="scrtxt">
+      <b>FILESETPROP</b> is used to change a special <span class=
+      "scriptident">file</span>'s properties. To set a <span class=
+      "scriptident">file</span>'s properties, it must have been opened with
+      read-write access. <span class="scriptident">property</span> is the
+      name of the property to be modified, <span class=
+      "scriptident">value</span> is the property's new value. The type of
+      <span class="scriptident">value</span> depends on the property.<br />
+      <br />
+      <br />
+      <a href="script_file_properties.html">List of available properties</a>, for example SelStart and SelCount (script_help: topic fileprops)
+    </div><br />
+
+    <div class="seealso">
+      <b>See also</b>: <a href="script_functions.html#filegetprop">FILEGETPROP()</a>
+      function, <a href="script_functions.html#fileopen">FILEOPEN()</a> function.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+VAR newed FILE
+
+= open a new editor window
+LET newed = FILEOPEN('::new', 'c')
+
+= set bytes per row property to 12
+<b class="scriptsmpl">FILESETPROP newed, 'BytesPerRow', 12</b>
+
+= close the file
+FILECLOSE newed
+</pre>
+    </div>
+  </div>
+  <a id="filewrite" name="filewrite"></a>
+
+  <div class="scriptcmd">
+    <!--L02filewrite//-->FILEWRITE&nbsp;<span class=
+    "scriptident">file</span>, <span class="scriptident">data1</span> [,
+    <span class="scriptident">data2</span>...]
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">file</span>: a <a href=
+    "script_variables.html">variable</a> of type <a href=
+    "script_types.html#file">FILE</a><br />
+    <span class="scriptident">data</span>1/2...: <a href=
+    "script_expressions.html">expressions</a> of type FILE, TEXT, CHAR or any numeric type
+  </div>
+
+  <p id="filewrite0" style="display:block"><a href="#filewrite" class=
+  "smaller" onclick="More('filewrite');">more...</a></p>
+
+  <p id="filewrite1" class="displaynone"><a href="#filewrite" class="smaller"
+  onclick="Collapse('filewrite');">less...</a></p>
+
+  <div id="filewrite2" class="displaynone">
+    <div class="scrtxt">
+      Use the <b>FILEWRITE</b> command to write the contents of <span class=
+      "scriptident">data</span>1/2... to the file <span class=
+      "scriptident">file</span>.<br />
+      <br />
+      The type of the <span class="scriptident">data</span>... expressions
+      define the amount of data to be written to the file (BYTE, CHAR: 1
+      Byte, WORD: 2 Bytes, LONGWORD: 4 Bytes, SIGQWORD: 8 Bytes, TEXT: length
+      of the text value, FILE: whole contents of the file. <b>Note</b>: Only
+      in-memory files can be used as parameters, i. e. "::Buffer",
+      "::Clipboard", "::Current", "::Editor", "::New" and
+      "::&lt;filename&gt;" files (see <a href=
+      "script_functions.html#fileopen">FILEOPEN()</a>)).<br />
+      <br />
+      <b>Note</b>: A number in the script and the result of a calculation have the smallest type that holds the value:
+      5 is written as 1 byte, 300 as 2 bytes. Use WORD(), LONGWORD() and so on to fix the size, e.g. FILEWRITE f, LONGWORD(5).<br />
+      <br />
+      If less data than expected has been written to the file, an error is
+      raised. To avoid those errors, use the FILEWRITE() function instead of
+      the command.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="script_functions.html#filewrite">FILEWRITE()</a>
+      function, <a href="#fileread">FILEREAD</a>, <a href=
+      "script_functions.html#fileopen">FILEOPEN()</a> function, <a href=
+      "#fileclose">FILECLOSE</a>.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+======= sample 1 ======================================
+VAR f FILE, line TEXT, fpos LONGWORD, fname TEXT
+LET fname = 'c:\test.txt'
+
+= enter a line of text
+LET line = INPUT('Enter a line of text')
+
+= create the file
+LET f = FILEOPEN(fname, 'c')
+
+= write line to the file
+<b class="scriptsmpl">FILEWRITE f, (line+"\r\n")</b>
+
+FILECLOSE f
+= closes the file handle
+
+======= sample 2 ======================================
+= copy the current window to a new one
+VAR current FILE, new FILE
+LET current = FILEOPEN("::current")
+LET new = FILEOPEN("::new", "c")
+
+= copy the contents of the current editor into the new one
+<b class="scriptsmpl">FILEWRITE new, current</b>
+
+FILECLOSE new
+FILECLOSE current
+</pre>
+    </div>
+  </div><a id="filewritebe" name="filewritebe"></a>
+
+  <div class="scriptcmd">
+    <!--L02filewritebe//-->FILEWRITEBE&nbsp;<span class=
+    "scriptident">file</span>, <span class="scriptident">data1</span> [,
+    <span class="scriptident">data2</span>...]
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">file</span>: a <a href=
+    "script_variables.html">variable</a> of type <a href=
+    "script_types.html#file">FILE</a><br />
+    <span class="scriptident">data</span>1/2...: <a href=
+    "script_expressions.html">expressions</a> of type TEXT, CHAR or any numeric type
+  </div>
+
+  <p id="filewritebe0" style="display:block"><a href="#filewritebe" class=
+  "smaller" onclick="More('filewritebe');">more...</a></p>
+
+  <p id="filewritebe1" class="displaynone"><a href="#filewritebe" class=
+  "smaller" onclick="Collapse('filewritebe');">less...</a></p>
+
+  <div id="filewritebe2" class="displaynone">
+    <div class="scrtxt">
+      Use the <b>FILEWRITEBE</b> command to write the contents of
+      <span class="scriptident">data</span>1/2... to the file <span class=
+      "scriptident">file</span> if the file's contents should be stored in
+      BIG ENDIAN format (e.g. on Motorola CPUs).<br />
+      <br />
+      The type of the <span class="scriptident">data</span>... expressions
+      define the amount of data to be written to the file (BYTE, CHAR: 1
+      Byte, WORD: 2 Bytes, LONGWORD: 4 Bytes, SIGQWORD: 8 Bytes, TEXT: length
+      of the text value).<br />
+      <br />
+      <b>Note</b>: A number in the script and the result of a calculation have the smallest type that holds the value:
+      5 is written as 1 byte, 300 as 2 bytes. Use WORD(), LONGWORD() and so on to fix the size, e.g. FILEWRITEBE f, LONGWORD(5).<br />
+      <br />
+      If <span class="scriptident">data</span>... is a number of more than one byte, the data is swapped before writing (e.g. LONGWORD = Byte 0
+      becomes Byte 3, Byte 1 becomes Byte 2, Byte 2 becomes Byte 1 and Byte 3
+      becomes Byte 0). On other data types, the function is similar to the
+      FILEWRITEBE() function.<br />
+      <br />
+      If less data than expected has been written to the file, an error is
+      raised. To avoid those errors, use the FILEWRITEBE() function instead
+      of the command.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="script_functions.html#filewritebe">FILEWRITEBE()</a>
+      function, <a href="#filereadbe">FILEREADBE</a>, <a href=
+      "#filewrite">FILEWRITE</a>.
+    </div>
+  </div><a id="g" name="g"></a>
+   <a id="goto" name="goto"></a>
+
+  <div class="scriptcmd">
+    <!--L02goto//-->GOTO&nbsp;<span class="scriptident">target</span>
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">target</span>: name of a <a href=
+    "#label">label</a> in the current script
+  </div>
+
+  <p id="goto0" style="display:block"><a href="#goto" class="smaller"
+  onclick="More('goto');">more...</a></p>
+
+  <p id="goto1" class="displaynone"><a href="#goto" class="smaller" onclick=
+  "Collapse('goto');">less...</a></p>
+
+  <div id="goto2" class="displaynone">
+    <div class="scrtxt">
+      <b>GOTO</b> continues script execution at the position marked with the
+      <a href="#label">label</a> <span class=
+      "scriptident">target</span>.<br />
+      <br />
+      Contrary to the CALL command, GOTO doesn't store the current script
+      position before going to the marked command, so the RETURN command
+      cannot be used to return from the subroutine.<br />
+      <br />
+      GOTO cannot not be used in <a href="#local">LOCAL</a> subroutines to
+      leave the local scope.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="#call">CALL</a>, <a href="#label">LABEL</a>.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+= goto the end of the script
+<b class="scriptsmpl">GOTO end_of_script</b>
+
+= the following command is never executed
+MSGBOX "This message will never be shown"
+
+LABEL end_of_script
+END
+</pre>
+    </div>
+  </div><a id="i" name="i"></a>
+   <a id="if" name="if"></a>
+
+  <div class="scriptcmd">
+    <!--L02if//-->IF&nbsp;<span class="scriptident">condition</span> :
+    <span class="scriptident">ifblock</span> [ : <!--L02if"ELSE"//-->ELSE
+    :&nbsp;<span class="scriptident">elseblock</span>] : <!--L02if//-->ENDIF</div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">condition</span>: a <a href=
+    "script_expressions.html">numeric expression</a><br />
+    <span class="scriptident">ifblock</span>, <span class=
+    "scriptident">elseblock</span>: a sequence of Tiny Hexer Script commands
+  </div>
+
+  <p id="if0" style="display:block"><a href="#if" class="smaller" onclick=
+  "More('if');">more...</a></p>
+
+  <p id="if1" class="displaynone"><a href="#if" class="smaller" onclick=
+  "Collapse('if');">less...</a></p>
+
+  <div id="if2" class="displaynone">
+    <div class="scrtxt">
+      <b>IF</b>... commands are used to execute a sequence of commands
+      (<span class="scriptident">ifblock</span>) only if the numeric
+      expression <span class="scriptident">condition</span> equals to a value
+      other than 0.<br />
+      <br />
+      If the optional <b>ELSE</b> branch is present, the <span class=
+      "scriptident">elseblock</span> command sequence is executed
+      otherwise.<br />
+      <br />
+      The <b>ENDIF</b> statement terminates the <span class=
+      "scriptident">ifblock</span> or the <span class=
+      "scriptident">elseblock</span> sequence.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="#repeat">REPEAT...UNTIL</a>, <a href=
+      "#while">WHILE...ENDWHILE</a>.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+= decimal number to text
+LET NUMBER_RADIX = 10
+LET NUMBER_PREFIX = ''
+LET NUMBER_SUFFIX = ''
+
+MSGBOX "Guess a number game", 64
+
+VAR number BYTE, entered BYTE
+
+LABEL start
+
+= randomly choose a number between 1 and 10
+LET number = RANDOM(10)+1
+
+LABEL loop
+
+LET entered = BYTE(INPUT('Enter a number between 1 and 10'))
+<b class="scriptsmpl">IF entered == number</b>
+  MSGBOX 'Right!'
+<b class="scriptsmpl">ELSE</b>
+  <b class="scriptsmpl">IF number &lt; entered</b>
+    MSGBOX ('My number is less than '+TEXT(entered))
+  <b class="scriptsmpl">ELSE</b>
+    MSGBOX ('My number is greater than '+TEXT(entered))
+  <b class="scriptsmpl">ENDIF</b>
+  GOTO loop
+<b class="scriptsmpl">ENDIF</b>
+
+GOTO start
+</pre>
+    </div>
+  </div>
+  <a id="ifgoto" name="ifgoto"></a>
+
+  <div class="scriptcmd">
+    <!--L02ifgoto//-->IFGOTO&nbsp;<span class="scriptident">srcexpr</span>,
+    <span class="scriptident">expr1</span>, <span class=
+    "scriptident">target1</span> [ , <span class="scriptident">expr2</span>,
+    <span class="scriptident">target2</span>...]
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">srcexpr</span>, <span class=
+    "scriptident">expr1</span>, <span class="scriptident">expr2</span>...:
+    <a href="script_expressions.html">expressions</a><br />
+    <span class="scriptident">target1</span>, <span class=
+    "scriptident">target2</span>...: <a href="#label">labels</a> in the
+    current script
+  </div>
+
+  <p id="ifgoto0" style="display:block"><a href="#ifgoto" class="smaller"
+  onclick="More('ifgoto');">more...</a></p>
+
+  <p id="ifgoto1" class="displaynone"><a href="#ifgoto" class="smaller"
+  onclick="Collapse('ifgoto');">less...</a></p>
+
+  <div id="ifgoto2" class="displaynone">
+    <div class="scrtxt">
+      The <b>IFGOTO</b> command checks whether the value of one of the
+      expressions <span class="scriptident">expr1</span>, <span class=
+      "scriptident">expr2</span>... is equal to the source expression
+      <span class="scriptident">srcexpr</span>. if a match is found, the
+      script is continued at the corresponding label (<span class=
+      "scriptident">target1</span>, <span class=
+      "scriptident">target2</span>...). If more than one of them is equal, the first one counts. Values are compared as
+      with <b>==</b>.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+VAR a byte
+
+a = LONGWORD(INPUT('Enter a number between 1 and 5'))
+<b class=
+"scriptsmpl">IFGOTO a, 1, label1, 2, label2, 3, label3, 4, label4, 5, label5</b>
+
+= none of the allowed numbers has been entered, bail
+ERROR 'Wrong number entered!'
+
+VAR t TEXT
+
+= make text from number
+@@label1:t = 'one':GOTO labelout
+@@label2:t = 'two':GOTO labelout
+@@label3:t = 'three':GOTO labelout
+@@label4:t = 'four':GOTO labelout
+@@label5:t = 'five'
+
+= output text number
+@@labelout
+MSGBOX t
+</pre>
+    </div>
+  </div>
+  <a id="inc" name="inc"></a>
+
+  <div class="scriptcmd">
+    <!--L02inc//-->INC&nbsp;<span class="scriptident">numvar</span> [,
+    <span class="scriptident">numexpr</span>]
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">numvar</span>: the name of a numeric <a href=
+    "script_variables.html">variable</a> (CHAR or any integer type)<br />
+    <span class="scriptident">numexpr</span>: optional numeric <a href=
+    "script_expressions.html">expression</a>
+  </div>
+
+  <p id="inc0" style="display:block"><a href="#inc" class="smaller" onclick=
+  "More('inc');">more...</a></p>
+
+  <p id="inc1" class="displaynone"><a href="#inc" class="smaller" onclick=
+  "Collapse('inc');">less...</a></p>
+
+  <div id="inc2" class="displaynone">
+    <div class="scrtxt">
+      <b>INC</b> adds the value of the numeric expression <span class=
+      "scriptident">numexpr</span> (defaults to 1 if not specified) to the
+      value already stored in the numeric variable <span class=
+      "scriptident">numvar</span>. (<b>Note</b>: The INC command is faster
+      than the numeric '+' operator.)
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="script_operators.html#pl_num">numeric '+' operator</a>,
+      <a href="#concat">CONCAT</a>.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+VAR number LONGWORD
+
+= variable number is set to the value 10
+LET number = 10
+
+<b class="scriptsmpl">INC number, 20</b>
+= variable number now contains the value 30.
+</pre>
+    </div>
+  </div>
+  <a id="include" name="include"></a>
+
+  <div class="scriptcmd">
+    <!--L02include"INCLUDE"//-->INCLUDE '<span class=
+    "scriptident">filename</span>'
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">filename</span>: filename of the script to be
+    included
+  </div>
+
+  <p id="include0" style="display:block"><a href="#include" class="smaller"
+  onclick="More('include');">more...</a></p>
+
+  <p id="include1" class="displaynone"><a href="#include" class="smaller"
+  onclick="Collapse('include');">less...</a></p>
+
+  <div id="include2" class="displaynone">
+    <div class="scrtxt">
+      The <b>INCLUDE</b> preprocessor statement is similar to #include in the
+      C programming language. It is used to replace itself by the contents of
+      another script file. The syntax is very strict: The INCLUDE command
+      must be the only command in a script line and begin in its first column, the <span class=
+      "scriptident">filename</span> must be written literally in single
+      quotes and between the INCLUDE statement and the first quote must be
+      exactly one blank character. If the filename does not contain a path,
+      the folder of the script is searched first, then the standard include path
+      (&lt;tiny hexer application path&gt;\scripts\inc).<br />
+      <br />
+      The filename may be abbreviated: an
+      asterisk is replaced by the filename of the current script, not
+      including path and file extension (e.g. if you want to include a file
+      called <i>"script.inc"</i> in a script called <i>"script.ths"</i>, you
+      can write <b><i>INCLUDE '*.inc'</i></b>)<br />
+      <br />
+      As of version 1.7.1.8 of Tiny Hexer the <b>REQUIRE</b> command is the
+      preferable way to include files as it prevents from including files
+      more than once and thus from "identifier already declared" errors.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="#require">REQUIRE</a>.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+= include the standard definitions in def.ths
+<b class="scriptsmpl">INCLUDE 'def.ths'</b>
+
+= show a warning message box
+= MB_ICONWARNING is defined in def.ths
+MSGBOX 'Warning!', MB_ICONWARNING
+</pre>
+    </div>
+  </div><a id="l" name="l"></a>
+   <a id="label" name="label"></a>
+
+  <div class="scriptcmd">
+    <!--L02label//-->LABEL&nbsp;<span class="scriptident">name</span><br />
+    <!--L02label//-->@@<span class="scriptident">name</span>
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">name</span>: name of the label
+  </div>
+
+  <p id="label0" style="display:block"><a href="#label" class="smaller"
+  onclick="More('label');">more...</a></p>
+
+  <p id="label1" class="displaynone"><a href="#label" class="smaller"
+  onclick="Collapse('label');">less...</a></p>
+
+  <div id="label2" class="displaynone">
+    <div class="scrtxt">
+      The <b>LABEL</b> statement (alias <b>@@</b>) marks the following
+      command with the identifier <span class="scriptident">name</span>, so
+      the CALL, GOTO and LOOP commands and CALL() function can "jump" to this
+      position. (<b>Note</b>: As of version 1.7 of Tiny Hexer, you may and
+      should use <a href="#local">LOCAL...ENDLOCAL</a> constructs to define
+      subroutines.)
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="#call">CALL</a>, <a href=
+      "script_functions.html#call">CALL()</a>, <a href="#goto">GOTO</a>, <a href=
+      "#local">LOCAL...ENDLOCAL</a>, <a href="#loop">LOOP</a>.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+REQUIRE 'def.ths'
+MSGBOX "To stop this script, press the 'Alt' key", MB_ICONINFORMATION
+
+= mark the first command with 'start'
+<b class="scriptsmpl">LABEL start</b>
+
+= infinite loop
+GOTO start
+
+= alternate syntax
+<b class="scriptsmpl">@@start1</b>
+
+= infinite loop
+GOTO start1
+</pre>
+    </div>
+  </div>
+  <a id="let" name="let"></a>
+
+  <div class="scriptcmd">
+    <!--L02let//-->LET&nbsp;<span class="scriptident">var</span> =
+    <span class="scriptident">expr</span><br />
+    <span class="scriptident">var</span> = <span class=
+    "scriptident">expr</span>
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">var</span>: <a href=
+    "script_variables.html">variable</a><br />
+    <span class="scriptident">expr</span>: <a href=
+    "script_expressions.html">expression</a>
+  </div>
+
+  <p id="let0" style="display:block"><a href="#let" class="smaller" onclick=
+  "More('let');">more...</a></p>
+
+  <p id="let1" class="displaynone"><a href="#let" class="smaller" onclick=
+  "Collapse('let');">less...</a></p>
+
+  <div id="let2" class="displaynone">
+    <div class="scrtxt">
+      The <b>LET</b> command is used to assign the value of expression
+      <span class="scriptident">expr</span> to the variable <span class=
+      "scriptident">var</span>. This assignment succeeds only if the data
+      types of <span class="scriptident">var</span> and <span class=
+      "scriptident">expr</span> are compatible.<br />
+      <br />
+      Variables must be defined using the VAR command before data can be
+      assigned to them.<br />
+      <br />
+      In unambiguous cases, the <b>LET</b> keyword may be omitted.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="script_variables.html">Variables</a>, <a href=
+      "#var">VAR</a>, <a href="script_types.html#compat">Type compatibility</a>.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+= define some variables
+VAR t1 TEXT, c1 CHAR, b1 BYTE, d1 LONGWORD
+
+= success
+<b class="scriptsmpl">LET t1 = c1</b>
+<b class="scriptsmpl">c1 = t1</b>
+
+<b class="scriptsmpl">b1 = d1</b>
+<b class="scriptsmpl">LET d1 = b1</b>
+
+= because the CHAR type is compatible to numeric and text data types,
+= the following assignments also will succeed
+<b class="scriptsmpl">LET b1 = c1</b>
+<b class="scriptsmpl">LET c1 = d1</b>
+
+= to assign incompatible data types, use the conversion functions
+<b class="scriptsmpl">LET t1 = TEXT(b1)</b>
+<b class="scriptsmpl">LET t1 = '0':LET d1 = LONGWORD(t1)</b>
+
+= these assignments will fail
+<b class="scriptsmpl">LET t1 = b1</b>
+<b class="scriptsmpl">LET d1 = t1</b>
+</pre>
+    </div>
+  </div>
+  <a id="local" name="local"></a>
+
+  <div class="scriptcmd">
+    <!--L02local//-->LOCAL&nbsp;<span class="scriptident">name</span> :
+    <span class="scriptident">block</span> : <!--L02local//-->ENDLOCAL</div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">name</span>: name of the subroutine (label
+    name)<br />
+    <span class="scriptident">block</span>: a sequence of Tiny Hexer Script
+    commands
+  </div>
+
+  <p id="local0" style="display:block"><a href="#local" class="smaller"
+  onclick="More('local');">more...</a></p>
+
+  <p id="local1" class="displaynone"><a href="#loop" class="smaller" onclick=
+  "Collapse('local');">less...</a></p>
+
+  <div id="local2" class="displaynone">
+    <div class="scrtxt">
+      <b>LOCAL...ENDLOCAL</b> constructs are used to define subroutines. They
+      can be put anywhere in a Tiny Hexer Script, normal script operation
+      does not execute such blocks until they are explicitly called by using
+      the CALL or LOOP commands or the CALL() function.<br />
+      <br />
+      You may redefine variables in local blocks, then they become local to
+      that block, i.e. they do not inherit the value (and type) of an equally
+      named global variable.<br />
+      <br />
+      LOCAL...ENDLOCAL blocks cannot be nested. The RETURN command can be
+      used to send a value back to a CALL() function.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="#call">CALL</a>, <a href=
+      "script_functions.html#call">CALL()</a>, <a href="#label">LABEL</a>, <a href=
+      "#loop">LOOP</a>, <a href="#return">RETURN</a>.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+= this script shows the difference between a call to a LABEL
+= and a call to a LOCAL block
+
+= don't use global variables, so CALL &lt;LABEL&gt; (= #&lt;LABEL&gt;) make
+= them locally as CALL &lt;LOCAL&gt; (= #&lt;LOCAL&gt;) does, but there
+= are still differences
+OPTION GLOBALVARS, 0
+
+= predefine global variables
+VAR t1 TEXT t2 TEXT
+LET t1 = "a"
+LET t2 = "b"
+
+= you must skip over a label block to avoid running into it
+GOTO start
+
+= normal sub routine
+= aka @@label_block
+LABEL label_block
+
+VAR cnt BYTE:= global variable!
+
+POP cnt
+POP t1
+CONCAT t1, t2:= t2 is a local copy of the global variable and thus it does
+= inherit the global value "b"
+
+= two iterations
+IF (cnt == 2): CONCAT t1, #label_block(t1,1): ENDIF
+
+= end the label block and return
+RETURN t1
+
+@@start
+
+= local blocks can be put anywhere in a script, they are not executed during
+= normal script operation
+<b class="scriptsmpl">LOCAL local_block</b>
+
+  = redefine variables, so changes become local
+  VAR t1 TEXT t2 TEXT cnt BYTE:= local variables!
+
+  POP cnt
+  POP t1
+  CONCAT t1, t2:= t2 is a totally local variable and does not inherit
+  = the global value, so it is empty
+
+  = two iterations
+  IF (cnt == 2): CONCAT t1, #local_block(t1,1): ENDIF
+
+  = end the label block and return
+  RETURN t1
+
+  = end the local block
+<b class="scriptsmpl">ENDLOCAL</b>
+= the script is continued after an ENDLOCAL during normal operation
+
+VAR output TEXT:= output for textbox
+CONCAT output, "LOCAL result: "+#local_block(t1,2)+"\n"
+
+CONCAT output, "LABEL result: "+#label_block(t1,2)+"\n"
+
+TEXTBOX output
+</pre>
+    </div>
+  </div>
+  <a id="logwrite" name="logwrite"></a>
+
+  <div class="scriptcmd">
+    <!--L02logwrite//-->LOGWRITE&nbsp;<span class="scriptident">level</span>,
+    <span class="scriptident">text</span>
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">level</span>: TRACE, DEBUG, INFO, WARN, ERROR
+    or FATAL as <a href="script_types.html#text">TEXT</a>, or 0 (TRACE) to 5
+    (FATAL)<br />
+    <span class="scriptident">text</span>: a <a href=
+    "script_types.html#text">TEXT</a> <a href="script_expressions.html">expression</a>
+  </div>
+
+  <p id="logwrite0" style="display:block"><a href="#logwrite" class="smaller"
+  onclick="More('logwrite');">more...</a></p>
+
+  <p id="logwrite1" class="displaynone"><a href="#logwrite" class="smaller"
+  onclick="Collapse('logwrite');">less...</a></p>
+
+  <div id="logwrite2" class="displaynone">
+    <div class="scrtxt">
+      Use the <b>LOGWRITE</b> command to write an entry to the log of Tiny
+      Hexer (the file <i>log\tinyhexer.log</i> in the settings folder, and the
+      debug output). The category of the entry is <i>Script.</i> followed by
+      the name of the script file.<br />
+      <br />
+      The entry is only written if <span class="scriptident">level</span> is
+      at least the level set for the category (by default WARN and higher;
+      the setting <i>LogLevels</i> in settings.json, for example
+      <i>Script=DEBUG; Mcp=INFO</i>).
+      The log never shows the key of the MCP server. An AI tool reads the log with read_log; to see a value while trying
+      out a script, MSGBOX is simpler, its text is in the answer of run_script.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="#msgbox">MSGBOX</a> command.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+<b class="scriptsmpl">logwrite "INFO", "started"</b>
+<b class="scriptsmpl">logwrite 3, "the checksum differs"</b>
+</pre>
+    </div>
+  </div>
+
+  <a id="loop" name="loop"></a>
+
+  <div class="scriptcmd">
+    <!--L02loop//-->LOOP&nbsp;<span class="scriptident">target</span>,
+    <span class="scriptident">count</span>
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">target</span>: the name of a <a href=
+    "#label">label</a> or <a href="#local">local label</a> in the current
+    script<br />
+    <span class="scriptident">count</span>: <a href=
+    "script_expressions.html">expression</a> of type <a href=
+    "script_types.html#sigqword">SIGQWORD</a> (64 bit since 2.0)
+  </div>
+
+  <p id="loop0" style="display:block"><a href="#loop" class="smaller"
+  onclick="More('loop');">more...</a></p>
+
+  <p id="loop1" class="displaynone"><a href="#loop" class="smaller" onclick=
+  "Collapse('loop');">less...</a></p>
+
+  <div id="loop2" class="displaynone">
+    <div class="scrtxt">
+      <b>LOOP</b> calls the subroutine marked with the label <span class=
+      "scriptident">target</span> <span class="scriptident">count</span>
+      times. During subroutine execution, the current loop index can be
+      retrieved by reading the special variable LOOP.<br />
+      <br />
+      Contrary to the CALL command, no additional parameters can be passed to
+      the subroutine. Use the PUSH command to store parameters on the stack.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="#local">LOCAL...ENDLOCAL</a>, <a href=
+      "script_variables.html#loop">LOOP</a> special variable, <a href=
+      "#call">CALL</a>, <a href="#return">RETURN</a>.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+= factorial function
+REQUIRE 'def.ths'
+OPTION GLOBALVARS, 1
+LET NUMBER_RADIX = 10
+LET NUMBER_PREFIX = ''
+LET NUMBER_SUFFIX = ''
+
+VAR b BYTE
+VAR res SIGQWORD
+
+LABEL start
+LET b = BYTE(INPUT('Factorial function', 'Enter a number between 1 and 20'))
+IF (b &lt; 1) OR (b &gt; 20): GOTO start: ENDIF
+
+LET res = 0
+<b class="scriptsmpl">LOOP factorial, (b+1)</b>
+
+MSGBOX ('!'+TEXT(b)+' = '+TEXT(res)), MB_ICONASTERISK, 'Factorial function'
+END
+
+LABEL factorial
+IF loop == 0
+  LET res = 1
+ELSE
+  LET res = res * loop
+ENDIF
+RETURN
+</pre>
+    </div>
+  </div><a id="m" name="m"></a>
+   <a id="msgbox" name="msgbox"></a>
+
+  <div class="scriptcmd">
+    <!--L02msgbox//-->MSGBOX&nbsp;<span class="scriptident">message</span> [,
+    <span class="scriptident">flags</span> [, <span class=
+    "scriptident">title</span>]]
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">message</span>: <a href=
+    "script_expressions.html">expression</a> of type <a href=
+    "script_types.html#text">TEXT</a><br />
+    <span class="scriptident">flags</span>: optional <a href=
+    "script_expressions.html">expression</a> of type <a href=
+    "script_types.html#longword">LONGWORD</a><br />
+    <span class="scriptident">title</span>: optional <a href=
+    "script_expressions.html">expression</a> of type <a href=
+    "script_types.html#text">TEXT</a>
+  </div>
+
+  <p id="msgbox0" style="display:block"><a href="#msgbox" class="smaller"
+  onclick="More('msgbox');">more...</a></p>
+
+  <p id="msgbox1" class="displaynone"><a href="#msgbox" class="smaller"
+  onclick="Collapse('msgbox');">less...</a></p>
+
+  <div id="msgbox2" class="displaynone">
+    <div class="scrtxt">
+      <b>MSGBOX</b> shows a dialog displaying the text <span class=
+      "scriptident">message</span>.<br />
+      <br />
+      The optional <span class="scriptident">flags</span> parameter tells
+      Windows to change the behaviour and/or appearance of the dialog (see
+      MSGBOX <a href="script_msgbox_flags.html">flags</a>). If you want to show a
+      message box containing more than one button, you should use the
+      MSGBOX() function to retrieve the button clicked by the user.<br />
+      <br />
+      The optional <span class="scriptident">title</span> parameter modifies
+      the title bar caption of the message dialog.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="#textbox">TEXTBOX</a>, <a href=
+      "script_functions.html#msgbox">MSGBOX()</a> function.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+REQUIRE 'def.ths'
+
+= show an info message
+<b class="scriptsmpl">MSGBOX 'Info message', MB_ICONINFORMATION</b>
+
+= show a warning message using a different title
+<b class=
+"scriptsmpl">MSGBOX 'Warning message', MB_ICONWARNING, 'Warning title'</b>
+
+= show an error message with 'yes' and 'no' buttons
+<b class="scriptsmpl">MSGBOX 'Error message', (MB_ICONERROR OR MB_YESNO)</b>
+</pre>
+    </div>
+  </div><a id="o" name="o"></a>
+
+  <div class="scriptcmdnp">
+    OPTION statement (see&nbsp;<a href="script_directives.html">Directives</a>)
+  </div><a id="p" name="p"></a>
+   <a id="pop" name="pop"></a>
+
+  <div class="scriptcmd">
+    <!--L02pop//-->POP&nbsp;<span class="scriptident">var</span>
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">var</span>: a <a href=
+    "script_variables.html">variable</a>
+  </div>
+
+  <p id="pop0" style="display:block"><a href="#pop" class="smaller" onclick=
+  "More('pop');">more...</a></p>
+
+  <p id="pop1" class="displaynone"><a href="#pop" class="smaller" onclick=
+  "Collapse('pop');">less...</a></p>
+
+  <div id="pop2" class="displaynone">
+    <div class="scrtxt">
+      <b>POP</b> returns a data stored on the stack and assigns it to the
+      variable <span class="scriptident">var</span>. The data is removed from
+      the stack. The data type depends on the data on the stack and can be
+      retrieved using the TYPEOFSTACK special variable. Data can be pushed to
+      the stack using the CALL and PUSH commands and the CALL()
+      function.<br />
+      <br />
+      In Tiny Hexer Script, the stack is a LIFO (last in first out), so when
+      pushing the text "A" first and after this the numeric value 200 to the
+      stack, POP returns 200 on the first and "A" on the second call. The
+      stack can hold up to 4095 data values at a time.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="script_commands.html#call">CALL</a>, <a href=
+      "script_functions.html#call">CALL()</a>, <a href=
+      "script_commands.html#push">PUSH</a>, <a href=
+      "script_variables.html#typeofstack">TYPEOFSTACK</a>.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+VAR t1 TEXT,  t2 TEXT
+
+= pushes 'first', than 'second' to the stack and calls the label concat
+CALL concat, "first", "second"
+
+= use the END command to avoid running into the subroutine again
+END
+
+LABEL concat
+<b class="scriptsmpl">POP t1</b>
+= t1 now contains 'second' (the last parameter pushed to the stack)
+
+<b class="scriptsmpl">POP t2</b>
+= t2 now contains 'first' (the last-but-one parameter pushed to the stack)
+
+= displays the message 'second first' !!!
+MSGBOX t1+" "+t2
+
+= return from the subroutine
+RETURN
+</pre>
+    </div>
+  </div>
+  <a id="push" name="push"></a>
+
+  <div class="scriptcmd">
+    <!--L02push//-->PUSH&nbsp;<span class="scriptident">param1</span> [,
+    <span class="scriptident">param2</span>...]
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">param</span>1/2...: <a href=
+    "script_expressions.html">expressions</a>
+  </div>
+
+  <p id="push0" style="display:block"><a href="#push" class="smaller"
+  onclick="More('push');">more...</a></p>
+
+  <p id="push1" class="displaynone"><a href="#push" class="smaller" onclick=
+  "Collapse('push');">less...</a></p>
+
+  <div id="push2" class="displaynone">
+    <div class="scrtxt">
+      <b>PUSH</b> stores all its parameters <span class=
+      "scriptident">param</span>1/2... to the stack. To restore data pushed
+      to the stack, use the POP command.<br />
+      <br />
+      In Tiny Hexer Script, the stack is a LIFO (last in first out), so when
+      pushing the text "A" first and after this the numeric value 200 to the
+      stack, POP returns 200 on the first and "A" on the second call. The
+      stack can hold up to 4095 data values at a time.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="#pop">POP</a>.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+= exchange vars example
+VAR t1 TEXT,  t2 TEXT
+
+t1 = 'first'
+t2 = 'second'
+
+= now exchange the two variables using the stack as temporary storage
+<b class="scriptsmpl">PUSH t1, t2</b>
+POP t1
+POP t2
+
+= t1 now contains the text 'second', t2 now contains the text 'first'
+</pre>
+    </div>
+  </div><a id="r" name="r"></a>
+   <a id="regwrite" name="regwrite"></a>
+
+  <div class="scriptcmd">
+    <!--L02regwrite//-->REGWRITE&nbsp;<span class="scriptident">key</span> [,
+    <span class="scriptident">name</span> [,<span class=
+    "scriptident">value</span>]]
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">key</span>, <span class=
+    "scriptident">name</span>: <a href="script_types.html#text">TEXT</a>
+    <a href="script_expressions.html">expressions</a><br />
+    <span class="scriptident">value</span>: an <a href=
+    "script_expressions.html">expression</a>
+  </div>
+
+  <p id="regwrite0" style="display:block"><a href="#regwrite" class="smaller"
+  onclick="More('regwrite');">more...</a></p>
+
+  <p id="regwrite1" class="displaynone"><a href="#regwrite" class="smaller"
+  onclick="Collapse('regwrite');">less...</a></p>
+
+  <div id="regwrite2" class="displaynone">
+    <div class="scrtxt">
+      Use the <b>REGWRITE</b> command to write data to the registry.<br />
+      <br />
+      <span class="scriptident">key</span> is the name of the registry key.
+      by default, REGWRITE sets values in the HKEY_CURRENT_USER root key. to
+      select another root key, prefix <span class="scriptident">key</span> by
+      the name of the root key (e.g.
+      '<b>HKEY_LOCAL_MACHINE</b>\Software...').<br />
+      <br />
+      Unsigned numbers up to 32 bits are stored as numbers. Everything else (larger and negative numbers, floating
+      point numbers) is stored as text; <a href="script_functions.html#regread">REGREAD</a> converts it to the type of
+      its variable.<br />
+      <br />
+      <b>Note</b>: The pseudo root key '<b>HKEY_SETTINGS</b>' stands for a
+      part of Tiny Hexer's settings file that belongs to the script. Each script
+      has its own values there. They belong to its file name: a renamed script starts without values.
+      Scripts of AI tools read it without a question and ask once in each run
+      before they change it.<br />
+      <br />
+      <b>HKEY_SHARED_SETTINGS\&lt;name&gt;</b> stands for values that scripts share, for example
+      '<b>HKEY_SHARED_SETTINGS</b>\Jump'. Every script that uses the same name reads and changes the same values, so choose
+      a name that others will not use by accident, keep nothing secret there and check what you read. Scripts of AI
+      tools ask before they use it, once in each run for reading and once for changing. The row "Shared script
+      settings" of the <a href="settings.html#permissions">Permissions</a> changes that, also for your own scripts.<br />
+      <br />
+      The settings of the program cannot be reached with either of them.<br />
+      <br />
+      <span class="scriptident">name</span> is the name of the value in the
+      given registry key.<br />
+      <span class="scriptident">value</span> is the actual data to be stored
+      in the registry.<br />
+      <br />
+      If <span class="scriptident">name</span> and <span class=
+      "scriptident">value</span> are omitted, the whole key <span class=
+      "scriptident">key</span> is removed from the registry.<br />
+      <br />
+      If <span class="scriptident">value</span> is omitted, the data
+      <span class="scriptident">name</span> is removed from the key
+      <span class="scriptident">key</span> in the registry.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="script_functions.html#regread">REGREAD()</a>
+      function.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+DEF reg "HKEY_CURRENT_USER\\Temporary Test Key"
+
+= write some data to the registry
+<b class="scriptsmpl">regwrite reg, "name1", 2</b>
+<b class="scriptsmpl">regwrite reg, "name2", "abc"</b>
+
+VAR val LONGWORD val_t TEXT
+
+= try to read name1 as LONGWORD
+IF REGREAD(reg, "name1", @val)
+  MSGBOX ('Value of name1: '+TEXT(val))
+ELSE
+  ERROR ('Cannot read name1 value from '+reg)
+ENDIF
+
+= try to read name2 as text
+IF REGREAD(reg, "name2", @val_t)
+  MSGBOX ('Value of name2: '+val_t)
+ELSE
+  ERROR ('Cannot read name2 value from '+reg)
+ENDIF
+
+= delete temporary key
+<b class="scriptsmpl">regwrite reg</b>
+</pre>
+    </div>
+  </div><a id="repeat" name="repeat"></a>
+
+  <div class="scriptcmd">
+    <!--L02repeat"REPEAT"//-->REPEAT :&nbsp;<span class=
+    "scriptident">block</span> : <!--L02repeat//-->UNTIL&nbsp;<span class=
+    "scriptident">condition</span>
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">block</span>: a sequence of Tiny Hexer Script
+    commands<br />
+    <span class="scriptident">condition</span>: a <a href=
+    "script_expressions.html">numeric expression</a>
+  </div>
+
+  <p id="repeat0" style="display:block"><a href="#repeat" class="smaller"
+  onclick="More('repeat');">more...</a></p>
+
+  <p id="repeat1" class="displaynone"><a href="#repeat" class="smaller"
+  onclick="Collapse('repeat');">less...</a></p>
+
+  <div id="repeat2" class="displaynone">
+    <div class="scrtxt">
+      <b>REPEAT</b>...<b>UNTIL</b> commands are used to execute a sequence of
+      commands (<span class="scriptident">block</span>) as long as the
+      numeric expression <span class="scriptident">condition</span> equals to
+      0.<br />
+      <br />
+      Contrary to the WHILE...ENDWHILE command, the <span class=
+      "scriptident">block</span> command sequence is always executed at least
+      once.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="#if">IF...ELSE...ENDIF</a>, <a href=
+      "#while">WHILE...ENDWHILE</a>.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+REQUIRE 'def.ths'
+
+VAR button LONGWORD
+
+= enter the loop
+<b class="scriptsmpl">REPEAT</b>
+  button = MSGBOX('Leave this loop?', MB_YESNO or MB_ICONQUESTION or MB_DEFBUTTON2)
+
+  = leave the loop only if the user clicked the IDYES button
+<b class="scriptsmpl">UNTIL button == IDYES</b>
+</pre>
+    </div>
+  </div>
+  <a id="require" name="require"></a>
+
+  <div class="scriptcmd">
+    <!--L02require"REQUIRE"//-->REQUIRE '<span class=
+    "scriptident">filename</span>'
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">filename</span>: filename of the script to be
+    included
+  </div>
+
+  <p id="require0" style="display:block"><a href="#require" class="smaller"
+  onclick="More('require');">more...</a></p>
+
+  <p id="require1" class="displaynone"><a href="#require" class="smaller"
+  onclick="Collapse('require');">less...</a></p>
+
+  <div id="require2" class="displaynone">
+    <div class="scrtxt">
+      The <b>REQUIRE</b> preprocessor statement is similar to the <a href=
+      "#include">INCLUDE</a> command. It additionally assures that an include
+      file is only read once. So in C language syntax it could be written
+      like
+      <pre>
+#ifndef FILE_INCLUDED
+  #define FILE_INCLUDED
+  #include &lt;<span class="scriptident">filename</span>&gt;
+#endif // FILE_INCLUDED
+</pre>It is used to replace itself by the contents of another script file.
+The syntax is very strict: The REQUIRE command
+      must be the only command in a script line and begin in its first column, the <span class="scriptident">filename</span> must be written
+literally in single quotes and between the REQUIRE statement and the first
+quote must be exactly one blank character. If the filename does not contain a
+path, the folder of the script is searched first, then the standard include path
+      (&lt;tiny hexer application path&gt;\scripts\inc).<br />
+      <br />
+      The filename may be abbreviated: an asterisk is replaced by the
+      filename of the current script, not including path and file extension
+      (e.g. if you want to include a file called <i>"script.inc"</i> in a
+      script called <i>"script.ths"</i>, you can write <b><i>REQUIRE
+      '*.inc'</i></b>)
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="#include">INCLUDE</a>.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+= include the standard definitions in def.ths
+<b class="scriptsmpl">REQUIRE 'def.ths'</b>
+
+= show a warning message box
+= MB_ICONWARNING is defined in def.ths
+MSGBOX 'Warning!', MB_ICONWARNING
+</pre>
+    </div>
+  </div>
+  <a id="return" name="return"></a>
+
+  <div class="scriptcmdnp">
+    <!--L02return"RETURN"//-->RETURN [<span class=
+    "scriptident">return_value</span>]
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">return_value</span>: an <a href=
+    "script_expressions.html">expression</a>
+  </div>
+
+  <p id="return0" style="display:block"><a href="#return" class="smaller"
+  onclick="More('return');">more...</a></p>
+
+  <p id="return1" class="displaynone"><a href="#return" class="smaller"
+  onclick="Collapse('return');">less...</a></p>
+
+  <div id="return2" class="displaynone">
+    <div class="scrtxt">
+      Use the <b>RETURN</b> command to end a subroutine executed by CALL,
+      CALL() or LOOP and return to the command following the calling.<br />
+      <br />
+      If the subroutine has been executed by the CALL() function, a value
+      <span class="scriptident">return_value</span> can be returned to the
+      calling expression.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="#call">CALL</a>, <a href=
+      "script_functions.html#call">CALL()</a>, <a href="#loop">LOOP</a>, <a href=
+      "script_directives.html#globalvars">OPTION GLOBALVARS</a> directive.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+MSGBOX "Main block"
+
+CALL Sub1
+MSGBOX CALL("Sub2")
+MSGBOX "Main block again"
+END
+
+@@Sub1
+MSGBOX "Subroutine 1, called by the CALL command"
+<b class="scriptsmpl">RETURN</b>
+
+@@Sub2
+<b class=
+"scriptsmpl">RETURN "Subroutine 2, called by the CALL() function"</b>
+</pre>
+    </div>
+  </div><a id="s" name="s"></a>
+   <a id="shell" name="shell"></a>
+
+  <div class="scriptcmd">
+    <!--L02shell//-->SHELL&nbsp;<span class="scriptident">program</span> [,
+    <span class="scriptident">parameters</span> [, <span class=
+    "scriptident">show</span> [, <span class="scriptident">directory</span>
+    [, <span class="scriptident">wait</span>]]]]
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">program</span>, <span class=
+    "scriptident">parameters</span>, <span class=
+    "scriptident">directory</span>: <a href="script_expressions.html">expressions</a>
+    of type <a href="script_types.html#text">TEXT</a><br />
+    <span class="scriptident">show</span>: an <a href=
+    "script_expressions.html">expression</a> of type <a href=
+    "script_types.html#longword">LONGWORD</a><br />
+    <span class="scriptident">wait</span>: an <a href=
+    "script_expressions.html">expression</a> of type <a href=
+    "script_types.html#byte">BYTE</a>
+  </div>
+
+  <p id="shell0" style="display:block"><a href="#shell" class="smaller"
+  onclick="More('shell');">more...</a></p>
+
+  <p id="shell1" class="displaynone"><a href="#shell" class="smaller"
+  onclick="Collapse('shell');">less...</a></p>
+
+  <div id="shell2" class="displaynone">
+    <div class="scrtxt">
+      The <b>SHELL</b> command is used to execute the external application
+      <span class="scriptident">program</span>.<br />
+      <br />
+      Optionally the command line arguments <span class=
+      "scriptident">parameters</span> can be passed to <span class=
+      "scriptident">program</span>.<br />
+      <br />
+      Additionally you can tell Tiny Hexer Script to show or hide the
+      external application using the <span class="scriptident">show</span>
+      parameter (SW_HIDE, SW_SHOW...)<br />
+      <br />
+      The optional <span class="scriptident">directory</span> parameter tells
+      Windows to set <span class="scriptident">program</span>'s current
+      directory.<br />
+      <br />
+      The optional <span class="scriptident">wait</span> flag tells Tiny
+      Hexer Script whether to wait until the external program has finished
+      (1) or not (0, this is the default).
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="script_functions.html#shell">SHELL()</a> function.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+= open autoexec.bat in editor in maximized state
+REQUIRE 'def.ths'
+
+<b class=
+"scriptsmpl">SHELL 'Notepad.exe', 'c:\autoexec.bat', SW_SHOWMAXIMIZED</b>
+</pre>
+    </div>
+  </div>
+  <a id="showprogress" name="showprogress"></a>
+
+  <div class="scriptcmd">
+    <!--L02showprogress//-->SHOWPROGRESS<br />
+    SHOWPROGRESS&nbsp;<span class="scriptident">percentage</span><br />
+    SHOWPROGRESS <span class="scriptident">max</span>, <span class=
+    "scriptident">current</span>
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">percentage</span>: an <a href=
+    "script_expressions.html">expression</a> of type <a href=
+    "script_types.html#byte">BYTE</a><br />
+    <span class="scriptident">max</span>, <span class=
+    "scriptident">current</span>: <a href="script_expressions.html">expressions</a> of
+    type <a href="script_types.html#longword">LONGWORD</a>
+  </div>
+
+  <p id="showprogress0" style="display:block"><a href="#showprogress" class=
+  "smaller" onclick="More('showprogress');">more...</a></p>
+
+  <p id="showprogress1" class="displaynone"><a href="#showprogress" class=
+  "smaller" onclick="Collapse('showprogress');">less...</a></p>
+
+  <div id="showprogress2" class="displaynone">
+    <div class="scrtxt">
+      The <b>SHOWPROGRESS</b> command is used to control the progress
+      indicator on the status bar of Tiny Hexer's main window.<br />
+      <br />
+      <b>SHOWPROGRESS</b> without parameters hides the progress
+      indicator.<br />
+      <br />
+      <b>SHOWPROGRESS</b> <span class="scriptident">percentage</span> sets
+      the progress indicator to the value <span class=
+      "scriptident">percentage</span> (0..100). A value greater than 99 hides
+      the progress indicator.<br />
+      <br />
+      <b>SHOWPROGRESS</b> <span class="scriptident">max</span>, <span class=
+      "scriptident">current</span> lets Tiny Hexer calculate the percentage
+      itself. If <span class="scriptident">current</span> is equal to or
+      greater than <span class="scriptident">max</span> (percentage &gt;=
+      100), the progress indicator is hidden.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+= show a progress value of 50 percent
+<b class="scriptsmpl">SHOWPROGRESS 50</b>
+MSGBOX "50% progress"
+
+= show a progress of 75 percent (150/200 = 0.75)
+<b class="scriptsmpl">SHOWPROGRESS 200, 150</b>
+MSGBOX "75% progress ((150 / 200) * 100)"
+
+= hide the progress bar
+<b class="scriptsmpl">SHOWPROGRESS</b>
+</pre>
+    </div>
+  </div>
+  <a id="structure" name="structure"></a>
+
+  <div class="scriptcmd">
+    <!--L02structure//-->STRUCTURE&nbsp;<span class="scriptident">structname</span>,
+    <span class="scriptident">name</span>, <span class="scriptident">type</span> [, ...
+    <span class="scriptident">name</span>, <span class=
+    "scriptident">type</span>]
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">structname</span>: the name of the structure<br />
+    <span class="scriptident">name</span>: the name of a structure
+    member<br />
+    <span class="scriptident">type</span>: the <a href=
+    "script_types.html">type</a> of a structure member
+  </div>
+
+  <p id="structure0" style="display:block"><a href="#structure" class=
+  "smaller" onclick="More('structure');">more...</a></p>
+
+  <p id="structure1" class="displaynone"><a href="#structure" class="smaller"
+  onclick="Collapse('structure');">less...</a></p>
+
+  <div id="structure2" class="displaynone">
+    <div class="scrtxt">
+      Use the <b>STRUCTURE</b> command to define structures or records (e.g.
+      Windows API structures). A structure consists of one or more
+      <span class="scriptident">name</span>d members of different data
+      <span class="scriptident">type</span>s.<br />
+      Structures are internally stored as fixed length <a href=
+      "script_types.html#text">TEXT</a> variables. To access a structure member,
+      use the following syntax: &lt;name of the structure
+      variable&gt;~&lt;name of the member&gt;.<br />
+      For memory alignment purposes you may also define unnamed structure
+      members by using the exclamation mark "!" rather than a member
+      <span class="scriptident">name</span>. As structures are of fixed
+      length, only fixed length C style TEXT members can be defined (suffixed
+      by the size of the text member in square brackets). To convert those C
+      style strings to ordinary strings, use the <a href=
+      "script_functions.html#textc">TEXTC()</a> function. To set a string type
+      structure member, no additional action is needed, the rest of the member
+      is filled with 0x00. A text as long as the member or longer is cut to its size and has no terminating 0x00.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="#dllfunc">DLLFUNC</a>, <a href=
+      "#var">VAR</a>, <a href="script_types.html#structure">STRUCTURE</a> data
+      type, <a href="script_functions.html#textc">TEXTC()</a> function.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+<b class=
+"scriptsmpl">STRUCTURE _FILETIME dwLowDateTime LONGWORD dwHighDateTime LONGWORD
+
+STRUCTURE _WIN32_FIND_DATAA
+~  dwFileAttributes LONGWORD
+~  ftCreationTime _FILETIME
+~  ftLastAccessTime _FILETIME
+~  ftLastWriteTime _FILETIME
+~  nFileSizeHigh LONGWORD
+~  nFileSizeLow LONGWORD
+~  dwReserved0 LONGWORD
+~  dwReserved1 LONGWORD
+~  cFileName TEXT[260]
+~  cAlternateFileName TEXT[14]
+~  ! TEXT[2] := memory alignment</b>
+
+
+DLLFUNC FindFirstFile kernel32.dll name FindFirstFileA out LONGWORD in TEXT @<b class="scriptsmpl">_WIN32_FIND_DATAA</b>
+DLLFUNC FindClose kernel32.dll out LONGWORD in LONGWORD
+
+= read tiny hexer's file record
+VAR findrec <b class="scriptsmpl">_WIN32_FIND_DATAA</b> findhandle LONGWORD
+FindClose(FindFirstFile(ENVPARSE('%apppath%\tinyhexer.exe'), @findrec))
+
+
+= show the length of the whole cFileName record member
+VAR filename TEXT
+LET filename = <b class="scriptsmpl">findrec~cFileName</b>
+= !!! Note that the second line is not displayed because of the 0x characters in filename !!!
+MsgBox ("File name: "+filename+"\nLength of filename (including 0x00 characters): "+DEC(TEXTLEN(filename)))
+
+= !!! We have to display the second line in a separate message, note the length !!!
+MsgBox ("Length of filename (including 0x00 characters): "+DEC(TEXTLEN(filename)))
+
+= now use the TEXTC() function to extract the text preceding the terminating 0x00 characters
+LET filename = TEXTC(findrec~cFileName)
+MsgBox ("File name: "+filename+"\nLength of filename (excluding 0x00 characters): "+DEC(TEXTLEN(filename)))
+</pre>
+    </div>
+  </div><a id="t" name="t"></a>
+   <a id="tagvar" name="tagvar"></a>
+
+  <div class="scriptcmd">
+    <!--L02tagvar//-->TAGVAR&nbsp;<span class="scriptident">var</span>,
+    [<span class="scriptident">tag_pos</span>], [<span class=
+    "scriptident">tag_len</span>]
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">var</span>: a <a href=
+    "script_variables.html">variable</a><br />
+    <span class="scriptident">tag_pos</span>, <span class=
+    "scriptident">tag_len</span>: <a href="script_expressions.html">expressions</a> of
+    type <a href="script_types.html#longword">LONGWORD</a>
+  </div>
+
+  <p id="tagvar0" style="display:block"><a href="#tagvar" class="smaller"
+  onclick="More('tagvar');">more...</a></p>
+
+  <p id="tagvar1" class="displaynone"><a href="#tagvar" class="smaller"
+  onclick="Collapse('tagvar');">less...</a></p>
+
+  <div id="tagvar2" class="displaynone">
+    <div class="scrtxt">
+      Use the <b>TAGVAR</b> command to set, modify or remove tags of
+      variables. Tagged variables are used in the <a href=
+      "structure_viewer.html">Structure Viewer</a> to display hyperlinks in the
+      browser window.<br />
+      <br />
+      If either the <span class="scriptident">tag_pos</span> or the
+      <span class="scriptident">tag_len</span> parameter is empty, the
+      corresponding tag part of <span class="scriptident">var</span> remains
+      unchanged.<br />
+      <br />
+      If both <span class="scriptident">tag_pos</span> and <span class=
+      "scriptident">tag_len</span> are empty, <span class=
+      "scriptident">var</span> is untagged.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="script_variables.html#tag">Variable tagging</a>,
+      <a href="#copytags">COPYTAGS</a>, <a href=
+      "script_functions.html#tag_pos">TAG_POS()</a> function, <a href=
+      "script_functions.html#tag_len">TAG_LEN()</a> function, <a href=
+      "script_directives.html#readtags">OPTION READTAGS</a> directive.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+= TAGVAR example:
+=
+= display a hyperlink in the browser window that selects the first 7 bytes in the
+= current editor
+=
+= <span class=
+"scriptident">NOTE: This sample script must be loaded into the structure viewer!</span>
+
+VAR browser FILE
+
+= open a file to the browser structview browser window to write the data
+browser = FILEOPEN('::browser','c')
+
+VAR hyper TEXT
+
+LET hyper = "Select the first seven bytes in the current editor.\n\n"
+
+= 0: position of link-block
+= 7: length of link-block
+<b class="scriptsmpl">TAGVAR hyper, 0, 7</b>
+
+FILEWRITE browser, hyper
+
+LET hyper = "This text is not a hyperlink."
+
+= untag the variable
+<b class="scriptsmpl">TAGVAR hyper, ,</b>
+
+FILEWRITE browser, hyper
+
+= close the browser file
+FILECLOSE browser
+</pre>
+    </div>
+  </div>
+  <a id="textbox" name="textbox"></a>
+
+  <div class="scriptcmd">
+    <!--L02textbox//-->TEXTBOX&nbsp;<span class="scriptident">text</span> [,
+    <span class="scriptident">title</span>]
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">text</span>, <span class=
+    "scriptident">title</span>: <a href="script_expressions.html">expressions</a> of
+    type <a href="script_types.html#text">TEXT</a>
+  </div>
+
+  <p id="textbox0" style="display:block"><a href="#textbox" class="smaller"
+  onclick="More('textbox');">more...</a></p>
+
+  <p id="textbox1" class="displaynone"><a href="#textbox" class="smaller"
+  onclick="Collapse('textbox');">less...</a></p>
+
+  <div id="textbox2" class="displaynone">
+    <div class="scrtxt">
+      The <b>TEXTBOX</b> command is used to display a (multiline)
+      <span class="scriptident">text</span> in a modal window. This text can
+      be copied to the clipboard and/or saved to disk.<br />
+      <br />
+      <span class="scriptident">text</span> is the text to display.<br />
+      <br />
+      <span class="scriptident">title</span> is the optional caption of the
+      message window's title bar. If this parameter is omitted, a default
+      title is used.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="#msgbox">MSGBOX</a>.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+= TEXTBOX example:
+=
+= read the directory C:\ via the shell and show the dir list
+= using the TEXTBOX command
+
+VAR msg TEXT
+
+IF (SHELL(ENVPARSE('%comspec%'), '/k DIR', 0, 'C:\', @msg) != 0)
+  ERROR "Cannot execute shell"
+ENDIF
+
+<b class="scriptsmpl">TEXTBOX msg, "Directory List"</b>
+</pre>
+    </div>
+  </div><a id="v" name="v"></a>
+   <a id="var" name="var"></a>
+
+  <div class="scriptcmd">
+    <!--L02var//-->VAR&nbsp;<span class="scriptident">name</span>
+    <span class="scriptident">type</span> [, <span class=
+    "scriptident">name</span> <span class="scriptident">type</span>...]
+  </div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">name</span>: name of the <a href=
+    "script_variables.html">variable</a> to be declared<br />
+    <span class="scriptident">type</span>: <a href="script_types.html">type</a>
+    of the variable to be declared
+  </div>
+
+  <p id="var0" style="display:block"><a href="#var" class="smaller" onclick=
+  "More('var');">more...</a></p>
+
+  <p id="var1" class="displaynone"><a href="#var" class="smaller" onclick=
+  "Collapse('var');">less...</a></p>
+
+  <div id="var2" class="displaynone">
+    <div class="scrtxt">
+      The <b>VAR</b> command declares the variable <span class=
+      "scriptident">name</span> and tells Tiny Hexer Script its data
+      <span class="scriptident">type</span>.<br />
+      <br />
+      variables can be declared only once, they must be declared before other
+      commands can use them.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="script_variables.html">Variables</a>, <a href=
+      "script_types.html">Data types</a>, <a href="#structure">STRUCTURE</a>,
+      <a href="script_directives.html#globalvars">OPTION GLOBALVARS</a>
+      directive.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+= declare a text and a number (Byte) variable
+<b class="scriptsmpl">VAR msg TEXT, num BYTE</b>
+
+= assign a value
+LET <b class="scriptsmpl">msg</b> = 'Hello'
+
+= show message
+MSGBOX <b class="scriptsmpl">msg</b>
+
+= the following does not work as <b class=
+"scriptsmpl">num</b> is not of type text
+LET <b class="scriptsmpl">num</b> = 'Hello'
+</pre>
+    </div>
+  </div><a id="w" name="w"></a>
+   <a id="while" name="while"></a>
+
+  <div class="scriptcmd">
+    <!--L02while//-->WHILE&nbsp;<span class="scriptident">condition</span> :
+    <span class="scriptident">block</span> : <!--L02while//-->ENDWHILE</div>
+
+  <div class="scriptparam">
+    <u>Parameters:</u><br />
+    <br />
+    <span class="scriptident">condition</span>: a <a href=
+    "script_expressions.html">numeric expression</a><br />
+    <span class="scriptident">block</span>: a sequence of Tiny Hexer Script
+    commands
+  </div>
+
+  <p id="while0" style="display:block"><a href="#while" class="smaller"
+  onclick="More('while');">more...</a></p>
+
+  <p id="while1" class="displaynone"><a href="#while" class="smaller"
+  onclick="Collapse('while');">less...</a></p>
+
+  <div id="while2" class="displaynone">
+    <div class="scrtxt">
+      <b>WHILE</b>...<b>ENDWHILE</b> commands are used to execute a sequence
+      of commands (<span class="scriptident">block</span>) as long as the
+      numeric expression <span class="scriptident">condition</span> does not
+      equal to 0.<br />
+      <br />
+      Contrary to the REPEAT...UNTIL command, the <span class=
+      "scriptident">block</span> command is not executed at all if
+      <span class="scriptident">condition</span> equals to 0.<br />
+      <br />
+      There is no BREAK: to leave a loop early use <a href="#goto">GOTO</a> to a label after it.
+    </div>
+
+    <div class="seealso">
+      <b>See also</b>: <a href="#if">IF...ELSE...ENDIF</a>, <a href=
+      "#repeat">REPEAT...UNTIL</a>.
+    </div>
+
+    <div class="scriptsmplh">
+      Sample:
+    </div>
+
+    <div class="scriptsmpl">
+      <pre class="scriptsmpl">
+= the command between WHILE...ENDWHILE will never be executed
+<b class="scriptsmpl">WHILE 0 == 1</b>
+  MSGBOX 'This message will never be shown!'
+<b class="scriptsmpl">ENDWHILE</b>
+
+===============================================
+
+VAR num BYTE
+LET num = 0
+<b class="scriptsmpl">WHILE num != 8</b>
+  INC num, 1
+<b class="scriptsmpl">ENDWHILE</b>
+
+MSGBOX ("Number is: "+TEXT(num))
+</pre>
+    </div>
+  </div></main>
+</body>
+</html>

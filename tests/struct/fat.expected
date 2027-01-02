@@ -1,0 +1,43 @@
+Tiny Hexer Structure
+
+FAT boot sector:
+
+File: 'fat.bin'
+Position: 0x00000000
+
+Boot sector and BPB {
+  BYTE   BS_jmpBoot[3]         0xEB 0x3C 0x90;
+  CHAR   BS_OEMName[8]         'MSDOS5.0';
+  WORD   BPB_BytsPerSec        0x0200  (512);
+  BYTE   BPB_SecPerClus        0x04    (4);
+  WORD   BPB_RsvdSecCnt        0x0001  (1);
+  BYTE   BPB_NumFATs           0x02    (2);
+  WORD   BPB_RootEntCnt        0x0200  (512);
+  WORD   BPB_TotSec16          0x5000  (20480);
+  BYTE   BPB_Media             0xF8;
+  WORD   BPB_FATSz16           0x0014  (20);
+  WORD   BPB_SecPerTrk         0x003F  (63);
+  WORD   BPB_NumHeads          0x00FF  (255);
+  DWORD  BPB_HiddSec           0x00000000      (0);
+  DWORD  BPB_TotSec32          0x00000000      (0);
+}
+
+Extended boot record {
+  BYTE   BS_DrvNum             0x00;
+  BYTE   BS_Reserved1          0x00;
+  BYTE   BS_BootSig            0x29;
+  DWORD  BS_VolID              0x00000000;
+  CHAR   BS_VolLab[11]         '';
+  CHAR   BS_FilSysType[8]      'FAT16   ';
+}
+
+Signature                      0xAA55
+
+Volume layout {
+  FAT type (by cluster count)  FAT16
+  Count of clusters            5101
+  Sectors in total             20480
+  First FAT                    sector 1
+  Root directory               sector 41, 32 sectors
+  First data sector            sector 73 (cluster 2)
+}

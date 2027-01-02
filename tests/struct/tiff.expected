@@ -1,0 +1,25 @@
+Tiny Hexer Structure
+
+TIFF image:
+
+File: 'tiff.bin'
+Position: 0x00000000
+
+  Byte order                   'II'
+  Magic number                 0x002A  (42)
+  First directory              0x00000008  (8)
+
+Directory 1
+  Entries                      0x0007  (7)
+  Width                        0x00000002  (2)
+  Height                       0x0002  (2)
+  Bits per sample              8 8 8
+  Compression                  0x0001  (1)
+  Offsets of the strips        8 bytes at 0x00000086
+  Resolution x                 72/1
+  Tag 0x9999                   6 bytes at 0x00000096
+
+Directory 2
+  Entries                      0x0002  (2)
+  Kind of image                0x00000001  (1)
+  Width                        0x0001  (1)

@@ -1,0 +1,17 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= a modal form in /BATCH: nobody can answer it, it counts as cancelled (2)
+var o file h longword
+o = fileopen(envparse('%TH_OUT%'),'c')
+h = GuiCreate('FORM', 'm', 'ClientWidth', 200, 'ClientHeight', 80, 'OnClose', 'h_close', 'OnShow', 'h_close')
+fileWrite o, dec(GuiShowModal('m'))+"\r\n"
+GuiDestroy('m')
+fileWrite o, "END\r\n"
+fileclose o
+end
+@@h_close
+fileWrite o, "shown\r\n"
+return

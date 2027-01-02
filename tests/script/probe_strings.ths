@@ -1,0 +1,25 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= find strings with EXTRACTSTRINGS, SHA-256, numbers in the format of the program
+var o file f file t text
+o = fileopen(envparse('%TH_OUT%'), 'c')
+t = envparse('%TH_OUT%')+'.dat'
+f = fileopen(t, 'c')
+filewrite f, hex2bin('0102'), 'Hello World', hex2bin('00'), 'abc', hex2bin('00'), 'zebra?', hex2bin('00'), hex2bin('4100700066006500'), hex2bin('6C000000'), 'apple', hex2bin('E400')
+fileclose f
+filewrite o, "ansi\r\n"+EXTRACTSTRINGS(t, 'ansi')
+filewrite o, "sort\r\n"+EXTRACTSTRINGS(t, 1, 3, 'abcdefghijklmnopqrstuvwxyzä?QM', '', 0, -1, 100, 1)
+filewrite o, "startchars\r\n"+EXTRACTSTRINGS(t, 'ansi', 3, '?SPabcdefghijklmnopqrstuvwxyzHW', 'W')
+filewrite o, "range\r\n"+EXTRACTSTRINGS(t, 'ansi', 3, 'abcdefghijklmnopqrstuvwxyz', '', 8, 10, 1)
+filewrite o, "utf16\r\n"+EXTRACTSTRINGS(t, 'utf16', 3, 'Aapfel')
+filewrite o, "both\r\n"+EXTRACTSTRINGS(t, 'ascii+utf16')
+!CMD.FileOpen t
+filewrite o, "editor\r\n"+EXTRACTSTRINGS('::current', 'editor', 5)
+filewrite o, 'sha256='+FILECHECKSUM('SHA256', '::current')+"\r\n"
+filewrite o, 'crc32='+FILECHECKSUM('CRC32', '::current', 2, 11)+"\r\n"
+filewrite o, 'number='+NUMBERTEXT(1024)+"\r\n"
+fileclose o
+end

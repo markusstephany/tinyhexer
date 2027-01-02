@@ -1,0 +1,35 @@
+Tiny Hexer Structure
+
+NTFS files:
+
+File: 'ntfs files.bin'
+Position: 0x00000000
+
+  Bytes per cluster            1024
+  Bytes per file entry         1024
+  Bytes per directory block    4096
+  File table ($MFT)            1024 bytes at 0x00002000
+
+Entries of the file table
+  $MFT                         1024 bytes at 0x00002000
+  $MFTMirr                     1024 bytes at 0x00002400
+  $LogFile                     1024 bytes at 0x00002800
+  $Volume                      1024 bytes at 0x00002C00
+  $AttrDef                     1024 bytes at 0x00003000
+  ./                           1024 bytes at 0x00003400
+  (no name)                    1024 bytes at 0x00003800
+  (no name)                    1024 bytes at 0x00003C00
+  notiz.txt                    1024 bytes at 0x00007800
+  Ein sehr langer Name über das Ende des Sektors hinaus, damit die Prüfwerte zählen.txt 1024 bytes at 0x00007C00
+  Bilder/                      1024 bytes at 0x00008000
+  lücke.dat  (deleted)         1024 bytes at 0x00008400
+
+Root directory
+  $MFT                         entry 0, 12288 bytes, 2026-12-30 03:06:40 UTC
+  Bilder/                      entry 10, 2026-12-30 03:06:40 UTC
+  füller00.txt                 entry 9, 0 bytes, 2026-12-30 03:06:40 UTC
+  füller01.txt                 entry 9, 1 bytes, 2026-12-30 03:06:40 UTC
+  füller02.txt                 entry 9, 2 bytes, 2026-12-30 03:06:40 UTC
+  Ein sehr langer Name über das Ende des Sektors hinaus, damit die Prüfwerte zählen.txt entry 9, 3000 bytes, 2026-12-30 03:06:40 UTC
+  lücke.dat                    entry 11, 9000 bytes, 2026-12-30 03:06:40 UTC
+  notiz.txt                    entry 8, 22 bytes, 2026-12-30 03:06:40 UTC

@@ -1,0 +1,94 @@
+option title "Hex text"
+option group "Text encodings"
+option opt2 'txt'
+
+DEF __STR4__ 'no hexadecimal number: '
+DEF __STR5__ 'odd number of hexadecimal digits'
+
+=	import a file in hex text format
+=	importer script for Tiny Hexer
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+option target, import
+require 'importer.ths'
+
+= the text of a line, the digits read from it
+var digits text rest text item text found text at longword p longword
+
+call im_open
+while not im_end
+  call im_line
+  call readline
+endwhile
+call im_write
+end
+
+@@readline:= the hex digits of a line, numbers may begin with 0x or $
+= at once if there are only digits, blanks and tabs. twice the text has as many bytes as the
+= text has digits
+rest = textreplace(textreplace(im_text, ' ', ''), "\t", '')
+if rest == '':return:endif
+if textlen(hex2bin(rest+rest)) == textlen(rest)
+  if textlen(rest) mod 2 != 0
+    call im_error, __STR5__
+  endif
+  call im_add, hex2bin(rest)
+  return
+endif
+= number by number
+digits = ''
+at = 1
+rest = ''
+@@nextitem
+= long lines in parts, each one longer until it has a space
+p = textpos(' ', rest)
+if p == 0
+  if at <= textlen(im_text)
+    item = textcopy(im_text, at, 512+textlen(rest))
+    inc at textlen(item)
+    call tabs
+    rest = rest+item
+    goto nextitem
+  endif
+  if rest == ''
+    if textlen(digits) mod 2 != 0
+      call im_error, __STR5__
+    endif
+    call im_add, hex2bin(digits)
+    return
+  endif
+  item = rest
+  rest = ''
+else
+  item = textcut(@rest, 1, p)
+  item = textcopy(item, 1, p-1)
+  if item == '':goto nextitem:endif
+endif
+found = item
+if textcopy(item, 1, 1) == '$'
+  item = textcopy(item, 2)
+else
+  if textlower(textcopy(item, 1, 2)) == '0x':item = textcopy(item, 3):endif
+endif
+= twice the text has as many bytes as the text has digits
+if (item == '') or (textlen(hex2bin(item+item)) != textlen(item))
+  call im_error, __STR4__+textcopy(found, 1, 40)
+endif
+digits = digits+item
+if (textlen(digits) > 4096) and (textlen(digits) mod 2 == 0)
+  call im_add, hex2bin(digits)
+  digits = ''
+endif
+goto nextitem
+
+@@tabs:= to spaces
+p = textpos("\t", item)
+if p > 0
+  item = textcopy(item, 1, p-1)+' '+textcopy(item, p+1)
+  goto tabs
+endif
+return

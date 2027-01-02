@@ -1,0 +1,47 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+option globalvars, 1
+var o file
+var b file
+var r longword
+var t text
+var bat text
+o = fileopen(envparse('%TH_OUT%'),'c')
+errorhandler fehler
+t = ''
+r = shell('cmd.exe', '/c echo hallo', 0, '', @t)
+fileWrite o, '1 '+dec(r)+'|'+t+"|\r\n"
+t = ''
+r = shell('cmd.exe', '/c exit 7', 0, '', @t)
+fileWrite o, '2 '+dec(r)+'|'+t+"|\r\n"
+t = 'vorher'
+r = shell('cmd', '/c cd', 0, envparse('%SystemRoot%'), @t)
+fileWrite o, '3 '+dec(r)+'|'+t+"|\r\n"
+t = 'vorher'
+r = shell(envparse('%SystemRoot%\notepad.exe'), '', 0, '', @t)
+fileWrite o, '4 '+dec(r)+'|'+t+"|\r\n"
+t = 'vorher'
+r = shell('gibtsnicht_xyz.exe', '', 0, '', @t)
+fileWrite o, '5 '+dec(r)+'|'+t+"|\r\n"
+t = 'vorher'
+r = shell(envparse('%SystemRoot%\win.ini'), '', 0, '', @t)
+fileWrite o, '6 '+dec(r)+'|'+t+"|\r\n"
+bat = envparse('%TH_OUT%') + '.bat'
+b = fileopen(bat, 'c')
+fileWrite b, "@echo off\r\necho zeile eins\r\necho zeile zwei %1\r\nexit /b 3\r\n"
+fileclose b
+t = ''
+r = shell(bat, 'extra', 0, '', @t)
+fileWrite o, '7 '+dec(r)+'|'+t+"|\r\n"
+t = ''
+r = shell('cmd', '/c echo äöü-Ab', 0, '', @t)
+fileWrite o, '8 '+dec(r)+'|'+bin2hex(t)+"|\r\n"
+fileWrite o, "END\r\n"
+goto ende
+@@fehler
+fileWrite o, 'ERR '+dec(errornumber)+' '+errormessage+' Zeile '+dec(errorline)+"\r\nEND\r\n"
+@@ende
+fileclose o

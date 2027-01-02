@@ -1,0 +1,129 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+var o file
+var ed file
+var t text
+o = fileopen(envparse('%TH_OUT%'),'c')
+!CMD.FileNewAdvanced 0, 0, 1, 1, 0
+ed = fileopen('::editor','rw')
+= x ä € Ä b, all in utf-8
+filewrite ed, hex2bin('78C3A4E282ACC38462')
+!CMD.ViewTranslationUTF8
+filewrite o, 'mode '+dec(filegetprop(ed,'CharacterMode'))+"\r\n"
+errorhandler e1
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '€', 0, 1, , , , , 'UTF-8'
+filewrite o, '1 '+dec(filegetprop(ed,'SelStart'))+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+goto n1
+@@e1
+filewrite o, '1 ERR '+errormessage+"\r\n"
+@@n1
+errorhandler e2
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'Ä', 0, 1, , , , , 'UTF-8'
+filewrite o, '2 '+dec(filegetprop(ed,'SelStart'))+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+goto n2
+@@e2
+filewrite o, '2 ERR '+errormessage+"\r\n"
+@@n2
+errorhandler e3
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'Äb', 1, 1, , , , , 8
+filewrite o, '3 '+dec(filegetprop(ed,'SelStart'))+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+goto n3
+@@e3
+filewrite o, '3 ERR '+errormessage+"\r\n"
+@@n3
+errorhandler e4
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '€', 0, 1, , , , , 'UTF-8'
+filewrite o, '4 '+dec(filegetprop(ed,'SelStart'))+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+goto n4
+@@e4
+filewrite o, '4 ERR '+errormessage+"\r\n"
+@@n4
+errorhandler e5
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace '€', 0, 1, , , , , 8
+filewrite o, '5 '+dec(filegetprop(ed,'SelStart'))+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+goto n5
+@@e5
+filewrite o, '5 ERR '+errormessage+"\r\n"
+@@n5
+errorhandler e6
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'ä', 0, 1, , , , , 1
+filewrite o, '6 '+dec(filegetprop(ed,'SelStart'))+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+goto n6
+@@e6
+filewrite o, '6 ERR '+errormessage+"\r\n"
+@@n6
+errorhandler e7
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'ä', 1, 1, , 'o', 1, 1, 8
+filewrite o, '7 '+dec(filegetprop(ed,'SelStart'))+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+fileseek ed, 0
+fileread ed, t, filesize(ed)
+filewrite o, '7 '+bin2hex(t)+"\r\n"
+goto n7
+@@e7
+filewrite o, '7 ERR '+errormessage+"\r\n"
+@@n7
+errorhandler e8
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditFindReplace 'o', 0, 1, , '€', 1, 1, 8, 8
+filewrite o, '8 '+dec(filegetprop(ed,'SelStart'))+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+fileseek ed, 0
+fileread ed, t, filesize(ed)
+filewrite o, '8 '+bin2hex(t)+"\r\n"
+goto n8
+@@e8
+filewrite o, '8 ERR '+errormessage+"\r\n"
+@@n8
+errorhandler e9
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditConvert 'UTF-8', 'UTF-16 (big endian)', 0
+filewrite o, '9 '+dec(filegetprop(ed,'SelStart'))+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+fileseek ed, 0
+fileread ed, t, filesize(ed)
+filewrite o, '9 '+bin2hex(t)+"\r\n"
+goto n9
+@@e9
+filewrite o, '9 ERR '+errormessage+"\r\n"
+@@n9
+errorhandler e10
+filesetprop ed 'SelCount' 0
+filesetprop ed 'SelStart' 0
+!CMD.EditConvert 'UTF-16 (big endian)', 'UTF-8', 0
+filewrite o, '10 '+dec(filegetprop(ed,'SelStart'))+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+fileseek ed, 0
+fileread ed, t, filesize(ed)
+filewrite o, '10 '+bin2hex(t)+"\r\n"
+goto n10
+@@e10
+filewrite o, '10 ERR '+errormessage+"\r\n"
+@@n10
+!CMD.EditUndo
+fileseek ed, 0
+fileread ed, t, filesize(ed)
+filewrite o, 'undo '+dec(filegetprop(ed,'CharacterMode'))+' '+bin2hex(t)+"\r\n"
+!CMD.EditRedo
+fileseek ed, 0
+fileread ed, t, filesize(ed)
+filewrite o, 'redo '+dec(filegetprop(ed,'CharacterMode'))+' '+bin2hex(t)+"\r\n"
+filewrite o, extractstrings('::current', 'utf8', 3)
+filewrite o, extractstrings('::current', 'editor', 1)
+fileclose ed
+fileclose o

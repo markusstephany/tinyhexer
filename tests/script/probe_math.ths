@@ -1,0 +1,33 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= mathematical functions (uMathFuncs)
+var o file
+o = fileopen(envparse('%TH_OUT%'),'c')
+fileWrite o, 'abs='+text(abs(-2.5))+' '+text(abs(-7))+"\r\n"
+fileWrite o, 'trig='+text(sin(1))+' '+text(cos(1))+' '+text(tan(1))+' '+text(cot(1))+"\r\n"
+fileWrite o, 'arc='+text(arcsin(0.5))+' '+text(arccos(0.5))+' '+text(arctan(1))+"\r\n"
+fileWrite o, 'round='+text(ceil(2.1))+' '+text(floor(-2.1))+' '+text(frac(3.75))+' '+text(int(3.75))+' '+text(round(2.5))+' '+text(round(3.5))+' '+text(trunc(-3.7))+"\r\n"
+fileWrite o, 'exp='+text(exp(1))+' '+text(log10(1000))+' '+text(logn(1024))+' '+text(sqrt(2))+"\r\n"
+fileWrite o, 'minmax='+text(max(3, 9))+' '+text(min(3, 9))+' '+text(max(1.5, -2))+' '+text(min(1.5, 2.5))+"\r\n"
+fileWrite o, 'odd='+text(odd(3))+' '+text(odd(4))+' sign='+text(sign(-4))+' '+text(sign(0))+' '+text(sign(2.5))+"\r\n"
+fileWrite o, 'ibm4='+hex(floattoibm4(1.5))+' '+text(ibm4tofloat(floattoibm4(-118.625)))+"\r\n"
+fileWrite o, 'ibm8='+hex(floattoibm8(1.5))+' '+text(ibm8tofloat(floattoibm8(-118.625)))+"\r\n"
+fileWrite o, 'typeof='+dec(typeof(abs(-7)))+' '+dec(typeof(abs(-2.5)))+' '+dec(typeof(trunc(2.5)))+' '+dec(typeof(sqrt(4)))+' '+dec(typeof(floattoibm4(1)))+"\r\n"
+var r extended
+r = frandom
+fileWrite o, 'frandom='+dec((r >= 0) and (r < 1))+"\r\n"
+fileWrite o, 'probe2: round='+dec(round(2.5))+dec(round(3.5))+' trunc='+dec(trunc(-2.7))+' floor='+dec(floor(-2.2))+' ceil='+dec(ceil(2.2))+"\r\n"
+fileWrite o, 'probe2: max='+dec(max(3,7))+' min='+text(min(1.5,2))+' sign='+dec(sign(-4))+' abs='+dec(abs(-4))+' odd='+dec(odd(3))+"\r\n"
+var n longword
+n = 9
+fileWrite o, 'compare='+dec(n <= round(3.1))+dec(n > abs(3))+dec(3 == round(3.1))+dec(10 < n)+dec(9 == n)+"\r\n"
+n = 1
+while n <= round(3.1)
+  n = n + 1
+endwhile
+fileWrite o, 'while='+dec(n)+"\r\n"
+fileclose o
+end

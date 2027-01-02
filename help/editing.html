@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Editing</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Editing</h1>
+
+  <h2><a name="mode" id="mode"></a>Insert and overwrite</h2>
+
+  <ul>
+    <li><b>Insert</b> key: switches, the status bar shows the mode</li>
+
+    <li>Insert mode: typed data are added, everything behind them moves</li>
+
+    <li>Overwrite mode: the size stays. Use it for binary files, many no longer work when their data move.</li>
+
+    <li>Mode when a file is opened: Tools/Settings, page <a href="settings.html#editing">Editing</a></li>
+  </ul>
+
+  <h2><a name="change" id="change"></a>Changing data</h2>
+
+  <ul>
+    <li><b>Type</b>: hexadecimal digits in the left field, characters in the right one (Tab switches)</li>
+
+    <li><b>Number, date, single bits</b>: <a href="value_editor.html">Tools/Value editor</a></li>
+
+    <li><b>Character set or byte order</b>: <a href="convert.html">Edit/Convert...</a></li>
+
+    <li><b>Half bytes</b>: Edit/Insert nibble (Ctrl+Shift+I), Edit/Delete nibble (Ctrl+Shift+D)</li>
+  </ul>
+
+  <h2><a name="select" id="select"></a>Selecting and copying</h2>
+
+  <ul>
+    <li><b><a href="set_selection.html">Edit/Select...</a></b>: start and end as numbers; Ctrl+A: all</li>
+
+    <li><b>Cut</b>, <b>Copy</b>, <b>Paste</b>: Ctrl+X, Ctrl+C, Ctrl+V. Other programs get text, up to the first zero
+    character.</li>
+
+    <li><b>Edit/Paste to new</b>: into a new window</li>
+
+    <li>Pasting hexadecimal digits as bytes: Tools/Settings, page <a href="settings.html#editing">Editing</a>, "Text in
+    the clipboard is in hex text format"</li>
+
+    <li><b>Select data format</b>: this window appears if other programs offer the data in several formats, when pasting or
+    dropping. Choose one. <b>Hex text</b> (only for text formats) reads the text as hexadecimal digits.</li>
+  </ul>
+
+  <h2><a name="files" id="files"></a>Inserting and overwriting with files</h2>
+
+  <ul>
+    <li><b>File/Insert file...</b> (Ctrl+Shift+Ins): a whole file at the cursor</li>
+
+    <li><b>File/<a href="insert_partial_file.html">Insert partial file...</a></b>: a part of a file</li>
+
+    <li><b>File/<a href="paste_over_file.html">Paste over file...</a></b>: writes the data into another file</li>
+  </ul>
+
+  <h2><a name="undo" id="undo"></a>Undo</h2>
+
+  <ul>
+    <li><b>Edit/Undo</b> (Ctrl+Z), <b>Edit/Redo</b> (Ctrl+Shift+Z)</li>
+
+    <li>Saving ends undo, unless "Undo after saving" is on in Tools/Settings, page <a
+    href="settings.html#editing">Editing</a>.</li>
+  </ul>
+</main>
+</body>
+</html>

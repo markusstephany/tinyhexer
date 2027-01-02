@@ -1,0 +1,275 @@
+object fmFileMap: TfmFileMap
+  Left = 480
+  Top = 180
+  Position = poDefaultPosOnly
+  BorderStyle = bsSizeToolWin
+  Caption = 'File map'
+  ClientHeight = 440
+  ClientWidth = 384
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  ScreenSnap = True
+  OnCreate = FormCreate
+  OnHide = FormHide
+  OnShow = FormShow
+  PixelsPerInch = 96
+  object pnBar: TPanel
+    Left = 0
+    Top = 0
+    Width = 384
+    Height = 37
+    Align = alTop
+    BevelOuter = bvNone
+    TabOrder = 0
+    OnResize = pnBarResize
+    object ToolBar1: TToolBar
+      Indent = 0
+      Left = 4
+      Top = 6
+      Width = 100
+      Height = 25
+      Align = alNone
+      ButtonHeight = 25
+      Caption = 'File map'
+      EdgeBorders = []
+      Flat = True
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 0
+      Wrapable = False
+      object btnRecalc: TToolButton
+        Left = 0
+        Top = 0
+        Action = acRecalc
+      end
+      object btnShowAll: TToolButton
+        Left = 23
+        Top = 0
+        Action = acShowAll
+      end
+      object btnSep1: TToolButton
+        Left = 46
+        Top = 0
+        Width = 8
+        Style = tbsSeparator
+      end
+      object btnSavePng: TToolButton
+        Left = 54
+        Top = 0
+        Action = acSavePng
+      end
+      object btnCopy: TToolButton
+        Left = 77
+        Top = 0
+        Action = acCopy
+      end
+    end
+    object cbOrder: TTHComboBox
+      Left = 112
+      Top = 7
+      Width = 124
+      Height = 23
+      Hint = 'How the data run through the picture'
+      Items.Strings = (
+        'Hilbert curve'
+        'Rows'
+      )
+      Style = csDropDownList
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 1
+      OnChange = cbOrderChange
+    end
+    object cbColors: TTHComboBox
+      Left = 244
+      Top = 7
+      Width = 124
+      Height = 23
+      Hint = 'What the colors show'
+      Items.Strings = (
+        'Kind of bytes'
+        'Entropy'
+        'Value'
+      )
+      Style = csDropDownList
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 2
+      OnChange = cbColorsChange
+    end
+    object pnType: TPanel
+      Left = 376
+      Top = 6
+      Width = 332
+      Height = 25
+      BevelOuter = bvNone
+      TabOrder = 3
+      object cbType: TTHComboBox
+        Left = 0
+        Top = 1
+        Width = 232
+        Height = 23
+        Hint = 'The type of the values'
+        Style = csDropDownList
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 0
+        OnChange = cbTypeChange
+      end
+      object ckBigEndian: TCheckBox
+        AutoSize = False
+        Left = 242
+        Top = 2
+        Width = 100
+        Height = 20
+        Caption = 'Big Endian'
+        TabOrder = 1
+        OnClick = cbTypeChange
+      end
+    end
+    object pnPerRow: TPanel
+      Left = 716
+      Top = 6
+      Width = 150
+      Height = 25
+      BevelOuter = bvNone
+      TabOrder = 4
+      object lbPerRow: TLabel
+        AutoSize = False
+        Left = 0
+        Top = 5
+        Width = 84
+        Height = 15
+        Caption = 'Values per row'
+        FocusControl = edPerRow
+      end
+      object edPerRow: TCalcEditWithButton
+        Left = 86
+        Top = 1
+        Width = 64
+        Height = 23
+        Hint = 'Each row of the picture has so many values, a point is one value. Empty: as it fits'
+        MaxLength = 7
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 0
+        OnChange = edRowsChange
+      end
+    end
+    object pnStart: TPanel
+      Left = 874
+      Top = 6
+      Width = 206
+      Height = 25
+      BevelOuter = bvNone
+      TabOrder = 5
+      object lbStart: TLabel
+        Left = 0
+        Top = 5
+        Caption = 'Start'
+        FocusControl = edStart
+      end
+      object edStart: TCalcEditWithButton
+        Left = 32
+        Top = 1
+        Width = 86
+        Height = 23
+        Hint = 'Where the picture begins, for example behind a header'
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 0
+        OnChange = edRowsChange
+      end
+      object btnStartAtCursor: TTHButton
+        Left = 122
+        Top = 0
+        Width = 84
+        Height = 25
+        Hint = 'Begin at the cursor or the selection'
+        Caption = 'At cursor'
+        ParentShowHint = False
+        ShowHint = True
+        OnClick = btnStartAtCursorClick
+        TabOrder = 1
+      end
+    end
+  end
+  object ibNotice: TTHInfoBar
+    Left = 0
+    Top = 37
+    Width = 384
+    AutoSize = False
+    Caption = 'The data have been changed. "Recalculate" draws them again.'
+    Visible = False
+  end
+  object esEmpty: TTHEmptyState
+    Left = 0
+    Top = 37
+    Width = 384
+    Height = 403
+    Align = alClient
+    Kind = ikInfo
+    Visible = False
+  end
+  object ActionList1: TActionList
+    Left = 48
+    Top = 156
+    object acRecalc: TAction
+      Category = 'FileMap'
+      Caption = 'Recalculate'
+      Hint = 'Recalculate'
+      ImageIndex = 18
+      OnExecute = acRecalcExecute
+      OnUpdate = acRecalcUpdate
+    end
+    object acShowAll: TAction
+      Category = 'FileMap'
+      Caption = 'Show the whole file'
+      Hint = 'Show the whole file'
+      ImageIndex = 81
+      OnExecute = acShowAllExecute
+      OnUpdate = acShowAllUpdate
+    end
+    object acSavePng: TAction
+      Category = 'FileMap'
+      Caption = 'Save as PNG...'
+      Hint = 'Save as PNG'
+      ImageIndex = 15
+      OnExecute = acSavePngExecute
+      OnUpdate = PictureUpdate
+    end
+    object acCopy: TAction
+      Category = 'FileMap'
+      Caption = 'Copy picture'
+      Hint = 'Copy picture'
+      ImageIndex = 1
+      OnExecute = acCopyExecute
+      OnUpdate = PictureUpdate
+    end
+    object acStartAtCursor: TAction
+      Category = 'FileMap'
+      Caption = 'At cursor'
+      Hint = 'Begin at the cursor or the selection'
+      OnExecute = acStartAtCursorExecute
+      OnUpdate = acStartAtCursorUpdate
+    end
+  end
+  object tmWork: TTimer
+    Enabled = False
+    Interval = 1
+    OnTimer = tmWorkTimer
+    Left = 120
+    Top = 156
+  end
+  object tmStart: TTimer
+    Enabled = False
+    Interval = 150
+    OnTimer = tmStartTimer
+    Left = 184
+    Top = 156
+  end
+end

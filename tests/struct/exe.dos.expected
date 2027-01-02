@@ -1,0 +1,29 @@
+Tiny Hexer Structure
+
+Windows executable:
+
+File: 'exe.dos.bin'
+Position: 0x00000000
+
+DOS header
+  e_magic                      'MZ'
+  e_cblp                       0x0000  (0)
+  e_cp                         0x0000  (0)
+  e_crlc                       0x0000  (0)
+  e_cparhdr                    0x0000  (0)
+  e_minalloc                   0x0000  (0)
+  e_maxalloc                   0x0000  (0)
+  e_ss                         0x0000  (0)
+  e_sp                         0x0000  (0)
+  e_csum                       0x0000  (0)
+  e_ip                         0x0000  (0)
+  e_cs                         0x0000  (0)
+  e_lfarlc                     0x0000  (0)
+  e_ovno                       0x0000  (0)
+  e_res                        0000000000000000
+  e_oemid                      0x0000  (0)
+  e_oeminfo                    0x0000  (0)
+  e_res2                       0000000000000000000000000000000000000000
+  e_lfanew                     0x00000000  (0)
+
+  There is no PE header, this is a program for DOS or 16 bit Windows

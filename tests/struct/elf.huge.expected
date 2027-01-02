@@ -1,0 +1,34 @@
+Tiny Hexer Structure
+
+ELF file:
+
+File: 'elf.huge.bin'
+Position: 0x00000000
+
+Header
+  Signature                    7F454C46
+  Class                        0x02  (2)
+    meaning                    64 bit
+  Data                         0x01  (1)
+    meaning                    little endian
+  Version of the header        0x01  (1)
+  OS/ABI                       0x00  (0)
+  ABI version                  0x00  (0)
+  e_type                       0x0002  (2)
+    meaning                    program
+  e_machine                    0x003E  (62)
+    meaning                    x86-64
+  e_version                    0x00000001  (1)
+  e_entry                      0x0000000000400078  (4194424)
+  e_phoff                      0x7FFFFFFFFFFFFFF8  (9223372036854775800)
+  e_shoff                      0x7FFFFFFFFFFFFFF8  (9223372036854775800)
+  e_flags                      0x00000000  (0)
+  e_ehsize                     0x0040  (64)
+  e_phentsize                  0x0038  (56)
+  e_phnum                      0x0001  (1)
+  e_shentsize                  0x0040  (64)
+  e_shnum                      0x0004  (4)
+  e_shstrndx                   0x0003  (3)
+
+  Program headers              56 bytes at 0x7FFFFFFFFFFFFFF8
+  Section headers              256 bytes at 0x7FFFFFFFFFFFFFF8

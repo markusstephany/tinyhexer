@@ -1,0 +1,9 @@
+Tiny Hexer Structure
+
+STL model, text form:
+
+File: 'stl.text.bin'
+Position: 0x00000000
+
+  Begins with                  'solid triangle.  facet normal 0 0 1.    outer loop.      vertex 0 0 0.      vert'
+  Content                      text, to be read in the text column or a text editor

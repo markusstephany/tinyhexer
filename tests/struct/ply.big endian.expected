@@ -1,0 +1,96 @@
+Tiny Hexer Structure
+
+PLY model:
+
+File: 'ply.big endian.bin'
+Position: 0x00000000
+
+Header
+
+  'ply'
+  'format binary_big_endian 1.0'
+  'comment made by hand'
+  'element vertex 5'
+  'property float x'
+  'property float y'
+  'property float z'
+  'property uchar red'
+  'property double quality'
+  'element face 5'
+  'property list uchar int vertex_indices'
+  'property short flags'
+  'element edge 2'
+  'property int vertex1'
+  'property int vertex2'
+  'end_header'
+
+Element vertex, 5 item(s)
+  Data                         105 bytes at 0x00000134
+
+vertex 0
+  x                            -1
+  y                            -1
+  z                            0
+  red                          0
+  quality                      0
+
+vertex 1
+  x                            1
+  y                            -1
+  z                            0
+  red                          50
+  quality                      0.125
+
+vertex 2
+  x                            1
+  y                            1
+  z                            0
+  red                          100
+  quality                      0.25
+
+vertex 3
+  x                            -1
+  y                            1
+  z                            0
+  red                          150
+  quality                      0.375
+
+vertex 4
+  x                            0
+  y                            0
+  z                            1.5
+  red                          200
+  quality                      0.5
+
+Element face, 5 item(s)
+
+face 0
+  vertex_indices               (4)  0  1  2  3
+  flags                        0
+
+face 1
+  vertex_indices               (3)  0  4  1
+  flags                        -1
+
+face 2
+  vertex_indices               (3)  1  4  2
+  flags                        -2
+
+face 3
+  vertex_indices               (3)  2  4  3
+  flags                        -3
+
+face 4
+  vertex_indices               (3)  3  4  0
+  flags                        -4
+
+Element edge, 2 item(s)
+  Data                         16 bytes at 0x000001EC
+
+edge 0
+  vertex1                      0
+  vertex2                      1
+
+edge 1
+  vertex1                      1
+  vertex2                      2

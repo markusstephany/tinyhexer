@@ -1,0 +1,358 @@
+option title, "Java class (.class)"
+=
+=	Tiny Hexer script for compiled Java classes (.class)
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Programs"
+option detect, "0: CA FE BA BE; 6: 00 2D-FF"
+require 'structview.ths'
+
+call sv_open
+
+= pool: the position of each constant, 0: none
+var pool file cnt sigqword i sigqword p sigqword x sigqword y sigqword k sigqword tag byte w word d longword fl single db double q sigqword
+var n text u text v text what text flags sigqword f sigqword c sigqword a sigqword siz sigqword past sigqword limit sigqword ismethod byte
+limit = 1000
+sv_be = 1
+call sv_need, 10
+filereadbe editor d
+if d != 0xCAFEBABE
+  error 'This is no Java class (it does not begin with CA FE BA BE)'
+endif
+filereadbe editor w
+filereadbe editor w
+if w < 45
+  error 'This is no Java class but a Mach-O file for several processors'
+endif
+fileseek editor, start
+call sv_browser, 'Java class file'
+call sv_long, 'Magic'
+call sv_word, 'Minor version'
+call sv_word, 'Major version'
+n = 'Java ' + dec(sv_v - 44)
+if sv_v < 49: n = 'Java 1.' + dec(sv_v - 44): endif
+call sv_line, '  made for', n
+call sv_word, 'Number of constants + 1'
+cnt = sv_v
+
+= where they are: a text has any length
+pool = fileopen('::buffer', 'c')
+p = 0
+filewrite pool p
+i = 1
+while i < cnt
+  p = filepos(editor)
+  call sv_need, 1
+  filewrite pool p
+  fileread editor tag
+  siz = 4
+  if tag == 1
+    call sv_need, 2
+    filereadbe editor w
+    siz = w
+  endif
+  if (tag == 5) or (tag == 6)
+    = these take two numbers
+    siz = 8
+    p = 0
+    filewrite pool p
+    i = i + 1
+  endif
+  if ((tag == 7) or (tag == 8)) or ((tag == 16) or ((tag == 19) or (tag == 20))): siz = 2: endif
+  if tag == 15: siz = 3: endif
+  if ((tag == 0) or (tag > 20)) or ((tag == 2) or ((tag == 13) or (tag == 14)))
+    filewrite browser "\nConstant ",dec(i)," is of the unknown kind ",dec(tag),"\n"
+    call sv_close
+    end
+  endif
+  call sv_skip, siz
+  i = i + 1
+endwhile
+past = filepos(editor)
+
+filewrite browser "\nConstants\n"
+i = 1
+while (i < cnt) and (i <= limit)
+  call constant
+  i = i + 1
+endwhile
+if i < cnt: filewrite browser "  More constants are not shown\n": endif
+
+filewrite browser "\nClass\n"
+fileseek editor, past
+call sv_word, 'Access'
+flags = sv_v
+what = ''
+ismethod = 0
+call access
+if (flags and 0x20) != 0: what = what + ' super': endif
+if (flags and 0x200) != 0: what = what + ' interface': endif
+if (flags and 0x2000) != 0: what = what + ' annotation': endif
+if (flags and 0x4000) != 0: what = what + ' enum': endif
+if (flags and 0x8000) != 0: what = what + ' module': endif
+call sv_line, '  meaning', textcopy(what, 2)
+call sv_word, 'This class'
+call nameline, 'name'
+call sv_word, 'Super class'
+call nameline, 'name'
+call sv_word, 'Interfaces'
+c = sv_v
+i = 1
+while i <= c
+  call sv_word, 'Interface ' + dec(i)
+  call nameline, 'name'
+  i = i + 1
+endwhile
+what = 'Field'
+call members
+ismethod = 1
+what = 'Method'
+call members
+filewrite browser "\nClass, attributes\n"
+call attributes
+fileclose pool
+call sv_close
+end
+
+= p = place of constant x and tag = its kind, 0: there is none
+@@find
+tag = 0
+p = 0
+if (x > 0) and (x < cnt)
+  fileseek pool, (x * 8)
+  fileread pool p
+endif
+if p != 0
+  fileseek editor, p
+  fileread editor tag
+endif
+return
+
+= u = the text of constant x: a name, or what it points to
+@@name
+u = '?'
+call find
+if ((tag == 7) or (tag == 8)) or ((tag == 16) or ((tag == 19) or (tag == 20)))
+  filereadbe editor w
+  x = w
+  call find
+endif
+if tag == 1
+  filereadbe editor w
+  u = ''
+  if w > 0: fileread editor u longword(w): endif
+endif
+return
+
+= the same for a name with its type, or a member of a class
+@@member
+v = ''
+call find
+if (tag >= 9) and (tag <= 11)
+  filereadbe editor w
+  x = w
+  filereadbe editor w
+  y = w
+  call name
+  v = u + '.'
+  x = y
+  call find
+endif
+if (tag == 17) or (tag == 18)
+  filereadbe editor w
+  filereadbe editor w
+  x = w
+  call find
+endif
+if tag == 12
+  filereadbe editor w
+  x = w
+  filereadbe editor w
+  y = w
+  call name
+  v = v + u + ' '
+  x = y
+  call name
+  v = v + u
+endif
+u = v
+return
+
+= a line with the constant i
+@@constant
+x = i
+call find
+if tag == 0: return: endif
+q = p
+siz = 5
+n = 'Utf8'
+if tag == 1
+  call name
+  siz = 3 + textlen(u)
+  sv_t = u
+  call sv_print
+  u = sv_o
+endif
+if tag == 3
+  n = 'Integer'
+  filereadbe editor d
+  u = dec(siglongword(d))
+endif
+if tag == 4
+  n = 'Float'
+  filereadbe editor fl
+  u = text(fl)
+endif
+if tag == 5
+  n = 'Long'
+  siz = 9
+  filereadbe editor k
+  u = dec(k)
+endif
+if tag == 6
+  n = 'Double'
+  siz = 9
+  filereadbe editor db
+  u = text(db)
+endif
+if ((tag == 7) or (tag == 8)) or ((tag == 16) or ((tag == 19) or (tag == 20)))
+  siz = 3
+  n = 'Class'
+  if tag == 8: n = 'String': endif
+  if tag == 16: n = 'MethodType': endif
+  if tag == 19: n = 'Module': endif
+  if tag == 20: n = 'Package': endif
+  call name
+  sv_t = u
+  call sv_print
+  u = sv_o
+endif
+if ((tag >= 9) and (tag <= 12)) or ((tag == 17) or (tag == 18))
+  n = 'Fieldref'
+  if tag == 10: n = 'Methodref': endif
+  if tag == 11: n = 'InterfaceMethodref': endif
+  if tag == 12: n = 'NameAndType': endif
+  if tag == 17: n = 'Dynamic': endif
+  if tag == 18: n = 'InvokeDynamic': endif
+  call member
+  sv_t = u
+  call sv_print
+  u = sv_o
+endif
+if tag == 15
+  siz = 4
+  n = 'MethodHandle'
+  fileread editor sv_b
+  filereadbe editor w
+  x = w
+  call member
+  sv_t = u
+  call sv_print
+  u = sv_o
+endif
+tagvar u, q, siz
+call sv_line, (dec(i) + ' ' + n), u
+return
+
+= name of the line: the constant sv_v as text; the place in the file stays
+@@nameline
+pop n
+k = filepos(editor)
+x = sv_v
+if x == 0
+  call sv_line, '  ' + n, 'none'
+else
+  call name
+  sv_t = u
+  call sv_print
+  call sv_line, '  ' + n, sv_o
+endif
+fileseek editor, k
+return
+
+= the flags that classes, fields and methods have in common
+@@access
+what = ''
+if (flags and 1) != 0: what = what + ' public': endif
+if (flags and 2) != 0: what = what + ' private': endif
+if (flags and 4) != 0: what = what + ' protected': endif
+if (flags and 8) != 0: what = what + ' static': endif
+if (flags and 0x10) != 0: what = what + ' final': endif
+if (flags and 0x400) != 0: what = what + ' abstract': endif
+if (flags and 0x1000) != 0: what = what + ' synthetic': endif
+return
+
+= fields or methods, all have the same form
+@@members
+var kind text
+kind = what
+filewrite browser "\n"
+call sv_word, kind + 's'
+c = sv_v
+i = 1
+while i <= c
+  if i > limit
+    filewrite browser "  More are not shown\n"
+    call sv_close
+    end
+  endif
+  filewrite browser "\n",kind," ",dec(i),"\n"
+  call sv_word, 'Access'
+  flags = sv_v
+  call access
+  if ismethod
+    if (flags and 0x20) != 0: what = what + ' synchronized': endif
+    if (flags and 0x40) != 0: what = what + ' bridge': endif
+    if (flags and 0x80) != 0: what = what + ' varargs': endif
+    if (flags and 0x100) != 0: what = what + ' native': endif
+    if (flags and 0x800) != 0: what = what + ' strictfp': endif
+  else
+    if (flags and 0x40) != 0: what = what + ' volatile': endif
+    if (flags and 0x80) != 0: what = what + ' transient': endif
+    if (flags and 0x4000) != 0: what = what + ' enum': endif
+  endif
+  if what != '': call sv_line, '  meaning', textcopy(what, 2): endif
+  call sv_word, 'Name'
+  call nameline, 'name'
+  call sv_word, 'Type'
+  call nameline, 'type'
+  call attributes
+  i = i + 1
+endwhile
+return
+
+@@attributes
+call sv_word, 'Attributes'
+a = sv_v
+while a > 0
+  call sv_word, 'Attribute'
+  call nameline, 'name'
+  v = u
+  call sv_long, '  size'
+  siz = sv_v
+  f = filepos(editor)
+  if siz > 0: call sv_link, '  data', f, siz: endif
+  if (v == 'Code') and (siz >= 12)
+    call sv_word, '  highest stack'
+    call sv_word, '  local variables'
+    call sv_long, '  size of the code'
+    call sv_link, '  code', filepos(editor), sv_v
+  endif
+  if ((v == 'SourceFile') or (v == 'Signature')) or (v == 'ConstantValue')
+    call sv_word, '  constant'
+    x = sv_v
+    call find
+    if (tag == 1) or (tag == 8)
+      call nameline, '  text'
+    endif
+  endif
+  call sv_seek, (f + siz)
+  a = a - 1
+endwhile
+return

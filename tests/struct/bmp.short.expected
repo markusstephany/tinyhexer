@@ -1,0 +1,16 @@
+Tiny Hexer Structure
+
+Bitmap Graphic structure:
+
+File: 'bmp.short.bin'
+Position: 0x00000000
+
+struct tagBITMAPFILEHEADER {
+  WORD   bfType        'BM'            (0x4D42);
+  DWORD  bfSize        0x00000046;
+  WORD   bfReserved1   0x0000;
+  WORD   bfReserved2   0x0000;
+  DWORD  bfOffbits     0x00000036;
+}
+
+Error: The data ends too early, or the drive window holds too few sectors

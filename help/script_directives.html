@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tiny Hexer Script: Directives</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Tiny Hexer Script: Directives</h1>
+
+  <p><b>Directives are used to control the compilation of Tiny Hexer
+  Scripts.</b></p>
+
+  <p>Directives tell Tiny Hexer how to compile Tiny Hexer Scripts. Only the
+  compilation of commands following a directive is affected by that
+  directive. Directives are written in the form<br />
+  <br />
+  <b>OPTION &lt;name of the directive&gt; &lt;value&gt;</b><br />
+  <br />
+  Currently the following directives are supported:</p><a id="detect" name="detect"></a>
+
+  <div class="scriptcmd">
+    OPTION DETECT,<i>"&lt;position&gt;: &lt;bytes&gt;; ..."</i>
+  </div>
+
+  <p>With the <b>DETECT</b> directive a script for the <a href="structure_viewer.html">structure viewer</a> says how its format is
+  recognized. The viewer lists the script only for data that fit if <b>Only matching types</b> is switched on. The bytes are only
+  compared, the script does not run for it.</p>
+
+  <p>The position is counted from the place where the structure begins, in decimal or as 0x... Behind it are bytes, separated by
+  blanks:</p>
+
+  <ul>
+    <li><b>4D</b>: this byte in hex</li>
+    <li><b>30-39</b>: a byte of this range</li>
+    <li><b>00/80</b>: one of these bytes, also of ranges (20/30-39)</li>
+    <li><b>!EE</b>: any byte but this one, also for ranges and several bytes (!00/EE)</li>
+    <li><b>??</b>: any byte</li>
+    <li><b>'RIFF'</b>: a text, in single quotes</li>
+    <li><b>SIZE=84+50*N</b> in place of the bytes: the data have this size, where N is the LONGWORD at the position</li>
+    <li><b>SOURCE=disk</b>, without a position: where the data come from: <b>file</b>, <b>disk</b> (a drive), <b>image</b> (a
+    file in sector mode) or <b>process</b>, also several of them (SOURCE=disk/image). A new window is none of these.</li>
+  </ul>
+
+  <p>All parts of a directive have to fit. A script can have several of these directives, then one of them is enough. If several
+  scripts fit, the one whose bytes say more comes first. Other scripts can use the same form with
+  <a href="script_functions.html#filedetect">FILEDETECT()</a>.</p>
+
+  <pre>
+option title, "Wave sound"
+option target, structureviewer
+option detect, "0: 'RIFF'; 8: 'WAVE'"
+option detect, "0: 'RF64' FF FF FF FF; 8: 'WAVE'"
+
+= a 3D model without a signature: 84 bytes and 50 for each triangle
+option detect, "80: SIZE=84+50*N"
+
+= a boot sector, but only on drives and in images
+option detect, "SOURCE=disk/image; 510: 55 AA"
+</pre><a id="event" name="event"></a>
+
+  <div class="scriptcmd">
+    OPTION EVENT,<i>"&lt;start, end, open, selection, change, theme, activate, switch&gt;"</i>
+  </div>
+
+  <p>With the <b>EVENT</b> directive a script of the scripts folder can run automatically on events. Each script has to be switched on
+  once on the page "<a href="settings.html#scripts">Scripts</a>" of the settings. Several events can be given, with commas
+  between them:</p>
+
+  <ul>
+    <li><b>start</b>: Tiny Hexer has started. Files of the command line are open already.</li>
+    <li><b>end</b>: Tiny Hexer ends. The files are still open; Tiny Hexer closes when the script is done.</li>
+    <li><b>open</b>: a window has been opened. It is the active window when the script runs.</li>
+    <li><b>selection</b>: the cursor or the selection has moved in the active window. The script runs once when it rests.</li>
+    <li><b>change</b>: the data in the active window have changed.</li>
+    <li><b>theme</b>: the dark or light theme has been chosen. PARAMS(1) is "dark" or "light".</li>
+    <li><b>activate</b>: Tiny Hexer has come to the front, or a dialog has been closed: other programs, other instances or a dialog
+    may have changed something.</li>
+    <li><b>switch</b>: another window has become the active one, also because the active one has been closed. If it was the last one,
+    CURRENTFILE is empty. The script runs once when you stay in a window. A new window is told with <b>open</b> only.</li>
+  </ul>
+
+  <p>When you switch a script on, it gets <b>open</b> for the active window. There is no <b>start</b> and no <b>end</b> with the
+  command line option /BATCH, or if Shift is held down while Tiny Hexer starts.</p>
+
+  <p>PARAMS(0) is the name of the event. The script runs a moment later, when no other script runs, no dialog is open and no mouse
+  button is held down; only <b>end</b> runs at once. What it does itself does not start any script, except that files opened at
+  <b>start</b> are told with <b>open</b>. All its changes to the data are one undo step, and
+  nothing is recorded in macros. These scripts can also show parts of the data in colors (<a href=
+  "script_functions.html#color_add">COLOR_ADD()</a>).<br />
+  <br />
+  Such a script never asks: what needs a question by the page "Permissions" is denied and logged. If a script fails, a message
+  says so once, and the script does not run again until you change it or restart Tiny Hexer. Scripts in other folders and scripts
+  that come from the internet do not run automatically.</p>
+
+  <pre>
+option title, "Go to the PE header"
+option event, "open"
+var f file mz word pos longword
+f = FILEOPEN('::current')
+if FILESIZE(f) &gt; 0x40
+  FILEREAD f, mz
+  if mz == 0x5A4D
+    FILESEEK f, 0x3C
+    FILEREAD f, pos
+    if pos &lt; FILESIZE(f)
+      FILESETPROP f, 'AbsolutePosition', pos
+    endif
+  endif
+endif
+FILECLOSE f
+</pre><a id="globalvars" name="globalvars"></a>
+
+  <div class="scriptcmd">
+    OPTION GLOBALVARS, &lt;0 or
+    1&gt;</div>
+
+  <p>If <b>GLOBALVARS</b> is set to <b>1</b>, only one set of variables
+  exist, so non-local subroutines (called by the <a href=
+  "script_commands.html#call">CALL</a> and <a href=
+  "script_commands.html#loop">LOOP</a> commands and the <a href=
+  "script_functions.html#call">CALL()</a> function) can change variables
+  globally.<br />
+  <br />
+  When set to <b>0</b> (default), subroutines get their own copy of all
+  variables, so they can change them locally, but on termination of the
+  subroutine (<a href="script_commands.html#return">RETURN</a> command), changes
+  are lost and the variable contents are reset to the values before calling
+  the subroutine.<br />
+  <br />
+  <a href="script_commands.html#local">Local</a> subroutines are affected only
+  if they do not redefine global variables (otherwise the variables become
+  local to the subroutine and their values are not derived from the
+  equal-named global variables).<br />
+  <br />
+  See also <a href="script_variables.html">variables</a>.</p><a id="group" name="group"></a>
+
+  <div class="scriptcmd">
+    OPTION GROUP,<i>"&lt;name of the group&gt;"</i>
+  </div>
+
+  <p>With the <b>GROUP</b> directive a script for the <a href="structure_viewer.html">structure viewer</a>, for
+  <a href="export.html">File/Export</a> or for <a href="import.html">File/Import</a> says under which heading it is
+  listed there, for example "Images" or a group of your own. Scripts without it are listed under "Other".</p><a id="menu" name="menu"></a>
+
+  <div class="scriptcmd">
+    OPTION MENU,<i>"&lt;tools, context&gt;"</i>
+  </div>
+
+  <p>With the <b>MENU</b> directive a script of the scripts folder gets a menu entry of its own: <b>tools</b> shows it
+  directly in the "Tools" menu instead of the <a href="tools_menu.html#scripts">Tools/Scripts</a> submenu,
+  <b>context</b> in the context menu of the editor. Both can be given, with a comma between them. The caption is the
+  <a href="#title">TITLE</a>. Scripts in other folders and scripts that come from the internet get no such entry.</p>
+
+  <pre>
+option title, "Count bytes"
+option menu, "tools, context"
+option shortcut, "Ctrl+Alt+F9"
+</pre><a id="opt15" name="opt15"></a>
+
+  <div class="scriptcmd">
+    OPTION
+    OPT1,<i>"&lt;text&gt;"</i><br />
+    OPTION OPT2, <i>"&lt;text&gt;"</i><br />
+    OPTION OPT3, <i>"&lt;text&gt;"</i><br />
+    OPTION OPT4, <i>"&lt;text&gt;"</i><br />
+    OPTION OPT5, <i>"&lt;text&gt;"</i>
+  </div>
+
+  <p>These directives are used to control user defined settings. OPT4
+  is not yet used. OPT2 and OPT1/OPT2/OPT3 are used in <a href=
+  "import.html#opt">import</a> and <a href="export.html#opt">export</a>
+  scripts, respectively. OPT5 is used to define an icon for scripts listed under
+  the <a href="tools_menu.html#scripts">Tools/Scripts</a> menu<br />
+  <br /></p><a id="readtags" name="readtags"></a>
+
+  <div class="scriptcmd">
+    OPTION READTAGS, &lt;0 or 1&gt;</div>
+
+  <p>If <b>READTAGS</b> is set to <b>1</b>, the FILEREAD and FILEREADBE
+  <a href="script_commands.html#fileread">commands</a> and <a href=
+  "script_functions.html#fileread">functions</a> store the current file position and
+  amount of data read.<br />
+  <br />
+  See also <a href="script_variables.html#tag">variable tagging</a>.</p><a id="setting" name="setting"></a>
+
+  <div class="scriptcmd">
+    OPTION SETTING,<i>"&lt;name&gt;, &lt;kind&gt;, &lt;default&gt;[, file]: &lt;caption&gt;"</i>
+  </div>
+
+  <p>With these directives an <a href="export.html#opt">export script</a> asks for settings, one line for each. They are shown in the
+  dialog of File/Export below the format, and the script needs no dialog of its own.</p>
+
+  <ul>
+    <li><b>name</b>: a letter followed by letters, digits and _, at most 32 characters</li>
+
+    <li><b>kind</b>: <b>choice A|B|C</b> (one of these texts), <b>yesno</b>, <b>number 0..255</b> (from the lowest to the highest
+    allowed number) or <b>text</b></li>
+
+    <li><b>default</b>: the value at first. For a number or a text it can be something in parentheses, for example <b>(none)</b>: this
+    is only shown while the field is empty, and the script gets an empty text then. It must not contain a comma</li>
+
+    <li><b>file</b>: the value belongs to the exported file, for example an address. The dialog remembers all other values for the
+    next time</li>
+  </ul>
+
+  <p>The script gets the values in the order of the lines, beginning with <a href="script_functions.html#params">PARAMS(3)</a>: a choice as
+  it is written in the script, a yesno as 1 or 0, a number in decimal notation. They have been checked before.</p>
+
+  <pre>
+option setting, "width, choice 8|16|32, 8: Bits per value"
+option setting, "skip, number 0..255, (none): Leave out this byte value"
+option setting, "address, number 0..0xFFFFFFFF, (as in the editor), file: Start address"
+</pre>
+
+  <p>A script or a macro gives them to <a href="script_menu_commands.html#k1E9CA4Akw2A">CMD.FileExport</a> by their names, for example
+  <b>"width=16"</b>. What is not given has its default.</p><a id="shortcut" name="shortcut"></a>
+
+  <div class="scriptcmd">
+    OPTION SHORTCUT,<i>"&lt;key&gt;"</i>
+  </div>
+
+  <p>The <b>SHORTCUT</b> directive gives a script of the scripts folder a shortcut, for example <b>"Ctrl+Alt+K"</b> or
+  <b>"Shift+F9"</b>. A key without Ctrl or Alt has to be a function key. The shortcut is not used if another command has
+  it already. You can change or remove it in the <a href="settings.html#shortcuts">shortcuts</a> of the settings.
+  </p><a id="target" name="target"></a>
+
+  <div class="scriptcmd">
+    OPTION TARGET, &lt;IMPORT, EXPORT or
+    STRUCTUREVIEWER&gt;</div>
+
+  <p>Using the <b>TARGET</b> directive you can tell Tiny Hexer that a script
+  is not an ordinary one, but should be used with the "<a href=
+  "file_menu.html#file_import">File/Import</a>" command, the "<a href=
+  "file_menu.html#file_export">File/Export</a>" command or the <a href=
+  "structure_viewer.html">structure viewer</a>. If such a script is opened using
+  the "Tools/Execute script" command, a warning message is displayed telling
+  the user that the script is not designed to be executed directly. Also the
+  structure viewer and the import/export commands refuse to use scripts not
+  designed for them.</p>
+
+  <p>A structure viewer script gets "Start at offset 0" in PARAMS(0): 1 means read from offset 0, 0 means read from the cursor,
+  which is FILEGETPROP(f, 'selstart') of the file '::current'. CMD.ToolsExecuteScript and the run_script tool of an AI can pass
+  the 1 or 0 as parameter. It writes to the file '::browser'. The output is text in a font of
+  fixed width, so columns can be aligned with blanks, and a variable with a <a href="script_variables.html#tag">tag</a> becomes a
+  link to its bytes. For HTML see <a href="script_file_properties.html#paccepttags">AcceptTags</a>.</p><a id="title" name="title"></a>
+
+  <div class="scriptcmd">
+    OPTION TITLE,<i>"&lt;text&gt;"</i>
+  </div>
+
+  <p>Using the <b>TITLE</b> directive you can set the caption of the <a href=
+  "structure_viewer.html">structure viewer</a>, list entries in "<a href=
+  "import.html">Import</a>" and "<a href="export.html">Export</a>" dialogs
+  and the "<a href="tools_menu.html#scripts">Tools/Scripts</a>" menu
+  commands.</p><a id="tool" name="tool"></a>
+
+  <div class="scriptcmd">
+    OPTION TOOL,<i>"&lt;name&gt;"</i><br />
+    OPTION TOOLTEXT,<i>"&lt;what it does&gt;"</i><br />
+    OPTION TOOLPARAM,<i>"&lt;name&gt;, &lt;text, number or yesno&gt;[, optional]: &lt;what it is&gt;"</i>
+  </div>
+
+  <p>With these directives a script of the scripts folder (or a folder below it) becomes a tool for <a href="ai_tools.html">AI tools</a>.
+  Each script has to be switched on in the <a href="ai_tools.html#scripts">settings</a> first.</p>
+
+  <ul>
+    <li><b>TOOL</b>: the name, a letter followed by letters, digits and _, at most 32 characters. The AI tool sees it with
+    <b>user_</b> in front. No other script may have the same name</li>
+
+    <li><b>TOOLTEXT</b>: tells the AI what the script does. It has to be there</li>
+
+    <li><b>TOOLPARAM</b>: a parameter, one line for each. The script gets them in this order with <a href=
+    "script_functions.html#params">PARAMS()</a>: a <b>yesno</b> as 1 or 0, an <b>optional</b> one that is not given as an empty
+    text. The name <b>editor</b> is taken: every tool has it, it makes an editor window the active one before the script starts</li>
+  </ul>
+
+  <pre>
+option tool, "count_byte"
+option tooltext, "Counts how often a byte occurs in the active editor."
+option toolparam, "value, number: the byte, 0 to 255"
+option toolparam, "selection, yesno, optional: only the selected bytes"
+</pre>
+
+  <p>The AI gets the messages of the script (<a href="script_commands.html#msgbox">MSGBOX</a>, <a href=
+  "script_commands.html#textbox">TEXTBOX</a>) as the answer. The script runs with the <a href=
+  "settings.html#permissions">permissions</a> of AI tools. A complete example is scripts\Count Byte.ths.</p><a id="undo" name="undo"></a>
+
+  <div class="scriptcmd">
+    OPTION UNDO, &lt;0 or 1&gt;</div>
+
+  <p>If <b>UNDO</b> is set to <b>1</b> (default), the contents of the
+  currently active editor are stored internally before the script changes them
+  for the first time, and "Undo" takes back all its changes in one step.
+  If the file is rather large, you can set <b>UNDO</b> to <b>0</b> to avoid
+  this copy. A script that only reads makes none.</p><a id="window" name="window"></a>
+
+  <div class="scriptcmd">
+    OPTION WINDOW,<i>"&lt;title&gt;"</i>
+  </div>
+
+  <p>With the <b>WINDOW</b> directive a script of the scripts folder gets a tool window of its own. The user shows and hides it with a
+  command in the "Tools" menu that has the title of the window, and can dock it like the other tool windows. The script has to be
+  switched on once on the page "<a href="settings.html#scripts">Scripts</a>" of the settings; the window is shown then. If you start
+  the script yourself, for example from the "Scripts" menu, it is not run: its window opens, or a message tells where to switch it on.
+  An AI tool cannot run or switch on such a script either. To try the code before, run it without OPTION WINDOW and with a form
+  of its own instead of <b>window</b>, for example GUICREATE("FORM", "test"). A complete example is scripts\Checksums.ths.</p>
+
+  <p>The window is empty at first. When it is shown for the first time, the script runs automatically with <b>window</b> in PARAMS(0)
+  and fills it with <a href="script_windows.html#guicreate">GUICREATE()</a>: the inside of the window is a form with the name
+  <b>window</b>, for each script its own. The content stays while the window is hidden. After the script has been changed the
+  window is filled anew.</p>
+
+  <p>Usually the script has an <a href="#event">EVENT</a> directive as well, to keep the content up to date. These events can also come
+  before the window has been filled, <a href="script_windows.html#guiexists">GUIEXISTS("window")</a> tells it. The user places, opens
+  and closes the window: the script cannot set its position, size or border, or call GUIDESTROY() or GUISHOWMODAL() for it. Its
+  <b>CAPTION</b> can be changed. As with events, the script never asks when it runs or when one of its controls is used.</p>
+
+  <pre>
+option title, "File size"
+option window, "File size"
+option event, "open, switch, change"
+if PARAMS(0) == "window"
+  GUICREATE("STATIC", "window.size", "LEFT", 8, "TOP", 8)
+  GUICREATE("BUTTON", "window.all", "LEFT", 8, "TOP", 32, "CAPTION", "Select all", "ONCLICK", "selectall")
+endif
+if (GUIEXISTS("window") != 0) and (currentfile != "")
+  var f file
+  f = FILEOPEN("::current")
+  GUISETPROP("window.size", "CAPTION", dec(FILESIZE(f)) + " bytes")
+  FILECLOSE f
+endif
+end
+
+@@selectall
+!CMD.EditSelectAll
+return
+</pre></main>
+</body>
+</html>

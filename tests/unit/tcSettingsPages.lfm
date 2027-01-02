@@ -1,0 +1,7 @@
+object FakePage: TFakePage
+  Left = 0
+  Height = 40
+  Top = 0
+  Width = 100
+  TabOrder = 0
+end

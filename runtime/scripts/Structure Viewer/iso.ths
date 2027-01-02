@@ -1,0 +1,172 @@
+option title, "ISO 9660 image (.iso)"
+=
+=	Tiny Hexer script for CD and DVD images (ISO 9660)
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Drives and file systems"
+option detect, "0x8001: 'CD001'"
+require 'structview.ths'
+
+call sv_open
+
+var pos sigqword typ byte id text bs sigqword rootpos sigqword rootlen sigqword n text p sigqword e sigqword rl byte nl byte fl byte cnt longword done byte ext sigqword dl sigqword esc text
+pos = start + 32768
+if (pos + 2048) > loaded
+  error 'The data ends too early, or the drive window holds too few sectors (the descriptors begin at offset 32768)'
+endif
+fileseek editor, (pos + 1)
+fileread editor id 5
+if id != 'CD001'
+  error 'This is no ISO 9660 image (no "CD001" at offset 32769)'
+endif
+call sv_browser, 'ISO 9660 volume descriptors'
+rootlen = 0
+done = 0
+while done == 0
+  if (pos + 2048) > loaded
+    filewrite browser "The next descriptor is not loaded\n"
+    done = 1
+  else
+    fileseek editor, pos
+    fileread editor typ
+    fileseek editor, pos
+    n = 'unknown'
+    if typ == 0: n = 'boot record': endif
+    if typ == 1: n = 'primary volume descriptor': endif
+    esc = ''
+    if typ == 2
+      n = 'supplementary volume descriptor'
+      = the escape sequences: %/@, %/C or %/E for joliet
+      if (pos + 90) <= loaded
+        fileseek editor, (pos + 88)
+        fileread editor esc 2
+        fileseek editor, pos
+        if esc == '%/': n = n + ' (Joliet)': endif
+      endif
+    endif
+    if typ == 3: n = 'volume partition descriptor': endif
+    if typ == 255: n = 'end of the descriptors': done = 1: endif
+    filewrite browser "Descriptor: ",n,"\n"
+    call sv_byte, 'Type'
+    call sv_text, 'Identifier', 5
+    if sv_t != 'CD001'
+      filewrite browser "  This is no descriptor any more\n"
+      done = 1
+    else
+      call sv_byte, 'Version'
+      if typ == 0
+        call sv_text, 'Boot system identifier', 32
+      endif
+      if (typ == 1) or (typ == 2): call volume: endif
+    endif
+    filewrite browser "\n"
+    pos = pos + 2048
+  endif
+endwhile
+if rootlen > 0: call rootdir: endif
+call sv_close
+end
+
+= name, length: joliet has utf-16
+@@isotext
+pop sv_c
+if esc == '%/'
+  sv_be = 1
+  call sv_wide, (sv_c / 2)
+  sv_be = 0
+else
+  call sv_text, sv_c
+endif
+return
+
+@@volume
+call sv_skip, 1
+call isotext, 'System identifier', 32
+call isotext, 'Volume identifier', 32
+call sv_skip, 8
+call sv_long, 'Volume space size'
+call sv_skip, 36
+call sv_word, 'Volume set size'
+call sv_skip, 2
+call sv_word, 'Volume sequence number'
+call sv_skip, 2
+call sv_word, 'Logical block size'
+bs = sv_v
+call sv_skip, 2
+call sv_long, 'Path table size'
+dl = sv_v
+call sv_skip, 4
+call sv_long, 'Path table (little endian)'
+ext = sv_v
+call sv_link, '  path table', (start + (ext * bs)), dl
+fileseek editor, (pos + 158)
+call sv_long, 'Root directory, first block'
+ext = sv_v
+call sv_skip, 4
+call sv_long, 'Root directory, size'
+dl = sv_v
+call sv_link, '  root directory', (start + (ext * bs)), dl
+if typ == 1
+  rootpos = start + (ext * bs)
+  rootlen = dl
+endif
+fileseek editor, (pos + 190)
+call isotext, 'Volume set', 128
+call isotext, 'Publisher', 128
+call isotext, 'Data preparer', 128
+call isotext, 'Application', 128
+fileseek editor, (pos + 813)
+call sv_text, 'Created', 16
+call sv_skip, 1
+call sv_text, 'Modified', 16
+return
+
+@@rootdir
+filewrite browser "Root directory (primary)\n"
+p = rootpos
+e = rootpos + rootlen
+cnt = 0
+while (p < e) and (cnt < 1000)
+  if (p + 34) > loaded
+    filewrite browser "  The rest is not loaded\n"
+    p = e
+  else
+    fileseek editor, p
+    fileread editor rl
+    if rl < 34
+      = entries do not cross a block
+      p = rootpos + ((((p - rootpos) / 2048) + 1) * 2048)
+    else
+      fileseek editor, (p + 2)
+      fileread editor sv_d
+      ext = sv_d
+      fileseek editor, (p + 10)
+      fileread editor sv_d
+      dl = sv_d
+      fileseek editor, (p + 25)
+      fileread editor fl
+      fileseek editor, (p + 32)
+      fileread editor nl
+      if (((p + 33) + nl) <= loaded) and (nl > 0)
+        fileread editor sv_t nl
+        fileseek editor, (p + 33)
+        fileread editor sv_b
+        if (nl == 1) and (sv_b == 0): sv_t = '.': endif
+        if (nl == 1) and (sv_b == 1): sv_t = '..': endif
+        call sv_print
+        n = textcopy(sv_o, 2, textlen(sv_o) - 2)
+        if (fl and 2) != 0: n = n + '/': endif
+        call sv_link, n, (start + (ext * bs)), dl
+      endif
+      cnt = cnt + 1
+      p = p + rl
+    endif
+  endif
+endwhile
+return

@@ -1,0 +1,43 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= Concat Files: control file without the last line break and with line ends of windows
+option globalvars, 1
+var o file f file dir text name text t text data text dst text p longword
+name = envparse('%TH_OUT%')
+o = fileopen(name, 'c')
+dir = extractpath(scriptfilename)
+f = fileopen(name+'.1', 'c'):filewrite f, 'abc':fileclose f
+f = fileopen(name+'.2', 'c'):filewrite f, 'defg':fileclose f
+f = fileopen(dir+'..\Concat Files.ths')
+fileread f, data, filesize(f)
+fileclose f
+p = textpos('askopenfilename(__AOC__, __AOF__)', data)
+data = textcopy(data, 1, p-1)+"'"+name+".dat'"+textcopy(data, p+33)
+dst = dir+'p_fragments.ths'
+f = fileopen(dst, 'c'):filewrite f, data:fileclose f
+t = extractname(name)+".1\n"+extractname(name)+".2\n":call concat
+t = extractname(name)+".1\n"+extractname(name)+".2":call concat
+t = extractname(name)+".1\r\n"+extractname(name)+".2\r\n\r\n":call concat
+t = "\n":call concat
+filewrite o, "END\r\n"
+fileclose o
+end
+
+@@concat
+f = fileopen(name+'.dat', 'c'):filewrite f, t:fileclose f
+data = ''
+errorhandler failed
+!CMD.ToolsExecuteScript dst
+errorhandler none
+f = fileopen('::current')
+fileread f, data, filesize(f)
+fileclose f
+filewrite o, data, "\r\n"
+return
+@@failed
+errorhandler none
+filewrite o, "refused\r\n"
+return

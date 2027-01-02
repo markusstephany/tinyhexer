@@ -1,0 +1,35 @@
+VAR ed_p FILE
+ed_p = FILEOPEN("::editor", "w")
+CURRENTFILE="<OUT>\\target13.bin"
+FILESETPROP ed_p "CharacterMode" 1
+FILESETPROP ed_p "InsertMode" 1
+FILESETPROP ed_p "BytesPerRow" 16
+FILESETPROP ed_p "BytesPerColumn" 2
+FILESETPROP ed_p "InCharField" 0
+FILESETPROP ed_p "SelStart" 0
+!CMD.EditFindReplace "abc", 0, 1,
+FILESETPROP ed_p "SelStart" 0
+FILESETPROP ed_p "SelCount" 3
+FILESETPROP ed_p "CursorPos" 2
+!CMD.EditFindReplace "abc", 1, 1,
+FILESETPROP ed_p "SelStart" 4
+FILESETPROP ed_p "SelCount" 3
+FILESETPROP ed_p "CursorPos" 6
+!CMD.EditFindReplace "61 62 63", 0, 0,, "XY", 1, 0
+FILESETPROP ed_p "SelStart" 16
+FILESETPROP ed_p "SelCount" 2
+FILESETPROP ed_p "CursorPos" 17
+!CMD.EditFindReplace "a?c", 0, 1, "'?"
+FILESETPROP ed_p "SelStart" 19
+FILESETPROP ed_p "SelCount" 3
+FILESETPROP ed_p "CursorPos" 21
+!CMD.EditFindReplace "41 3F 43", 1, 0, "3F", "5A 5A", 0, 0
+FILESETPROP ed_p "SelStart" 19
+FILESETPROP ed_p "SelCount" 2
+FILESETPROP ed_p "CursorPos" 20
+!CMD.ToolsPosList 1
+!CMD.EditFindStore "abc", 1, 1,, 0, 1
+!CMD.EditFindStore "61", 0, 0,, 0, 0
+!CMD.FileSave
+FILECLOSE ed_p
+END

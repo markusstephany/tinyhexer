@@ -1,0 +1,144 @@
+object dlgEditTool: TdlgEditTool
+  Left = 315
+  Top = 148
+  BorderStyle = bsDialog
+  Caption = 'Edit tool'
+  ClientHeight = 276
+  ClientWidth = 480
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Position = poOwnerFormCenter
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  PixelsPerInch = 96
+  object Label1: TLabel
+    Left = 20
+    Top = 26
+    Width = 84
+    Height = 15
+    Caption = 'Caption:'
+    FocusControl = edCaption
+  end
+  object Label2: TLabel
+    Left = 20
+    Top = 62
+    Width = 84
+    Height = 15
+    Caption = 'Program:'
+    FocusControl = edProgram
+  end
+  object Label3: TLabel
+    Left = 20
+    Top = 98
+    Width = 84
+    Height = 15
+    Caption = 'Directory:'
+    FocusControl = edDirectory
+  end
+  object Label4: TLabel
+    Left = 20
+    Top = 134
+    Width = 84
+    Height = 15
+    Caption = 'Arguments:'
+    FocusControl = edArguments
+  end
+  object SpeedButton1: TTHButton
+    Left = 372
+    Top = 56
+    Width = 88
+    Height = 28
+    Caption = 'Browse...'
+    OnClick = SpeedButton1Click
+  end
+  object Label5: TLabel
+    Left = 20
+    Top = 170
+    Width = 84
+    Height = 15
+    Caption = 'Icon:'
+    FocusControl = edIcon
+  end
+  object SpeedButton2: TTHButton
+    Left = 372
+    Top = 164
+    Width = 88
+    Height = 28
+    Caption = 'Browse...'
+    OnClick = SpeedButton2Click
+  end
+  object PaintBox1: TPaintBox
+    Left = 110
+    Top = 169
+    Width = 18
+    Height = 18
+    OnPaint = PaintBox1Paint
+  end
+  object edCaption: TTHEdit
+    Left = 110
+    Top = 20
+    Width = 350
+    Height = 28
+    TabOrder = 0
+    OnChange = edCaptionChange
+  end
+  object edProgram: TTHEdit
+    Left = 110
+    Top = 56
+    Width = 254
+    Height = 28
+    TabOrder = 1
+    OnChange = edCaptionChange
+  end
+  object edDirectory: TTHEdit
+    Left = 110
+    Top = 92
+    Width = 350
+    Height = 28
+    TabOrder = 2
+    OnChange = edCaptionChange
+  end
+  object edArguments: TTHEdit
+    Left = 110
+    Top = 128
+    Width = 350
+    Height = 28
+    TabOrder = 3
+    OnChange = edCaptionChange
+  end
+  object edIcon: TTHEdit
+    Left = 136
+    Top = 164
+    Width = 228
+    Height = 28
+    TabOrder = 4
+    OnChange = edIconChange
+  end
+  object pnFooter: TTHFooter
+    Left = 0
+    Top = 212
+    Width = 480
+    Height = 64
+    TabOrder = 13
+    object btnOK: TTHButton
+      Caption = 'OK'
+      Default = True
+      Enabled = False
+      ModalResult = 1
+      TabOrder = 0
+    end
+    object btnCancel: TTHButton
+      Caption = 'Cancel'
+      Cancel = True
+      ModalResult = 2
+      TabOrder = 1
+    end
+    object btnHelp: TTHButton
+      Caption = '&Help'
+      TabOrder = 2
+      Tag = 1
+    end
+  end
+end

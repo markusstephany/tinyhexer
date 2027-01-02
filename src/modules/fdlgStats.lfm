@@ -1,0 +1,272 @@
+object dlgStats: TdlgStats
+  Left = 370
+  Top = 212
+  BorderIcons = [biSystemMenu, biMaximize]
+  Caption = 'Statistics for %s'
+  ClientHeight = 640
+  ClientWidth = 1076
+  Color = clBtnFace
+  Constraints.MinHeight = 560
+  Constraints.MinWidth = 960
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  Position = poMainFormCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnShow = FormShow
+  PixelsPerInch = 96
+  object pnTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1076
+    Height = 326
+    Align = alTop
+    BevelOuter = bvNone
+    ParentColor = True
+    TabOrder = 0
+    object Label1: TLabel
+      Left = 14
+      Top = 18
+      Width = 60
+      Height = 15
+      Caption = 'Data type:'
+      FocusControl = cbDataType
+    end
+    object cbDataType: TTHComboBox
+      Left = 80
+      Top = 12
+      Width = 250
+      Height = 28
+      Style = csDropDownList
+      ItemHeight = 13
+      TabOrder = 0
+      OnSelect = cbDataTypeClick
+    end
+    object cbBigEndian: TCheckBox
+      AutoSize = False
+      Left = 350
+      Top = 16
+      Width = 100
+      Height = 20
+      Caption = 'Big Endian'
+      TabOrder = 1
+      OnClick = cbDataTypeClick
+    end
+    object cbScaleUsedRange: TCheckBox
+      AutoSize = False
+      Left = 460
+      Top = 16
+      Width = 260
+      Height = 20
+      Caption = 'Scale to range of used values'
+      TabOrder = 2
+      OnClick = cbScaleUsedRangeClick
+    end
+    object lbByteUsage: TLabel
+      Left = 14
+      Top = 52
+      Width = 200
+      Height = 15
+      AutoSize = False
+      Caption = 'Byte usage'
+      FocusControl = lvBytes
+      Layout = tlCenter
+    end
+    object lvBytes: TTHListView
+      Left = 14
+      Top = 72
+      Width = 420
+      Height = 228
+      Columns = <
+        item
+          Caption = 'Value'
+          Width = 130
+        end
+        item
+          Alignment = taRightJustify
+          Caption = 'Occurrence'
+          Width = 130
+        end
+        item
+          Alignment = taRightJustify
+          Caption = 'Percentage'
+          Width = 130
+        end>
+      ReadOnly = True
+      RowSelect = True
+      TabOrder = 3
+      ViewStyle = vsReport
+      OnColumnClick = lvBytesColumnClick
+    end
+    object lbFigures: TLabel
+      Left = 452
+      Top = 52
+      Width = 200
+      Height = 15
+      AutoSize = False
+      Caption = 'Figures'
+      FocusControl = lvFigures
+      Layout = tlCenter
+    end
+    object lvFigures: TTHListView
+      Left = 452
+      Top = 72
+      Width = 610
+      Height = 228
+      Anchors = [akTop, akLeft, akRight]
+      Checkboxes = True
+      Columns = <
+        item
+          Width = 200
+        end
+        item
+          Width = 60
+        end
+        item
+          Alignment = taRightJustify
+          AutoSize = True
+          Width = 320
+        end>
+      ParentShowHint = False
+      PopupMenu = pmFigures
+      ReadOnly = True
+      RowSelect = True
+      ShowColumnHeaders = False
+      ShowHint = True
+      TabOrder = 4
+      ViewStyle = vsReport
+      OnCustomDrawItem = lvFiguresCustomDrawItem
+      OnItemChecked = lvFiguresItemChecked
+      OnMouseMove = lvFiguresMouseMove
+      OnPaintItem = lvFiguresPaintItem
+    end
+    object lbNote: TLabel
+      Left = 452
+      Top = 304
+      Width = 610
+      Height = 15
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Font.Charset = DEFAULT_CHARSET
+      Font.Height = -11
+      Font.Name = 'Segoe UI'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object MathImage1: TStatChart
+    Left = 0
+    Top = 326
+    Width = 1076
+    Height = 262
+    Align = alClient
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -12
+    Font.Name = 'Segoe UI'
+    Font.Style = []
+    OnResize = MathImage1Resize
+  end
+  object pnWork: TPanel
+    Left = 0
+    Top = 326
+    Width = 1076
+    Height = 262
+    Align = alClient
+    BevelOuter = bvNone
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    OnResize = pnWorkResize
+    object lbWork: TLabel
+      Left = 0
+      Top = 80
+      Width = 1076
+      Height = 18
+      Alignment = taCenter
+      AutoSize = False
+    end
+    object pbWork: TTHProgressBar
+      Left = 408
+      Top = 106
+      Width = 260
+      Height = 4
+      Visible = False
+    end
+    object btnWork: TTHButton
+      Left = 492
+      Top = 124
+      Width = 92
+      Height = 32
+      TabOrder = 0
+      Visible = False
+      OnClick = btnWorkClick
+    end
+  end
+  object pnButtons: TPanel
+    Left = 0
+    Top = 588
+    Width = 1076
+    Height = 52
+    Align = alBottom
+    BevelOuter = bvNone
+    ParentColor = True
+    TabOrder = 2
+    object btnHelp: TTHButton
+      Left = 770
+      Top = 10
+      Width = 92
+      Height = 32
+      Anchors = [akTop, akRight]
+      Caption = 'Help'
+      HelpType = htKeyword
+      TabOrder = 0
+    end
+    object btnExport: TTHButton
+      Left = 870
+      Top = 10
+      Width = 92
+      Height = 32
+      Anchors = [akTop, akRight]
+      Caption = 'Export...'
+      TabOrder = 1
+      OnClick = btnExportClick
+    end
+    object btnClose: TTHButton
+      Left = 970
+      Top = 10
+      Width = 92
+      Height = 32
+      Anchors = [akTop, akRight]
+      Cancel = True
+      Caption = 'Close'
+      Default = True
+      ModalResult = 2
+      TabOrder = 2
+    end
+  end
+  object tmRun: TTimer
+    Enabled = False
+    Interval = 30
+    OnTimer = tmRunTimer
+    Left = 700
+    Top = 80
+  end
+  object pmFigures: TPopupMenu
+    OnPopup = pmFiguresPopup
+    Left = 760
+    Top = 80
+    object miCopy: TMenuItem
+      Caption = 'Copy value'
+      ShortCut = 16451
+      OnClick = miCopyClick
+    end
+    object miCopyAll: TMenuItem
+      Caption = 'Copy all'
+      OnClick = miCopyAllClick
+    end
+  end
+end

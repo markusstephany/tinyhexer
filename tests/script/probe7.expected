@@ -1,0 +1,11 @@
+c0 0
+fc 1 f0 <OUT>\cmpA.bin f9 []
+cur <OUT>\cmpA.bin
+cc 3
+b0 3-3
+b1 10-12
+b2 20-20
+ce ERR 1 List index (3) out of bounds
+cs ERR 69 No child window named "gibtsnicht.bin" available
+cs2 <OUT>\cmpA.bin
+END

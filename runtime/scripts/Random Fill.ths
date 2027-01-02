@@ -1,0 +1,52 @@
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+option title, "Fill file with random data"
+
+DEF __RF1__ "Random Fill file"
+DEF __RF2__ "Enter start position"
+DEF __RF3__ "Enter count"
+= fill a file with random data
+
+option globalvars 1
+var start sigqword count sigqword editorf file bufferf file rest dword
+
+if currentfile == ""
+  editorf = fileopen('::new','c')
+else
+  editorf = fileopen('::current', 'rw')
+endif
+number_radix = 10
+number_prefix = ''
+number_suffix = ''
+start = sigqword(input(__RF1__,__RF2__,text(filegetprop(editorf, 'selstart'))))
+if filegetprop(editorf, 'selcount') == 0
+  count = filesize(editorf) - start
+else
+  count = filegetprop(editorf, 'selcount')
+endif
+count = sigqword(input(__RF1__, __RF3__, Text(count)))
+
+bufferf = fileopen('::buffer', 'c')
+fileseek bufferf count
+fileseek bufferf 0
+loop schleife, (count / 8)
+rest = count mod 8
+if rest
+  filewrite bufferf textcopy(data2text(QRandom),1, rest)
+endif
+fileseek editorf start
+filewrite editorf bufferf
+showprogress 100, 100
+fileclose bufferf
+fileclose editorf
+end
+
+@@schleife
+filewrite bufferf QRandom
+showprogress count, filepos(bufferf)
+return
+
+

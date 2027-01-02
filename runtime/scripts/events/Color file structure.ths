@@ -1,0 +1,90 @@
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= Example of COLOR_ADD: colors the structure of RIFF files (WAV, AVI, WebP), BMP
+= images and EXE files.
+= Switch it on in the settings, page "Scripts", then open a WAV, a BMP or an EXE file.
+=
+= RIFF: header green, chunk names yellow (bold), chunk lengths orange, the data of
+=       the "data" chunk lightly blue, everything else stays as it is
+= BMP:  file header green, lengths and the offset of the pixels orange, width and height cyan,
+=       the other fields yellow, color table or masks purple, the pixels lightly blue
+= EXE:  "MZ" and the pointer at 0x3C green, "PE" and the COFF header yellow
+
+option title, "Color file structure"
+option event, "open, change"
+
+var f file typ text form text len longword p sigqword size sigqword more byte mz word pos longword head longword side byte
+
+COLOR_CLEAR()
+f = FILEOPEN('::current')
+size = FILESIZE(f)
+
+if size >= 12
+  fileread f typ 4
+  fileseek f, 8
+  fileread f form 4
+  if (typ == 'RIFF') or (typ == 'RIFX')
+    COLOR_ADD(0, 12, "green", "", 1)
+    p = 12
+    more = 1
+    while more
+      if (p + 8) > size
+        more = 0
+      else
+        fileseek f, p
+        fileread f typ 4
+        fileread f, len
+        COLOR_ADD(p, 4, "yellow", "", 1)
+        COLOR_ADD(p + 4, 4, "orange")
+        if typ == 'data'
+          COLOR_ADD(p + 8, len, "blue")
+        endif
+        p = p + 8 + len
+        if odd(len): p = p + 1: endif
+      endif
+    endwhile
+  endif
+endif
+
+if FILEDETECT("0: 'BM'; 14: 0C/28/34/38/40/6C/7C 00 00 00", '::current')
+  fileseek f, 10
+  fileread f, pos
+  fileread f, head
+  = the old header of OS/2 has width and height as WORD
+  side = 4
+  if head == 12: side = 2: endif
+  p = 14 + head
+  if (pos >= p) and (pos <= size)
+    COLOR_ADD(0, 14, "green")
+    COLOR_ADD(0, 2, "green", "", 1)
+    COLOR_ADD(2, 4, "orange")
+    COLOR_ADD(10, 4, "orange")
+    COLOR_ADD(14, head, "yellow")
+    COLOR_ADD(14, 4, "orange")
+    COLOR_ADD(18, 2 * side, "cyan", "", 1)
+    if pos > p
+      COLOR_ADD(p, pos - p, "purple")
+    endif
+    COLOR_ADD(pos, size - pos, "blue")
+  endif
+endif
+
+if size > 0x40
+  fileseek f, 0
+  fileread f, mz
+  if mz == 0x5A4D
+    COLOR_ADD(0, 2, "green", "", 1)
+    COLOR_ADD(0x3C, 4, "green")
+    fileseek f, 0x3C
+    fileread f, pos
+    if (pos + 24) <= size
+      COLOR_ADD(pos, 4, "yellow", "", 1)
+      COLOR_ADD(pos + 4, 20, "yellow")
+    endif
+  endif
+endif
+
+fileclose f

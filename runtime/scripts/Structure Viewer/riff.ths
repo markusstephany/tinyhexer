@@ -1,0 +1,119 @@
+option title, "RIFF media (.wav, .avi, .webp)"
+=
+=	Tiny Hexer script for RIFF files
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Audio and video"
+option detect, "0: 'RIF' 46/58"
+require 'structview.ths'
+
+call sv_open
+
+var p sigqword len sigqword dat sigqword total sigqword typ text more byte cnt longword n text
+call sv_need, 12
+fileread editor typ 4
+if (typ != 'RIFF') and (typ != 'RIFX')
+  error 'This is no RIFF file (it does not begin with RIFF or RIFX)'
+endif
+if typ == 'RIFX': sv_be = 1: endif
+fileseek editor, start
+call sv_browser, 'RIFF file'
+call sv_text, 'Signature', 4
+call sv_long, 'Size'
+total = start + 8 + sv_v
+call sv_text, 'Form', 4
+p = start + 12
+if total > avail: filewrite browser "  The file is shorter than this size\n": endif
+more = 1
+cnt = 0
+while more
+  if (p + 8) > total
+    more = 0
+  else
+    if (p + 8) > loaded
+      filewrite browser "\nThe file ends too early, or the drive window holds too few sectors\n"
+      more = 0
+    else
+      call chunk
+    endif
+  endif
+endwhile
+filewrite browser "\n",dec(cnt)," chunk(s)\n"
+call sv_close
+end
+
+@@chunk
+fileseek editor, p
+fileread editor typ 4
+fileseek editor, p
+sv_t = typ
+call sv_print
+filewrite browser "\nChunk ",sv_o,"\n"
+call sv_text, 'Type', 4
+call sv_long, 'Length'
+len = sv_v
+dat = p + 8
+cnt = cnt + 1
+if (typ == 'LIST') and ((len >= 4) and ((dat + 4) <= loaded))
+  = its content is chunks again, they follow
+  call sv_text, 'List of', 4
+  if sv_t != 'movi'
+    p = dat + 4
+    return
+  endif
+endif
+if len > 0: call sv_link, 'Data', dat, len: endif
+if (dat + len) > loaded
+  filewrite browser "  The chunk is longer than the loaded data\n"
+  p = dat + len + (len and 1)
+  return
+endif
+fileseek editor, dat
+if (typ == 'fmt ') and (len >= 16): call format: endif
+if (typ == 'fact') and (len >= 4): call sv_long, 'Samples': endif
+if ((textcopy(typ, 1, 1) == 'I') and (len > 0)) and (len <= 4096)
+  = information, like IART or INAM
+  call sv_text, 'Text', len
+endif
+if (typ == 'VP8X') and (len >= 10)
+  call sv_byte, 'Flags'
+  call sv_hex, 'Reserved', 3
+  call sv_hex, 'Width - 1 (24 bit)', 3
+  call sv_hex, 'Height - 1 (24 bit)', 3
+endif
+= chunks begin at even places
+p = dat + len + (len and 1)
+return
+
+@@format
+call sv_word, 'Format'
+n = 'unknown'
+if sv_v == 1: n = 'PCM': endif
+if sv_v == 2: n = 'Microsoft ADPCM': endif
+if sv_v == 3: n = 'IEEE floating point': endif
+if sv_v == 6: n = 'A-law': endif
+if sv_v == 7: n = 'mu-law': endif
+if sv_v == 0x11: n = 'IMA ADPCM': endif
+if sv_v == 0x55: n = 'MP3': endif
+if sv_v == 0xFFFE: n = 'extensible, see the sub format': endif
+call sv_line, '  meaning', n
+call sv_word, 'Channels'
+call sv_long, 'Samples per second'
+call sv_long, 'Bytes per second'
+call sv_word, 'Block size'
+call sv_word, 'Bits per sample'
+if len >= 40
+  call sv_word, 'Size of the extension'
+  if sv_v >= 22
+    call sv_word, 'Valid bits per sample'
+    call sv_long, 'Speaker mask'
+    call sv_guid, 'Sub format'
+  endif
+endif
+return

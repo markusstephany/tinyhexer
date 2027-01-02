@@ -1,0 +1,202 @@
+object dlgOpenDiskImage: TdlgOpenDiskImage
+  Left = 470
+  Top = 423
+  BorderStyle = bsDialog
+  Caption = 'Open disk image/large file'
+  ClientHeight = 241
+  ClientWidth = 480
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Position = poOwnerFormCenter
+  OnCreate = FormCreate
+  PixelsPerInch = 96
+  object Label5: TLabel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Owner
+    Left = 20
+    Top = 40
+    Width = 200
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 18
+    Caption = 'Image or file'
+    FocusControl = edFileName
+  end
+  object btnChoose: TTHButton
+    AnchorSideTop.Control = edFileName
+    AnchorSideTop.Side = asrCenter
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 20
+    Top = 40
+    Width = 96
+    Anchors = [akTop, akRight]
+    BorderSpacing.Right = 18
+    BorderSpacing.Top = 4
+    TabOrder = 1
+    Height = 32
+    Caption = 'Browse...'
+    OnClick = btnChooseClick
+  end
+  object edFileName: TTHEdit
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Label5
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = btnChoose
+    Left = 20
+    Top = 40
+    Width = 200
+    Height = 23
+    Anchors = [akTop, akLeft, akRight]
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 4
+    BorderSpacing.Right = 8
+    TabOrder = 0
+    OnChange = edFileNameChange
+  end
+  object Label6: TLabel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = edFileName
+    AnchorSideTop.Side = asrBottom
+    Left = 20
+    Top = 40
+    Width = 200
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 12
+    Caption = 'File size'
+  end
+  object edFileSize: TTHEdit
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Label6
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 20
+    Top = 40
+    Width = 200
+    Height = 23
+    Anchors = [akTop, akLeft, akRight]
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 4
+    BorderSpacing.Right = 20
+    TabOrder = 2
+    ParentColor = True
+    ReadOnly = True
+    TabStop = False
+  end
+  object Label4: TLabel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = edFileSize
+    AnchorSideTop.Side = asrBottom
+    Left = 20
+    Top = 40
+    Width = 200
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 12
+    Caption = 'Sector size'
+    FocusControl = cbSectorSize
+  end
+  object cbSectorSize: TTHComboBox
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Label4
+    AnchorSideTop.Side = asrBottom
+    Left = 20
+    Top = 40
+    Width = 170
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 4
+    TabOrder = 3
+    OnChange = cbSectorSizeClick
+    OnSelect = cbSectorSizeClick
+  end
+  object Label3: TLabel
+    AnchorSideLeft.Control = cbSectorSize
+    AnchorSideLeft.Side = asrBottom
+    AnchorSideTop.Control = Label4
+    Left = 20
+    Top = 40
+    Width = 200
+    BorderSpacing.Left = 24
+    BorderSpacing.Top = 0
+    Caption = 'First sector'
+    FocusControl = edFSec
+  end
+  object edFSec: TCalcEditWithButton
+    AnchorSideLeft.Control = Label3
+    AnchorSideTop.Control = cbSectorSize
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 20
+    Top = 40
+    Width = 200
+    Height = 23
+    Anchors = [akTop, akLeft, akRight]
+    BorderSpacing.Left = 0
+    BorderSpacing.Top = 0
+    BorderSpacing.Right = 20
+    TabOrder = 4
+    Text = '0'
+    OnChange = edFSecChange
+  end
+  object Label1: TLabel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = cbSectorSize
+    AnchorSideTop.Side = asrBottom
+    Left = 20
+    Top = 40
+    Width = 200
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 12
+    Caption = 'Sectors to load at a time'
+    FocusControl = edCSec
+  end
+  object edCSec: TCalcEditWithButton
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Label1
+    AnchorSideTop.Side = asrBottom
+    Left = 20
+    Top = 40
+    Width = 170
+    Height = 23
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 4
+    TabOrder = 5
+    Text = '1'
+    OnChange = edCSecChange
+  end
+  object cbReadOnly: TCheckBox
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = edCSec
+    AnchorSideTop.Side = asrBottom
+    Left = 20
+    Top = 40
+    Width = 200
+    BorderSpacing.Left = 20
+    BorderSpacing.Top = 16
+    TabOrder = 6
+    Caption = 'Read-only'
+  end
+  object pnFooter: TTHFooter
+    Left = 0
+    Top = 177
+    Width = 480
+    Height = 64
+    TabOrder = 13
+    object btnOK: TTHButton
+      Default = True
+      Enabled = False
+      ModalResult = 1
+      TabOrder = 0
+    end
+    object btnCancel: TTHButton
+      Cancel = True
+      ModalResult = 2
+      TabOrder = 1
+    end
+    object btnHelp: TTHButton
+      TabOrder = 2
+      Tag = 1
+    end
+  end
+end

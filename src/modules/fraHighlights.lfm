@@ -1,0 +1,234 @@
+object HighlightSettings: THighlightSettings
+  Left = 0
+  Height = 520
+  Top = 0
+  Width = 660
+  ClientHeight = 520
+  ClientWidth = 660
+  Color = clBtnFace
+  ParentColor = False
+  TabOrder = 0
+  object Label1: TLabel
+    Left = 24
+    Top = 8
+    Caption = 'Values'
+  end
+  object btnUp: TTHButton
+    Left = 404
+    Top = 66
+    Width = 112
+    Height = 32
+    OnClick = btnUpClick
+    Caption = 'Move up'
+    TabOrder = 3
+  end
+  object btnDown: TTHButton
+    Left = 524
+    Top = 66
+    Width = 112
+    Height = 32
+    OnClick = btnDownClick
+    Caption = 'Move down'
+    TabOrder = 4
+  end
+  object btnDelete: TTHButton
+    Left = 524
+    Top = 28
+    Width = 112
+    Height = 32
+    OnClick = btnDeleteClick
+    Caption = 'Delete'
+    TabOrder = 2
+  end
+  object btnClear: TTHButton
+    Left = 404
+    Top = 142
+    Width = 112
+    Height = 32
+    OnClick = btnClearClick
+    Caption = 'Clear all'
+    TabOrder = 7
+  end
+  object btnNew: TTHButton
+    Left = 404
+    Top = 28
+    Width = 112
+    Height = 32
+    OnClick = btnNewClick
+    Caption = 'New'
+    TabOrder = 1
+  end
+  object Label3: TLabel
+    Left = 24
+    Top = 416
+    Caption = 'Text'
+  end
+  object Label4: TLabel
+    Left = 300
+    Top = 416
+    Caption = 'Background'
+  end
+  object Label2: TLabel
+    Left = 24
+    Top = 188
+    Caption = 'Data'
+  end
+  object btnOpen: TTHButton
+    Left = 404
+    Top = 104
+    Width = 112
+    Height = 32
+    OnClick = btnOpenClick
+    Caption = 'Open...'
+    TabOrder = 5
+  end
+  object btnSave: TTHButton
+    Left = 524
+    Top = 104
+    Width = 112
+    Height = 32
+    OnClick = btnSaveClick
+    Caption = 'Save...'
+    TabOrder = 6
+  end
+  object lvItems: TTHListView
+    Left = 24
+    Top = 28
+    Width = 368
+    Height = 148
+    Columns = <
+      item
+        Width = -2
+      end>
+    HideSelection = False
+    ReadOnly = True
+    RowSelect = True
+    ShowColumnHeaders = False
+    ViewStyle = vsReport
+    OnSelectItem = lvItemsSelectItem
+    OnPaintItem = lvItemsPaintItem
+    TabOrder = 0
+  end
+  object cbFore: TTHColorPicker
+    Left = 24
+    Top = 436
+    Width = 240
+    Height = 23
+    Style = [cbStandardColors, cbExtendedColors, cbSystemColors, cbIncludeNone, cbCustomColor, cbPrettyNames]
+    OnSelect = cbForeSelect
+    TabOrder = 11
+  end
+  object cbBack: TTHColorPicker
+    Left = 300
+    Top = 436
+    Width = 240
+    Height = 23
+    Style = [cbStandardColors, cbExtendedColors, cbSystemColors, cbIncludeNone, cbCustomColor, cbPrettyNames]
+    OnSelect = cbBackSelect
+    TabOrder = 12
+  end
+  object pnHex: TPanel
+    Left = 24
+    Height = 60
+    Top = 208
+    Width = 612
+    BevelOuter = bvNone
+    TabOrder = 8
+  end
+  object lbHeadKind: TLabel
+    Left = 24
+    Top = 280
+    Caption = 'Pattern matching'
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    Font.Style = []
+    ParentFont = False
+  end
+  object pnKind: TPanel
+    Left = 24
+    Height = 22
+    Top = 308
+    Width = 612
+    BevelOuter = bvNone
+    TabOrder = 9
+    object rbSequence: TRadioButton
+      AutoSize = False
+      Left = 0
+      Top = 1
+      Width = 220
+      Height = 20
+      Caption = 'Whole sequence'
+      OnClick = rbKindClick
+      TabOrder = 0
+    end
+    object rbAny: TRadioButton
+      AutoSize = False
+      Left = 246
+      Top = 1
+      Width = 220
+      Height = 20
+      Caption = 'Any of these bytes'
+      OnClick = rbKindClick
+      TabOrder = 1
+    end
+  end
+  object lbHeadPane: TLabel
+    Left = 24
+    Top = 348
+    Caption = 'Pane to colorize'
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    Font.Style = []
+    ParentFont = False
+  end
+  object pnPane: TPanel
+    Left = 24
+    Height = 22
+    Top = 376
+    Width = 612
+    BevelOuter = bvNone
+    TabOrder = 10
+    object rbBothPanes: TRadioButton
+      AutoSize = False
+      Left = 0
+      Top = 1
+      Width = 150
+      Height = 20
+      Caption = 'Both panes'
+      OnClick = rbPaneClick
+      TabOrder = 0
+    end
+    object rbHexPane: TRadioButton
+      AutoSize = False
+      Left = 164
+      Top = 1
+      Width = 150
+      Height = 20
+      Caption = 'Hex pane only'
+      OnClick = rbPaneClick
+      TabOrder = 1
+    end
+    object rbCharPane: TRadioButton
+      AutoSize = False
+      Left = 328
+      Top = 1
+      Width = 150
+      Height = 20
+      Caption = 'Char pane only'
+      OnClick = rbPaneClick
+      TabOrder = 2
+    end
+  end
+  object cbBold: TCheckBox
+    AutoSize = False
+    Left = 564
+    Top = 437
+    Width = 72
+    Height = 20
+    Caption = 'Bold'
+    OnClick = cbBoldClick
+    TabOrder = 13
+  end
+end

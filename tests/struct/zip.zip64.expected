@@ -1,0 +1,136 @@
+Tiny Hexer Structure
+
+Zip archive file structure:
+
+File: 'zip.zip64.bin'
+Position: 0x00000000
+
+Local file header at 0x00000000:
+
+ DWORD HeaderSig       'PK' 0x03 0x04  (0x04034B50)
+ Word  VersionNeed     0x002D
+ Word  Flag            0x0000
+ Word  ComprMethod     0x0008
+ Word  ModifTime       0x0800
+ Word  ModifDate       0x5D9F
+ DWORD CRC32           0x594248C1
+ DWORD ComprSize       0xFFFFFFFF      (4294967295 bytes)
+ DWORD UncomprSize     0xFFFFFFFF      (4294967295 bytes)
+ Word  FileNameLen     0x0007
+ Word  ExtraLen        0x0014
+
+7 byte(s) of filename  'big.txt'
+20 byte(s) of extra data       '....,...............'
+ QWORD ComprSize       0x000000000000000C      (12 bytes)
+ QWORD UncomprSize     0x000000000000012C      (300 bytes)
+12 byte(s) of compressed data
+
+Local file header at 0x00000045:
+
+ DWORD HeaderSig       'PK' 0x03 0x04  (0x04034B50)
+ Word  VersionNeed     0x002D
+ Word  Flag            0x0008
+ Word  ComprMethod     0x0008
+ Word  ModifTime       0x0800
+ Word  ModifDate       0x5D9F
+ DWORD CRC32           0x00000000
+ DWORD ComprSize       0xFFFFFFFF      (4294967295 bytes)
+ DWORD UncomprSize     0xFFFFFFFF      (4294967295 bytes)
+ Word  FileNameLen     0x000A
+ Word  ExtraLen        0x0014
+
+10 byte(s) of filename 'stream.txt'
+20 byte(s) of extra data       '....................'
+ QWORD ComprSize       0x0000000000000000      (0 bytes)
+ QWORD UncomprSize     0x0000000000000000      (0 bytes)
+11 byte(s) of compressed data
+
+Data descriptor at 0x0000008C:
+
+ DWORD HeaderSig       'PK' 0x07 0x08  (0x08074B50)
+ DWORD CRC32           0x00B0F2C6
+ QWORD ComprSize       0x000000000000000B      (11 bytes)
+ QWORD UncomprSize     0x0000000000000036      (54 bytes)
+
+Central file header at 0x000000A4:
+
+ DWORD HeaderSig       'PK' 0x01 0x02  (0x02014B50)
+ Word  VersionBy       0x002D
+ Word  VersionNeed     0x002D
+ Word  Flag            0x0000
+ Word  ComprMethod     0x0008
+ Word  ModifTime       0x0800
+ Word  ModifDate       0x5D9F
+ DWORD CRC32           0x594248C1
+ DWORD ComprSize       0xFFFFFFFF      (4294967295 bytes)
+ DWORD UncomprSize     0xFFFFFFFF      (4294967295 bytes)
+ Word  FileNameLen     0x0007
+ Word  ExtraLen        0x001C
+ Word  FileComLen      0x0000
+ Word  DiskStart       0x0000
+ Word  IntFileAttr     0x0000
+ DWORD ExtFileAttr     0x00000000
+ DWORD RelOfLoc        0xFFFFFFFF
+
+7 byte(s) of filename  'big.txt'
+28 byte(s) of extra data       '....,.......................'
+ QWORD ComprSize       0x000000000000000C      (12 bytes)
+ QWORD UncomprSize     0x000000000000012C      (300 bytes)
+ QWORD RelOfLoc        0x0000000000000000
+
+Central file header at 0x000000F5:
+
+ DWORD HeaderSig       'PK' 0x01 0x02  (0x02014B50)
+ Word  VersionBy       0x002D
+ Word  VersionNeed     0x002D
+ Word  Flag            0x0008
+ Word  ComprMethod     0x0008
+ Word  ModifTime       0x0800
+ Word  ModifDate       0x5D9F
+ DWORD CRC32           0x00B0F2C6
+ DWORD ComprSize       0xFFFFFFFF      (4294967295 bytes)
+ DWORD UncomprSize     0xFFFFFFFF      (4294967295 bytes)
+ Word  FileNameLen     0x000A
+ Word  ExtraLen        0x001C
+ Word  FileComLen      0x0000
+ Word  DiskStart       0x0000
+ Word  IntFileAttr     0x0000
+ DWORD ExtFileAttr     0x00000000
+ DWORD RelOfLoc        0xFFFFFFFF
+
+10 byte(s) of filename 'stream.txt'
+28 byte(s) of extra data       '....6...............E.......'
+ QWORD ComprSize       0x000000000000000B      (11 bytes)
+ QWORD UncomprSize     0x0000000000000036      (54 bytes)
+ QWORD RelOfLoc        0x0000000000000045
+
+Zip64 end of central directory at 0x00000149:
+
+ DWORD HeaderSig       'PK' 0x06 0x06  (0x06064B50)
+ QWORD RecordSize      0x000000000000002C      (44 bytes)
+ Word  VersionBy       0x002D
+ Word  VersionNeed     0x002D
+ DWORD ThisDiskNo      0x00000000
+ DWORD CDiskNo         0x00000000
+ QWORD CEntries        0x0000000000000002      (2 entries)
+ QWORD Entries         0x0000000000000002      (2 entries)
+ QWORD CSize           0x00000000000000A5
+ QWORD COfs            0x00000000000000A4
+
+Zip64 end of central directory locator at 0x00000181:
+
+ DWORD HeaderSig       'PK' 0x06 0x07  (0x07064B50)
+ DWORD EDiskNo         0x00000000
+ QWORD EOfs            0x0000000000000149
+ DWORD Disks           0x00000001
+
+End Of Central file header at 0x00000195:
+
+ DWORD HeaderSig       'PK' 0x05 0x06  (0x06054B50)
+ Word  ThisDiskNo      0x0000
+ Word  CDiskNo         0x0000
+ Word  CEntries        0xFFFF          (65535 entries)
+ Word  Entries         0xFFFF          (65535 entries)
+ DWORD CSize           0xFFFFFFFF
+ DWORD COfs            0xFFFFFFFF
+ Word  CommentLen      0x0000

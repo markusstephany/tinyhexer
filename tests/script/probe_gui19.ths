@@ -1,0 +1,157 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+option globalvars, 1
+= GUI functions: ONCREATE, sets, KEY/SHIFT, GUIEXISTS, class name
+var o file
+var h longword
+var r longword
+var cnt_create longword
+o = fileopen(envparse('%TH_OUT%'),'c')
+errorhandler e0
+h = GuiCreate('FORM', 'g1', 'BorderIcons', 3, 'OnCreate', 'h_create', 'Caption', 'T')
+fileWrite o, '0 '+dec(cnt_create)+' '+text(GuiGetProp('g1', 'bordericons'))+"\r\n"
+goto n0
+@@e0
+fileWrite o, '0 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n0
+errorhandler e1
+GuiSetProp('g1', 'fontstyle', 5)
+fileWrite o, '1 '+text(GuiGetProp('g1', 'fontstyle'))+"\r\n"
+goto n1
+@@e1
+fileWrite o, '1 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n1
+errorhandler e2
+fileWrite o, '2 '+text(GuiGetProp('g1', 'key'))+' '+text(GuiGetProp('g1', 'shift'))+"\r\n"
+goto n2
+@@e2
+fileWrite o, '2 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n2
+errorhandler e3
+fileWrite o, '3 '+dec(GuiExists('nix.y'))+"\r\n"
+goto n3
+@@e3
+fileWrite o, '3 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n3
+errorhandler e4
+h = GuiCreate('BLUBB', 'g1.x')
+fileWrite o, '4 '+dec(h)+"\r\n"
+goto n4
+@@e4
+fileWrite o, '4 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n4
+errorhandler e5
+GuiSetProp('g1', 'bordericons', 99)
+fileWrite o, '5 kein Fehler '+text(GuiGetProp('g1', 'bordericons'))+"\r\n"
+goto n5
+@@e5
+fileWrite o, '5 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n5
+h = GuiCreate('LISTBOX', 'g1.l', 'Items', "a\r\nb")
+h = GuiCreate('COMBOBOX', 'g1.c', 'Items', "a\r\nb")
+errorhandler e30
+h = GuiCreate('MEMO', 'g1.m', 'Text', "a\r\nb")
+fileWrite o, '30 memo '+text(GuiGetItemCount('g1.m'))+' '+text(GuiGetProp('g1.m', 'text'))+"\r\n"
+goto n30
+@@e30
+fileWrite o, '30 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n30
+h = GuiCreate('RADIOGROUP', 'g1.r', 'Items', "a\r\nb")
+errorhandler e10
+fileWrite o, '10 l get '+text(GuiGetItem('g1.l', 5))+"\r\n"
+goto n10
+@@e10
+fileWrite o, '10 l get ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n10
+errorhandler e11
+fileWrite o, '11 l set '+text(GuiSetItem('g1.l', 5, 'z'))+"\r\n"
+goto n11
+@@e11
+fileWrite o, '11 l set ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n11
+errorhandler e12
+fileWrite o, '12 l del '+text(GuiDeleteItem('g1.l', 5))+"\r\n"
+goto n12
+@@e12
+fileWrite o, '12 l del ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n12
+errorhandler e13
+fileWrite o, '13 c get '+text(GuiGetItem('g1.c', 5))+"\r\n"
+goto n13
+@@e13
+fileWrite o, '13 c get ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n13
+errorhandler e14
+fileWrite o, '14 c set '+text(GuiSetItem('g1.c', 5, 'z'))+"\r\n"
+goto n14
+@@e14
+fileWrite o, '14 c set ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n14
+errorhandler e15
+fileWrite o, '15 c del '+text(GuiDeleteItem('g1.c', 5))+"\r\n"
+goto n15
+@@e15
+fileWrite o, '15 c del ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n15
+errorhandler e16
+fileWrite o, '16 m get '+text(GuiGetItem('g1.m', 5))+"\r\n"
+goto n16
+@@e16
+fileWrite o, '16 m get ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n16
+errorhandler e17
+fileWrite o, '17 m set '+text(GuiSetItem('g1.m', 5, 'z'))+"\r\n"
+goto n17
+@@e17
+fileWrite o, '17 m set ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n17
+errorhandler e18
+fileWrite o, '18 m del '+text(GuiDeleteItem('g1.m', 5))+"\r\n"
+goto n18
+@@e18
+fileWrite o, '18 m del ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n18
+errorhandler e19
+fileWrite o, '19 r get '+text(GuiGetItem('g1.r', 5))+"\r\n"
+goto n19
+@@e19
+fileWrite o, '19 r get ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n19
+errorhandler e20
+fileWrite o, '20 r set '+text(GuiSetItem('g1.r', 5, 'z'))+"\r\n"
+goto n20
+@@e20
+fileWrite o, '20 r set ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n20
+errorhandler e21
+fileWrite o, '21 r del '+text(GuiDeleteItem('g1.r', 5))+"\r\n"
+goto n21
+@@e21
+fileWrite o, '21 r del ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n21
+errorhandler e22
+h = GuiCreate('FORM', 'm2', 'BorderStyle', 3, 'ClientWidth', 100, 'ClientHeight', 50, 'OnShow', 'm2_show')
+r = GuiShowModal('m2')
+fileWrite o, '22 modal '+dec(r)+"\r\n"
+goto n22
+@@e22
+fileWrite o, '22 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n22
+errorhandler e99
+GuiDestroy('m2')
+@@e99
+errorhandler e6
+GuiDestroy('g1')
+@@e6
+fileWrite o, "END\r\n"
+fileclose o
+end
+@@m2_show
+GuiSetProp('m2', 'modalresult', 5)
+return
+@@h_create
+inc cnt_create, 1
+return

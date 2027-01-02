@@ -1,0 +1,147 @@
+none: 0 0 []
+different: 1
+order: 1
+current: 1
+title: 1
+switched: 1
+open already: 1
+no window: 0
+written, not in front: 1
+content: second
+saved: 1 1
+closed: []
+gone: 1
+gone: 1
+not used again: 1
+---
+VAR ed_p FILE
+VAR w1 LONGWORD
+VAR w2 LONGWORD
+VAR w3 LONGWORD
+ed_p = FILEOPEN("::editor", "w")
+CURRENTFILE="OUT.a.bin"
+w1 = CURRENTWINDOW
+FILESETPROP ed_p "CharacterMode" 1
+FILESETPROP ed_p "InsertMode" 1
+FILESETPROP ed_p "BytesPerRow" 16
+FILESETPROP ed_p "BytesPerColumn" 2
+FILESETPROP ed_p "InCharField" 0
+FILESETPROP ed_p "SelStart" 0
+FILESETPROP ed_p "SelCount" 4
+FILESETPROP ed_p "CursorPos" 4
+w2 = EXTERN("CMD.ProcessReadMemory", "tinyhexer.exe", 2147352576, 16, 0)
+FILESETPROP ed_p "CharacterMode" 1
+FILESETPROP ed_p "InsertMode" 0
+FILESETPROP ed_p "BytesPerRow" 16
+FILESETPROP ed_p "BytesPerColumn" 2
+FILESETPROP ed_p "InCharField" 0
+FILESETPROP ed_p "SelStart" 0
+w3 = EXTERN("CMD.FileNew")
+FILESETPROP ed_p "CharacterMode" 1
+FILESETPROP ed_p "InsertMode" 1
+FILESETPROP ed_p "BytesPerRow" 16
+FILESETPROP ed_p "BytesPerColumn" 2
+FILESETPROP ed_p "InCharField" 0
+FILESETPROP ed_p "SelStart" 0
+!CMD.EditInsertNibble
+CURRENTWINDOW = w1
+FILESETPROP ed_p "CharacterMode" 1
+FILESETPROP ed_p "InsertMode" 1
+FILESETPROP ed_p "BytesPerRow" 16
+FILESETPROP ed_p "BytesPerColumn" 2
+FILESETPROP ed_p "InCharField" 0
+FILESETPROP ed_p "SelStart" 0
+FILESETPROP ed_p "SelCount" 4
+FILESETPROP ed_p "CursorPos" 4
+!CMD.EditSelectAll
+CURRENTWINDOW = w3
+FILESETPROP ed_p "CharacterMode" 1
+FILESETPROP ed_p "InsertMode" 1
+FILESETPROP ed_p "BytesPerRow" 16
+FILESETPROP ed_p "BytesPerColumn" 2
+FILESETPROP ed_p "InCharField" 0
+FILESETPROP ed_p "SelStart" 0
+FILESETPROP ed_p "SelCount" 1
+!CMD.FileSaveAs "OUT.b.bin"
+CURRENTWINDOW = w2
+FILESETPROP ed_p "CharacterMode" 1
+FILESETPROP ed_p "InsertMode" 0
+FILESETPROP ed_p "BytesPerRow" 16
+FILESETPROP ed_p "BytesPerColumn" 2
+FILESETPROP ed_p "InCharField" 0
+FILESETPROP ed_p "SelStart" 0
+!CMD.EditSelectAll
+CURRENTWINDOW = w3
+FILESETPROP ed_p "CharacterMode" 1
+FILESETPROP ed_p "InsertMode" 1
+FILESETPROP ed_p "BytesPerRow" 16
+FILESETPROP ed_p "BytesPerColumn" 2
+FILESETPROP ed_p "InCharField" 0
+FILESETPROP ed_p "SelStart" 0
+FILESETPROP ed_p "SelCount" 1
+!CMD.EditSelectAll
+CURRENTWINDOW = w1
+FILESETPROP ed_p "CharacterMode" 1
+FILESETPROP ed_p "InsertMode" 1
+FILESETPROP ed_p "BytesPerRow" 16
+FILESETPROP ed_p "BytesPerColumn" 2
+FILESETPROP ed_p "InCharField" 0
+FILESETPROP ed_p "SelStart" 0
+FILESETPROP ed_p "SelCount" 4
+FILESETPROP ed_p "CursorPos" 4
+!CMD.EditSelectAll
+FILECLOSE ed_p
+---
+VAR ed_p FILE
+ed_p = FILEOPEN("::editor", "w")
+CURRENTFILE="OUT.a.bin"
+FILESETPROP ed_p "CharacterMode" 1
+FILESETPROP ed_p "InsertMode" 1
+FILESETPROP ed_p "BytesPerRow" 16
+FILESETPROP ed_p "BytesPerColumn" 2
+FILESETPROP ed_p "InCharField" 0
+FILESETPROP ed_p "SelStart" 0
+FILESETPROP ed_p "SelCount" 4
+FILESETPROP ed_p "CursorPos" 4
+!CMD.FileNew
+FILESETPROP ed_p "CharacterMode" 1
+FILESETPROP ed_p "InsertMode" 1
+FILESETPROP ed_p "BytesPerRow" 16
+FILESETPROP ed_p "BytesPerColumn" 2
+FILESETPROP ed_p "InCharField" 0
+FILESETPROP ed_p "SelStart" 0
+FILECLOSE ed_p
+---
+VAR ed_p FILE
+ed_p = FILEOPEN("::editor", "w")
+FILESETPROP ed_p "CharacterMode" 1
+FILESETPROP ed_p "InsertMode" 1
+FILESETPROP ed_p "BytesPerRow" 16
+FILESETPROP ed_p "BytesPerColumn" 2
+FILESETPROP ed_p "InCharField" 0
+FILESETPROP ed_p "SelStart" 0
+!CMD.EditInsertNibble
+FILECLOSE ed_p
+---
+VAR ed_p FILE
+VAR w1 LONGWORD
+ed_p = FILEOPEN("::editor", "w")
+w1 = CURRENTWINDOW
+FILESETPROP ed_p "CharacterMode" 1
+FILESETPROP ed_p "InsertMode" 1
+FILESETPROP ed_p "BytesPerRow" 16
+FILESETPROP ed_p "BytesPerColumn" 2
+FILESETPROP ed_p "InCharField" 0
+FILESETPROP ed_p "SelStart" 0
+FILESETPROP ed_p "SelCount" 1
+!CMD.FileNew
+CURRENTWINDOW = w1
+FILESETPROP ed_p "CharacterMode" 1
+FILESETPROP ed_p "InsertMode" 1
+FILESETPROP ed_p "BytesPerRow" 16
+FILESETPROP ed_p "BytesPerColumn" 2
+FILESETPROP ed_p "InCharField" 0
+FILESETPROP ed_p "SelStart" 0
+FILESETPROP ed_p "SelCount" 1
+!CMD.EditSelectAll
+FILECLOSE ed_p

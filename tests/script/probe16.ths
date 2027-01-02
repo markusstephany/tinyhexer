@@ -1,0 +1,33 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+var o file
+var e file
+var w file
+var r text
+!CMD.FileOpen envparse('%PROBE_DIR%')+'\src16.bin'
+e = fileopen('::current','r')
+o = fileopen(envparse('%TH_OUT%'),'c')
+fileWrite o, "A:"
+fileWrite o, e
+r = "\r\n"
+errorhandler e2
+w = fileopen('::browser','w')
+fileWrite o, w
+r = r+"b2 ok\r\n"
+goto n2
+@@e2
+r = r+'b2 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n2
+errorhandler e3
+w = fileopen('::current','w')
+fileWrite o, w
+r = r+"b3 ok\r\n"
+goto n3
+@@e3
+r = r+'b3 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n3
+fileWrite o, r+"END\r\n"
+fileclose o

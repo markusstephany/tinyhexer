@@ -1,0 +1,767 @@
+option title, "Windows program (.exe, .dll, .sys)"
+=
+=	Tiny Hexer script for Windows programs and libraries (PE), also of .NET
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Programs"
+option detect, "0: 'MZ'"
+require 'structview.ths'
+
+call sv_open
+
+var a word d longword n text i sigqword j sigqword k sigqword m sigqword p sigqword q sigqword s sigqword t text
+var pe sigqword wide byte sects sigqword opt sigqword rva sigqword o sigqword limit sigqword
+= sections: address, size, position of the data. dirs: address and size
+var sections file dirs file cnt sigqword
+limit = 1000
+sections = fileopen('::buffer', 'c')
+dirs = fileopen('::buffer', 'c')
+call sv_need, 64
+fileread editor a
+if a != 0x5A4D
+  error 'This is no executable file (the signature MZ is missing)'
+endif
+fileseek editor, start
+call sv_browser, 'Windows executable'
+filewrite browser "DOS header\n"
+call sv_text, 'e_magic', 2
+call sv_word, 'e_cblp'
+call sv_word, 'e_cp'
+call sv_word, 'e_crlc'
+call sv_word, 'e_cparhdr'
+call sv_word, 'e_minalloc'
+call sv_word, 'e_maxalloc'
+call sv_word, 'e_ss'
+call sv_word, 'e_sp'
+call sv_word, 'e_csum'
+call sv_word, 'e_ip'
+call sv_word, 'e_cs'
+call sv_word, 'e_lfarlc'
+call sv_word, 'e_ovno'
+call sv_hex, 'e_res', 8
+call sv_word, 'e_oemid'
+call sv_word, 'e_oeminfo'
+call sv_hex, 'e_res2', 20
+call sv_long, 'e_lfanew'
+pe = start + sv_v
+d = 0
+if (pe + 24) <= loaded
+  fileseek editor, pe
+  fileread editor d
+endif
+if d != 0x4550
+  filewrite browser "\n  There is no PE header, this is a program for DOS or 16 bit Windows\n"
+  call sv_close
+  end
+endif
+
+fileseek editor, pe
+filewrite browser "\nFile header\n"
+call sv_text, 'Signature', 4
+call sv_word, 'Machine'
+n = 'unknown'
+if sv_v == 0x14C: n = 'x86': endif
+if sv_v == 0x8664: n = 'x64': endif
+if sv_v == 0x1C0: n = 'ARM': endif
+if sv_v == 0x1C4: n = 'ARM (Thumb-2)': endif
+if sv_v == 0xAA64: n = 'ARM64': endif
+if sv_v == 0x200: n = 'Itanium': endif
+call sv_line, '  meaning', n
+call sv_word, 'NumberOfSections'
+sects = sv_v
+call sv_long, 'TimeDateStamp'
+call sv_time, UNIX64_VALUE
+call sv_long, 'PointerToSymbolTable'
+call sv_long, 'NumberOfSymbols'
+call sv_word, 'SizeOfOptionalHeader'
+opt = sv_v
+call sv_word, 'Characteristics'
+n = 'program'
+if (sv_v and 0x2000) != 0: n = 'library (DLL)': endif
+if (sv_v and 2) == 0: n = 'object file': endif
+call sv_line, '  meaning', n
+p = filepos(editor)
+if opt >= 96
+  call optional
+endif
+fileseek editor, (p + opt)
+i = 1
+while i <= sects
+  call section
+  i = i + 1
+endwhile
+call exports
+call imports
+call dotnet
+call sv_close
+end
+
+= name: a longword, or 64 bit in PE32+
+@@addr
+if wide
+  call sv_quad
+else
+  call sv_long
+endif
+return
+
+@@optional
+filewrite browser "\nOptional header\n"
+call sv_word, 'Magic'
+wide = 0
+n = 'PE32 (32 bit)'
+if sv_v == 0x20B: wide = 1: n = 'PE32+ (64 bit)': endif
+call sv_line, '  meaning', n
+call sv_byte, 'MajorLinkerVersion'
+call sv_byte, 'MinorLinkerVersion'
+call sv_long, 'SizeOfCode'
+call sv_long, 'SizeOfInitializedData'
+call sv_long, 'SizeOfUninitializedData'
+call sv_long, 'AddressOfEntryPoint'
+call sv_long, 'BaseOfCode'
+if wide == 0: call sv_long, 'BaseOfData': endif
+call addr, 'ImageBase'
+call sv_long, 'SectionAlignment'
+call sv_long, 'FileAlignment'
+call sv_word, 'MajorOSVersion'
+call sv_word, 'MinorOSVersion'
+call sv_word, 'MajorImageVersion'
+call sv_word, 'MinorImageVersion'
+call sv_word, 'MajorSubsystemVersion'
+call sv_word, 'MinorSubsystemVersion'
+call sv_long, 'Win32VersionValue'
+call sv_long, 'SizeOfImage'
+call sv_long, 'SizeOfHeaders'
+call sv_long, 'CheckSum'
+call sv_word, 'Subsystem'
+n = 'unknown'
+if sv_v == 1: n = 'driver': endif
+if sv_v == 2: n = 'Windows': endif
+if sv_v == 3: n = 'Windows console': endif
+if sv_v == 9: n = 'Windows CE': endif
+if (sv_v >= 10) and (sv_v <= 13): n = 'EFI': endif
+if sv_v == 16: n = 'boot program': endif
+call sv_line, '  meaning', n
+call sv_word, 'DllCharacteristics'
+call addr, 'SizeOfStackReserve'
+call addr, 'SizeOfStackCommit'
+call addr, 'SizeOfHeapReserve'
+call addr, 'SizeOfHeapCommit'
+call sv_long, 'LoaderFlags'
+call sv_long, 'NumberOfRvaAndSizes'
+cnt = sv_v
+if cnt > 16: cnt = 16: endif
+filewrite browser "\nData directories (address, size)\n"
+i = 0
+while i < cnt
+  call sv_need, 8
+  call dirname
+  call sv_name, n
+  fileread editor sv_d
+  filewrite browser sv_d
+  filewrite dirs sv_d
+  fileread editor sv_d
+  filewrite browser "  ",sv_d,"\n"
+  filewrite dirs sv_d
+  i = i + 1
+endwhile
+return
+
+@@dirname
+n = 'Reserved'
+if i == 0: n = 'Exports': endif
+if i == 1: n = 'Imports': endif
+if i == 2: n = 'Resources': endif
+if i == 3: n = 'Exceptions': endif
+if i == 4: n = 'Certificates': endif
+if i == 5: n = 'Relocations': endif
+if i == 6: n = 'Debug': endif
+if i == 7: n = 'Architecture': endif
+if i == 8: n = 'Global pointer': endif
+if i == 9: n = 'Thread local storage': endif
+if i == 10: n = 'Load configuration': endif
+if i == 11: n = 'Bound imports': endif
+if i == 12: n = 'Import addresses': endif
+if i == 13: n = 'Delayed imports': endif
+if i == 14: n = '.NET header': endif
+return
+
+@@section
+filewrite browser "\nSection ",dec(i),"\n"
+call sv_text, 'Name', 8
+call sv_long, 'VirtualSize'
+s = sv_v
+call sv_long, 'VirtualAddress'
+rva = sv_v
+call sv_long, 'SizeOfRawData'
+q = sv_v
+if q > s: s = q: endif
+call sv_long, 'PointerToRawData'
+filewrite sections rva
+filewrite sections s
+filewrite sections sv_v
+if (q > 0) and (sv_v > 0): call sv_link, 'Data', (start + sv_v), q: endif
+call sv_long, 'PointerToRelocations'
+call sv_long, 'PointerToLinenumbers'
+call sv_word, 'NumberOfRelocations'
+call sv_word, 'NumberOfLinenumbers'
+call sv_long, 'Characteristics'
+n = ''
+if (sv_v and 0x20) != 0: n = n + 'code, ': endif
+if (sv_v and 0x40) != 0: n = n + 'data, ': endif
+if (sv_v and 0x80) != 0: n = n + 'data not in the file, ': endif
+if (sv_v and 0x40000000) != 0: n = n + 'readable, ': endif
+if (sv_v and 0x80000000) != 0: n = n + 'writable, ': endif
+if (sv_v and 0x20000000) != 0: n = n + 'executable, ': endif
+if textlen(n) > 2: call sv_line, '  meaning', textcopy(n, 1, (textlen(n) - 2)): endif
+return
+
+= o = where the address rva is in the file, -1: nowhere
+@@place
+pop rva
+var pl_i sigqword pl_a sigqword pl_s sigqword pl_o sigqword
+o = 0 - 1
+fileseek sections, 0
+pl_i = 0
+while pl_i < sects
+  fileread sections pl_a
+  fileread sections pl_s
+  fileread sections pl_o
+  if ((o < 0) and (pl_o > 0)) and ((rva >= pl_a) and (rva < (pl_a + pl_s)))
+    o = (start + pl_o) + (rva - pl_a)
+  endif
+  pl_i = pl_i + 1
+endwhile
+if o >= loaded: o = 0 - 1: endif
+return
+
+= number: rva, s = address and size of a data directory, o = its place or -1
+@@directory
+pop m
+rva = 0
+s = 0
+o = 0 - 1
+if m < cnt
+  fileseek dirs, (m * 8)
+  fileread dirs sv_d
+  rva = sv_d
+  fileread dirs sv_d
+  s = sv_d
+  if rva != 0: call place, rva: endif
+endif
+return
+
+= position: sv_o = the text up to a zero there, a link
+@@textat
+pop sv_p
+sv_t = ''
+if (sv_p >= 0) and (sv_p < loaded)
+  fileseek editor, sv_p
+  fileread editor sv_t
+endif
+sv_q = sv_p
+sv_c = textlen(sv_t)
+call sv_print
+if sv_c > 0: tagvar sv_o, sv_q, sv_c: endif
+return
+
+@@exports
+var funcs sigqword names sigqword ords sigqword obase sigqword nfuncs sigqword nnames sigqword
+call directory, 0
+if (o < 0) or ((o + 40) > loaded): return: endif
+fileseek editor, o
+filewrite browser "\nExports\n"
+call sv_long, 'Characteristics'
+call sv_long, 'TimeDateStamp'
+call sv_word, 'MajorVersion'
+call sv_word, 'MinorVersion'
+call sv_long, 'Name'
+p = filepos(editor)
+call place, sv_v
+call textat, o
+call sv_line, '  meaning', sv_o
+fileseek editor, p
+call sv_long, 'Base'
+obase = sv_v
+call sv_long, 'NumberOfFunctions'
+nfuncs = sv_v
+call sv_long, 'NumberOfNames'
+nnames = sv_v
+call sv_long, 'AddressOfFunctions'
+call place, sv_v
+funcs = o
+call sv_long, 'AddressOfNames'
+call place, sv_v
+names = o
+call sv_long, 'AddressOfNameOrdinals'
+call place, sv_v
+ords = o
+if (names < 0) or (ords < 0): return: endif
+if ((names + (nnames * 4)) > loaded) or ((ords + (nnames * 2)) > loaded): return: endif
+i = 0
+while (i < nnames) and (i < limit)
+  fileseek editor, (names + (i * 4))
+  fileread editor sv_d
+  fileseek editor, (ords + (i * 2))
+  fileread editor sv_w
+  call place, sv_d
+  call textat, o
+  filewrite browser "  ",dec(obase + sv_w)," ",sv_o,"\n"
+  i = i + 1
+endwhile
+if i < nnames: filewrite browser "  ... more names are not shown\n": endif
+return
+
+@@imports
+var first sigqword thunk sigqword iname sigqword more byte tq sigqword high sigqword
+call directory, 1
+if o < 0: return: endif
+j = o
+k = 1
+m = 0
+more = 1
+while more
+  if (j + 20) > loaded: return: endif
+  fileseek editor, j
+  fileread editor sv_d
+  first = sv_d
+  fileread editor sv_d
+  fileread editor sv_d
+  fileread editor sv_d
+  iname = sv_d
+  fileread editor sv_d
+  thunk = sv_d
+  if (iname == 0) or (thunk == 0)
+    more = 0
+  else
+    fileseek editor, j
+    filewrite browser "\nImport ",dec(k),"\n"
+    call sv_long, 'OriginalFirstThunk'
+    call sv_long, 'TimeDateStamp'
+    call sv_long, 'ForwarderChain'
+    call sv_long, 'Name'
+    call place, iname
+    call textat, o
+    call sv_line, '  meaning', sv_o
+    fileseek editor, (j + 16)
+    call sv_long, 'FirstThunk'
+    if first == 0: first = thunk: endif
+    call place, first
+    if o >= 0: call functions: endif
+  endif
+  j = j + 20
+  k = k + 1
+endwhile
+return
+
+= the functions of one library, from o on
+@@functions
+q = o
+tq = 1
+while tq != 0
+  if (q + 8) > loaded: return: endif
+  if m >= limit
+    filewrite browser "  ... more functions are not shown\n"
+    return
+  endif
+  fileseek editor, q
+  if wide
+    fileread editor tq
+    q = q + 8
+    high = (tq >> 32) and 0x80000000
+  else
+    fileread editor sv_d
+    tq = sv_d
+    q = q + 4
+    high = tq and 0x80000000
+  endif
+  if tq != 0
+    m = m + 1
+    if high != 0
+      filewrite browser "  number ",dec(tq and 0xFFFF),"\n"
+    else
+      call place, tq
+      if o >= 0
+        call textat, (o + 2)
+        filewrite browser "  ",sv_o,"\n"
+      endif
+    endif
+  endif
+endwhile
+return
+
+= the part of .net: header, streams and tables
+@@dotnet
+var meta sigqword msize sigqword streams sigqword tabs sigqword strs sigqword strsize sigqword
+tabs = 0 - 1
+strs = 0 - 1
+call directory, 14
+if (o < 0) or ((o + 72) > loaded): return: endif
+fileseek editor, o
+filewrite browser "\n.NET header\n"
+call sv_long, 'cb'
+call sv_word, 'MajorRuntimeVersion'
+call sv_word, 'MinorRuntimeVersion'
+call sv_long, 'MetaData'
+meta = sv_v
+call sv_long, '  size'
+msize = sv_v
+p = filepos(editor)
+call place, meta
+meta = o
+if meta >= 0: call sv_link, '  Data', meta, msize: endif
+fileseek editor, p
+call sv_long, 'Flags'
+n = ''
+if (sv_v and 1) != 0: n = n + 'only .NET code, ': endif
+if (sv_v and 2) != 0: n = n + '32 bit required, ': endif
+if (sv_v and 8) != 0: n = n + 'signed (strong name), ': endif
+if (sv_v and 0x20000) != 0: n = n + '32 bit preferred, ': endif
+if textlen(n) > 2: call sv_line, '  meaning', textcopy(n, 1, (textlen(n) - 2)): endif
+call sv_long, 'EntryPoint'
+call sv_long, 'Resources'
+call sv_long, '  size'
+call sv_long, 'StrongNameSignature'
+call sv_long, '  size'
+if (meta < 0) or ((meta + 20) > loaded): return: endif
+fileseek editor, meta
+fileread editor d
+if d != 0x424A5342
+  filewrite browser "  The metadata are damaged (the signature BSJB is missing)\n"
+  return
+endif
+fileseek editor, meta
+filewrite browser "\nMetadata\n"
+call sv_text, 'Signature', 4
+call sv_word, 'MajorVersion'
+call sv_word, 'MinorVersion'
+call sv_long, 'Reserved'
+call sv_long, 'Length of the version'
+if sv_v > 255: return: endif
+call sv_text, 'Version', sv_v
+call sv_word, 'Flags'
+call sv_word, 'Streams'
+streams = sv_v
+i = 1
+while i <= streams
+  call sv_need, 9
+  fileread editor sv_d
+  p = meta + sv_d
+  fileread editor sv_d
+  s = sv_d
+  q = filepos(editor)
+  fileread editor t
+  = the name is filled up to 4 bytes
+  fileseek editor, (q + (((textlen(t) + 4) / 4) * 4))
+  call sv_link, '  ' + t, p, s
+  if (t == '#~') or (t == '#-'): tabs = p: endif
+  if t == '#Strings': strs = p: strsize = s: endif
+  i = i + 1
+endwhile
+if ((tabs >= 0) and (strs >= 0)) and ((tabs + 24) <= loaded): call tables: endif
+return
+
+= the tables of the metadata. the columns of a row (see layout): 002 and 004 bytes,
+= S G B an index of a text, guid or blob, T of a row of that table, C of one of several
+@@tables
+var heaps byte valid sigqword rows file tpos file rsize file cols text col text colsize sigqword tn text big sigqword bits byte
+var tab sigqword row sigqword nrows sigqword rowlen sigqword at sigqword colno sigqword tlist text
+rows = fileopen('::buffer', 'c')
+tpos = fileopen('::buffer', 'c')
+rsize = fileopen('::buffer', 'c')
+fileseek editor, tabs
+filewrite browser "\nTables\n"
+call sv_long, 'Reserved'
+call sv_byte, 'MajorVersion'
+call sv_byte, 'MinorVersion'
+call sv_byte, 'HeapSizes'
+heaps = byte(sv_v)
+call sv_byte, 'Reserved'
+call sv_quad, 'Valid'
+valid = sv_v
+call sv_quad, 'Sorted'
+tab = 0
+while tab < 64
+  nrows = 0
+  if ((valid >> tab) and 1) != 0
+    call sv_need, 4
+    fileread editor sv_d
+    nrows = sv_d
+  endif
+  filewrite rows nrows
+  tab = tab + 1
+endwhile
+= with this bit a number follows that nobody needs
+if (heaps and 0x40) != 0: call sv_skip, 4: endif
+at = filepos(editor)
+filewrite browser "\nRows of the tables\n"
+tab = 0
+while tab < 64
+  call rowcount, tab
+  call layout, tab
+  rowlen = 0
+  i = 1
+  while i <= textlen(cols)
+    col = textcopy(cols, i, 3)
+    call columnsize
+    rowlen = rowlen + colsize
+    i = i + 3
+  endwhile
+  filewrite tpos at
+  filewrite rsize rowlen
+  if nrows > 0
+    call sv_name, tn + ' (' + hex(byte(tab), 0, 2) + ')'
+    n = dec(nrows)
+    if (rowlen > 0) and ((at + (nrows * rowlen)) <= loaded): tagvar n, at, (nrows * rowlen): endif
+    filewrite browser n,"\n"
+    if rowlen == 0
+      filewrite browser "  This table is unknown, the rest is not shown\n"
+      return
+    endif
+  endif
+  at = at + (nrows * rowlen)
+  tab = tab + 1
+endwhile
+if at > loaded
+  filewrite browser "  The tables end behind the end of the file\n"
+  return
+endif
+call list, 0x20, 'Assembly', 8, 2
+call list, 0x00, 'Module', 2, 0
+call list, 0x23, 'Used assemblies', 7, 1
+call list, 0x1A, 'Used libraries (DLL)', 1, 0
+call list, 0x28, 'Resources in the assembly', 3, 0
+call types
+return
+
+= nrows = rows of the table
+@@rowcount
+pop sv_c
+fileseek rows, (sv_c * 8)
+fileread rows nrows
+return
+
+= cols = the columns of the table, tn = its name
+@@layout
+pop sv_c
+cols = ''
+tn = 'unknown'
+if sv_c == 0x00: tn = 'Module': cols = '002S00G00G00G00': endif
+if sv_c == 0x01: tn = 'TypeRef': cols = 'C0BS00S00': endif
+if sv_c == 0x02: tn = 'TypeDef': cols = '004S00S00C00T04T06': endif
+if sv_c == 0x03: tn = 'FieldPtr': cols = 'T04': endif
+if sv_c == 0x04: tn = 'Field': cols = '002S00B00': endif
+if sv_c == 0x05: tn = 'MethodPtr': cols = 'T06': endif
+if sv_c == 0x06: tn = 'MethodDef': cols = '004002002S00B00T08': endif
+if sv_c == 0x07: tn = 'ParamPtr': cols = 'T08': endif
+if sv_c == 0x08: tn = 'Param': cols = '002002S00': endif
+if sv_c == 0x09: tn = 'InterfaceImpl': cols = 'T02C00': endif
+if sv_c == 0x0A: tn = 'MemberRef': cols = 'C05S00B00': endif
+if sv_c == 0x0B: tn = 'Constant': cols = '002C01B00': endif
+if sv_c == 0x0C: tn = 'CustomAttribute': cols = 'C02C0AB00': endif
+if sv_c == 0x0D: tn = 'FieldMarshal': cols = 'C03B00': endif
+if sv_c == 0x0E: tn = 'DeclSecurity': cols = '002C04B00': endif
+if sv_c == 0x0F: tn = 'ClassLayout': cols = '002004T02': endif
+if sv_c == 0x10: tn = 'FieldLayout': cols = '004T04': endif
+if sv_c == 0x11: tn = 'StandAloneSig': cols = 'B00': endif
+if sv_c == 0x12: tn = 'EventMap': cols = 'T02T14': endif
+if sv_c == 0x13: tn = 'EventPtr': cols = 'T14': endif
+if sv_c == 0x14: tn = 'Event': cols = '002S00C00': endif
+if sv_c == 0x15: tn = 'PropertyMap': cols = 'T02T17': endif
+if sv_c == 0x16: tn = 'PropertyPtr': cols = 'T17': endif
+if sv_c == 0x17: tn = 'Property': cols = '002S00B00': endif
+if sv_c == 0x18: tn = 'MethodSemantics': cols = '002T06C06': endif
+if sv_c == 0x19: tn = 'MethodImpl': cols = 'T02C07C07': endif
+if sv_c == 0x1A: tn = 'ModuleRef': cols = 'S00': endif
+if sv_c == 0x1B: tn = 'TypeSpec': cols = 'B00': endif
+if sv_c == 0x1C: tn = 'ImplMap': cols = '002C08S00T1A': endif
+if sv_c == 0x1D: tn = 'FieldRVA': cols = '004T04': endif
+if sv_c == 0x1E: tn = 'EncLog': cols = '004004': endif
+if sv_c == 0x1F: tn = 'EncMap': cols = '004': endif
+if sv_c == 0x20: tn = 'Assembly': cols = '004002002002002004B00S00S00': endif
+if sv_c == 0x21: tn = 'AssemblyProcessor': cols = '004': endif
+if sv_c == 0x22: tn = 'AssemblyOS': cols = '004004004': endif
+if sv_c == 0x23: tn = 'AssemblyRef': cols = '002002002002004B00S00S00B00': endif
+if sv_c == 0x24: tn = 'AssemblyRefProcessor': cols = '004T23': endif
+if sv_c == 0x25: tn = 'AssemblyRefOS': cols = '004004004T23': endif
+if sv_c == 0x26: tn = 'File': cols = '004S00B00': endif
+if sv_c == 0x27: tn = 'ExportedType': cols = '004004S00S00C09': endif
+if sv_c == 0x28: tn = 'ManifestResource': cols = '004004S00C09': endif
+if sv_c == 0x29: tn = 'NestedClass': cols = 'T02T02': endif
+if sv_c == 0x2A: tn = 'GenericParam': cols = '002002C0CS00': endif
+if sv_c == 0x2B: tn = 'MethodSpec': cols = 'C07B00': endif
+if sv_c == 0x2C: tn = 'GenericParamConstraint': cols = 'T2AC00': endif
+return
+
+= colsize = the bytes of the column col
+@@columnsize
+var ct text cx sigqword ck sigqword
+ct = textcopy(col, 1, 1)
+cx = sigqword(hex2num(textcopy(col, 2, 2)))
+if ct == '0': colsize = cx: return: endif
+colsize = 2
+if ct == 'S': if (heaps and 1) != 0: colsize = 4: endif: return: endif
+if ct == 'G': if (heaps and 2) != 0: colsize = 4: endif: return: endif
+if ct == 'B': if (heaps and 4) != 0: colsize = 4: endif: return: endif
+if ct == 'T'
+  fileseek rows, (cx * 8)
+  fileread rows big
+  if big > 65535: colsize = 4: endif
+  return
+endif
+= one of these tables, its number is in the lowest bits
+if cx == 0x00: bits = 2: tlist = '02011B': endif
+if cx == 0x01: bits = 2: tlist = '040817': endif
+if cx == 0x02: bits = 5: tlist = '0604010208090A000E1714111A1B20232627282A2C2B': endif
+if cx == 0x03: bits = 1: tlist = '0408': endif
+if cx == 0x04: bits = 2: tlist = '020620': endif
+if cx == 0x05: bits = 3: tlist = '02011A061B': endif
+if cx == 0x06: bits = 1: tlist = '1417': endif
+if cx == 0x07: bits = 1: tlist = '060A': endif
+if cx == 0x08: bits = 1: tlist = '0406': endif
+if cx == 0x09: bits = 2: tlist = '262327': endif
+if cx == 0x0A: bits = 3: tlist = '060A': endif
+if cx == 0x0B: bits = 2: tlist = '001A2301': endif
+if cx == 0x0C: bits = 1: tlist = '0206': endif
+ck = 1
+while ck <= textlen(tlist)
+  fileseek rows, (sigqword(hex2num(textcopy(tlist, ck, 2))) * 8)
+  fileread rows big
+  if big >= (65536 >> bits): colsize = 4: endif
+  ck = ck + 2
+endwhile
+return
+
+= table, row (from 1), column (from 1): sv_v = its value
+@@cell
+var ce_t sigqword ce_r sigqword ce_c sigqword ce_i sigqword ce_p sigqword
+pop ce_c
+pop ce_r
+pop ce_t
+fileseek tpos, (ce_t * 8)
+fileread tpos ce_p
+fileseek rsize, (ce_t * 8)
+fileread rsize ce_i
+ce_p = ce_p + ((ce_r - 1) * ce_i)
+call layout, ce_t
+ce_i = 1
+while ce_i <= ce_c
+  col = textcopy(cols, ((ce_i - 1) * 3) + 1, 3)
+  call columnsize
+  if ce_i < ce_c: ce_p = ce_p + colsize: endif
+  ce_i = ce_i + 1
+endwhile
+fileseek editor, ce_p
+if colsize == 2
+  fileread editor sv_w
+  sv_v = sv_w
+else
+  fileread editor sv_d
+  sv_v = sv_d
+endif
+return
+
+= table, row, column of a name: sv_o = the text
+@@cellname
+call cell
+if sv_v < strsize
+  call textat, (strs + sv_v)
+else
+  sv_o = '(damaged)'
+endif
+return
+
+= table, heading, column of the name, column of a version or 0
+@@list
+var li_t sigqword li_v sigqword li_n sigqword li_h text li_i sigqword
+pop li_v
+pop li_n
+pop li_h
+pop li_t
+call rowcount, li_t
+if nrows == 0: return: endif
+filewrite browser "\n",li_h,"\n"
+li_i = 1
+while li_i <= nrows
+  if li_i > limit
+    filewrite browser "  ... more are not shown\n"
+    return
+  endif
+  call cellname, li_t, li_i, li_n
+  filewrite browser "  ",sv_o
+  if li_v > 0
+    n = ''
+    i = 0
+    while i < 4
+      call cell, li_t, li_i, (li_v + i)
+      if i > 0: n = n + '.': endif
+      n = n + dec(sv_v)
+      i = i + 1
+    endwhile
+    filewrite browser "  version ",n
+  endif
+  filewrite browser "\n"
+  li_i = li_i + 1
+endwhile
+return
+
+= the types with their fields and methods
+@@types
+var ty sigqword ntypes sigqword members sigqword
+call rowcount, 2
+ntypes = nrows
+members = 0
+if ntypes == 0: return: endif
+filewrite browser "\nTypes with their fields and methods\n"
+ty = 1
+while ty <= ntypes
+  if (ty > limit) or (members > limit)
+    filewrite browser "  ... more are not shown\n"
+    return
+  endif
+  call cellname, 2, ty, 3
+  t = sv_t
+  call cellname, 2, ty, 2
+  if t != ''
+    n = sv_o
+    sv_t = t
+    call sv_print
+    filewrite browser "  ",n,"  in ",sv_o,"\n"
+  else
+    filewrite browser "  ",sv_o,"\n"
+  endif
+  call members_of, 4, 5, 2, 'field'
+  call members_of, 6, 6, 4, 'method'
+  ty = ty + 1
+endwhile
+return
+
+= table, column of its first row in the type, column of the name, kind
+@@members_of
+var mo_t sigqword mo_f sigqword mo_n sigqword mo_k text mo_i sigqword mo_e sigqword
+pop mo_k
+pop mo_n
+pop mo_f
+pop mo_t
+call cell, 2, ty, mo_f
+mo_i = sv_v
+call rowcount, mo_t
+mo_e = nrows + 1
+if ty < ntypes
+  call cell, 2, (ty + 1), mo_f
+  if sv_v < mo_e: mo_e = sv_v: endif
+endif
+if mo_i < 1: return: endif
+while (mo_i < mo_e) and (members <= limit)
+  call cellname, mo_t, mo_i, mo_n
+  filewrite browser "    ",mo_k," ",sv_o,"\n"
+  members = members + 1
+  mo_i = mo_i + 1
+endwhile
+return

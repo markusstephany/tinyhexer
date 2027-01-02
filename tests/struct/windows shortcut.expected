@@ -1,0 +1,59 @@
+Tiny Hexer Structure
+
+Windows Shortcut file structure:
+
+File: 'windows shortcut.bin'
+Position: 0x00000000
+
+-- Header --
+Signature:     0x0000004C ('L')
+GUID:          {00021401-0000-0000-C000-000000000046}
+
+Flags:         0x000000BE
+               LNK points to file or directory (0x02)
+               LNK contains description (0x04)
+               LNK contains a relative path string (0x08)
+               LNK contains a working path (0x10)
+               LNK contains command line arguments (0x20)
+               LNK contains unicode filenames (0x80)
+
+File Attr.:    0x00000020
+               FILE_ATTRIBUTE_ARCHIVE (0x20)
+
+Created:       0x01BF53EB256D4000 (2000-01-01 00:00:00 UTC)
+Modified:      0x01DA6AA23CE90000 (2024-02-29 00:00:00 UTC)
+Last Access:   0x019DB1DED53E8000 (1970-01-01 00:00:00 UTC)
+
+File size:     1234
+Icon index:    0 (Unused)
+ShowWnd:       SW_SHOWNORMAL (0x01)
+Hotkey:        0x00000000
+Reserved:      0000000000000000
+
+-- File Location info --
+Length:                0x00000049
+OffsetAfter:           0x0000001C
+Volume flags:          0x00000001 (Local file)
+Local vol offset:      0x0000001C
+Local base offset:     0x00000035
+Net vol offset:        0x00000000 (unused)
+Net base offset:       0x00000048 (unused)
+
+  -- Local volume table --
+  Length:              0x00000019
+  Volume type:         DRIVE_FIXED (0x03)
+  Volume serial:       0x12345678
+  Label offset:        0x00000010
+  Volume label:        TESTDISK
+
+Local path:            C:\Test\sample.txt
+
+Description:           A sample
+
+Relative path:         .\sample.txt
+
+Working directory:     C:\Test
+
+Cmdline:               /a
+
+Other data:            4 bytes

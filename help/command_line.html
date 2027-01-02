@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Command line</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Command line</h1>
+
+  <pre>tinyhexer.exe [options] [file ...]</pre>
+
+  <ul>
+    <li><b>file</b>: opens it</li>
+
+    <li><b>/p file</b>: prints it and ends, if nothing else is given</li>
+
+    <li><b>/s script.ths</b>: runs a script</li>
+
+    <li><b>/sp "arguments"</b>: arguments for the script, before /s. Single quotes for blanks: <code>tinyhexer.exe /sp "'my
+    file.txt' 100" /s script.ths</code>. The script reads them with <a href="script_functions.html#params">PARAMS()</a>.</li>
+
+    <li><a name="batch" id="batch"></a><b>/batch logfile</b>: no window. Messages go to the log file, questions are answered
+    with No or Cancel, Tiny Hexer ends afterwards. Exit code 1 after an error</li>
+
+    <li><b>/noed</b>: opens the files with "No editing". Write it first.</li>
+
+    <li><b>/newinst</b>: an instance of its own, even if "Allow multiple instances" is off</li>
+
+    <li><b>/nosettings</b>: neither reads nor saves settings, also an instance of its own</li>
+
+    <li><b>/n</b>: no empty window at the start</li>
+
+    <li><b>/u3</b>: settings.json in the folder %U3_APP_DATA_PATH%, or else in the folder of the program</li>
+  </ul>
+
+  <h2><a name="foreign" id="foreign"></a>Scripts from outside</h2>
+
+  <p>A script that is not in the scripts folder, or that comes from the internet, runs only after a question, with /batch
+  not at all. It cannot change files of Tiny Hexer. Functions of DLLs cannot be called with /batch.</p>
+
+  <p>Portable copy from a downloaded ZIP: unblock the ZIP in its file properties before you unpack it, otherwise all scripts
+  count as coming from the internet.</p>
+</main>
+</body>
+</html>

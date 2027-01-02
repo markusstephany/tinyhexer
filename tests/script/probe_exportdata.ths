@@ -1,0 +1,124 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= all export formats that contain data: lengths, selection, addresses, a byte left out
+= each text follows a line with the name of its script
+option globalvars, 1
+var o file f file e file text1 text dir text name text pattern text data text i longword n longword
+var voffs text kind text skip text desc text ty byte sel byte from text amount text target text sc text
+o = fileopen(envparse('%TH_OUT%'), 'c')
+dir = extractpath(scriptfilename)
+target = envparse('%TH_OUT%')+'.pattern'
+
+
+= the data: an FF at both ends, 40 of them from 100 on
+pattern = ''
+i = 0
+@@fill
+n = (i*7+3) mod 256
+if (i == 0) or (i > 297) or ((i >= 100) and (i < 140)):n = 255:endif
+concat pattern, data2text(byte(n))
+inc i
+if i < 300:goto fill:endif
+
+= C, Pascal, Hex text: lengths, a selection, other rows
+n = 1:call newfile:call sources
+n = 15:call newfile:call sources
+n = 16:call newfile:call sources
+n = 17:call newfile:call sources
+n = 300:call newfile:call sources
+from = '5':amount = '+37':call select:call sources
+filesetprop e, 'BytesPerRow', 6
+call sources
+
+= Intel Hex and S-records
+n = 1:call newfile
+voffs = '0':skip = '':desc = '':call records
+skip = '255':call records
+n = 300:call newfile
+skip = '':desc = 'some text':call records
+skip = '255':call records
+skip = '3':call records
+skip = '0':call record2
+voffs = '0xFFF0':skip = '':call record2
+voffs = '0x1FFF0':skip = '255':call record2
+voffs = '0xFFFE0':skip = '':ty = 1:call record1
+voffs = '0xFFFFFE00':ty = 2:call record1
+from = '5':amount = '+37':call select
+voffs = '0x105':ty = 0:call record1
+from = '99':amount = '+42':call select
+skip = '255':call records
+filewrite o, "END\r\n"
+fileclose o
+end
+
+@@newfile
+e = fileopen('::new', 'c')
+filewrite e, textcopy(pattern, 1, n)
+sel = 0
+filewrite o, "--- "+dec(n)+" bytes\r\n"
+return
+
+@@select
+!CMD.EditSelect from, amount
+sel = 1
+filewrite o, "--- selection "+from+amount+"\r\n"
+return
+
+@@sources
+sc = 'ex-ctable.ths':call plain
+sc = 'ex-pascal.ths':call plain
+sc = 'ex-hextext.ths':call plain
+return
+
+@@plain
+!CMD.FileExport sc, target, sel, 0
+text1 = sc:call result
+return
+
+@@records
+ty = 0:call record1
+ty = 1:call record1
+ty = 2:call record1
+return
+@@record2
+ty = 1:call record1
+ty = 2:call record1
+return
+
+@@record1
+text1 = 'intel '+dec(ty)+' at '+voffs+' skip '+skip
+call intel:call result
+text1 = 'motorola '+dec(ty)+' at '+voffs+' skip '+skip+' '+desc
+call motorola:call result
+return
+
+@@result
+filewrite o, text1+"\r\n"
+if not fileexists(target):filewrite o, "nothing exported\r\n":return:endif
+f = fileopen(target)
+if filesize(f) > 0
+  fileread f, data, filesize(f)
+else
+  data = ''
+endif
+fileclose f
+filedelete target
+filewrite o, data
+return
+
+@@intel
+if ty == 0:kind = 'None':endif
+if ty == 1:kind = 'Segment':endif
+if ty == 2:kind = 'Linear':endif
+!CMD.FileExport 'ex-intelhex.ths', target, sel, 0, 'type='+kind, 'address='+voffs, 'skip='+skip
+return
+
+@@motorola
+if ty == 0:kind = 'S1/S9':endif
+if ty == 1:kind = 'S2/S8':endif
+if ty == 2:kind = 'S3/S7':endif
+!CMD.FileExport 'ex-motorola.ths', target, sel, 0, 'type='+kind, 'address='+voffs, 'skip='+skip, 'description='+desc
+return

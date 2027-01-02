@@ -1,0 +1,226 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= commands without a dialog that no other test uses: sort and close windows,
+= save the selection, insert a file, cut, sectors of an image.
+= each file begins with its letter, "offen" names those of the open windows
+var o file
+var f file
+var r text
+var d text
+var b byte
+var i longword
+var img text
+d = envparse('%TH_OUT%')
+f = fileopen(d+'.b2.dat','c')
+filewrite f, 'B2222'
+fileclose f
+f = fileopen(d+'.a1.txt','c')
+filewrite f, 'A111111111'
+fileclose f
+f = fileopen(d+'.c10.bin','c')
+filewrite f, 'C333333'
+fileclose f
+f = fileopen(d+'.d3.bin','c')
+filewrite f, 'D'
+fileclose f
+r = ''
+!CMD.FileOpen d+'.b2.dat'
+!CMD.FileOpen d+'.a1.txt'
+!CMD.FileOpen d+'.c10.bin'
+!CMD.FileOpen d+'.d3.bin'
+!CMD.WindowSortName
+!CMD.FileOpen d+'.c10.bin'
+!CMD.FileCloseAllLeft
+r = r+'Name links:'
+i = 0
+while i < file_count
+  f = fileopen(files(i),'r')
+  fileread f, b
+  fileclose f
+  r = r+' '+dec(b)
+  inc i, 1
+endwhile
+r = r+"\r\n"
+!CMD.FileCloseAll
+!CMD.FileOpen d+'.b2.dat'
+!CMD.FileOpen d+'.a1.txt'
+!CMD.FileOpen d+'.c10.bin'
+!CMD.FileOpen d+'.d3.bin'
+!CMD.WindowSortSize
+!CMD.FileOpen d+'.a1.txt'
+!CMD.FileCloseAllLeft
+r = r+'Size links:'
+i = 0
+while i < file_count
+  f = fileopen(files(i),'r')
+  fileread f, b
+  fileclose f
+  r = r+' '+dec(b)
+  inc i, 1
+endwhile
+r = r+"\r\n"
+!CMD.FileCloseAll
+!CMD.FileOpen d+'.b2.dat'
+!CMD.FileOpen d+'.a1.txt'
+!CMD.FileOpen d+'.c10.bin'
+!CMD.FileOpen d+'.d3.bin'
+!CMD.WindowSortType
+!CMD.FileOpen d+'.b2.dat'
+!CMD.FileCloseAllLeft
+r = r+'Type links:'
+i = 0
+while i < file_count
+  f = fileopen(files(i),'r')
+  fileread f, b
+  fileclose f
+  r = r+' '+dec(b)
+  inc i, 1
+endwhile
+r = r+"\r\n"
+!CMD.FileCloseAll
+!CMD.FileOpen d+'.b2.dat'
+!CMD.FileOpen d+'.a1.txt'
+!CMD.FileOpen d+'.c10.bin'
+!CMD.FileOpen d+'.d3.bin'
+!CMD.WindowSortSize
+!CMD.WindowSortSize
+!CMD.FileOpen d+'.c10.bin'
+!CMD.FileCloseAllRight
+r = r+'Size umgekehrt rechts:'
+i = 0
+while i < file_count
+  f = fileopen(files(i),'r')
+  fileread f, b
+  fileclose f
+  r = r+' '+dec(b)
+  inc i, 1
+endwhile
+r = r+"\r\n"
+!CMD.FileCloseAll
+!CMD.FileOpen d+'.b2.dat'
+!CMD.FileOpen d+'.a1.txt'
+!CMD.FileOpen d+'.c10.bin'
+!CMD.FileOpen d+'.d3.bin'
+!CMD.FileCloseAllButActive
+r = r+'nur aktives:'
+i = 0
+while i < file_count
+  f = fileopen(files(i),'r')
+  fileread f, b
+  fileclose f
+  r = r+' '+dec(b)
+  inc i, 1
+endwhile
+r = r+"\r\n"
+!CMD.FileCloseAll
+!CMD.FileOpen d+'.b2.dat'
+!CMD.FileOpen d+'.a1.txt'
+!CMD.FileOpen d+'.c10.bin'
+!CMD.FileOpen d+'.d3.bin'
+!CMD.WindowPinTab
+!CMD.FileCloseAllButPinned
+r = r+'nur angeheftetes:'
+i = 0
+while i < file_count
+  f = fileopen(files(i),'r')
+  fileread f, b
+  fileclose f
+  r = r+' '+dec(b)
+  inc i, 1
+endwhile
+r = r+"\r\n"
+!CMD.FileCloseAll
+!CMD.FileOpen d+'.a1.txt'
+!CMD.EditSelect 0, '+3'
+!CMD.FileSaveSelection d+'.sel'
+!CMD.FileInsertFile d+'.b2.dat'
+!CMD.FileSaveAs d+'.ins'
+!CMD.EditSelect 1, '+4'
+!CMD.EditCut
+!CMD.FileSaveAs d+'.cut'
+!CMD.FileCloseAll
+f = fileopen(d+'.sel','r')
+fileread f, img, filesize(f)
+fileclose f
+r = r+'Auswahl: '+img+"\r\n"
+f = fileopen(d+'.ins','r')
+fileread f, img, filesize(f)
+fileclose f
+r = r+'eingefuegt: '+img+"\r\n"
+f = fileopen(d+'.cut','r')
+fileread f, img, filesize(f)
+fileclose f
+r = r+'ausgeschnitten: '+img+"\r\n"
+f = fileopen(d+'.img','c')
+filewrite f, ('A'*512)
+filewrite f, ('B'*512)
+filewrite f, ('C'*512)
+filewrite f, ('D'*512)
+fileclose f
+!CMD.DiskOpenFileAsDrive d+'.img', 1
+r = r+'Sektoren:'
+f = fileopen('::current','r')
+fileread f, b
+fileclose f
+r = r+' '+dec(b)
+!CMD.DiskNextSector
+f = fileopen('::current','r')
+fileread f, b
+fileclose f
+r = r+' '+dec(b)
+!CMD.DiskNextSector
+f = fileopen('::current','r')
+fileread f, b
+fileclose f
+r = r+' '+dec(b)
+!CMD.DiskPreviousSector
+f = fileopen('::current','r')
+fileread f, b
+fileclose f
+r = r+' '+dec(b)
+!CMD.DiskLastSector
+f = fileopen('::current','r')
+fileread f, b
+fileclose f
+r = r+' '+dec(b)
+!CMD.DiskFirstSector
+f = fileopen('::current','r')
+fileread f, b
+fileclose f
+r = r+' '+dec(b)
+r = r+"\r\n"
+= sectors that do not exist
+errorhandler s0
+!CMD.DiskOpenFileAsDrive d+'.img', 1, 4
+r = r+"geoeffnet\r\n"
+goto t0
+@@s0
+r = r+errormessage+"\r\n"
+@@t0
+errorhandler s1
+!CMD.DiskOpenFileAsDrive d+'.img', 1, -1
+r = r+"geoeffnet\r\n"
+goto t1
+@@s1
+r = r+errormessage+"\r\n"
+@@t1
+errorhandler s2
+!CMD.DiskOpenFileAsDrive d+'.img', 0
+r = r+"geoeffnet\r\n"
+goto t2
+@@s2
+r = r+errormessage+"\r\n"
+@@t2
+errorhandler s3
+!CMD.DiskOpenFileAsDrive d+'.img', 1, 0, 0
+r = r+"geoeffnet\r\n"
+goto t3
+@@s3
+r = r+errormessage+"\r\n"
+@@t3
+o = fileopen(d,'c')
+filewrite o, r
+fileclose o

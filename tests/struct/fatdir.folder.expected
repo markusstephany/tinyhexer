@@ -1,0 +1,35 @@
+Tiny Hexer Structure
+
+FAT directory:
+
+File: 'fatdir.folder.bin'
+Position: 0x00000000
+
+Entry 1
+  Name                         '.'
+  Extension                    ''
+  Attributes                   0x10  (16)
+    meaning                    folder
+  Changed                      2023-11-14 22:13:20
+  First cluster                3
+  Size                         0x00000000  (0)
+
+Entry 2
+  Name                         '..'
+  Extension                    ''
+  Attributes                   0x10  (16)
+    meaning                    folder
+  Changed                      2023-11-14 22:13:20
+  First cluster                0
+  Size                         0x00000000  (0)
+
+Entry 3
+  Name                         'DATA'
+  Extension                    'BIN'
+  Attributes                   0x21  (33)
+    meaning                    read-only archive
+  Changed                      2023-11-14 22:13:20
+  First cluster                4
+  Size                         0x000002BC  (700)
+
+3 entries, 0 deleted

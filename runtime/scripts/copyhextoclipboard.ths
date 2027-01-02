@@ -1,0 +1,35 @@
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+option title "Copy selection to clipboard as formatted hex text"
+DEF __ERR1__ "No file open!"
+DEF __ERR2__ "No data to copy!"
+
+= copy the current selection (or whole file, if nothing selected) to clipboard in
+= formatted hex text format
+
+option opt5, 'internal,1':= set an icon for this script
+
+
+= check if a file is currently open
+IF (CURRENTFILE=="")
+  ERROR __ERR1__
+ENDIF
+
+= open current file
+VAR curfile FILE
+curfile = FILEOPEN("::current", "r")
+IF (FILEGETPROP(curfile, "Size") == 0)
+  FILECLOSE curfile
+  ERROR __ERR2__
+ENDIF
+
+= check whether selection or whole file is to be copied
+VAR selonly BYTE
+selonly = (FILEGETPROP(curfile, "SelCount")  != 0)
+FILECLOSE curfile
+  
+
+!CMD.FileExport ENVPARSE('%apppath%\scripts\export\ex-hextext.ths'), "::clipboard", selonly, 1

@@ -1,0 +1,96 @@
+object FileSettings: TFileSettings
+  Left = 0
+  Height = 336
+  Top = 0
+  Width = 660
+  ClientHeight = 336
+  ClientWidth = 660
+  Color = clBtnFace
+  ParentColor = False
+  TabOrder = 0
+  object lbHeadBackups: TLabel
+    Left = 24
+    Top = 8
+    Caption = 'Backups'
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    Font.Style = []
+    ParentFont = False
+  end
+  object cbCreateBackups: TCheckBox
+    Left = 24
+    Top = 36
+    Caption = 'Create backups'
+    TabOrder = 0
+    OnClick = cbCreateBackupsClick
+  end
+  object lbBackupExt: TLabel
+    Left = 24
+    Top = 68
+    Caption = 'File extension'
+    FocusControl = edBackupExt
+  end
+  object edBackupExt: TTHEdit
+    Left = 24
+    Top = 88
+    Width = 120
+    Height = 23
+    TabOrder = 1
+  end
+  object lbHeadOpenSave: TLabel
+    Left = 24
+    Top = 132
+    Caption = 'Opening and saving'
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    Font.Style = []
+    ParentFont = False
+  end
+  object cbWatchFC: TCheckBox
+    Left = 24
+    Top = 160
+    Caption = 'Watch external file changes'
+    TabOrder = 2
+  end
+  object cbPersistentCustomProps: TCheckBox
+    Left = 24
+    Top = 188
+    Caption = 'Keep custom editor properties'
+    TabOrder = 3
+  end
+  object cbADSNames: TCheckBox
+    Left = 24
+    Top = 216
+    Caption = 'Allow invalid (ADS) names in the open and save dialogs'
+    TabOrder = 4
+  end
+  object lbTempPath: TLabel
+    Left = 24
+    Top = 256
+    Caption = 'Temporary files'
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    Font.Style = []
+    ParentFont = False
+    FocusControl = edTempPath
+  end
+  object edTempPath: TTHEdit
+    Left = 24
+    Top = 284
+    Width = 380
+    Height = 23
+    TabOrder = 5
+  end
+  object sbSelectTempPath: TTHButton
+    Left = 416
+    Top = 280
+    Width = 104
+    Height = 32
+    Caption = 'Browse...'
+    TabOrder = 6
+    OnClick = sbSelectTempPathClick
+  end
+end

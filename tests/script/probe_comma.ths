@@ -1,0 +1,40 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= a comma at the end of a line is an empty argument, as ,, in between: 0 or an
+= empty text. the stack must fit afterwards, the 9 comes back each time
+var n sigqword m sigqword t text o file
+o = fileopen(envparse('%TH_OUT%'), 'c')
+push 7, 8,
+pop n
+pop m
+filewrite o, ("push, end: "+dec(n)+" "+dec(m)+"\r\n")
+pop n
+filewrite o, ("rest: "+dec(n)+"\r\n")
+push 7,,8
+pop n
+pop m
+filewrite o, ("push, between: "+dec(n)+" "+dec(m)+"\r\n")
+pop n
+filewrite o, ("rest: "+dec(n)+"\r\n")
+push 9
+msgbox "text",
+msgbox "text",,"title"
+msgbox ,
+logwrite 1,
+n = 5,
+t = "a"
+concat t, "b",
+pop m
+filewrite o, (dec(m)+" "+dec(n)+" "+t+"\r\n")
+call sub, 1,
+fileclose o
+end
+
+@@sub
+pop n
+pop m
+filewrite o, ("call: "+dec(n)+" "+dec(m)+"\r\n")
+return

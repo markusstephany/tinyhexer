@@ -1,0 +1,62 @@
+Tiny Hexer Structure
+
+MP3 file:
+
+File: 'mp3.bin'
+Position: 0x00000000
+
+ID3v2 tag
+  Signature                    'ID3'
+  Version 2.x                  0x03  (3)
+  Revision                     0x00  (0)
+  Flags                        0x00  (0)
+  Size, 7 bits per byte        00000050
+    decimal                    80
+
+Frame
+  Id                           'TIT2'
+  Size                         00000006
+    decimal                    6
+  Flags                        0000
+  Encoding                     0x00  (0)
+  Text                         'Title'
+  Data                         6 bytes at 0x00000014
+
+Frame
+  Id                           'TPE1'
+  Size                         0000000B
+    decimal                    11
+  Flags                        0000
+  Encoding                     0x01  (1)
+  Byte order mark              FFFE
+  Text                         'Näme'
+  Data                         11 bytes at 0x00000024
+
+Frame
+  Id                           'APIC'
+  Size                         00000011
+    decimal                    17
+  Flags                        0000
+  Data                         17 bytes at 0x00000039
+
+  Padding                      16 bytes at 0x0000004A
+
+Sound data
+  First frame header           FFFB9000
+    version                    MPEG 1, layer 3
+    bit rate                   128 kbit/s
+    sample rate                44100 Hz
+    channels                   stereo
+  First frame                  417 bytes at 0x0000005A
+  Information                  'Info'
+    flags                      0x00000001  (1)
+    frames                     0x00000002  (2)
+
+ID3v1 tag
+  Signature                    'TAG'
+  Title                        'Title'
+  Artist                       'Artist'
+  Album                        'Album'
+  Year                         '2023'
+  Comment                      ''
+  Genre                        0x11  (17)

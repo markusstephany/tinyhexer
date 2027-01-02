@@ -1,0 +1,33 @@
+VAR ed_p FILE
+ed_p = FILEOPEN("::editor", "w")
+CURRENTFILE="<OUT>\\cmpA.bin"
+FILESETPROP ed_p "CharacterMode" 1
+FILESETPROP ed_p "InsertMode" 1
+FILESETPROP ed_p "BytesPerRow" 16
+FILESETPROP ed_p "BytesPerColumn" 2
+FILESETPROP ed_p "InCharField" 0
+FILESETPROP ed_p "SelStart" 0
+!CMD.EditGoto 5
+!CMD.EditGoto "+2"
+!CMD.EditSelect 3, "+4"
+!CMD.ViewToggleInsertMode 0
+!CMD.ViewReadOnlyView 1
+!CMD.ViewReadOnlyView 0
+!CMD.BookmarkAdd "Mark \0x221\0x22"
+!CMD.ViewTranslationUTF16LE 1
+!CMD.ViewTranslationUTF16LE 0
+FILESETPROP ed_p "SelStart" 1
+!CMD.EditGoto ">0"
+!CMD.EditConvert "SWAP", "WORD", 0
+!CMD.ViewWindowBar 0
+!CMD.ViewWindowBar 1
+!CMD.FileNewAdvanced 32, 65, 2, 1, 0
+FILESETPROP ed_p "CharacterMode" 2
+FILESETPROP ed_p "InsertMode" 1
+FILESETPROP ed_p "BytesPerRow" 16
+FILESETPROP ed_p "BytesPerColumn" 2
+FILESETPROP ed_p "InCharField" 0
+FILESETPROP ed_p "SelStart" 0
+!CMD.EditGoto 7
+FILECLOSE ed_p
+END

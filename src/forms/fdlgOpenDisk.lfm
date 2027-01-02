@@ -1,0 +1,168 @@
+object dlgOpenDisk: TdlgOpenDisk
+  Left = 471
+  Top = 538
+  BorderIcons = [biSystemMenu]
+  Caption = 'Open drive/partition'
+  ClientHeight = 434
+  ClientWidth = 600
+  Color = clBtnFace
+  Constraints.MinHeight = 420
+  Constraints.MinWidth = 560
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Position = poOwnerFormCenter
+  OnActivate = FormActivate
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  PixelsPerInch = 96
+  object lbDrives: TLabel
+    Left = 20
+    Top = 18
+    Caption = 'Drives and partitions'
+    FocusControl = lvItems
+  end
+  object lvItems: TTHListView
+    AnchorSideRight.Control = pnFooter
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Label1
+    AnchorSideBottom.Side = asrTop
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    BorderSpacing.Bottom = 16
+    Left = 20
+    Top = 38
+    Width = 560
+    Height = 212
+    Columns = <
+      item
+        Caption = 'Device'
+        Width = 330
+      end
+      item
+        Alignment = taRightJustify
+        Caption = 'Sectors'
+        Width = 120
+      end
+      item
+        Alignment = taRightJustify
+        Caption = 'Bytes/sector'
+        Width = 90
+      end>
+    ColumnClick = False
+    HideSelection = False
+    ReadOnly = True
+    RowSelect = True
+    SmallImages = ImageList1
+    TabOrder = 0
+    ViewStyle = vsReport
+    OnDblClick = lvItemsDblClick
+    OnSelectItem = lvItemsSelectItem
+    BorderSpacing.Right = 20
+  end
+  object Panel1: TTHInfoBar
+    AnchorSideRight.Control = pnFooter
+    AnchorSideRight.Side = asrBottom
+    Left = 40
+    Top = 70
+    Width = 520
+    Anchors = [akLeft, akTop, akRight]
+    Caption = 'Retrieving the drive sizes, please wait...'
+    Visible = False
+    BorderSpacing.Right = 20
+  end
+  object Label1: TLabel
+    AnchorSideBottom.Control = edCSec
+    AnchorSideBottom.Side = asrTop
+    Anchors = [akLeft, akBottom]
+    BorderSpacing.Bottom = 4
+    Left = 20
+    Top = 266
+    Caption = 'Sectors to load at a time'
+    FocusControl = edCSec
+  end
+  object edCSec: TCalcEditWithButton
+    AnchorSideBottom.Control = cbReadOnly
+    AnchorSideBottom.Side = asrTop
+    Anchors = [akLeft, akBottom]
+    BorderSpacing.Bottom = 14
+    Left = 20
+    Top = 286
+    Width = 140
+    Height = 23
+    TabOrder = 1
+    Text = '1'
+  end
+  object btnDefault: TTHButton
+    AnchorSideTop.Control = edCSec
+    AnchorSideTop.Side = asrCenter
+    Anchors = [akLeft, akTop]
+    Left = 168
+    Top = 282
+    Width = 120
+    Height = 32
+    Caption = 'Set as default'
+    TabOrder = 2
+    OnClick = btnDefaultClick
+  end
+  object Label3: TLabel
+    AnchorSideTop.Control = Label1
+    Anchors = [akLeft, akTop]
+    Left = 320
+    Top = 266
+    Caption = 'First sector'
+    FocusControl = edFSec
+  end
+  object edFSec: TCalcEditWithButton
+    AnchorSideTop.Control = edCSec
+    Anchors = [akLeft, akTop]
+    Left = 320
+    Top = 286
+    Width = 140
+    Height = 23
+    TabOrder = 3
+    Text = '0'
+  end
+  object cbReadOnly: TCheckBox
+    AnchorSideBottom.Control = pnFooter
+    AnchorSideBottom.Side = asrTop
+    Anchors = [akLeft, akBottom]
+    BorderSpacing.Bottom = 20
+    Left = 20
+    Top = 324
+    Caption = 'Read-only'
+    TabOrder = 4
+  end
+  object ImageList1: TImageList
+    Left = 232
+    Top = 68
+  end
+  object pnFooter: TTHFooter
+    Left = 0
+    Top = 370
+    Width = 600
+    Height = 64
+    TabOrder = 5
+    object btnOK: TTHButton
+      Default = True
+      Enabled = False
+      ModalResult = 1
+      TabOrder = 0
+    end
+    object btnCancel: TTHButton
+      Cancel = True
+      ModalResult = 2
+      TabOrder = 1
+    end
+    object btnHelp: TTHButton
+      TabOrder = 2
+      Tag = 1
+    end
+    object btnReload: TTHButton
+      Caption = 'Reload'
+      TabOrder = 3
+      Tag = 1
+      OnClick = btnReloadClick
+    end
+  end
+end

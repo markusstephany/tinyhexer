@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tiny Hexer Script: Variables</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Tiny Hexer Script: Variables</h1>
+
+  <p><b>In Tiny Hexer script you can use variables to store specific
+  data.</b></p>
+
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+
+    <li><a href="#tag">Variable tagging</a></li>
+
+    <li><a href="#special_vars">Special variables</a></li>
+  </ul><a name="menu" id="menu"></a><a name="overview" id="overview"></a>
+
+  <h2>Overview</h2>
+
+  <p>Valid variable names are sequences of at least one alphanumeric
+  character or the underline character (_). A variable name must not start
+  with a number digit. Valid variable names are e.g. _1, Var1, _test_.
+  Invalid variable names are e.g. 1var, v$a. Identifiers reserved in Tiny
+  Hexer Script (like function and command names) cannot be used as variable
+  names.</p>
+
+  <p>Variables must be declared before accessing them in a script using the
+  <a href="script_commands.html#var">VAR</a> command. When a variable is
+  declared using the <a href="script_commands.html#var">VAR</a> command, its
+  <a href="script_types.html">data type</a> is defined and cannot be changed
+  afterwards.</p>
+
+  <p>To assign data to a variable, use the <a href=
+  "script_commands.html#let">LET</a> command.</p>
+
+  <p>By default, sub routines (<a href="script_commands.html#call">CALL</a> and
+  <a href="script_commands.html#loop">LOOP</a> commands) use copies of declared
+  variables (like environmental variables in batch scripts), so the sub
+  routine can access the variable and change its value locally, but after
+  termination of the sub routine (<a href=
+  "script_commands.html#return">RETURN</a> command) the original value of the
+  variable is restored. This behaviour can be changed using the <a href=
+  "script_directives.html#globalvars">OPTION GLOBALVARS</a> directive.</p><a name="tag" id="tag"></a>
+
+  <h2>Variable tagging</h2>
+
+  <p>Variable tagging is used to create hyperlinks in the <a href=
+  "structure_viewer.html">structure viewer</a>. Each variable can have a
+  position and length tag. Variable tagging is disabled by default, this
+  behaviour can be controlled by the <a href=
+  "script_directives.html#readtags">OPTION READTAGS</a> directive.<br />
+  <br />
+  If tagging is enabled, the FILEREAD <a href=
+  "script_commands.html#fileread">command</a> and <a href=
+  "script_functions.html#fileread">function</a> set the tag of the variable to the
+  file position before reading and the amount of data being read. The
+  following commands and functions allow you to access and modify variable
+  tags: <a href="script_commands.html#copytags">COPYTAGS</a>, <a href=
+  "script_commands.html#tagvar">TAGVAR</a>, <a href=
+  "script_functions.html#tag_pos">TAG_POS()</a> and <a href=
+  "script_functions.html#tag_len">TAG_LEN()</a>.</p><a name="special_vars" id="special_vars"></a>
+
+  <h2>Special variables</h2>
+
+  <p>The following special variables exist in Tiny Hexer:</p>
+
+  <ul>
+    <li><a name="argc" id="argc"></a><b>ARGC</b> (<a href=
+    "script_types.html#longword">LONGWORD</a>, readonly)<br />
+    <br />
+    Reading this variable returns the number of parameters passed by the CALL
+    command and CALL() function.<br />
+    See also <a href="script_functions.html#call">CALL()</a> function and <a href=
+    "script_commands.html#call">CALL</a> command.<br />
+    <br />
+    <br /></li>
+
+    <li><a name="compare_count" id="compare_count"></a> <b>
+    COMPARE_COUNT</b>
+    (<a href="script_types.html#longword">LONGWORD</a>, readonly)<br />
+    <br />
+    Reading this variable returns the number of difference blocks after a
+    <a href="tools_menu.html#compare">file comparison</a> has been
+    made in the active editor window, 0 if it shows none.<br />
+    See also <a href="script_functions.html#compare_start">COMPARE_START()</a> and
+    <a href="script_functions.html#compare_end">COMPARE_END()</a>.<br />
+    <br />
+    <br /></li>
+
+    <li><a name="currentfile" id="currentfile"></a> <b>
+    CURRENTFILE</b> (<a href=
+    "script_types.html#text">TEXT</a>, read/write):<br />
+    <br />
+    Reading this variable returns the filename of the active editor window.
+    If no editor window is open, the variable contains an empty text. On
+    setting this variable, Tiny Hexer tries to find an editor window whose
+    filename matches the value and brings it to front. If no matching editor
+    window is found, an error occurs.<br />
+    If two windows have the same name, it finds the first one, see
+    <a href="#currentwindow">CURRENTWINDOW</a>.<br />
+    <br />
+    <br /></li>
+
+    <li><a name="currentwindow" id="currentwindow"></a> <b>
+    CURRENTWINDOW</b> (<a href=
+    "script_types.html#longword">LONGWORD</a>, read/write):<br />
+    <br />
+    The number of the active editor window, 0 if none is open. Setting this variable brings the window with this
+    number to front; if it is closed, an error occurs.<br />
+    Each window gets its number when it opens and keeps it until it is closed, also after "Save as". It is not used
+    again as long as Tiny Hexer runs. After a restart the numbers are others.<br />
+    <a href="script_functions.html#extern">EXTERN()</a> returns the number of the window that a command has opened,
+    <a href="script_functions.html#windows">WINDOWS()</a> lists all of them, <a href=
+    "script_functions.html#windowtitle">WINDOWTITLE()</a> gives the title, and <a href=
+    "script_functions.html#fileopen">FILEOPEN('::window:' + DEC(number))</a> reads or writes the data without switching.<br />
+    <br />
+    <br /></li>
+
+    <li><a name="editor_colors_dark" id="editor_colors_dark"></a> <a name="editor_colors_light" id=
+    "editor_colors_light"></a> <b>
+    EDITOR_COLORS_DARK</b>, <b>EDITOR_COLORS_LIGHT</b>
+    (<a href="script_types.html#text">TEXT</a>, read/write):<br />
+    <br />
+    The colors of the hex view in the dark and in the light design. Setting one of them replaces the colors of the
+    settings until Tiny Hexer ends; an empty text brings the ones of the settings back. The settings themselves stay as
+    they are, also if you change the colors in the meantime. Colors that only one file has go before them, see the <a href=
+    "script_file_properties.html#colorsdark">property</a> ColorsDark.<br />
+    The text is only meant for keeping and setting back: a line "#number=color" for each color.<br />
+    <br />
+    <br /></li>
+
+    <li><a name="errorline" id="errorline"></a><b>
+    ERRORLINE</b> (<a href=
+    "script_types.html#longword">LONGWORD</a>, readonly):<br />
+    <br />
+    Reading this variable returns the number of the script line where the
+    last error occurred.<br />
+    See also <a href="script_commands.html#errorhandler">ERRORHANDLER</a>,
+    <a href="#errormessage">ERRORMESSAGE</a>, <a href=
+    "#errornumber">ERRORNUMBER</a>.<br />
+    <br />
+    <br /></li>
+
+    <li><a name="errormessage" id="errormessage"></a> <b>
+    ERRORMESSAGE</b> (<a href=
+    "script_types.html#text">TEXT</a>, readonly):<br />
+    <br />
+    Reading this variable returns the textual representation of the last
+    script error.<br />
+    See also <a href="script_commands.html#errorhandler">ERRORHANDLER</a>,
+    <a href="#errorline">ERRORLINE</a>, <a href=
+    "#errornumber">ERRORNUMBER</a>.<br />
+    <br />
+    <br /></li>
+
+    <li><a name="errornumber" id="errornumber"></a> <b>
+    ERRORNUMBER</b> (<a href=
+    "script_types.html#longword">LONGWORD</a>, readonly):<br />
+    <br />
+    Reading this variable returns the numerical value of the last script
+    error. Some predefined errors exist, they are explained in the file
+    scripts\inc\def.ths<br />
+    See also <a href="script_commands.html#errorhandler">ERRORHANDLER</a>,
+    <a href="#errorline">ERRORLINE</a>, <a href=
+    "#errormessage">ERRORMESSAGE</a>.<br />
+    <br />
+    <br /></li>
+
+    <li><a name="file_count" id="file_count"></a> <b>
+    FILE_COUNT</b> (<a href=
+    "script_types.html#longword">LONGWORD</a>, readonly):<br />
+    <br />
+    Reading this variable returns the number of open editor files in Tiny
+    Hexer.<br />
+    See also <a href="script_functions.html#files">FILES()</a>.<br />
+    <br />
+    <br /></li>
+
+    <li><a name="frandom" id="frandom"></a><b>FRANDOM</b>
+    (<a href="script_types.html#extended">EXTENDED</a>, read/write):<br />
+    <br />
+    Reading this variable returns a floating point random number in the range
+    0..1.<br />
+    Setting this variable changes the random seed value, also of RANDOM().<br />
+    See also <a href="#qrandom">QRANDOM</a>, <a href=
+    "script_functions.html#random">RANDOM()</a>.<br />
+    <br />
+    <br /></li>
+
+    <li><a name="gettempfilename" id="gettempfilename"></a> <b>
+    GETTEMPFILENAME</b>
+    (<a href="script_types.html#text">TEXT</a>, readonly):<br />
+    <br />
+    Reading this variable returns a unique filename in Tiny Hexer's <a href=
+    "settings.html#temp">temporary directory</a>.<br />
+    <br />
+    <br /></li>
+
+
+    <li><a name="instance_name" id="instance_name"></a> <b>
+    INSTANCE_NAME</b> (<a href="script_types.html#text">TEXT</a>, read/write):<br />
+    <br />
+    The name of this instance of Tiny Hexer, empty at the start. It is shown at the front of the title, so that several
+    instances can be told apart in the task bar; the script <a href="workspaces.html">Workspaces</a> sets it to the active
+    workspace. At most 80 characters, and line breaks become blanks.<br />
+    The number of the instance is in %INSTANCE%, see <a href="script_functions.html#envparse">ENVPARSE()</a>.<br />
+    See also <a href="script_functions.html#instance_find">INSTANCE_FIND()</a>, <a href=
+    "script_functions.html#instance_start">INSTANCE_START()</a>.<br />
+    <br />
+    <br /></li>
+
+    <li><a name="loop" id="loop"></a><b>LOOP</b> (<a href=
+    "script_types.html#sigqword">SIGQWORD</a>, readonly):<br />
+    <br />
+    On subroutine execution via the <a href="script_commands.html#loop">LOOP</a>
+    command, this variable contains the current loop index.<br />
+    <br />
+    <br /></li>
+
+    <li><a name="number_prefix" id="number_prefix"></a> <b>
+    NUMBER_PREFIX</b> (<a href=
+    "script_types.html#text">TEXT</a>, read/write):<br />
+    <br />
+    Tells Tiny Hexer how it should convert numeric values to text using the
+    <a href="script_functions.html#text">TEXT()</a> function (e.g. '0x': 48 -&gt;
+    '0x30', '$': 32 -&gt; '$20').<br />
+    <br />
+    <br /></li>
+
+    <li><a name="number_radix" id="number_radix"></a> <b>
+    NUMBER_RADIX</b> (<a href=
+    "script_types.html#byte">BYTE</a>, read/write):<br />
+    <br />
+    Tells Tiny Hexer how it should convert numeric values to text using the
+    <a href="script_functions.html#text">TEXT()</a> function (e.g. if set to 10,
+    numbers are converted to decimal text, if set to 16, numbers are
+    converted to hexadecimals and so on).<br />
+    <br />
+    <br /></li>
+
+    <li><a name="number_suffix" id="number_suffix"></a> <b>
+    NUMBER_SUFFIX</b> (<a href=
+    "script_types.html#text">TEXT</a>, read/write):<br />
+    <br />
+    Tells Tiny Hexer how it should convert numeric values to text using the
+    <a href="script_functions.html#text">TEXT()</a> function (e.g. 'h': 80 -&gt;
+    '50h').<br />
+    <br />
+    <br /></li>
+
+    <li><a name="param_count" id="param_count"></a> <b>
+    PARAM_COUNT</b> (<a href=
+    "script_types.html#longword">LONGWORD</a>, readonly):<br />
+    <br />
+    Stores the number of arguments passed to the script when it's started by
+    a <a href="tools_menu.html">tools menu</a> item.<br />
+    See also <a href="script_functions.html#params">PARAMS()</a>.<br />
+    <br />
+    <br /></li>
+
+    <li><a name="pi" id="pi"></a> <b>PI</b> (<a href=
+    "script_types.html#extended">EXTENDED</a>, readonly):<br />
+    <br />
+    This variable returns the value of the mathematical constant
+    <b>PI</b>.<br />
+    <br />
+    <br /></li>
+
+    <li><a name="position_count" id="position_count"></a> <b>
+    POSITION_COUNT</b>
+    (<a href="script_types.html#longword">LONGWORD</a>, readonly):<br />
+    <br />
+    Reading this variable returns the number of entries in the <a href=
+    "position_list.html">position list</a>.<br />
+    See also <a href="script_functions.html#positions">POSITIONS()</a>, <a href=
+    "script_functions.html#position_add">POSITION_ADD</a>, <a href=
+    "script_functions.html#position_selected">POSITION_SELECTED()</a>, <a href=
+    "#position_desc">POSITION_DESC</a>.<br />
+    <br />
+    <br /></li>
+
+    <li><a name="position_desc" id="position_desc"></a> <b>
+    POSITION_DESC</b>
+    (<a href="script_types.html#text">TEXT</a>):<br />
+    <br />
+    Sets or retrieves the text of the description in the <a href=
+    "position_list.html">position list</a>.<br />
+    See also <a href="script_functions.html#positions">POSITIONS()</a>, <a href=
+    "script_functions.html#position_add">POSITION_ADD</a>, <a href=
+    "script_functions.html#position_selected">POSITION_SELECTED()</a>, <a href=
+    "#position_count">POSITION_COUNT</a>.<br />
+    <br />
+    <br /></li>
+
+    <li><a name="qrandom" id="qrandom"></a><b>QRANDOM</b>
+    (<a href="script_types.html#sigqword">SIGQWORD</a>, readonly):<br />
+    <br />
+    Returns a 64 Bits wide random number.<br />
+    See also <a href="#frandom">FRANDOM</a>, <a href=
+    "script_functions.html#random">RANDOM()</a>.<br />
+    <br />
+    <br /></li>
+
+    <li><a name="scriptfilename" id="scriptfilename"></a> <b>
+    SCRIPTFILENAME</b> (<a href=
+    "script_types.html#text">TEXT</a>, readonly):<br />
+    <br />
+    Contains the file name of the script itself.<br />
+    <br />
+    <br /></li>
+
+    <li><a name="scriptline" id="scriptline"></a> <b>
+    SCRIPTLINE</b> (<a href=
+    "script_types.html#longword">LONGWORD</a>, readonly):<br />
+    <br />
+    Contains the current script line number.<br />
+    <br />
+    <br /></li>
+
+    <li><a name="scriptpos" id="scriptpos"></a><b>
+    SCRIPTPOS</b> (<a href=
+    "script_types.html#longword">LONGWORD</a>, readonly):<br />
+    <br />
+    Contains the binary script position.<br />
+    <br />
+    <br /></li>
+
+    <li><a name="toolwindow_count" id="toolwindow_count"></a> <b>
+    TOOLWINDOW_COUNT</b>
+    (<a href="script_types.html#longword">LONGWORD</a>, readonly):<br />
+    <br />
+    Reading this variable returns the number of tool windows, open or not.<br />
+    See also <a href="script_functions.html#toolwindows">TOOLWINDOWS()</a>, <a href=
+    "script_functions.html#toolwindow">TOOLWINDOW()</a>.<br />
+    <br />
+    <br /></li>
+
+    <li><a name="toolwindow_layout" id="toolwindow_layout"></a> <b>
+    TOOLWINDOW_LAYOUT</b>
+    (<a href="script_types.html#text">TEXT</a>, read/write):<br />
+    <br />
+    Reading this variable returns the whole arrangement of the tool windows: which ones are open, where they are docked or
+    float, how large they are and which tabs are in front. Keep the text, for example in a file, and set the variable to it
+    later to get this arrangement back:<br />
+    <br />
+    s = TOOLWINDOW_LAYOUT<br />
+    TOOLWINDOW_LAYOUT = s<br />
+    <br />
+    Setting it closes all tool windows that were not open in that arrangement. A tool window that does not exist any more
+    is left out, and a floating one that would be outside of the screen is moved onto it. A text that is no arrangement
+    causes an error and changes nothing.<br />
+    The text is only meant for keeping and setting back: its format may change. Use <a href=
+    "script_functions.html#toolwindow">TOOLWINDOW()</a> to find out something about a single window.<br />
+    <br />
+    <br /></li>
+
+    <li><a name="typeofstack" id="typeofstack"></a> <b>
+    TYPEOFSTACK</b> (<a href=
+    "script_types.html#longword">LONGWORD</a>, readonly):<br />
+    <br />
+    Retrieves the <a href="script_types.html">type</a> of the data on top of the
+    stack (the value retrieved by the POP command). <i class="red">Warning:
+    Do not use this variable in complex expressions as they store temporary
+    values on the stack themselves, rather assign this variable to a user
+    variable before working with it's value.</i><br />
+    See also <a href="script_commands.html#pop">POP</a>, <a href=
+    "script_functions.html#typeof">TYPEOF()</a>.<br />
+    <br />
+    <br /></li>
+  </ul>
+</main>
+</body>
+</html>

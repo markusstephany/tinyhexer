@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Main window</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Main window</h1>
+
+  <p><b>The main window holds the editor windows of all open files. Around them are the menu, the toolbar, the window bar, the
+  status bar and, if you like, tool windows at the edges.</b></p><a name="menu" id="menu"></a>
+
+  <h2><a name="k1E9CA4Akw2" id="k1E9CA4Akw2"></a>The menu</h2>
+
+  <ul>
+    <li><a href="file_menu.html">File menu</a>: open, save, import, export, print</li>
+
+    <li><a href="edit_menu.html">Edit menu</a>: undo, clipboard, select, search, convert</li>
+
+    <li><a href="view_menu.html">View menu</a>: character set, number formats, theme</li>
+
+    <li><a href="tools_menu.html">Tools menu</a>: compare, tool windows, scripts, settings</li>
+
+    <li><a href="bookmarks_menu.html">Bookmarks menu</a>: bookmarks for all files</li>
+
+    <li><a href="window_menu.html">Window menu</a>: arrange, pin and sort the editor windows</li>
+
+    <li><a href="help_menu.html">Help menu</a>: this help, log, version</li>
+  </ul><a name="toolbar" id="toolbar"></a>
+
+  <h2><a name="k1E9CA4Akw3" id="k1E9CA4Akw3"></a>The toolbar</h2>
+
+  <p><img alt="" width="470" height="30" border="0" hspace="0" vspace="0"
+  src="data/toolbar.png" /></p>
+
+  <p>The toolbar has buttons for the commands used most. A double-click on a free place of it, or the page "<a href=
+  "toolbar.html">Toolbar</a>" of the settings, changes which ones. "View/Show toolbar" hides it.</p><a name=
+  "windowbar" id="windowbar"></a>
+
+  <h2><a name="k1E9CA4Akw4" id="k1E9CA4Akw4"></a>The window bar</h2>
+
+  <p><img alt="" width="419" height="24" border="0" hspace="0" vspace="0"
+  src="data/windowbar.png" /></p>
+
+  <p>Each editor window has a tab here. A click on it brings the window to the front.</p>
+
+  <ul>
+    <li><b>Close</b>: the &times; at the right of the tab, or a click with the middle mouse button</li>
+
+    <li><b>Pin</b>: the pin beside it keeps the tab at the left. "Close all but pinned" leaves it open, and when the file is
+    opened again, its tab is pinned again.</li>
+
+    <li><b>Context menu</b>: a right click offers saving, pinning, "No editing", closing several windows, opening the folder of the file and copying its
+    name or path.</li>
+  </ul>
+
+  <p><b>Choose editor</b>: this window appears if a command such as comparing or synchronizing needs a second editor window and
+  several are open. Choose the other one.</p>
+
+  <p>"Window/Sort tabs by" sorts the tabs, "View/Show window bar" hides the bar.</p><a name="toolwindows" id=
+  "toolwindows"></a>
+
+  <h2>Docking tool windows</h2>
+
+  <p>Tool windows such as the structure viewer, the value editor or the file map are opened in the Tools menu. They float over
+  the main window or dock at its edges.</p>
+
+  <ul>
+    <li><b>Dock</b>: drag the window by its title onto one of the marks that appear. A colored area shows where it will be. The
+    mark in the middle of a docked window puts both in the same place, with tabs. Without dragging: right click the title and
+    choose "Dock left", "Dock top", "Dock right" or "Dock bottom".</li>
+
+    <li><b>Float again</b>: drag the title out, or choose "Float" in the menu of the title (&#9662;).</li>
+
+    <li><b>Auto hide</b>: the pin in the title folds the window into a strip at the edge. It slides out when the mouse rests on
+    its tab. If several windows share a place, the pin beside the tabs folds all of them.</li>
+  </ul>
+
+  <p>Tiny Hexer remembers the arrangement. A <a href="workspaces.html">workspace</a> has its own.</p><a name=
+  "statusbar" id="statusbar"></a>
+
+  <h2><a name="k1E9CA4Akw5" id="k1E9CA4Akw5"></a>The status bar</h2>
+
+  <p><img alt="" width="680" height="50" border="0" hspace="0" vspace="0"
+  src="data/statusbar.png" /></p>
+
+  <p>From left to right:</p>
+
+  <ol>
+    <li>Size of the file. For a drive: size of the loaded sectors, and that of the whole drive in parentheses</li>
+
+    <li>Position of the cursor. For a drive, the position on the drive follows in square brackets.</li>
+
+    <li>Start and end of the selection</li>
+
+    <li><b>*</b> if there are unsaved changes</li>
+
+    <li><b>R</b> if nothing can be changed: with "No editing", if the file is write-protected or in use by another program, and
+    for a drive or a process that cannot be written</li>
+
+    <li><b>F</b> if the size is fixed, as for drives and the memory of processes</li>
+
+    <li>Insert, overwrite or no editing</li>
+
+    <li><a href="view_menu.html#charactertranslation">Character translation</a></li>
+
+    <li><b>REC</b> while a <a href="tools_menu.html#macro">macro</a> is recorded</li>
+
+    <li>Hints, and the progress of loading, saving and scripts</li>
+  </ol>
+
+  <p>A right click opens a menu for the part under the mouse, to change the setting or to copy the value.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tiny Hexer Script: Data Types</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Tiny Hexer Script: Data types</h1>
+
+  <p><b>Tiny Hexer Script uses different data types. They are explained
+  here.</b></p>
+
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+
+    <li><a href="#literals">Literals</a></li>
+
+    <li><a href="#text">TEXT</a> type</li>
+
+    <li><a href="#char">CHAR</a> type</li>
+
+    <li><a href="#byte">BYTE</a> type</li>
+
+    <li><a href="#sigbyte">SIGBYTE</a> type</li>
+
+    <li><a href="#word">WORD</a> type</li>
+
+    <li><a href="#sigword">SIGWORD</a> type</li>
+
+    <li><a href="#longword">LONGWORD</a> type</li>
+
+    <li><a href="#siglongword">SIGLONGWORD</a> type</li>
+
+    <li><a href="#qword">QWORD</a> type</li>
+
+    <li><a href="#sigqword">SIGQWORD</a> type</li>
+
+    <li><a href="#single">SINGLE</a> type</li>
+
+    <li><a href="#double">DOUBLE</a> type</li>
+
+    <li><a href="#extended">EXTENDED</a> type</li>
+
+    <li><a href="#file">FILE</a> type</li>
+
+    <li><a href="#varref">VARREF</a> type</li>
+
+    <li><a href="#structure">STRUCTURE</a> data types</li>
+  </ul><a id="menu" name="menu"></a><a id="overview" name="overview"></a>
+
+  <h2>Overview</h2>
+
+  <p><a href="script_variables.html">Variables</a>, <a href=
+  "script_commands.html">commands</a>, <a href="script_functions.html">functions</a>
+  and <a href="script_expressions.html">expressions</a> in Tiny Hexer Script use or
+  have different data types. Using the wrong data type will lead to "Type
+  mismatch" errors during script compilation or execution.</p><br />
+
+  <p><a id="num" name="num"></a><b>Numeric data types:</b><br />
+  <br />
+  <a id="ont" name="ont"></a><i>- Ordinal (integral) numeric data
+  types:</i><br />
+  <br />
+  The <a href="#byte">BYTE</a> (1 byte, unsigned), <a href=
+  "#sigbyte">SIGBYTE</a> (1 byte, signed), <a href="#word">WORD</a> (2 byte,
+  unsigned), <a href="#sigword">SIGWORD</a> (2 byte, signed), <a href=
+  "#longword">LONGWORD</a> (4 byte, unsigned, aka DWORD), <a href=
+  "#siglongword">SIGLONGWORD</a> (4 byte, signed), <a href=
+  "#qword">QWORD</a> (8 byte, unsigned) and <a href=
+  "#sigqword">SIGQWORD</a> (8 byte, signed) data types are used to
+  store integral numeric values.</p><br />
+  <a id="ft" name="ft"></a>
+
+  <p><i>- Floating point numeric data types:</i><br />
+  <br />
+  The <a href="#single">SINGLE</a> (4 bytes, 7..8 significant digits),
+  <a href="#double">DOUBLE</a> (8 bytes, 15..16 significant digits) and <a href=
+  "#extended">EXTENDED</a> (10 bytes, 19..20 significant digits) data types are
+  used to store floating point numeric values.</p><br />
+
+  <p><b>Textual data types:</b><br />
+  <br />
+  The <a href="#text">TEXT</a> and <a href="#char">CHAR</a> data types are
+  used to store textual data. TEXT data can hold whole text strings, the CHAR
+  type can hold only one character (1 byte). A literal of one character is a CHAR, but a function like TEXTCOPY() or
+  DEC() always returns a TEXT: SIGQWORD(DEC(5)) is 5, and BYTE(CHAR(TEXTCOPY(t, 1, 1))) is the code of a character.</p><br />
+
+  <p><b>Other data types:</b><br />
+  <br />
+  See <a href="#file">FILE</a>, <a href="#varref">VARREF</a> and <a href=
+  "#structure">STRUCTURE</a> later in this section.</p><br />
+  <a name="compat" id="compat"></a>
+
+  <p><b>Type compatibility and conversion:</b><br />
+  <br />
+  All <b>integral numeric data types</b> are compatible, though assigning a
+  value greater than the target type's range will lead to incorrect results
+  (e.g. assigning the value 258 to a BYTE type variable will lead to a range
+  overflow, so actually the value 2 is stored in that variable: 0x0102 -&gt;
+  0x02).<br />
+  Calculations use 64 bits with a sign. If a QWORD takes part, the result is a
+  QWORD, or a signed number if it is below 0. Comparisons with a QWORD use the
+  numeric values, so QWORD(-1) is greater than 0.<br />
+  The CHAR data type is also compatible to integral numeric data types, the
+  byte value of the character stored is used if a CHAR is used as a numeric
+  data.<br />
+  <br />
+  All <b>floating point numeric data types</b> are interchangeable in
+  general, but there may occur rounding errors and even floating point
+  exceptions when assigning a more exact fp data type to a less exact fp data
+  type (e.g. when assigning an extended to a single).<br />
+  Floating point calculations are always done using extended data
+  types.<br />
+  You can also assign all integral numeric literals, expressions and
+  variables to extended data types.<br />
+  <br />
+  TEXT and CHAR textual data types are compatible, so a CHAR data can be used
+  where a TEXT data is expected. If a TEXT data is used where a CHAR is
+  expected, the first character of the TEXT data is used. If the data
+  contains an empty text, an error is raised.<br />
+  <br />
+  To convert textual or floating point data to integral numeric data, use the
+  <a href="script_functions.html#byte">BYTE()</a>, <a href=
+  "script_functions.html#sigbyte">SIGBYTE()</a>, <a href=
+  "script_functions.html#word">WORD()</a>, <a href=
+  "script_functions.html#sigword">SIGWORD()</a>, <a href=
+  "script_functions.html#longword">LONGWORD()</a>, <a href=
+  "script_functions.html#siglongword">SIGLONGWORD()</a>, <a href=
+  "script_functions.html#qword">QWORD()</a> and <a href=
+  "script_functions.html#sigqword">SIGQWORD()</a> functions. Those functions raise
+  an error if the data string or floating point value cannot be converted to
+  an integral number (e.g. '0x200', '-345', '755o', 7.5 are convertible
+  values, 'notanumber' and 1E30 aren't). Floating point values are cut off, not
+  rounded: 7.5 gives 7.<br />
+  <br />
+  A number in the script, the result of a calculation and the integer result of most functions have the smallest type
+  that holds the value. This matters where the type decides about the size, e.g. in FILEWRITE, DATA2TEXT() and HEX():
+  use WORD(), LONGWORD() and so on or a variable there.<br />
+  <br />
+  To convert textual or integral numerical data to a floating point value,
+  use the <a href="script_functions.html#single">SINGLE()</a>, <a href=
+  "script_functions.html#double">DOUBLE()</a> and <a href=
+  "script_functions.html#extended">EXTENDED()</a> functions. Those functions raise an error
+  if conversion fails.<br />
+  <br />
+  To convert numeric data to text, use the <a href=
+  "script_functions.html#char">CHAR()</a> and <a href=
+  "script_functions.html#text">TEXT()</a> functions. The format of the resulting
+  text string when using the TEXT() functions depends on the values of
+  <a href="script_variables.html#number_prefix">NUMBER_PREFIX</a>, <a href=
+  "script_variables.html#number_suffix">NUMBER_SUFFIX</a> and <a href=
+  "script_variables.html#number_radix">NUMBER_RADIX</a>. To avoid using the
+  NUMBER_... special variables when converting integral numerical values to
+  text, you can also use the functions <a href=
+  "script_functions.html#bin">BIN()</a>, <a href="script_functions.html#dec">DEC()</a>,
+  <a href="script_functions.html#hex">HEX()</a> and <a href=
+  "script_functions.html#oct">OCT()</a>.<br />
+  <br />
+  The FILE type is compatible with itself only.<br />
+  <br />
+  The VARREF type is compatible with itself only, but you can use the
+  <a href="script_functions.html#deref">DEREF()</a> function to retrieve the value
+  of the referenced variable. Use the <a href="script_operators.html#ref">@</a>
+  operator to assign a variable to a VARREF data.<br />
+  <br />
+  The STRUCTURE types are compatible to the TEXT data type (as they are
+  internally stored as TEXT), but you should avoid to intermix different
+  STRUCTURE types and TEXT data.</p><a id="literals" name="literals"></a>
+
+  <h2><a name="k1E9CA4Akw2" id="k1E9CA4Akw2"></a>Literals</h2>
+
+  <p>Tiny Hexer Script supports textual and numeric literals in different
+  formats.</p>
+
+  <p><a id="textlit" name="textlit"></a><b>Textual literals</b> can be
+  written down in a script in three different formats:</p>
+
+  <ul>
+    <li>Single quoted text literals (textual data enclosed by single quotes
+    (apostrophes)):<br />
+      Each character between the enclosing single quotes is read as is, e.g.:
+
+      <div class="scriptsmpl1">
+        <pre class="scriptsmpl">
+VAR t TEXT
+
+<b class=
+"scriptsmpl">LET t='the char combination \n has no special meaning in single quoted text literals'</b>
+</pre>
+      </div><br />
+      results in
+      <pre>
+<b class=
+"scriptsmpl">the char combination \n has no special meaning in single quoted text literals</b>
+</pre>
+    </li>
+
+    <li>Double quoted text literals (textual data enclosed by double quotes
+    (")):<br />
+      The backslash "\" is used as meta/escape character, so is it possible
+      to write down "untypeable" characters in the script. the following meta
+      combinations are recognized:<br />
+      <br />
+
+      <ul>
+        <li><b>\t</b>: character with the ascii value 9 (tabulator)</li>
+
+        <li><b>\n</b>: character with the ascii value 10 (line feed)</li>
+
+        <li><b>\r</b>: character with the ascii value 13 (carriage
+        return)</li>
+
+        <li><b>\\</b>: single backslash</li>
+
+        <li><b>\0X&lt;2 digit hex number&gt;</b>: character with the ascii
+        value of &lt;2 digit hex number&gt;</li>
+      </ul>Before any other character the backslash is dropped ("C:\windows" gives C:windows). There is no \": the text ends at
+      the next double quote, use \0x22 or a single quoted text instead.<br />
+      <br />
+      e.g.:
+
+      <div class="scriptsmpl1">
+        <pre class="scriptsmpl">
+VAR t TEXT
+
+<b class=
+"scriptsmpl">LET t="the char combination \n stands for a line feed in double quoted text literals"</b>
+</pre>
+      </div><br />
+      results in
+      <pre>
+<b class="scriptsmpl">the char combination
+stands for a line feed in double quoted text literals</b>
+</pre>
+    </li>
+
+    <li>
+      <a id="here" name="here"></a> Here Documents (multiline textual data
+      enclosed by double less-than-signs and double greater-than-signs
+      (&lt;&lt; &gt;&gt;)):<br />
+      Each character between the opening mark (&lt;&lt;) and the closing mark
+      (&gt;&gt;) is taken as it is, <b>even line feeds</b> and quotes. Only the
+      backslash works as in double quoted texts: write \\ for a backslash. The opening mark
+      must be the last part of a script line, the closing mark must be on its
+      own script line. The last line feed is not read into the resulting
+      textual literal, e.g.:
+
+      <div class="scriptsmpl1">
+        <pre class="scriptsmpl">
+VAR t TEXT
+
+<b class="scriptsmpl">LET t= &lt;&lt;
+this is a multiline (here document like) textual literal.
+the line feeds in the script are part of the literal.
+neither ' nor " mark the end of the literal,
+just a double greater-than-sign (&gt;&gt;) left alone on a
+script line finishes the literal.
+&gt;&gt;</b>
+
+= now go on with other script commands...
+</pre>
+      </div><br />
+      results in
+      <pre>
+<b class=
+"scriptsmpl">this is a multiline (here document like) textual literal.
+the line feeds in the script are part of the literal.
+neither ' nor " mark the end of the literal,
+just a double greater-than-sign (&gt;&gt;) left alone on a
+script line finishes the literal.</b>
+</pre>
+    </li>
+  </ul>
+
+  <p>&nbsp;</p>
+
+  <p><a id="numberlit" name="numberlit"></a><b>Ordinal (integral) numeric
+  literals (numerals)</b> can be written down in a script in four different
+  formats:</p>
+
+  <ul>
+    <li>Decimal numeric literals:<br />
+      Decimal numeric literals consist of sequences of numeric characters
+      (0,1,2,3,4,5,6,7,8,9) and may be prefixed by a minus sign "-" to
+      indicate a negative number, e.g.
+
+      <div class="scriptsmpl1">
+        <pre class="scriptsmpl">
+VAR i SIGQWORD
+<b class="scriptsmpl">LET i=-912340</b>
+</pre>
+      </div><br />
+    </li>
+
+    <li>Hexadecimal numeric literals:<br />
+      Hexadecimal numerals are prefixed by "0x" and consist of sequences of
+      hexadecimal digits (0..9, A..F), e.g.
+
+      <div class="scriptsmpl1">
+        <pre class="scriptsmpl">
+VAR i SIGQWORD
+<b class="scriptsmpl">LET i=0xAFD245FE</b>
+</pre>
+      </div><br />
+    </li>
+
+    <li>Binary numeric literals:<br />
+      Binary numeric literals are prefixed by the percent sign "%" and
+      consist of sequences of binary digits (0,1), e.g.
+
+      <div class="scriptsmpl1">
+        <pre class="scriptsmpl">
+VAR i SIGQWORD
+<b class="scriptsmpl">LET i=%011010100010110</b>
+</pre>
+      </div><br />
+    </li>
+
+    <li>Octal numeric literals:<br />
+      Octal numeric literals consist of sequences of octal digits
+      (0,1,2,3,4,5,6,7) and are immediately suffixed by the letter o, e.g.
+
+      <div class="scriptsmpl1">
+        <pre class="scriptsmpl">
+VAR i SIGQWORD
+<b class="scriptsmpl">LET i=0755o</b>
+</pre>
+      </div><br />
+    </li>
+  </ul>
+
+  <p>&nbsp;</p>
+
+  <p><a id="floatlit" name="floatlit"></a><b>Numeric floating point
+  literals</b> can only be written in decimal notation. The dot character "."
+  is used as the decimal separator. You can also use the scientific notation
+  ("E" character followed by the decimal exponent).</p>
+
+  <ul>
+    <li>Some examples for valid floating point numerals:
+
+      <div class="scriptsmpl1">
+        <pre class="scriptsmpl">
+<b class="scriptsmpl">0.234
+1234E16
+-667.8885e-9
+-0.000089</b>
+</pre>
+      </div>
+    </li>
+  </ul><a id="text" name="text"></a><h2><a href="script_functions.html#text">TEXT</a> data type</h2>
+
+  <p><b>TEXT</b> data is used to store textual data (using the <a href=
+  "script_functions.html#data2text">DATA2TEXT()</a> and <a href=
+  "script_functions.html#text2data">TEXT2DATA()</a> functions TEXT data can store
+  any data and even some kind of array fields). Binary data with zero bytes stay as they are, for example read with
+  FILEREAD f, t, 100. TEXT data can store from 0 up
+  to (2**31 - 1) data characters (depending on available memory), the amount
+  of data stored in a TEXT data can be retrieved using the <a href=
+  "script_functions.html#textlen">TEXTLEN()</a> function.<br />
+  <br />
+  TEXT literals can be written using <a href="#textlit">textual</a>
+  literals.</p><a id="char" name="char"></a><h2><a href="script_functions.html#char">CHAR</a> data type</h2>
+
+  <p><b>CHAR</b> data is used to store single data characters (1 Byte).<br />
+  <br />
+  CHAR literals can be written using either one-char <a href=
+  "#textlit">textual</a> or <a href="#numberlit">ordinal numeric</a>
+  literals.</p><a id="byte" name="byte"></a><h2><a href="script_functions.html#byte">BYTE</a> data type</h2>
+
+  <p><b>BYTE</b> data is used to store 8 Bit (= 1 Byte) unsigned ordinal
+  values.<br />
+  <br />
+  BYTE literals can be written using <a href="#numberlit">ordinal numeric</a>
+  literals.</p><a id="sigbyte" name="sigbyte"></a><h2><a href="script_functions.html#sigbyte">SIGBYTE</a> data type</h2>
+
+  <p><b>SIGBYTE</b> data is used to store 8 Bit (= 1 Byte) signed numeric
+  values. The most significant bit is used as sign indicator, so only 7 Bits
+  are available for data.<br />
+  <br />
+  SIGBYTE literals can be written using <a href="#numberlit">ordinal
+  numeric</a> literals.</p><a id="word" name="word"></a><h2><a href="script_functions.html#word">WORD</a> data type</h2>
+
+  <p><b>WORD</b> data is used to store 16 Bit (= 2 Byte) unsigned ordinal
+  values.<br />
+  <br />
+  WORD literals can be written using <a href="#numberlit">ordinal numeric</a>
+  literals.</p><a id="sigword" name="sigword"></a><h2><a href="script_functions.html#sigword">SIGWORD</a> data type</h2>
+
+  <p><b>SIGWORD</b> data is used to store 16 Bit (= 2 Byte) signed numeric
+  values. The most significant bit is used as sign indicator, so only 15 Bits
+  are available for data.<br />
+  <br />
+  SIGWORD literals can be written using <a href="#numberlit">ordinal
+  numeric</a> literals.</p><a id="dword" name="dword"></a><a id="longword" name=
+  "longword"></a><h2><a href="script_functions.html#longword">LONGWORD</a> data type (Alias:
+  DWORD)</h2>
+
+  <p><b>LONGWORD</b> data is used to store 32 Bit (= 4 Byte) unsigned ordinal
+  values.<br />
+  <br />
+  LONGWORD literals can be written using <a href="#numberlit">ordinal
+  numeric</a> literals.</p><a id="siglongword" name="siglongword"></a>
+  <h2><a href="script_functions.html#siglongword">SIGLONGWORD</a> data type</h2>
+
+  <p><b>SIGLONGWORD</b> data is used to store 32 Bit (= 4 Byte) signed
+  numeric values. The most significant bit is used as sign indicator, so only
+  31 Bits are available for data.<br />
+  <br />
+  SIGLONGWORD literals can be written using <a href="#numberlit">ordinal
+  numeric</a> literals.</p><a id="qword" name="qword"></a>
+  <h2><a href="script_functions.html#qword">QWORD</a> data type</h2>
+
+  <p><b>QWORD</b> data is used to store 64 Bit (= 8 Byte) unsigned ordinal
+  values.<br />
+  <br />
+  QWORD literals can be written using <a href="#numberlit">ordinal
+  numeric</a> literals. A literal above 0x7FFFFFFFFFFFFFFF must be written in
+  hexadecimal, octal or binary notation or as QWORD('18446744073709551615').</p><a id="sigqword" name=
+  "sigqword"></a><h2><a href="script_functions.html#sigqword">SIGQWORD</a> data type</h2>
+
+  <p><b>SIGQWORD</b> data is used to store 64 Bit (= 8 Byte) signed numeric
+  values. The most significant bit is used as sign indicator, so only 63 Bits
+  are available for data.<br />
+  <br />
+  SIGQWORD literals can be written using <a href="#numberlit">ordinal
+  numeric</a> literals.</p><a id="single" name="single"></a><h2><a href="script_functions.html#single">SINGLE</a> data type</h2>
+
+  <p><b>SINGLE</b> data is used to store single precision signed floating
+  point values in the range 1.5x10**-45 - 3.4x10**38. This type uses four
+  bytes for data storage and has 7 - 8 significant digits.<br />
+  <br />
+  SINGLE literals can be written using <a href="#floatlit">floating point
+  numerals</a>.</p><a id="double" name="double"></a><h2><a href="script_functions.html#double">DOUBLE</a> data type</h2>
+
+  <p><b>DOUBLE</b> data is used to store double precision signed floating
+  point values in the range 5.0x10**-324 - 1.7x10**308. This type uses eight
+  bytes for data storage and has 15 - 16 significant digits.<br />
+  <br />
+  DOUBLE literals can be written using <a href="#floatlit">floating point
+  numerals</a>.</p><a id="extended" name="extended"></a>
+  <h2><a href="script_functions.html#extended">EXTENDED</a> data type</h2>
+
+  <p><b>EXTENDED</b> data is used to store extended precision signed floating
+  point values in the range 3.6x10**-4951 - 1.1x10**4932. This type uses ten
+  bytes for data storage and has 19 - 20 significant digits.<br />
+  <br />
+  EXTENDED literals can be written using <a href="#floatlit">floating point
+  numerals</a>.</p><a id="file" name="file"></a><h2>FILE data type</h2>
+
+  <p><b>FILE</b> data contain private structures used to access file handles
+  in file related commands and functions.</p><a id="varref" name="varref"></a><h2>VARREF data type</h2>
+
+  <p><b>VARREF</b> data structures contain references to <a href=
+  "script_variables.html">variables</a> and are used e.g. by the <a href=
+  "script_functions.html#fileread">FILEREAD()</a> function.</p><a id="structure" name="structure"></a>
+  <h2>STRUCTURE data types</h2>
+
+  <p><b>STRUCTURE</b> data types are blocks of memory containing sequences of
+  different data types (and other STRUCTUREs). They are defined using the
+  <a href="script_commands.html#structure">STRUCTURE</a> command. Internally
+  they are stored as <a href="#text">TEXT</a> variables (of fixed length),
+  but you can access the members of the structure by specifying the member
+  name prefixed by the variable name and a <a name="k1E9CA4Akw3" id="k1E9CA4Akw3"></a><a name="k1E9CA4Akw4" id="k1E9CA4Akw4"></a>tilde sign "~".<br />
+  For more information, see the example for the <a href=
+  "script_commands.html#structure">STRUCTURE</a> command.</p></main>
+</body>
+</html>

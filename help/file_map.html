@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>File map</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>File map</h1>
+
+  <a name="filemap" id="filemap"></a>
+
+  <p><b>Tools/File map shows the data as a picture, each point is a block of bytes. In scripts: CMD.ToolsFileMap.</b></p>
+
+  <p><img alt="" border="0" src="data/file_map.png" /></p>
+
+  <p>A click goes to the place in the editor, dragging selects. The mouse wheel or + and - zoom. A hint shows position,
+  length, kind and entropy.</p>
+
+  <p>Buttons, from left to right:</p>
+
+  <ul>
+    <li><b>Recalculate</b> (round arrows): after changes of the data</li>
+
+    <li><b>Show the whole file</b> (four arrows): ends the zoom</li>
+
+    <li><b>Save as PNG...</b> (disk)</li>
+
+    <li><b>Copy picture</b> (two sheets)</li>
+  </ul>
+
+  <p>First list, the order of the points:</p>
+
+  <ul>
+    <li><b>Hilbert curve</b>: neighbors in the file stay neighbors in the picture</li>
+
+    <li><b>Rows</b>: from left to right</li>
+  </ul>
+
+  <p>Second list, the colors:</p>
+
+  <ul>
+    <li><b>Kind of bytes</b>: 0x00, 0xFF, text, control characters or other bytes</li>
+
+    <li><b>Entropy</b>: from 0 (all the same) to 8 bits per byte (packed, encrypted or random). For blocks of less
+    than 256 bytes, the 256 bytes around them count.</li>
+
+    <li><b>Value</b>: see <a href="#filemapvalues">below</a></li>
+  </ul>
+
+  <p>Of drives only the loaded sectors are shown.</p>
+
+  <h2><a name="filemapvalues" id="filemapvalues"></a>Colors by value</h2>
+
+  <p><img alt="" border="0" src="data/file_map_value.png" /></p>
+
+  <p>The data are read as values of a type, so measured values and tables of numbers become visible. With "Value" a row appears below the buttons: the list of types, and <b>Big Endian</b> (highest byte first). Blocks of several values show
+  the mean. The scale leaves out the lowest and the highest percent. Gray: no number.</p>
+
+  <h2><a name="filemaprows" id="filemaprows"></a>Rows of a fixed length</h2>
+
+  <p><img alt="" border="0" src="data/file_map_rows.png" /></p>
+
+  <p>For raw images, height maps, records and bitmap fonts: with "Rows" each point is one value. If the image is slanted,
+  the number is a little wrong.</p>
+
+  <ul>
+    <li><b>Values per row</b> or <b>Bytes per row</b>: empty means as wide as the window</li>
+
+    <li><b>Start</b>: where the picture begins, for example behind a header. <b>At cursor</b> takes the cursor of the
+    editor.</li>
+  </ul>
+
+  <p>A color picture with 3 bytes for a pixel becomes three times as wide with fine stripes, because each of blue, green and red
+  is a point of its own.</p>
+
+  <p>Up to 16 million values are shown at once, "Start" leads to the others.</p>
+
+  <h2><a name="filemapscript" id="filemapscript"></a>In scripts</h2>
+
+  <p>When the window has been shown once since the start: CMD.FileMap.Recalc, CMD.FileMap.ShowAll, CMD.FileMap.StartAtCursor, CMD.FileMap.Copy
+  and CMD.FileMap.SavePng:</p>
+
+  <pre>!CMD.ToolsFileMap 1
+!CMD.FileMap.SavePng "C:\temp\map.png"</pre>
+
+  <p>The lists and the type are set with <a href="script_functions.html#toolwindow">TOOLWINDOW()</a>, the length of the rows and
+  the start with the <a href="script_file_properties.html#filemap">file property FileMap</a>. The sample of TOOLWINDOW() shows a
+  picture.</p>
+</main>
+</body>
+</html>

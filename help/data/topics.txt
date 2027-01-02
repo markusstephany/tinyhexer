@@ -1,0 +1,97 @@
+# where the program finds its help: "topic | page", one page for each topic
+# the program knows only the topics. a page can be renamed here without changing the program;
+# a topic without a line shows index.html
+
+# windows and pages of the settings: their class names (F1, help buttons)
+tdlgcalc | calculator.html
+tdlgchoosewindow | main_window.html
+tdlgconvert | convert.html
+tdlgcustomizetb | toolbar.html
+tdlgcustomtranslation | character_table.html
+tdlgeditbookmarks | edit_bookmarks.html
+tdlgeditorfinder | editor_finder.html
+tdlgeditoroptions | editor_settings.html
+tdlgedittool | tool_properties.html
+tdlgedittools | menus_and_tools.html
+tdlgexport | export.html
+tdlgfileproperties | file_properties.html
+tdlgfindads | alternate_data_streams.html
+tdlgfindreplace | find_replace.html
+tdlgimport | import.html
+tdlginsertpartialfile | insert_partial_file.html
+tdlglog | log.html
+tdlgmanageinfos | manage_infos.html
+tdlgmcpserver | ai_tools.html
+tdlgnewfileadvanced | new_file.html
+tdlgopendisk | open_drive.html
+tdlgopendiskimage | open_disk_image.html
+tdlgopenprocess | read_process_memory.html
+tdlgpalette | command_palette.html
+tdlgpasteformat | editing.html
+tdlgpasteoverfile | paste_over_file.html
+tdlgselect | set_selection.html
+tdlgsethighlightvalues | highlighted_values.html
+tdlgsettings | settings.html
+tdlgsimilaritycomparison | similarity_comparison.html
+tdlgstats | statistics.html
+tdlgstatuswindow | status_window.html
+tdlgstrings | strings.html
+tdlgwriteprocess | write_process_memory.html
+tfmchild | editor_window.html
+tfmeditvalue | value_editor.html
+tfmfilemap | file_map.html
+tfmposlist | position_list.html
+tfmprinting | print.html
+tfmstructview | structure_viewer.html
+tfmtinyhexer1main | main_window.html
+
+# commands of the help menu and windows of scripts
+index | index.html
+version | version_history.html
+mpthscript | script_language.html
+scr_directives | script_directives.html
+import | import.html
+
+# topics of script_help for AI tools
+script.overview | script_language.html
+script.actions | script_menu_commands.html
+script.types | script_types.html
+script.vars | script_variables.html
+script.expr | script_expressions.html
+script.op | script_operators.html
+script.directives | script_directives.html
+script.fileprops | script_file_properties.html
+script.commands | script_commands.html
+script.funcs | script_functions.html
+script.guifuncs | script_windows.html
+
+# messages with a help button: their numbers (src/core/uHelpIndices.pas)
+100 | messages/process_not_readable.html
+101 | messages/process_search_odd_size.html
+102 | messages/process_data_not_found.html
+103 | messages/process_data_not_found.html
+104 | messages/process_search_next_block.html
+105 | messages/process_search_next_process.html
+2000 | messages/save_changes.html
+2001 | messages/compare_equal_file_larger.html
+2002 | messages/compare_equal_file_smaller.html
+2003 | messages/compare_different_file_smaller.html
+2004 | messages/compare_different_file_larger.html
+2005 | messages/no_next_difference.html
+2006 | messages/no_previous_difference.html
+2007 | messages/file_already_open.html
+2008 | messages/write_to_disk.html
+2009 | messages/find_odd_size.html
+2010 | messages/find_odd_size.html
+2011 | messages/replace_odd_size.html
+2012 | messages/not_found_in_sectors.html
+2013 | messages/position_list_overwrite_by_search.html
+2014 | messages/search_whole_disk.html
+2015 | messages/reload_discards_changes.html
+2016 | messages/clear_undo_buffer.html
+2017 | messages/convert_odd_size.html
+2018 | messages/write_sectors_before_moving.html
+2019 | messages/file_changed_on_disk.html
+2100 | messages/not_a_structure_script.html
+2200 | messages/position_list_overwrite_by_file.html
+2301 | messages/invalid_hex_data.html

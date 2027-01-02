@@ -1,0 +1,919 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+option globalvars, 1
+= the GUI functions: elements, properties, events
+var o file
+var h longword
+var r longword
+var cnt_change longword
+var cnt_click longword
+var cnt_close longword
+var cnt_hide longword
+var cnt_enter longword
+var style_text text
+var post_mode longword
+var hb longword
+DLLFUNC pmsg user32.dll name PostMessageA in LONGWORD LONGWORD LONGWORD LONGWORD out LONGWORD
+DLLFUNC gwl user32.dll name GetWindowLongA in LONGWORD SIGLONGWORD out LONGWORD
+DLLFUNC gpar user32.dll name GetParent in LONGWORD out LONGWORD
+DLLFUNC gown user32.dll name GetWindow in LONGWORD LONGWORD out LONGWORD
+o = fileopen(envparse('%TH_OUT%'),'c')
+errorhandler e0
+h = GuiCreate('FORM', 'f1', 'BorderStyle', 3, 'Caption', 'Test', 'ClientWidth', 300, 'ClientHeight', 200)
+fileWrite o, '0 '+dec(h!=0)+"\r\n"
+goto n0
+@@e0
+fileWrite o, '0 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n0
+errorhandler e1
+fileWrite o, '1 '+dec(GuiExists('f1')!=0)+' '+dec(GuiExists('nope'))+' '+dec(GuiExists('F1'))+"\r\n"
+goto n1
+@@e1
+fileWrite o, '1 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n1
+errorhandler e2
+fileWrite o, '2 '+text(GuiGetProp('f1', 'caption'))+'|'+text(GuiGetProp('f1', 'clientwidth'))+'|'+text(GuiGetProp('f1', 'ClientHeight'))+"\r\n"
+goto n2
+@@e2
+fileWrite o, '2 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n2
+errorhandler e3
+fileWrite o, '3 '+text(GuiGetProp('f1', 'borderstyle'))+'|'+text(GuiGetProp('f1', 'position'))+'|'+text(GuiGetProp('f1', 'visible'))+'|'+text(GuiGetProp('f1', 'windowstate'))+"\r\n"
+goto n3
+@@e3
+fileWrite o, '3 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n3
+errorhandler e4
+fileWrite o, '4 '+text(GuiGetProp('f1', 'modalresult'))+'|'+text(GuiGetProp('f1', 'enabled'))+'|'+text(GuiGetProp('f1', 'tag'))+"\r\n"
+goto n4
+@@e4
+fileWrite o, '4 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n4
+errorhandler e5
+fileWrite o, '5 '+dec(typeof(GuiGetProp('f1', 'caption')))+' '+dec(typeof(GuiGetProp('f1', 'tag')))+"\r\n"
+goto n5
+@@e5
+fileWrite o, '5 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n5
+errorhandler e6
+h = GuiCreate('EDIT', 'f1.ed1', 'Left', 8, 'Top', 8, 'Width', 100)
+fileWrite o, '6 '+dec(h!=0)+' '+text(GuiGetProp('f1.ed1', 'text'))+"\r\n"
+goto n6
+@@e6
+fileWrite o, '6 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n6
+errorhandler e7
+h = GuiCreate('BUTTON', 'f1.b1', 'Left', 8, 'Top', 40, 'Caption', 'Knopf', 'ModalResult', 1, 'Default', 1)
+fileWrite o, '7 '+dec(h!=0)+' '+text(GuiGetProp('f1.b1', 'caption'))+' '+text(GuiGetProp('f1.b1', 'modalresult'))+' '+text(GuiGetProp('f1.b1', 'default'))+"\r\n"
+goto n7
+@@e7
+fileWrite o, '7 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n7
+errorhandler e8
+h = GuiCreate('CHECKBOX', 'f1.cb1', 'Left', 8, 'Top', 70, 'AllowGrayed', 1, 'Checked', 1)
+fileWrite o, '8 '+dec(h!=0)+' '+text(GuiGetProp('f1.cb1', 'checked'))+' '+text(GuiGetProp('f1.cb1', 'state'))+' '+text(GuiGetProp('f1.cb1', 'caption'))+"\r\n"
+goto n8
+@@e8
+fileWrite o, '8 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n8
+errorhandler e9
+GuiSetProp('f1.cb1', 'state', 2)
+fileWrite o, '9 '+text(GuiGetProp('f1.cb1', 'checked'))+' '+text(GuiGetProp('f1.cb1', 'state'))+"\r\n"
+goto n9
+@@e9
+fileWrite o, '9 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n9
+errorhandler e10
+GuiSetProp('f1.cb1', 'state', 'cbUnchecked')
+fileWrite o, '10 '+text(GuiGetProp('f1.cb1', 'checked'))+' '+text(GuiGetProp('f1.cb1', 'state'))+"\r\n"
+goto n10
+@@e10
+fileWrite o, '10 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n10
+errorhandler e11
+h = GuiCreate('COMBOBOX', 'f1.co1', 'Left', 8, 'Top', 100, 'Style', 2, 'Items', "a\r\nb\r\nc")
+fileWrite o, '11 '+dec(h!=0)+' '+text(GuiGetItemCount('f1.co1'))+' '+text(GuiGetItem('f1.co1', 2))+' '+text(GuiGetProp('f1.co1', 'itemindex'))+"\r\n"
+goto n11
+@@e11
+fileWrite o, '11 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n11
+errorhandler e12
+GuiSetProp('f1.co1', 'itemindex', 1)
+fileWrite o, '12 '+text(GuiGetProp('f1.co1', 'itemindex'))+' '+text(GuiGetProp('f1.co1', 'text'))+"\r\n"
+goto n12
+@@e12
+fileWrite o, '12 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n12
+errorhandler e13
+GuiAddItem('f1.co1', 'd')
+GuiAddItem('f1.co1', 'x', 0)
+GuiAddItem('f1.co1', 'y', -1)
+fileWrite o, '13 '+text(GuiGetItemCount('f1.co1'))+' '+text(GuiGetItem('f1.co1', 0))+' '+text(GuiGetItem('f1.co1', 5))+"\r\n"
+goto n13
+@@e13
+fileWrite o, '13 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n13
+errorhandler e14
+GuiDeleteItem('f1.co1', 0)
+GuiSetItem('f1.co1', 0, 'A')
+fileWrite o, '14 '+text(GuiGetProp('f1.co1', 'items'))+"\r\n"
+goto n14
+@@e14
+fileWrite o, '14 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n14
+errorhandler e15
+h = GuiCreate('LISTBOX', 'f1.lb1', 'Left', 120, 'Top', 8, 'MultiSelect', 1, 'Items', "eins\r\nzwei\r\ndrei")
+fileWrite o, '15 '+dec(h!=0)+' '+text(GuiGetItemCount('f1.lb1'))+' '+text(GuiGetProp('f1.lb1', 'itemindex'))+' '+text(GuiGetProp('f1.lb1', 'selcount'))+"\r\n"
+goto n15
+@@e15
+fileWrite o, '15 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n15
+errorhandler e16
+GuiSelectItem('f1.lb1', 0, 1)
+GuiSelectItem('f1.lb1', 2, 5)
+fileWrite o, '16 '+text(GuiItemSelected('f1.lb1', 0))+' '+text(GuiItemSelected('f1.lb1', 1))+' '+text(GuiItemSelected('f1.lb1', 2))+' '+text(GuiGetProp('f1.lb1', 'selcount'))+"\r\n"
+goto n16
+@@e16
+fileWrite o, '16 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n16
+errorhandler e17
+GuiSetProp('f1.lb1', 'itemindex', 1)
+fileWrite o, '17 '+text(GuiGetProp('f1.lb1', 'itemindex'))+' '+text(GuiGetProp('f1.lb1', 'multiselect'))+"\r\n"
+goto n17
+@@e17
+fileWrite o, '17 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n17
+errorhandler e18
+h = GuiCreate('MEMO', 'f1.m1', 'Left', 120, 'Top', 100, 'Text', "Zeile1\r\nZeile2")
+fileWrite o, '18 '+dec(h!=0)+' '+text(GuiGetItemCount('f1.m1'))+' '+text(GuiGetItem('f1.m1', 1))+' '+text(GuiGetProp('f1.m1', 'scrollbars'))+"\r\n"
+goto n18
+@@e18
+fileWrite o, '18 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n18
+errorhandler e19
+GuiSetProp('f1.m1', 'selstart', 2)
+GuiSetProp('f1.m1', 'sellength', 3)
+fileWrite o, '19 '+text(GuiGetProp('f1.m1', 'selstart'))+' '+text(GuiGetProp('f1.m1', 'sellength'))+' '+text(GuiGetProp('f1.m1', 'seltext'))+"\r\n"
+goto n19
+@@e19
+fileWrite o, '19 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n19
+errorhandler e20
+GuiSetProp('f1.m1', 'seltext', 'XY')
+fileWrite o, '20 '+text(GuiGetProp('f1.m1', 'text'))+"\r\n"
+goto n20
+@@e20
+fileWrite o, '20 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n20
+errorhandler e21
+h = GuiCreate('RADIOGROUP', 'f1.rg1', 'Left', 8, 'Top', 130, 'Items', "r1\r\nr2", 'Columns', 2, 'ItemIndex', 1)
+fileWrite o, '21 '+dec(h!=0)+' '+text(GuiGetProp('f1.rg1', 'itemindex'))+' '+text(GuiGetProp('f1.rg1', 'columns'))+' '+text(GuiGetProp('f1.rg1', 'caption'))+"\r\n"
+goto n21
+@@e21
+fileWrite o, '21 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n21
+errorhandler e22
+h = GuiCreate('GROUPBOX', 'f1.g1', 'Left', 200, 'Top', 130, 'Width', 90, 'Height', 60)
+h = GuiCreate('RADIOBUTTON', 'f1.g1.rb1', 'Left', 4, 'Top', 16, 'Checked', 1)
+h = GuiCreate('STATIC', 'f1.g1.s1', 'Left', 4, 'Top', 36, 'Caption', 'Etikett')
+fileWrite o, '22 '+dec(h)+' '+text(GuiGetProp('f1.rb1', 'checked'))+' '+text(GuiGetProp('f1.g1.s1', 'caption'))+' '+text(GuiGetProp('f1.s1', 'autosize'))+' '+text(GuiGetProp('f1.s1', 'layout'))+"\r\n"
+goto n22
+@@e22
+fileWrite o, '22 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n22
+errorhandler e23
+fileWrite o, '23 '+text(GuiGetProp('f1.ed1', 'fontcolor'))+' '+text(GuiGetProp('f1.ed1', 'Font.Name'))+' '+text(GuiGetProp('f1.ed1', 'FONTHEIGHT'))+"\r\n"
+goto n23
+@@e23
+fileWrite o, '23 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n23
+errorhandler e24
+GuiSetProp('f1.ed1', 'fontcolor', 255)
+GuiSetProp('f1.ed1', 'font.height', -14)
+fileWrite o, '24 '+text(GuiGetProp('f1.ed1', 'font.color'))+' '+text(GuiGetProp('f1.ed1', 'fontheight'))+' '+text(GuiGetProp('f1.ed1', 'parentfont'))+"\r\n"
+goto n24
+@@e24
+fileWrite o, '24 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n24
+errorhandler e25
+GuiSetProp('f1.ed1', 'passwordchar', '*')
+fileWrite o, '25 '+text(GuiGetProp('f1.ed1', 'passwordchar'))+' '+text(GuiGetProp('f1.ed1', 'maxlength'))+' '+text(GuiGetProp('f1.ed1', 'readonly'))+"\r\n"
+goto n25
+@@e25
+fileWrite o, '25 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n25
+errorhandler e26
+GuiSetProp('f1.ed1', 'passwordchar', '')
+fileWrite o, '26 '+dec(textlen(text(GuiGetProp('f1.ed1', 'passwordchar'))))+"\r\n"
+goto n26
+@@e26
+fileWrite o, '26 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n26
+errorhandler e27
+GuiSetProp('f1.b1', 'default', 'False')
+GuiSetProp('f1', 'position', 'poScreenCenter')
+fileWrite o, '27 '+text(GuiGetProp('f1.b1', 'default'))+' '+text(GuiGetProp('f1', 'position'))+"\r\n"
+goto n27
+@@e27
+fileWrite o, '27 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n27
+errorhandler e28
+GuiSetProp('f1.ed1', 'tag', -5)
+fileWrite o, '28 '+text(GuiGetProp('f1.ed1', 'tag'))+"\r\n"
+goto n28
+@@e28
+fileWrite o, '28 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n28
+errorhandler e29
+fileWrite o, '29 '+text(GuiProcessMessages(1, 'x'))+' '+text(GuiProcessMessages)+"\r\n"
+goto n29
+@@e29
+fileWrite o, '29 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n29
+errorhandler e30
+fileWrite o, '30 '+text(GuiCreate('XYZ', 'f1.x'))+"\r\n"
+goto n30
+@@e30
+fileWrite o, '30 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n30
+errorhandler e31
+fileWrite o, '31 '+text(GuiCreate('EDIT', 'f1.ed1'))+"\r\n"
+goto n31
+@@e31
+fileWrite o, '31 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n31
+errorhandler e32
+fileWrite o, '32 '+text(GuiCreate('EDIT', 'zz.e'))+"\r\n"
+goto n32
+@@e32
+fileWrite o, '32 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n32
+errorhandler e33
+fileWrite o, '33 '+text(GuiCreate('EDIT', 'f1.zz.e'))+"\r\n"
+goto n33
+@@e33
+fileWrite o, '33 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n33
+errorhandler e34
+fileWrite o, '34 '+text(GuiCreate('EDIT', 'f1.'))+"\r\n"
+goto n34
+@@e34
+fileWrite o, '34 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n34
+errorhandler e35
+fileWrite o, '35 '+text(GuiCreate('EDIT', 'f1.1x'))+"\r\n"
+goto n35
+@@e35
+fileWrite o, '35 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n35
+errorhandler e36
+fileWrite o, '36 '+text(GuiCreate('EDIT', 'f1.e9', 'Left'))+"\r\n"
+goto n36
+@@e36
+fileWrite o, '36 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n36
+errorhandler e37
+fileWrite o, '37 '+text(GuiCreate('EDIT', 'f1.e9', 5, 1))+"\r\n"
+goto n37
+@@e37
+fileWrite o, '37 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n37
+errorhandler e38
+fileWrite o, '38 '+text(GuiCreate('EDIT', 'f1.e8', 'Left', 'x'))+"\r\n"
+goto n38
+@@e38
+fileWrite o, '38 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n38
+errorhandler e39
+fileWrite o, '39 '+dec(GuiExists('f1.e8'))+' '+dec(GuiExists('f1.e9'))+"\r\n"
+goto n39
+@@e39
+fileWrite o, '39 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n39
+errorhandler e40
+fileWrite o, '40 '+text(GuiGetProp('f1.ed1', 'foo'))+"\r\n"
+goto n40
+@@e40
+fileWrite o, '40 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n40
+errorhandler e41
+fileWrite o, '41 '+text(GuiGetProp('f1', 'bordericons'))+"\r\n"
+goto n41
+@@e41
+fileWrite o, '41 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n41
+errorhandler e42
+fileWrite o, '42 '+text(GuiSetProp('f1', 'bordericons', 1))+"\r\n"
+goto n42
+@@e42
+fileWrite o, '42 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n42
+errorhandler e43
+fileWrite o, '43 '+text(GuiGetProp('f1.ed1', 'key'))+"\r\n"
+goto n43
+@@e43
+fileWrite o, '43 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n43
+errorhandler e44
+fileWrite o, '44 '+text(GuiGetProp('f1.ed1', 'caption'))+"\r\n"
+goto n44
+@@e44
+fileWrite o, '44 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n44
+errorhandler e45
+fileWrite o, '45 '+text(GuiGetProp('f1.nix', 'text'))+"\r\n"
+goto n45
+@@e45
+fileWrite o, '45 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n45
+errorhandler e46
+fileWrite o, '46 '+text(GuiGetItem('f1.ed1', 0))+"\r\n"
+goto n46
+@@e46
+fileWrite o, '46 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n46
+errorhandler e47
+fileWrite o, '47 '+text(GuiGetItem('f1.co1', 99))+"\r\n"
+goto n47
+@@e47
+fileWrite o, '47 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n47
+errorhandler e48
+fileWrite o, '48 '+text(GuiItemSelected('f1.co1', 0))+"\r\n"
+goto n48
+@@e48
+fileWrite o, '48 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n48
+errorhandler e49
+fileWrite o, '49 '+text(GuiSetProp('f1.cb1', 'checked', 2))+"\r\n"
+goto n49
+@@e49
+fileWrite o, '49 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n49
+errorhandler e50
+fileWrite o, '50 '+text(GuiSetProp('f1.ed1', 'text', 5))+"\r\n"
+goto n50
+@@e50
+fileWrite o, '50 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n50
+errorhandler e51
+fileWrite o, '51 '+text(GuiSetProp('f1.ed1', 'left', 'x'))+"\r\n"
+goto n51
+@@e51
+fileWrite o, '51 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n51
+errorhandler e52
+fileWrite o, '52 '+text(GuiSetProp('f1', 'borderstyle', 'bsGibtsNicht'))+"\r\n"
+goto n52
+@@e52
+fileWrite o, '52 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n52
+errorhandler e53
+fileWrite o, '53 '+text(GuiSetProp('f1', 'position', 8))+"\r\n"
+goto n53
+@@e53
+fileWrite o, '53 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n53
+errorhandler e54
+fileWrite o, '54 '+text(GuiSetProp('f1.s1', 'onclick', 'irgendwo'))+"\r\n"
+goto n54
+@@e54
+fileWrite o, '54 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n54
+errorhandler e55
+fileWrite o, '55 '+text(GuiShowModal('f1.ed1'))+"\r\n"
+goto n55
+@@e55
+fileWrite o, '55 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n55
+errorhandler e56
+GuiSetProp('f1.ed1', 'onchange', 'h_change')
+GuiSetProp('f1.ed1', 'text', 'neu')
+GuiSetProp('f1.ed1', 'text', 'neu2')
+fileWrite o, '56 '+dec(cnt_change)+' '+text(GuiGetProp('f1.ed1', 'onchange'))+' '+text(GuiGetProp('f1.ed1', 'onexit'))+"\r\n"
+goto n56
+@@e56
+fileWrite o, '56 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n56
+errorhandler e57
+GuiSetProp('f1.cb1', 'onclick', 'h_click')
+GuiSetProp('f1.cb1', 'checked', 1)
+GuiSetProp('f1.cb1', 'checked', 0)
+fileWrite o, '57 '+dec(cnt_click)+"\r\n"
+goto n57
+@@e57
+fileWrite o, '57 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n57
+errorhandler e58
+GuiSetProp('f1.co1', 'onchange', 'h_change')
+GuiSetProp('f1.co1', 'onselect', 'h_click')
+GuiSetProp('f1.co1', 'itemindex', 0)
+fileWrite o, '58 '+dec(cnt_change)+' '+dec(cnt_click)+"\r\n"
+goto n58
+@@e58
+fileWrite o, '58 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n58
+errorhandler e59
+GuiSetProp('f1.rg1', 'onclick', 'h_click')
+GuiSetProp('f1.rg1', 'itemindex', 0)
+fileWrite o, '59 '+dec(cnt_click)+"\r\n"
+goto n59
+@@e59
+fileWrite o, '59 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n59
+errorhandler e60
+GuiSetProp('f1.ed1', 'onchange', '')
+GuiSetProp('f1.ed1', 'text', 'neu3')
+fileWrite o, '60 '+dec(cnt_change)+' '+text(GuiGetProp('f1.ed1', 'onchange'))+"\r\n"
+goto n60
+@@e60
+fileWrite o, '60 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n60
+errorhandler e61
+GuiSetProp('f1.ed1', 'onchange', 0)
+fileWrite o, '61 '+text(GuiGetProp('f1.ed1', 'onchange'))+"\r\n"
+goto n61
+@@e61
+fileWrite o, '61 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n61
+errorhandler e62
+h = GuiExists('f1')
+fileWrite o, '62 '+hex(gwl(h, -16) and 0xC0000000)+' '+dec(gpar(h)!=0)+"\r\n"
+goto n62
+@@e62
+fileWrite o, '62 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n62
+errorhandler e63
+h = GuiCreate('FORM', 'f2', 'BorderStyle', 3, 'Caption', 'Modal', 'ClientWidth', 200, 'ClientHeight', 100, 'Position', 4, 'OnShow', 'h_show', 'OnClose', 'h_close', 'OnHide', 'h_hide', 'OnActivate', 'h_x')
+fileWrite o, '63 '+dec(h!=0)+"\r\n"
+goto n63
+@@e63
+fileWrite o, '63 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n63
+errorhandler e64
+h = GuiCreate('FORM', 'f2', 'BorderStyle', 3, 'Caption', 'Modal', 'ClientWidth', 200, 'ClientHeight', 100, 'Position', 4, 'OnClose', 'h_close', 'OnHide', 'h_hide')
+pmsg(GuiExists('f2'), 16, 0, 0)
+r = GuiShowModal('f2')
+fileWrite o, '64 '+dec(r)+' '+dec(cnt_close)+' '+dec(cnt_hide)+' '+dec(cnt_enter)+' / '+style_text+"\r\n"
+goto n64
+@@e64
+fileWrite o, '64 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n64
+errorhandler e65
+fileWrite o, '65 '+text(GuiGetProp('f2', 'visible'))+' '+text(GuiGetProp('f2', 'modalresult'))+"\r\n"
+goto n65
+@@e65
+fileWrite o, '65 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n65
+errorhandler e66
+GuiSetProp('f2', 'bordericons', 0)
+fileWrite o, '66 '+'x'+"\r\n"
+goto n66
+@@e66
+fileWrite o, '66 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n66
+errorhandler e67
+GuiDestroy('f1.ed1')
+fileWrite o, '67 '+dec(GuiExists('f1.ed1'))+' '+dec(GuiExists('f1')!=0)+"\r\n"
+goto n67
+@@e67
+fileWrite o, '67 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n67
+errorhandler e68
+fileWrite o, '68 '+text(GuiDestroy('f1.ed1'))+"\r\n"
+goto n68
+@@e68
+fileWrite o, '68 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n68
+errorhandler e69
+h = GuiCreate('form', 'F3')
+fileWrite o, '69 '+dec(GuiExists('F3')!=0)+' '+dec(GuiExists('f3'))+' '+text(GuiGetProp('F3', 'caption'))+"\r\n"
+goto n69
+@@e69
+fileWrite o, '69 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n69
+errorhandler e70
+GuiDestroy('f1')
+GuiDestroy('f2')
+GuiDestroy('F3')
+fileWrite o, '70 '+dec(GuiExists('f1'))+' '+dec(GuiExists('f2'))+' '+dec(GuiExists('F3'))+"\r\n"
+goto n70
+@@e70
+fileWrite o, '70 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n70
+errorhandler e71
+h = GuiCreate('FORM', 'f1')
+h = GuiCreate('EDIT', 'f1.ed1')
+fileWrite o, '71 '+text(GuiGetProp('f1.ed1', 'text'))+' '+text(GuiGetProp('f1', 'caption'))+"\r\n"
+goto n71
+@@e71
+fileWrite o, '71 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n71
+errorhandler e72
+GuiDestroy('f1')
+fileWrite o, '72 '+dec(GuiExists('f1'))+"\r\n"
+goto n72
+@@e72
+fileWrite o, '72 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n72
+errorhandler e73
+fileWrite o, '73 '+dec(GuiExists('zz.x'))+"\r\n"
+goto n73
+@@e73
+fileWrite o, '73 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n73
+errorhandler e74
+fileWrite o, '74 '+text(GuiDestroy('zz.x'))+"\r\n"
+goto n74
+@@e74
+fileWrite o, '74 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n74
+errorhandler e75
+h = GuiCreate('FORM', 'g', 'BorderStyle', 3, 'ClientWidth', 400, 'ClientHeight', 300)
+fileWrite o, '75 '+text(GuiGetProp('g', 'width'))+' '+text(GuiGetProp('g', 'height'))+' '+text(GuiGetProp('g', 'color'))+' '+text(GuiGetProp('g', 'autosize'))+' '+text(GuiGetProp('g', 'parentfont'))+"\r\n"
+goto n75
+@@e75
+fileWrite o, '75 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n75
+errorhandler e76
+h = GuiCreate('EDIT', 'g.e')
+fileWrite o, '76 '+text(GuiGetProp('g.e', 'width'))+' '+text(GuiGetProp('g.e', 'height'))+' '+text(GuiGetProp('g.e', 'color'))+' '+text(GuiGetProp('g.e', 'autosize'))+' '+text(GuiGetProp('g.e', 'autoselect'))+' '+text(GuiGetProp('g.e', 'hideselection'))+' '+text(GuiGetProp('g.e', 'parentcolor'))+' '+text(GuiGetProp('g.e', 'left'))+' '+text(GuiGetProp('g.e', 'top'))+"\r\n"
+goto n76
+@@e76
+fileWrite o, '76 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n76
+errorhandler e77
+h = GuiCreate('BUTTON', 'g.b')
+fileWrite o, '77 '+text(GuiGetProp('g.b', 'width'))+' '+text(GuiGetProp('g.b', 'height'))+' '+text(GuiGetProp('g.b', 'wordwrap'))+' '+text(GuiGetProp('g.b', 'cancel'))+' '+text(GuiGetProp('g.b', 'caption'))+"\r\n"
+goto n77
+@@e77
+fileWrite o, '77 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n77
+errorhandler e78
+h = GuiCreate('CHECKBOX', 'g.c')
+fileWrite o, '78 '+text(GuiGetProp('g.c', 'width'))+' '+text(GuiGetProp('g.c', 'height'))+' '+text(GuiGetProp('g.c', 'color'))+' '+text(GuiGetProp('g.c', 'parentcolor'))+' '+text(GuiGetProp('g.c', 'wordwrap'))+' '+text(GuiGetProp('g.c', 'allowgrayed'))+"\r\n"
+goto n78
+@@e78
+fileWrite o, '78 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n78
+errorhandler e79
+h = GuiCreate('RADIOBUTTON', 'g.r')
+fileWrite o, '79 '+text(GuiGetProp('g.r', 'width'))+' '+text(GuiGetProp('g.r', 'height'))+' '+text(GuiGetProp('g.r', 'checked'))+' '+text(GuiGetProp('g.r', 'caption'))+"\r\n"
+goto n79
+@@e79
+fileWrite o, '79 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n79
+errorhandler e80
+h = GuiCreate('COMBOBOX', 'g.co')
+fileWrite o, '80 '+text(GuiGetProp('g.co', 'width'))+' '+text(GuiGetProp('g.co', 'height'))+' '+text(GuiGetProp('g.co', 'style'))+' '+text(GuiGetProp('g.co', 'text'))+' '+text(GuiGetProp('g.co', 'maxlength'))+' '+text(GuiGetProp('g.co', 'color'))+"\r\n"
+goto n80
+@@e80
+fileWrite o, '80 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n80
+errorhandler e81
+h = GuiCreate('LISTBOX', 'g.l')
+fileWrite o, '81 '+text(GuiGetProp('g.l', 'width'))+' '+text(GuiGetProp('g.l', 'height'))+' '+text(GuiGetProp('g.l', 'itemindex'))+' '+text(GuiGetProp('g.l', 'columns'))+' '+text(GuiGetProp('g.l', 'style'))+' '+text(GuiGetProp('g.l', 'borderstyle'))+"\r\n"
+goto n81
+@@e81
+fileWrite o, '81 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n81
+errorhandler e82
+h = GuiCreate('MEMO', 'g.m')
+fileWrite o, '82 '+text(GuiGetProp('g.m', 'width'))+' '+text(GuiGetProp('g.m', 'height'))+' '+text(GuiGetProp('g.m', 'wordwrap'))+' '+text(GuiGetProp('g.m', 'items'))+'|'+text(GuiGetItemCount('g.m'))+"\r\n"
+goto n82
+@@e82
+fileWrite o, '82 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n82
+errorhandler e83
+h = GuiCreate('GROUPBOX', 'g.gb')
+fileWrite o, '83 '+text(GuiGetProp('g.gb', 'width'))+' '+text(GuiGetProp('g.gb', 'height'))+' '+text(GuiGetProp('g.gb', 'caption'))+' '+text(GuiGetProp('g.gb', 'parentcolor'))+"\r\n"
+goto n83
+@@e83
+fileWrite o, '83 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n83
+errorhandler e84
+h = GuiCreate('RADIOGROUP', 'g.rg')
+fileWrite o, '84 '+text(GuiGetProp('g.rg', 'width'))+' '+text(GuiGetProp('g.rg', 'height'))+' '+text(GuiGetProp('g.rg', 'itemindex'))+' '+text(GuiGetProp('g.rg', 'columns'))+"\r\n"
+goto n84
+@@e84
+fileWrite o, '84 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n84
+errorhandler e85
+h = GuiCreate('STATIC', 'g.s', 'Caption', 'Hallo Welt')
+fileWrite o, '85 '+text(GuiGetProp('g.s', 'width'))+' '+text(GuiGetProp('g.s', 'height'))+' '+text(GuiGetProp('g.s', 'transparent'))+' '+text(GuiGetProp('g.s', 'parentcolor'))+' '+text(GuiGetProp('g.s', 'color'))+' '+text(GuiGetProp('g.s', 'wordwrap'))+' '+text(GuiGetProp('g.s', 'font.color'))+"\r\n"
+goto n85
+@@e85
+fileWrite o, '85 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n85
+errorhandler e86
+fileWrite o, '86 '+text(GuiGetProp('g.s', 'font.style'))+"\r\n"
+goto n86
+@@e86
+fileWrite o, '86 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n86
+errorhandler e87
+fileWrite o, '87 '+text(GuiGetProp('g.l', 'selcount'))+' '+text(GuiGetProp('g.e', 'focused'))+"\r\n"
+goto n87
+@@e87
+fileWrite o, '87 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n87
+errorhandler e88
+GuiSetProp('g', 'color', 0xFF00000F)
+GuiSetProp('g.e', 'color', 0x00123456)
+fileWrite o, '88 '+text(GuiGetProp('g', 'color'))+' '+text(GuiGetProp('g.e', 'color'))+' '+text(GuiGetProp('g.s', 'color'))+"\r\n"
+goto n88
+@@e88
+fileWrite o, '88 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n88
+errorhandler e89
+GuiSetProp('g.e', 'text', 'abc')
+GuiSetProp('g.e', 'maxlength', 2)
+fileWrite o, '89 '+text(GuiGetProp('g.e', 'text'))+' '+text(GuiGetProp('g.e', 'selstart'))+"\r\n"
+goto n89
+@@e89
+fileWrite o, '89 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n89
+errorhandler e90
+GuiSetProp('g.co', 'items', "p\r\nq")
+GuiSetProp('g.l', 'items', "p\r\nq")
+GuiSetProp('g.rg', 'items', "p\r\nq")
+GuiSetProp('g.m', 'items', "p\r\nq")
+fileWrite o, '90 '+'ok'+"\r\n"
+goto n90
+@@e90
+fileWrite o, '90 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n90
+errorhandler e91
+fileWrite o, '91 '+text(GuiGetItem('g.co', 5))+"\r\n"
+goto n91
+@@e91
+fileWrite o, '91 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n91
+errorhandler e92
+fileWrite o, '92 '+text(GuiGetItem('g.co', -1))+"\r\n"
+goto n92
+@@e92
+fileWrite o, '92 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n92
+errorhandler e93
+fileWrite o, '93 '+text(GuiSetItem('g.co', 5, 'z'))+' '+text(GuiGetProp('g.co', 'items'))+"\r\n"
+goto n93
+@@e93
+fileWrite o, '93 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n93
+errorhandler e94
+fileWrite o, '94 '+text(GuiDeleteItem('g.co', 5))+' '+dec(GuiGetItemCount('g.co'))+"\r\n"
+goto n94
+@@e94
+fileWrite o, '94 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n94
+errorhandler e95
+fileWrite o, '95 '+text(GuiAddItem('g.co', 'n', 7))+' '+text(GuiGetProp('g.co', 'items'))+"\r\n"
+goto n95
+@@e95
+fileWrite o, '95 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n95
+errorhandler e96
+fileWrite o, '96 '+text(GuiAddItem('g.co', 'k', 1))+' '+text(GuiGetProp('g.co', 'items'))+"\r\n"
+goto n96
+@@e96
+fileWrite o, '96 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n96
+errorhandler e97
+fileWrite o, '97 '+text(GuiGetItem('g.l', 5))+"\r\n"
+goto n97
+@@e97
+fileWrite o, '97 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n97
+errorhandler e98
+fileWrite o, '98 '+text(GuiGetItem('g.l', -1))+"\r\n"
+goto n98
+@@e98
+fileWrite o, '98 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n98
+errorhandler e99
+fileWrite o, '99 '+text(GuiSetItem('g.l', 5, 'z'))+' '+text(GuiGetProp('g.l', 'items'))+"\r\n"
+goto n99
+@@e99
+fileWrite o, '99 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n99
+errorhandler e100
+fileWrite o, '100 '+text(GuiDeleteItem('g.l', 5))+' '+dec(GuiGetItemCount('g.l'))+"\r\n"
+goto n100
+@@e100
+fileWrite o, '100 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n100
+errorhandler e101
+fileWrite o, '101 '+text(GuiAddItem('g.l', 'n', 7))+' '+text(GuiGetProp('g.l', 'items'))+"\r\n"
+goto n101
+@@e101
+fileWrite o, '101 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n101
+errorhandler e102
+fileWrite o, '102 '+text(GuiAddItem('g.l', 'k', 1))+' '+text(GuiGetProp('g.l', 'items'))+"\r\n"
+goto n102
+@@e102
+fileWrite o, '102 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n102
+errorhandler e103
+fileWrite o, '103 '+text(GuiGetItem('g.rg', 5))+"\r\n"
+goto n103
+@@e103
+fileWrite o, '103 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n103
+errorhandler e104
+fileWrite o, '104 '+text(GuiGetItem('g.rg', -1))+"\r\n"
+goto n104
+@@e104
+fileWrite o, '104 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n104
+errorhandler e105
+fileWrite o, '105 '+text(GuiSetItem('g.rg', 5, 'z'))+' '+text(GuiGetProp('g.rg', 'items'))+"\r\n"
+goto n105
+@@e105
+fileWrite o, '105 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n105
+errorhandler e106
+fileWrite o, '106 '+text(GuiDeleteItem('g.rg', 5))+' '+dec(GuiGetItemCount('g.rg'))+"\r\n"
+goto n106
+@@e106
+fileWrite o, '106 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n106
+errorhandler e107
+fileWrite o, '107 '+text(GuiAddItem('g.rg', 'n', 7))+' '+text(GuiGetProp('g.rg', 'items'))+"\r\n"
+goto n107
+@@e107
+fileWrite o, '107 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n107
+errorhandler e108
+fileWrite o, '108 '+text(GuiAddItem('g.rg', 'k', 1))+' '+text(GuiGetProp('g.rg', 'items'))+"\r\n"
+goto n108
+@@e108
+fileWrite o, '108 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n108
+errorhandler e109
+fileWrite o, '109 '+text(GuiGetItem('g.m', 5))+"\r\n"
+goto n109
+@@e109
+fileWrite o, '109 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n109
+errorhandler e110
+fileWrite o, '110 '+text(GuiGetItem('g.m', -1))+"\r\n"
+goto n110
+@@e110
+fileWrite o, '110 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n110
+errorhandler e111
+fileWrite o, '111 '+text(GuiSetItem('g.m', 5, 'z'))+' '+text(GuiGetProp('g.m', 'items'))+"\r\n"
+goto n111
+@@e111
+fileWrite o, '111 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n111
+errorhandler e112
+fileWrite o, '112 '+text(GuiDeleteItem('g.m', 5))+' '+dec(GuiGetItemCount('g.m'))+"\r\n"
+goto n112
+@@e112
+fileWrite o, '112 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n112
+errorhandler e113
+fileWrite o, '113 '+text(GuiAddItem('g.m', 'n', 7))+' '+text(GuiGetProp('g.m', 'items'))+"\r\n"
+goto n113
+@@e113
+fileWrite o, '113 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n113
+errorhandler e114
+fileWrite o, '114 '+text(GuiAddItem('g.m', 'k', 1))+' '+text(GuiGetProp('g.m', 'items'))+"\r\n"
+goto n114
+@@e114
+fileWrite o, '114 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n114
+errorhandler e115
+fileWrite o, '115 '+text(GuiItemSelected('g.l', 9))+"\r\n"
+goto n115
+@@e115
+fileWrite o, '115 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n115
+errorhandler e116
+fileWrite o, '116 '+text(GuiSelectItem('g.l', 9, 1))+"\r\n"
+goto n116
+@@e116
+fileWrite o, '116 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n116
+errorhandler e117
+GuiSetProp('g.e', 'onchange', '')
+fileWrite o, '117 '+text(GuiGetProp('g.e', 'text'))+"\r\n"
+goto n117
+@@e117
+fileWrite o, '117 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n117
+errorhandler e118
+h = GuiCreate('FORM', 'w0', 'BorderStyle', 0)
+fileWrite o, '118 '+hex(gwl(h, -16) and 0xC0CF0000)+' '+dec(gpar(h)!=0)+"\r\n"
+goto n118
+@@e118
+fileWrite o, '118 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n118
+errorhandler e119
+h = GuiCreate('FORM', 'w1', 'BorderStyle', 1)
+fileWrite o, '119 '+hex(gwl(h, -16) and 0xC0CF0000)+' '+dec(gpar(h)!=0)+"\r\n"
+goto n119
+@@e119
+fileWrite o, '119 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n119
+errorhandler e120
+h = GuiCreate('FORM', 'w2')
+fileWrite o, '120 '+hex(gwl(h, -16) and 0xC0CF0000)+' '+dec(gpar(h)!=0)+' '+text(GuiGetProp('w2', 'borderstyle'))+"\r\n"
+goto n120
+@@e120
+fileWrite o, '120 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n120
+errorhandler e121
+h = GuiCreate('FORM', 'w4', 'BorderStyle', 4)
+fileWrite o, '121 '+hex(gwl(h, -16) and 0xC0CF0000)+' '+hex(gwl(h, -20) and 0x80)+"\r\n"
+goto n121
+@@e121
+fileWrite o, '121 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n121
+errorhandler e122
+h = GuiCreate('FORM', 'w3', 'BorderStyle', 3)
+fileWrite o, '122 '+hex(gwl(h, -16) and 0xC0CF0000)+' '+hex(gwl(h, -20) and 0x181)+"\r\n"
+goto n122
+@@e122
+fileWrite o, '122 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n122
+errorhandler e123
+GuiDestroy('w0')
+GuiDestroy('w1')
+GuiDestroy('w2')
+GuiDestroy('w4')
+GuiDestroy('w3')
+fileWrite o, '123 '+'ok'+"\r\n"
+goto n123
+@@e123
+fileWrite o, '123 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n123
+errorhandler e124
+h = GuiCreate('FORM', 'm', 'BorderStyle', 3, 'ClientWidth', 200, 'ClientHeight', 80, 'Position', 4, 'OnClose', 'h_close')
+h = GuiCreate('BUTTON', 'm.ok', 'Left', 8, 'Top', 8, 'Caption', 'OK', 'ModalResult', 1, 'OnClick', 'h_click')
+h = GuiCreate('EDIT', 'm.ed', 'Left', 8, 'Top', 40, 'Text', '', 'OnChange', 'h_change')
+cnt_click = 0
+cnt_enter = 0
+cnt_close = 0
+cnt_change = 0
+pmsg(GuiExists('m.ok'), 0xF5, 0, 0)
+r = GuiShowModal('m')
+fileWrite o, '124 '+dec(r)+' '+dec(cnt_click)+' '+dec(cnt_enter)+' '+dec(cnt_close)+' '+dec(cnt_change)+' '+text(GuiGetProp('m', 'modalresult'))+' '+text(GuiGetProp('m.ed', 'text'))+"\r\n"
+goto n124
+@@e124
+fileWrite o, '124 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n124
+errorhandler e125
+pmsg(GuiExists('m'), 16, 0, 0)
+r = GuiShowModal('m')
+fileWrite o, '125 '+dec(r)+' '+dec(cnt_close)+' '+text(GuiGetProp('m', 'visible'))+"\r\n"
+goto n125
+@@e125
+fileWrite o, '125 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n125
+errorhandler e126
+GuiDestroy('m')
+GuiDestroy('g')
+fileWrite o, '126 '+dec(GuiExists('m'))+' '+dec(GuiExists('g'))+"\r\n"
+goto n126
+@@e126
+fileWrite o, '126 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n126
+fileWrite o, "END\r\n"
+fileclose o
+end
+@@h_change
+inc cnt_change, 1
+return
+@@h_click
+inc cnt_click, 1
+return
+@@h_close
+inc cnt_close, 1
+return
+@@h_hide
+inc cnt_hide, 1
+return
+@@h_enter
+inc cnt_enter, 1
+return
+@@h_exit
+return
+@@h_show
+h = GuiExists('f2')
+style_text = hex(gwl(h, -16) and 0xC0000000)+' par='+dec(gpar(h)!=0)+' own='+dec(gown(h, 4)!=0)+' ex='+hex(gwl(h, -20) and 0x00000188)
+GuiSetProp('f2', 'modalresult', 7)
+return
+@@h_err
+error "boom"
+return
+@@m_show
+GuiSetProp('m', 'modalresult', 9)
+return

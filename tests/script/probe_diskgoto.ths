@@ -1,0 +1,94 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+var o file
+var f file
+var ed file
+var i longword
+var img text
+o = fileopen(envparse('%TH_OUT%'),'c')
+img = envparse('%TH_OUT%')+'.img'
+f = fileopen(img,'c')
+i = 0
+while i < 5120
+  filewrite f, byte((i / 512) + 65)
+  i = i + 1
+endwhile
+fileclose f
+!CMD.DiskOpenFileAsDrive img, 2, 0, 512, 1
+ed = fileopen('::editor','r')
+fileWrite o, '0 '+dec(filegetprop(ed,'absoluteoffset'))+' '+dec(filegetprop(ed,'absoluteposition'))+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+errorhandler e1
+!CMD.EditGoto 100
+fileWrite o, '1 '+dec(filegetprop(ed,'absoluteoffset'))+' '+dec(filegetprop(ed,'absoluteposition'))+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+goto n1
+@@e1
+fileWrite o, '1 ERR '+errormessage+"\r\n"
+@@n1
+errorhandler e2
+!CMD.EditGoto 2000
+fileWrite o, '2 '+dec(filegetprop(ed,'absoluteoffset'))+' '+dec(filegetprop(ed,'absoluteposition'))+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+goto n2
+@@e2
+fileWrite o, '2 ERR '+errormessage+"\r\n"
+@@n2
+errorhandler e3
+!CMD.EditGoto '+600'
+fileWrite o, '3 '+dec(filegetprop(ed,'absoluteoffset'))+' '+dec(filegetprop(ed,'absoluteposition'))+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+goto n3
+@@e3
+fileWrite o, '3 ERR '+errormessage+"\r\n"
+@@n3
+errorhandler e4
+!CMD.EditGoto '-2000'
+fileWrite o, '4 '+dec(filegetprop(ed,'absoluteoffset'))+' '+dec(filegetprop(ed,'absoluteposition'))+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+goto n4
+@@e4
+fileWrite o, '4 ERR '+errormessage+"\r\n"
+@@n4
+errorhandler e5
+!CMD.EditGoto 999999
+fileWrite o, '5 '+dec(filegetprop(ed,'absoluteoffset'))+' '+dec(filegetprop(ed,'absoluteposition'))+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+goto n5
+@@e5
+fileWrite o, '5 ERR '+errormessage+"\r\n"
+@@n5
+errorhandler e6
+!CMD.EditSelect 3000, '+20'
+fileWrite o, '6 '+dec(filegetprop(ed,'absoluteoffset'))+' '+dec(filegetprop(ed,'absoluteposition'))+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+goto n6
+@@e6
+fileWrite o, '6 ERR '+errormessage+"\r\n"
+@@n6
+errorhandler e7
+!CMD.EditSelect 1500, 1509
+fileWrite o, '7 '+dec(filegetprop(ed,'absoluteoffset'))+' '+dec(filegetprop(ed,'absoluteposition'))+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+goto n7
+@@e7
+fileWrite o, '7 ERR '+errormessage+"\r\n"
+@@n7
+errorhandler e8
+!CMD.EditSelect 10, 5
+fileWrite o, '8 '+dec(filegetprop(ed,'absoluteoffset'))+' '+dec(filegetprop(ed,'absoluteposition'))+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+goto n8
+@@e8
+fileWrite o, '8 ERR '+errormessage+"\r\n"
+@@n8
+errorhandler e9
+!CMD.DiskGotoSectorPosition '!4600'
+fileWrite o, '9 '+dec(filegetprop(ed,'absoluteoffset'))+' '+dec(filegetprop(ed,'absoluteposition'))+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+goto n9
+@@e9
+fileWrite o, '9 ERR '+errormessage+"\r\n"
+@@n9
+errorhandler e10
+!CMD.EditGoto '!0'
+fileWrite o, '10 '+dec(filegetprop(ed,'absoluteoffset'))+' '+dec(filegetprop(ed,'absoluteposition'))+' '+dec(filegetprop(ed,'SelCount'))+"\r\n"
+goto n10
+@@e10
+fileWrite o, '10 ERR '+errormessage+"\r\n"
+@@n10
+fileclose ed
+fileclose o

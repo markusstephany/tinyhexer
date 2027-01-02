@@ -1,0 +1,36 @@
+option title "C"
+option group "Source code"
+option OPT1 "C headers (*.h)|*.h|C sources (*.c)|*.c|All files (*.*)|*.*"
+option OPT2 "h"
+option setting, "width, choice 8|16|32|64, 8: Bits per value"
+option setting, "order, choice Little endian|Big endian, Little endian: Byte order"
+option target, export
+
+=	export data as c source code table
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+require 'convert.ths'
+require 'source.ths'
+
+var kind text behind text
+
+call cv_open, 'C headers (*.h)|*.h|C sources (*.c)|*.c', 'h'
+call src_open
+call cv_create
+
+filewrite cv_out, "/*\ttable exported by Tiny Hexer\r\n"
+filewrite cv_out, "\tfilename: ", filegetprop(cv_in, 'filename'), "\r\n"
+filewrite cv_out, "\tposition ", text(cv_start), ", ", text(cv_count), " bytes\t */\r\n\r\n\r\n"
+kind = 'unsigned char'
+if src_unit > 1
+  kind = 'uint'+text(src_unit*8)+'_t'
+  filewrite cv_out, "#include <stdint.h>\r\n\r\n"
+endif
+if src_unit == 8:behind = 'ULL':endif
+filewrite cv_out, kind, " const TABLE[", text(src_values), "] =\r\n{\r\n"
+call src_table, '', behind
+filewrite cv_out, "  };\r\n"
+call cv_close

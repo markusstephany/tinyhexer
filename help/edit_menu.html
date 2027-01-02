@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Edit menu</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Edit menu</h1>
+
+  <h2><a name="undo" id="undo"></a>Undo</h2>
+
+  <ul>
+    <li><a name="k1E9CA4Akw2" id="k1E9CA4Akw2"></a><b>Undo</b> (Ctrl+Z)</li>
+
+    <li><a name="k1E9CA4Akw3" id="k1E9CA4Akw3"></a><b>Redo</b> (Ctrl+Shift+Z)</li>
+
+    <li><a name="clearundobuffer" id="clearundobuffer"></a><a name="k1E9CA4Akw4" id="k1E9CA4Akw4"></a><b>Clear undo
+    buffer</b>: nothing so far can be undone any more</li>
+  </ul>
+
+  <h2><a name="clipboard" id="clipboard"></a>Clipboard</h2>
+
+  <ul>
+    <li><a name="k1E9CA4Akw6" id="k1E9CA4Akw6"></a><b>Cut</b> (Ctrl+X)</li>
+
+    <li><a name="k1E9CA4Akw5" id="k1E9CA4Akw5"></a><b>Copy</b> (Ctrl+C): other programs get the text as the character pane
+    shows it, up to the first zero character</li>
+
+    <li><a name="k1E9CA4Akw7" id="k1E9CA4Akw7"></a><b>Paste</b> (Ctrl+V): asks for the format if data of another program are
+    not plain text</li>
+
+    <li><a name="pastetonew" id="pastetonew"></a><a name="k1E9CA4Akw8" id="k1E9CA4Akw8"></a><b>Paste to new</b>: into a new
+    window</li>
+
+    <li><a name="k1E9CA4Akw9" id="k1E9CA4Akw9"></a><b>Delete</b></li>
+  </ul>
+
+  <h2><a name="select" id="select"></a>Position and selection</h2>
+
+  <ul>
+    <li><a name="k1E9CA4AkwA" id="k1E9CA4AkwA"></a><b>Goto</b> (Ctrl+G): <code>100</code>, <code>+100</code>,
+    <code>-100</code>, <code>&gt;100</code> from the end, <code>!100</code> virtual offset. With drives counted from the
+    first loaded sector</li>
+
+    <li><a name="k1E9CA4AkwB" id="k1E9CA4AkwB"></a><b>Select</b>: start and end as numbers, see <a
+    href="set_selection.html">Set selection</a></li>
+
+    <li><a name="k1E9CA4AkwD" id="k1E9CA4AkwD"></a><b>Select all</b> (Ctrl+A)</li>
+
+    <li><a name="k1E9CA4AkwC" id="k1E9CA4AkwC"></a><b>Store in position list</b>: see <a href="position_list.html">Position
+    list</a></li>
+  </ul>
+
+  <h2><a name="data" id="data"></a>Data</h2>
+
+  <ul>
+    <li><a name="k1E9CA4AkwE" id="k1E9CA4AkwE"></a><b>Insert nibble</b> (Ctrl+Shift+I): inserts half a byte, everything
+    behind it moves by 4 bits</li>
+
+    <li><a name="k1E9CA4AkwF" id="k1E9CA4AkwF"></a><b>Delete nibble</b> (Ctrl+Shift+D): removes half a byte</li>
+
+    <li><a name="k1E9CA4Akw13" id="k1E9CA4Akw13"></a><b>Convert</b>: character set or byte order, see <a
+    href="convert.html">Convert</a></li>
+  </ul>
+
+  <h2><a name="search" id="search"></a>Search</h2>
+
+  <ul>
+    <li><a name="k1E9CA4Akw10" id="k1E9CA4Akw10"></a><b>Find/Replace</b> (Ctrl+F): see <a
+    href="find_replace.html">Find/Replace</a></li>
+
+    <li><a name="k1E9CA4Akw11" id="k1E9CA4Akw11"></a><b>Find next</b> (F3)</li>
+
+    <li><a name="findallandstore" id="findallandstore"></a><a name="k1E9CA4Akw12" id="k1E9CA4Akw12"></a><b>Search tools/Find
+    all and store</b> (Ctrl+Shift+F): all hits into the <a href="position_list.html">position list</a></li>
+
+    <li><a name="extractstrings" id="extractstrings"></a><b>Search tools/Extract strings</b>: see <a
+    href="strings.html">Strings</a></li>
+
+    <li><a name="findeditor" id="findeditor"></a><b>Search tools/Find editor</b>: see <a href="editor_finder.html">Editor
+    finder</a></li>
+  </ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,428 @@
+option title, "PDF document (.pdf)"
+=
+=	Tiny Hexer script for the header and the cross-reference tables of PDF documents
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Documents and databases"
+option detect, "0: '%PDF-'"
+require 'structview.ths'
+
+call sv_open
+
+var spos sigqword widths text w1 sigqword w2 sigqword w3 sigqword data file packed text rows sigqword col sigqword cols sigqword pred sigqword
+var oldprev sigqword oldxr sigqword extra sigqword idx text sum sigqword up byte left byte corner byte rf byte old text row text v1 sigqword v2 sigqword v3 sigqword size sigqword
+var t text p sigqword q sigqword n text x sigqword xr sigqword i longword c longword obj sigqword cnt sigqword more byte tables longword lines longword len sigqword ln text k longword prev sigqword gen text kind text first text second text
+call sv_need, 8
+fileread editor t 8
+if textcopy(t, 1, 5) != '%PDF-'
+  error 'This is no PDF document (it does not begin with "%PDF-")'
+endif
+fileseek editor, start
+call sv_browser, 'PDF document'
+call sv_text, 'Header', 8
+
+= the last "startxref" within the last 2048 bytes
+q = loaded - 2048
+if q < start: q = start: endif
+fileseek editor, q
+fileread editor t longword(loaded - q)
+x = 0
+p = 1
+repeat
+  k = textpos('startxref', textcopy(t, longword(p)))
+  if k != 0
+    x = p + k - 1
+    p = x + 9
+  endif
+until (k == 0) or (p > textlen(t))
+if x == 0
+  filewrite browser "\nThere is no startxref at the end, the document is damaged or incomplete\n"
+  call sv_close
+  end
+endif
+call sv_link, 'startxref', (q + x - 1), 9
+fileseek editor, (q + x + 8)
+call readline
+if textlen(ln) == 0: call readline: endif
+n = ln
+call number
+xr = x
+tables = 0
+lines = 0
+while (xr >= 0) and (tables < 100)
+  tables = tables + 1
+  prev = -1
+  extra = -1
+  filewrite browser "\n"
+  if (xr == 0) or ((start + xr) >= loaded)
+    filewrite browser "The cross-reference table at 0x",hex(xr, 0, 8)," is behind the end\n"
+  else
+    call table
+    = a document for old programs, too: the rest is in a stream
+    if (extra > 0) and ((start + extra) < loaded)
+      oldprev = prev
+      oldxr = xr
+      xr = extra
+      filewrite browser "\n"
+      call table
+      xr = oldxr
+      prev = oldprev
+    endif
+  endif
+  = older tables come before newer ones; anything else could be a loop
+  if (prev >= 0) and (prev < xr)
+    xr = prev
+  else
+    xr = -1
+  endif
+endwhile
+call sv_close
+end
+
+@@table
+fileseek editor, (start + xr)
+call readline
+if textcopy(ln, 1, 4) != 'xref'
+  filewrite browser "Cross-reference stream (compressed)\n"
+  call sv_link, 'Object', (start + xr), textlen(ln)
+  call dict
+  call packedtable
+  return
+endif
+filewrite browser "Cross-reference table\n"
+call sv_link, 'Table', (start + xr), 4
+more = 1
+while more
+  call readline
+  if (textlen(ln) == 0) or (textcopy(ln, 1, 7) == 'trailer')
+    more = 0
+  else
+    call split
+    n = first
+    call number
+    obj = x
+    n = second
+    call number
+    cnt = x
+    filewrite browser "  Objects ",dec(obj)," to ",dec(obj + cnt - 1),"\n"
+    if (cnt < 0) or ((filepos(editor) + (cnt * 20)) > loaded)
+      filewrite browser "  The table is longer than the document\n"
+      more = 0
+    else
+      q = filepos(editor)
+      p = q + (cnt * 20)
+      c = 0
+      while (c < cnt) and (lines < 1000)
+        fileseek editor, (q + (c * 20))
+        fileread editor t 20
+        if textcopy(t, 18, 1) == 'n'
+          n = textcopy(t, 1, 10)
+          call number
+          call sv_link, ('  object ' + dec(obj + c)), (start + x), 0
+          lines = lines + 1
+        endif
+        c = c + 1
+      endwhile
+      if c < cnt: filewrite browser "  ... (only the first 1000 objects are listed)\n": endif
+      fileseek editor, p
+    endif
+  endif
+endwhile
+if textcopy(ln, 1, 7) == 'trailer': call dict: endif
+return
+
+= the dictionary from here on: up to 1000 bytes, and /Prev in it
+@@dict
+p = filepos(editor)
+if textcopy(ln, 1, 7) != 'trailer': p = start + xr: endif
+fileseek editor, p
+len = loaded - p
+if len > 1000: len = 1000: endif
+if len < 1: return: endif
+fileread editor t longword(len)
+k = textpos('stream', t)
+if k == 0: k = textpos('startxref', t): endif
+if textpos('startxref', t) != 0
+  if (k == 0) or (textpos('startxref', t) < k): k = textpos('startxref', t): endif
+endif
+spos = p + k + 5
+if k > 1: t = textcopy(t, 1, k - 1): endif
+sv_t = textchop(t)
+call sv_print
+tagvar sv_o, p, textlen(t)
+filewrite browser "  Trailer: ",sv_o,"\n"
+call key, '/Prev'
+if k != 0: call number: prev = x: endif
+call key, '/XRefStm'
+if k != 0: call number: extra = x: endif
+return
+
+= name: k = where its value is in the dictionary t, 0: nowhere. n = from there on
+@@key
+var kn text kt text
+pop kn
+k = 0
+kt = t
+while kt != ''
+  i = textpos(kn, kt)
+  if i == 0
+    kt = ''
+  else
+    i = i + textlen(kn)
+    k = k + i
+    if i > textlen(kt): kt = '': else: kt = textcopy(kt, i): endif
+    sv_ch = 65
+    if kt != '': sv_ch = byte(char(textcopy(kt, 1, 1))): endif
+    = a longer name begins like this one
+    if (((sv_ch >= 48) and (sv_ch <= 57)) and (kn != '/Prev')) or ((sv_ch >= 65) and (sv_ch != 91))
+      k = k - 1
+    else
+      n = kt
+      return
+    endif
+  endif
+endwhile
+k = 0
+return
+
+= x = the next number in n, which then begins behind it. k = 0: there is none
+@@nextnumber
+n = textchop(n)
+if textcopy(n, 1, 1) == '[': n = textchop(textcopy(n, 2)): endif
+k = 0
+if n == '': return: endif
+sv_ch = byte(char(textcopy(n, 1, 1)))
+if (sv_ch < 48) or (sv_ch > 57): return: endif
+call number
+k = 1
+i = 1
+while i <= textlen(n)
+  sv_ch = byte(char(textcopy(n, i, 1)))
+  if (sv_ch < 48) or (sv_ch > 57)
+    n = textcopy(n, i)
+    return
+  endif
+  i = i + 1
+endwhile
+n = ''
+return
+
+= the table in the stream behind the dictionary t
+@@packedtable
+if spos >= loaded: return: endif
+call key, '/W'
+if k == 0: filewrite browser "  The widths (/W) are missing\n": return: endif
+call nextnumber
+w1 = x
+call nextnumber
+w2 = x
+call nextnumber
+w3 = x
+if ((k == 0) or ((w1 > 8) or (w2 > 8))) or ((w3 > 8) or (((w1 + w2) + w3) == 0))
+  filewrite browser "  The widths (/W) are invalid\n"
+  return
+endif
+call key, '/Size'
+call nextnumber
+size = x
+call key, '/Length'
+call nextnumber
+len = x
+= the data begin behind the end of the line
+fileseek editor, spos
+fileread editor sv_ch
+if (sv_ch == 13) and (spos < loaded): fileread editor sv_ch: spos = spos + 1: endif
+if sv_ch == 10: spos = spos + 1: endif
+if (len < 1) or ((spos + len) > loaded)
+  filewrite browser "  The stream is longer than the document\n"
+  return
+endif
+call sv_link, 'Stream', spos, len
+fileseek editor, spos
+fileread editor packed, len
+if textpos('/Filter', t) != 0
+  if textpos('/FlateDecode', t) == 0
+    filewrite browser "  This kind of compression is unknown\n"
+    return
+  endif
+  = enough for the objects that are listed
+  packed = textunpack(packed, TEXTUNPACK_ZLIB, 100000)
+endif
+pred = 1
+cols = 1
+call key, '/Predictor'
+if k != 0: call nextnumber: pred = x: endif
+call key, '/Columns'
+if k != 0: call nextnumber: cols = x: endif
+if pred >= 10: call unfilter: endif
+data = fileopen('::buffer', 'c')
+filewrite data packed
+fileseek data, 0
+rows = textlen(packed) / ((w1 + w2) + w3)
+idx = '0 ' + dec(size)
+call key, '/Index'
+if k != 0: idx = n: endif
+while rows > 0
+  n = idx
+  call nextnumber
+  if k == 0: return: endif
+  obj = x
+  call nextnumber
+  cnt = x
+  idx = n
+  if k == 0: return: endif
+  filewrite browser "  Objects ",dec(obj)," to ",dec(obj + cnt - 1),"\n"
+  c = 0
+  while (c < cnt) and ((lines < 1000) and (rows > 0))
+    v1 = 1
+    if w1 > 0: call field, w1: v1 = sum: endif
+    call field, w2
+    v2 = sum
+    call field, w3
+    if v1 == 1
+      call sv_link, ('  object ' + dec(obj + c)), (start + v2), 0
+      lines = lines + 1
+    endif
+    if v1 == 2
+      call sv_line, ('  object ' + dec(obj + c)), ('number ' + dec(sum) + ' in the object stream ' + dec(v2))
+      lines = lines + 1
+    endif
+    rows = rows - 1
+    c = c + 1
+  endwhile
+  if lines >= 1000
+    filewrite browser "  ... (only the first 1000 objects are listed)\n"
+    return
+  endif
+endwhile
+return
+
+= sum = the number with so many bytes, big endian
+@@field
+pop col
+sum = 0
+while col > 0
+  fileread data sv_b
+  sum = (sum << 8) or sv_b
+  col = col - 1
+endwhile
+return
+
+= each row of packed begins with the kind of its filter, as in png
+@@unfilter
+var src file dst file un_r sigqword pa sigqword pb sigqword pc sigqword
+if (cols < 1) or (cols > 1000): packed = '': return: endif
+src = fileopen('::buffer', 'c')
+filewrite src packed
+dst = fileopen('::buffer', 'c')
+rows = textlen(packed) / (cols + 1)
+if rows > 1100: rows = 1100: endif
+un_r = 0
+while un_r < rows
+  fileseek src, (un_r * (cols + 1))
+  fileread src rf
+  left = 0
+  corner = 0
+  col = 0
+  while col < cols
+    up = 0
+    if un_r > 0
+      fileseek dst, (((un_r - 1) * cols) + col)
+      fileread dst up
+    endif
+    fileread src sv_b
+    sum = sv_b
+    if rf == 1: sum = sum + left: endif
+    if rf == 2: sum = sum + up: endif
+    if rf == 3: sum = sum + ((sigqword(left) + up) / 2): endif
+    if rf == 4
+      = the neighbour that is nearest to left + up - corner
+      pa = sigqword(up) - corner
+      pb = sigqword(left) - corner
+      pc = pa + pb
+      if pa < 0: pa = 0 - pa: endif
+      if pb < 0: pb = 0 - pb: endif
+      if pc < 0: pc = 0 - pc: endif
+      if (pa <= pb) and (pa <= pc)
+        sum = sum + left
+      else
+        if pb <= pc: sum = sum + up: else: sum = sum + corner: endif
+      endif
+    endif
+    left = byte(sum and 255)
+    corner = up
+    fileseek dst, ((un_r * cols) + col)
+    filewrite dst left
+    col = col + 1
+  endwhile
+  un_r = un_r + 1
+endwhile
+packed = ''
+fileseek dst, 0
+if rows > 0: fileread dst packed, (rows * cols): endif
+return
+
+= ln = the rest of the line (at most 255 characters), ends with cr, lf or both
+@@readline
+ln = ''
+len = loaded - filepos(editor)
+if len > 255: len = 255: endif
+if len < 1: return: endif
+q = filepos(editor)
+fileread editor ln longword(len)
+i = 1
+k = 0
+while (i <= textlen(ln)) and (k == 0)
+  sv_ch = byte(char(textcopy(ln, i, 1)))
+  if (sv_ch == 10) or (sv_ch == 13): k = i: endif
+  i = i + 1
+endwhile
+if k == 0
+  k = textlen(ln)
+else
+  if (sv_ch == 13) and (i <= textlen(ln))
+    if byte(char(textcopy(ln, i, 1))) == 10
+      fileseek editor, (q + i)
+      ln = textcopy(ln, 1, k - 1)
+      return
+    endif
+  endif
+  fileseek editor, (q + k)
+  if k == 1: ln = '': else: ln = textcopy(ln, 1, k - 1): endif
+endif
+return
+
+= first and second word of ln
+@@split
+ln = textchop(ln)
+k = textpos(' ', ln)
+if k == 0
+  first = ln
+  second = ''
+else
+  first = textcopy(ln, 1, k - 1)
+  second = textchop(textcopy(ln, k + 1))
+endif
+return
+
+= x = the decimal number at the start of n, 0 if there is none
+@@number
+x = 0
+n = textchop(n)
+i = 1
+while i <= textlen(n)
+  sv_ch = byte(char(textcopy(n, i, 1)))
+  if ((sv_ch >= 48) and (sv_ch <= 57)) and (i <= 18)
+    x = (x * 10) + (sv_ch - 48)
+    i = i + 1
+  else
+    i = textlen(n) + 1
+  endif
+endwhile
+return

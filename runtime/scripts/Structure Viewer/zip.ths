@@ -1,0 +1,505 @@
+option title, "Zip archive (.zip, .jar, .docx, .3mf)"
+=
+=
+=	Tiny Hexer script for .zip archives view
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+REQUIRE 'def.ths'
+
+option GlobalVars, 1
+option ReadTags, 1
+option target, structureviewer
+option group, "Archives"
+option detect, "0: 'PK' 01/03/05/06/07 02/04/06/07/08"
+
+= open active editor and goto current position/0
+var editor file
+editor = fileopen('::current')
+if ((param_count > 0) and (dword(params(0))==1))
+  fileseek editor, 0
+else
+  fileseek editor, filegetprop(editor, 'selstart')
+endif
+var start sigqword at sigqword where text
+start = filegetprop(editor, 'position')
+at = start:call WHERE
+
+= open browser window
+var browser file
+browser = fileopen('::browser', 'c')
+
+filesetprop browser, 'accepttags', 1
+filewrite browser "<font color=",'"',"blue",'"',"><b><u>Zip archive file structure:</u></b></font>\n\n"
+filesetprop browser, 'accepttags', 0
+
+filewrite browser "File: '",filegetprop(editor, 'caption'),"'\nPosition: ",where,"\n\n"
+
+
+= the 3D model of a .3mf file
+var model text ws text
+var _word word _dword dword _text text _pos sigqword _word1 word _dword1 dword _word2 word _word3 word
+
+= sizes and place of an entry, with those of zip64 in its extra data
+var csize sigqword usize sigqword rofs sigqword big byte xpos sigqword xlen word
+= the central directory: found, where it is, the entry read next, and what is before the archive in the file
+var found byte looked byte cdfirst sigqword cdend sigqword cdnow sigqword base sigqword
+
+repeat
+
+  = read the zip structure signature
+  _pos = filepos(editor)
+  at = _pos:call WHERE
+  call NEED, 4
+  fileread editor _dword
+
+  if _dword == 0x04034b50
+    filewrite browser "Local file header at ",where,":\n\n"
+    call NEED, 26
+    call HEADERSIG
+    fileread editor _word 
+    filewrite browser " Word\tVersionNeed\t",_word,"\n"
+    fileread editor _word 
+    filewrite browser " Word\tFlag\t\t",_word,"\n"
+    _word3 = _word
+    fileread editor _word 
+    filewrite browser " Word\tComprMethod\t",_word,"\n"
+    fileread editor _word 
+    filewrite browser " Word\tModifTime\t",_word,"\n"
+    fileread editor _word 
+    filewrite browser " Word\tModifDate\t",_word,"\n"
+    fileread editor _dword 
+    filewrite browser " DWORD\tCRC32\t\t",_dword,"\n"
+    fileread editor _dword1 
+    filewrite browser " DWORD\tComprSize\t",_dword1,"\t(": filewrite browser DEC(_dword1): filewrite browser " bytes)\n"
+    fileread editor _dword 
+    filewrite browser " DWORD\tUncomprSize\t",_dword,"\t(":filewrite browser DEC(_dword):filewrite browser " bytes)\n"
+    fileread editor _word 
+    filewrite browser " Word\tFileNameLen\t",_word,"\n"
+    fileread editor _word1 
+    filewrite browser " Word\tExtraLen\t",_word1,"\n\n"
+    if _word > 0
+      tagvar _word, filepos(editor), _word
+      call TEXTOUT, 'filename', _word
+      filewrite browser "\n"
+    endif
+    csize = _dword1:usize = _dword:rofs = 0
+    call EXTRA
+    if ((_word3 and 8) != 0) and (csize == 0)
+      = the sizes follow the data, only the central directory says where that is
+      call ENTRY
+      if not found:error 'The size of the data is only in the central directory, and there is none for this entry':endif
+    endif
+    if csize > 0
+      if (csize > 0xFFFFFFFF) or (filepos(editor)+csize > filesize(editor)):error 'The compressed data end behind the end of the file: ', dec(csize), ' bytes':endif
+      tagvar _dword1, filepos(editor), csize
+      _dword1 = csize
+      call NOTEXTOUT, 'compressed data', _dword1
+      filewrite browser "\n"
+    endif
+    if _word3 and 8:call DESCRIPTOR:endif
+    filewrite browser "\n\n"
+  else
+    if _dword == 0x02014b50
+      filewrite browser "Central file header at ",where,":\n\n"
+      call NEED, 42
+      call HEADERSIG
+      fileread editor _word 
+      filewrite browser " Word\tVersionBy\t",_word,"\n"
+      fileread editor _word 
+      filewrite browser " Word\tVersionNeed\t",_word,"\n"
+      fileread editor _word 
+      filewrite browser " Word\tFlag\t\t",_word,"\n"
+      fileread editor _word 
+      filewrite browser " Word\tComprMethod\t",_word,"\n"
+      fileread editor _word 
+      filewrite browser " Word\tModifTime\t",_word,"\n"
+      fileread editor _word 
+      filewrite browser " Word\tModifDate\t",_word,"\n"
+      fileread editor _dword 
+      filewrite browser " DWORD\tCRC32\t\t",_dword,"\n"
+      fileread editor _dword1 
+      filewrite browser " DWORD\tComprSize\t",_dword1,"\t(":filewrite browser DEC(_dword1):filewrite browser " bytes)\n"
+      fileread editor _dword 
+      filewrite browser " DWORD\tUncomprSize\t",_dword,"\t(":filewrite browser DEC(_dword):filewrite browser " bytes)\n"
+      fileread editor _word 
+      filewrite browser " Word\tFileNameLen\t",_word,"\n"
+      fileread editor _word1 
+      filewrite browser " Word\tExtraLen\t",_word1,"\n"
+      fileread editor _word2
+      filewrite browser " Word\tFileComLen\t",_word2,"\n"
+      fileread editor _word3 
+      filewrite browser " Word\tDiskStart\t",_word3,"\n"
+      fileread editor _word3 
+      filewrite browser " Word\tIntFileAttr\t",_word3,"\n"
+      fileread editor _dword 
+      filewrite browser " DWORD\tExtFileAttr\t",_dword,"\n"
+      fileread editor _dword
+      csize = _dword1:rofs = _dword
+      _pos = filepos(editor)
+      fileseek editor, _pos-22
+      fileread editor _dword1
+      usize = _dword1
+      xpos = _pos+_word:xlen = _word1
+      call ZIP64
+      fileseek editor, _pos
+      _text = "RelOfLoc"
+      tagvar _text, rofs, 0
+      filewrite browser " DWORD\t",_text,"\t",_dword,"\n\n"
+      if _word > 0
+        tagvar _word, filepos(editor), _word
+        call TEXTOUT, 'filename', _word
+        filewrite browser "\n"
+        if (textpos("'3D/", ws) == 1) and (textpos(".model'", ws) > 0): model = ws: endif
+      endif
+      call EXTRA
+      if big:filewrite browser " QWORD\tRelOfLoc\t",rofs,"\n":endif
+      if _word2 > 0
+        tagvar _word2, filepos(editor), _word2
+        call TEXTOUT, 'file comment', _word2
+        filewrite browser "\n"
+      endif
+      filewrite browser "\n\n"
+    else 
+      if _dword == 0x06054b50
+
+        filewrite browser "End Of Central file header at ",where,":\n\n"
+        call NEED, 18
+        call HEADERSIG
+        fileread editor _word 
+        filewrite browser " Word\tThisDiskNo\t",_word,"\n"
+        fileread editor _word 
+        filewrite browser " Word\tCDiskNo\t\t",_word,"\n"
+
+        fileread editor _word
+        filewrite browser " Word\tCEntries\t",_word,"\t\t(":filewrite browser DEC(_word):filewrite browser " entries)\n"
+        fileread editor _word
+        filewrite browser " Word\tEntries\t\t",_word,"\t\t(":filewrite browser DEC(_word):filewrite browser " entries)\n"
+
+        fileread editor _dword
+        filewrite browser " DWORD\tCSize\t\t",_dword,"\n"
+        fileread editor _dword
+        _text = "COfs"
+        tagvar _text, _dword, 0
+        filewrite browser " DWORD\t",_text,"\t\t",_dword,"\n"
+
+        fileread editor _word
+        filewrite browser " Word\tCommentLen\t",_word,"\n\n"
+        if  _word > 0
+          filewrite browser "\n "
+          tagvar _word, filepos(editor), _word
+          call TEXTOUT, 'zip comment', _word
+          filewrite browser "\n "
+        endif
+        goto end
+
+      else
+        if _dword == 0x06064b50
+          call END64
+        else
+          if _dword == 0x07064b50
+            call LOCATOR
+          else
+            if (_dword == 0x08074b50) and (_pos == start)
+              filewrite browser "Marker of a split archive at ",where,"\n\n\n"
+            else
+              error 'Unknown zip structure signature: ', Text(_dword)
+            endif
+          endif
+        endif
+      endif
+    endif
+  endif
+
+until 0
+
+@@end
+if model != ''
+  filewrite browser "\n3MF file for 3D printing, the model is the XML text ",model,"\n"
+endif
+fileclose editor
+fileclose browser
+end
+
+@@NEED:= stops with a message if so many bytes are missing
+var n_count sigqword
+pop n_count
+if filepos(editor)+n_count > filesize(editor):error 'The data ends too early, or the drive window holds too few sectors':endif
+return
+
+@@WHERE:= a position as text, eight digits are enough below 4 GB
+if at > 0xFFFFFFFF:where = text(at):else:where = text(dword(at)):endif
+return
+
+@@SIZEOUT:= a size of zip64
+var s_name text s_value sigqword
+pop s_value
+pop s_name
+filewrite browser " QWORD\t",s_name,"\t",s_value,"\t(",dec(s_value)," bytes)\n"
+return
+
+@@EXTRA:= the extra data, and the sizes in it
+xpos = filepos(editor):xlen = _word1
+if xlen > 0
+  tagvar _word1, xpos, _word1
+  call TEXTOUT, 'extra data', _word1
+  filewrite browser "\n"
+endif
+call ZIP64
+if big
+  call SIZEOUT, 'ComprSize', csize
+  call SIZEOUT, 'UncomprSize', usize
+endif
+fileseek editor, xpos+xlen
+return
+
+@@ZIP64:= what is 0xFFFFFFFF in a header is in the part 1 of its extra data
+var x_end sigqword x_id word x_len word x_next sigqword
+big = 0
+fileseek editor, xpos
+call NEED, xlen
+x_next = xpos:x_end = xpos+xlen
+while x_next+4 <= x_end
+  fileseek editor, x_next
+  fileread editor x_id
+  fileread editor x_len
+  x_next = x_next+4+x_len
+  if x_id == 1
+    if x_next > x_end:return:endif
+    big = 1
+    if (usize == 0xFFFFFFFF) and (filepos(editor)+8 <= x_next):fileread editor usize:endif
+    if (csize == 0xFFFFFFFF) and (filepos(editor)+8 <= x_next):fileread editor csize:endif
+    if (rofs == 0xFFFFFFFF) and (filepos(editor)+8 <= x_next):fileread editor rofs:endif
+    if (csize < 0) or (usize < 0) or (rofs < 0):error 'Invalid size in the extra data of zip64':endif
+    return
+  endif
+endwhile
+return
+
+@@DESCRIPTOR:= checksum and sizes behind the data, the signature may be missing
+at = filepos(editor):call WHERE
+filewrite browser "\nData descriptor at ",where,":\n\n"
+call NEED, 12+(big*8)
+fileread editor _dword
+if _dword == 0x08074b50
+  _pos = at
+  call HEADERSIG
+  call NEED, 12+(big*8)
+  fileread editor _dword
+endif
+filewrite browser " DWORD\tCRC32\t\t",_dword,"\n"
+if big
+  fileread editor csize
+  call SIZEOUT, 'ComprSize', csize
+  fileread editor usize
+  call SIZEOUT, 'UncomprSize', usize
+else
+  fileread editor _dword
+  filewrite browser " DWORD\tComprSize\t",_dword,"\t(",dec(_dword)," bytes)\n"
+  fileread editor _dword
+  filewrite browser " DWORD\tUncomprSize\t",_dword,"\t(",dec(_dword)," bytes)\n"
+endif
+return
+
+@@END64
+var e_quad sigqword
+filewrite browser "Zip64 end of central directory at ",where,":\n\n"
+call NEED, 52
+call HEADERSIG
+fileread editor usize
+call SIZEOUT, 'RecordSize', usize
+fileread editor _word
+filewrite browser " Word\tVersionBy\t",_word,"\n"
+fileread editor _word
+filewrite browser " Word\tVersionNeed\t",_word,"\n"
+fileread editor _dword
+filewrite browser " DWORD\tThisDiskNo\t",_dword,"\n"
+fileread editor _dword
+filewrite browser " DWORD\tCDiskNo\t\t",_dword,"\n"
+fileread editor e_quad
+filewrite browser " QWORD\tCEntries\t",e_quad,"\t(",dec(e_quad)," entries)\n"
+fileread editor e_quad
+filewrite browser " QWORD\tEntries\t\t",e_quad,"\t(",dec(e_quad)," entries)\n"
+fileread editor e_quad
+filewrite browser " QWORD\tCSize\t\t",e_quad,"\n"
+fileread editor e_quad
+_text = "COfs"
+tagvar _text, e_quad, 0
+filewrite browser " QWORD\t",_text,"\t\t",e_quad,"\n\n\n"
+if (usize < 44) or (usize > filesize(editor)):error 'Invalid size of the zip64 end of central directory':endif
+fileseek editor, _pos+12+usize
+return
+
+@@LOCATOR
+filewrite browser "Zip64 end of central directory locator at ",where,":\n\n"
+call NEED, 16
+call HEADERSIG
+fileread editor _dword
+filewrite browser " DWORD\tEDiskNo\t\t",_dword,"\n"
+fileread editor e_quad
+_text = "EOfs"
+tagvar _text, e_quad, 0
+filewrite browser " QWORD\t",_text,"\t\t",e_quad,"\n"
+fileread editor _dword
+filewrite browser " DWORD\tDisks\t\t",_dword,"\n\n\n"
+return
+
+@@CENTRAL:= looks for the central directory from the end of the file
+var c_from sigqword c_text text c_at longword c_end sigqword c_size sigqword c_ofs sigqword c_dword dword
+looked = 1
+c_from = filesize(editor)-65557
+if c_from < 0:c_from = 0:endif
+fileseek editor, c_from
+fileread editor, c_text, filesize(editor)-c_from
+c_end = -1
+c_at = textpos("PK\0x05\0x06", c_text)
+while c_at > 0
+  c_end = c_from+c_at-1
+  c_from = c_from+c_at
+  c_text = textcopy(c_text, c_at+1)
+  c_at = textpos("PK\0x05\0x06", c_text)
+endwhile
+c_text = ''
+if (c_end < 0) or (c_end+22 > filesize(editor)):return:endif
+fileseek editor, c_end+12
+fileread editor c_dword
+c_size = c_dword
+fileread editor c_dword
+c_ofs = c_dword
+if c_end >= 20
+  fileseek editor, c_end-20
+  fileread editor c_dword
+  if c_dword == 0x07064b50
+    fileread editor c_dword
+    fileread editor c_from
+    if (c_from >= 0) and (c_from+56 <= c_end)
+      fileseek editor, c_from
+      fileread editor c_dword
+      if c_dword == 0x06064b50
+        c_end = c_from
+        fileseek editor, c_end+40
+        fileread editor c_size
+        fileread editor c_ofs
+      endif
+    endif
+  endif
+endif
+if (c_size < 0) or (c_ofs < 0) or (c_size > c_end) or (c_ofs > c_end-c_size):return:endif
+cdend = c_end
+cdfirst = c_end-c_size
+base = cdfirst-c_ofs
+cdnow = cdfirst
+return
+
+@@ENTRY:= found and csize of the entry at _pos, from the central directory. mostly it has the same order
+var n_back sigqword n_word word n_next sigqword n_first sigqword
+n_back = filepos(editor)
+found = 0
+if not looked:call CENTRAL:endif
+n_first = -1
+while (cdend-cdfirst >= 46) and (cdnow != n_first)
+  if n_first < 0:n_first = cdnow:endif
+  _dword = 0
+  if cdnow+46 <= cdend
+    fileseek editor, cdnow
+    fileread editor _dword
+  endif
+  if _dword != 0x02014b50
+    = from the beginning, once
+    if (n_first == cdfirst) or (cdnow == cdfirst):goto entry_end:endif
+    cdnow = cdfirst
+  else
+    fileseek editor, cdnow+20
+    fileread editor _dword:csize = _dword
+    fileread editor _dword:usize = _dword
+    fileread editor _word:xpos = cdnow+46+_word
+    fileread editor xlen
+    fileread editor n_word
+    fileseek editor, cdnow+42
+    fileread editor _dword:rofs = _dword
+    n_next = xpos+xlen+n_word
+    _word2 = big
+    call ZIP64
+    big = _word2
+    cdnow = n_next
+    if rofs+base == _pos:found = 1:goto entry_end:endif
+  endif
+endwhile
+@@entry_end
+fileseek editor, n_back
+return
+
+@@STRIPTEXT
+= convert unprintable chars and trim to max 127 chars
+var o text du none i byte c char b3 byte
+b3 = 0
+copytags du ws 
+if textlen(ws) > 127 
+  b3 = 1
+  = not in the middle of a utf-8 character
+  i = 127
+  while (i > 1) and ((byte(char(textcopy(ws, (i + 1), 1))) and 0xC0) == 0x80)
+    i = i - 1
+  endwhile
+  ws = textcopy(ws,1,i)
+endif
+i = 1
+o = ''
+while i <= textlen(ws)
+  c = char(textcopy(ws,i,1))
+  if (c < ' ') or (c == "'")
+    o = o+'.'
+  else
+    o = o+c
+  endif
+  inc i 1
+endwhile
+ws = "\0x27"+o+"\0x27"
+if b3: ws = ws+'...':endif
+copytags ws du
+return
+
+@@DECOUT
+number_radix = 10
+number_prefix = ''
+var _r1 varref
+pop _r1
+filewrite browser deref(_r1)
+number_radix = 16
+number_prefix = '0x'
+return
+
+@@TEXTOUT:= output a string, convert white spaces, max 127 chars
+var t text d dword
+pop d
+pop t
+call DECOUT @d
+filewrite browser " byte(s) of ",t,"\t"
+call NEED, d
+fileread editor ws d
+call STRIPTEXT
+filewrite browser ws
+return
+
+@@NOTEXTOUT:= output amount of data
+pop d
+pop t
+call DECOUT @d
+filewrite browser " byte(s) of ",t,"\t"
+fileseek editor d, FILE_CURRENT
+return
+
+@@HEADERSIG
+var t1 text b1 byte b2 byte 
+fileseek editor _pos
+fileread editor t1 2
+fileread editor b1
+fileread editor b2
+filewrite browser " DWORD\tHeaderSig\t\0x27",t1,"\0x27 ",b1," ",b2,"\t(",_dword,")\n"
+return
+
+
+

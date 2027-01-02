@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tiny Hexer Script: Expressions</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Tiny Hexer Script:
+  Expressions</h1>
+
+  <p><b>Expressions in Tiny Hexer Script are constructs which return
+  values.</b></p>
+
+  <p>Expressions can either consist of simple <a href=
+  "script_types.html#literals">literals</a> or <a href=
+  "script_variables.html">variables</a> of different <a href=
+  "script_types.html#overview">data types</a> or of complex constructs which are
+  build using parenthesis, literals, <a href="script_operators.html">operators</a> and
+  <a href="script_functions.html">functions</a>.</p>
+
+  <div class="scriptsmplh">
+    Sample expressions:
+  </div>
+
+  <div class="scriptsmpl">
+    <pre class="scriptsmpl">
+var1                := variable
+@var1               := variable reference
+224                 := BYTE literal
+0xE0                := hexadecimal BYTE literal
+'Hello, world'      := TEXT literal
+"Hello, world\n\r"  := TEXT literal
+FILESIZE(f)         := function call
+a * b               := product of a and b
+var1 / (1 - var1)   := quotient of var1 and (1 - var1)
+var1 != 2           := TRUE/FALSE condition (BYTE data type)
+not var1            := negation of a TRUE/FALSE condition
+</pre>
+  </div></main>
+</body>
+</html>

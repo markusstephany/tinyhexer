@@ -1,0 +1,246 @@
+Tiny Hexer Structure
+
+Windows executable:
+
+File: 'exe.net.bin'
+Position: 0x00000000
+
+DOS header
+  e_magic                      'MZ'
+  e_cblp                       0x0090  (144)
+  e_cp                         0x0003  (3)
+  e_crlc                       0x0000  (0)
+  e_cparhdr                    0x0004  (4)
+  e_minalloc                   0x0000  (0)
+  e_maxalloc                   0xFFFF  (65535)
+  e_ss                         0x0000  (0)
+  e_sp                         0x00B8  (184)
+  e_csum                       0x0000  (0)
+  e_ip                         0x0000  (0)
+  e_cs                         0x0000  (0)
+  e_lfarlc                     0x0040  (64)
+  e_ovno                       0x0000  (0)
+  e_res                        0000000000000000
+  e_oemid                      0x0000  (0)
+  e_oeminfo                    0x0000  (0)
+  e_res2                       0000000000000000000000000000000000000000
+  e_lfanew                     0x00000080  (128)
+
+File header
+  Signature                    'PE'
+  Machine                      0x014C  (332)
+    meaning                    x86
+  NumberOfSections             0x0003  (3)
+  TimeDateStamp                0x6B34E18A  (1798627722)
+    date and time              2026-12-30 10:48:42 UTC
+  PointerToSymbolTable         0x00000000  (0)
+  NumberOfSymbols              0x00000000  (0)
+  SizeOfOptionalHeader         0x00E0  (224)
+  Characteristics              0x2102  (8450)
+    meaning                    library (DLL)
+
+Optional header
+  Magic                        0x010B  (267)
+    meaning                    PE32 (32 bit)
+  MajorLinkerVersion           0x0B  (11)
+  MinorLinkerVersion           0x00  (0)
+  SizeOfCode                   0x00000A00  (2560)
+  SizeOfInitializedData        0x00000600  (1536)
+  SizeOfUninitializedData      0x00000000  (0)
+  AddressOfEntryPoint          0x000029DE  (10718)
+  BaseOfCode                   0x00002000  (8192)
+  BaseOfData                   0x00004000  (16384)
+  ImageBase                    0x10000000  (268435456)
+  SectionAlignment             0x00002000  (8192)
+  FileAlignment                0x00000200  (512)
+  MajorOSVersion               0x0004  (4)
+  MinorOSVersion               0x0000  (0)
+  MajorImageVersion            0x0000  (0)
+  MinorImageVersion            0x0000  (0)
+  MajorSubsystemVersion        0x0004  (4)
+  MinorSubsystemVersion        0x0000  (0)
+  Win32VersionValue            0x00000000  (0)
+  SizeOfImage                  0x00008000  (32768)
+  SizeOfHeaders                0x00000200  (512)
+  CheckSum                     0x00000000  (0)
+  Subsystem                    0x0003  (3)
+    meaning                    Windows console
+  DllCharacteristics           0x8540  (34112)
+  SizeOfStackReserve           0x00100000  (1048576)
+  SizeOfStackCommit            0x00001000  (4096)
+  SizeOfHeapReserve            0x00100000  (1048576)
+  SizeOfHeapCommit             0x00001000  (4096)
+  LoaderFlags                  0x00000000  (0)
+  NumberOfRvaAndSizes          0x00000010  (16)
+
+Data directories (address, size)
+  Exports                      0x00000000  0x00000000
+  Imports                      0x00002988  0x00000053
+  Resources                    0x00004000  0x000002A0
+  Exceptions                   0x00000000  0x00000000
+  Certificates                 0x00000000  0x00000000
+  Relocations                  0x00006000  0x0000000C
+  Debug                        0x00000000  0x00000000
+  Architecture                 0x00000000  0x00000000
+  Global pointer               0x00000000  0x00000000
+  Thread local storage         0x00000000  0x00000000
+  Load configuration           0x00000000  0x00000000
+  Bound imports                0x00000000  0x00000000
+  Import addresses             0x00002000  0x00000008
+  Delayed imports              0x00000000  0x00000000
+  .NET header                  0x00002008  0x00000048
+  Reserved                     0x00000000  0x00000000
+
+Section 1
+  Name                         '.text'
+  VirtualSize                  0x000009E4  (2532)
+  VirtualAddress               0x00002000  (8192)
+  SizeOfRawData                0x00000A00  (2560)
+  PointerToRawData             0x00000200  (512)
+  Data                         2560 bytes at 0x00000200
+  PointerToRelocations         0x00000000  (0)
+  PointerToLinenumbers         0x00000000  (0)
+  NumberOfRelocations          0x0000  (0)
+  NumberOfLinenumbers          0x0000  (0)
+  Characteristics              0x60000020  (1610612768)
+    meaning                    code, readable, executable
+
+Section 2
+  Name                         '.rsrc'
+  VirtualSize                  0x000002A0  (672)
+  VirtualAddress               0x00004000  (16384)
+  SizeOfRawData                0x00000400  (1024)
+  PointerToRawData             0x00000C00  (3072)
+  Data                         1024 bytes at 0x00000C00
+  PointerToRelocations         0x00000000  (0)
+  PointerToLinenumbers         0x00000000  (0)
+  NumberOfRelocations          0x0000  (0)
+  NumberOfLinenumbers          0x0000  (0)
+  Characteristics              0x40000040  (1073741888)
+    meaning                    data, readable
+
+Section 3
+  Name                         '.reloc'
+  VirtualSize                  0x0000000C  (12)
+  VirtualAddress               0x00006000  (24576)
+  SizeOfRawData                0x00000200  (512)
+  PointerToRawData             0x00001000  (4096)
+  Data                         512 bytes at 0x00001000
+  PointerToRelocations         0x00000000  (0)
+  PointerToLinenumbers         0x00000000  (0)
+  NumberOfRelocations          0x0000  (0)
+  NumberOfLinenumbers          0x0000  (0)
+  Characteristics              0x42000040  (1107296320)
+    meaning                    data, readable
+
+Import 1
+  OriginalFirstThunk           0x000029B0  (10672)
+  TimeDateStamp                0x00000000  (0)
+  ForwarderChain               0x00000000  (0)
+  Name                         0x000029CE  (10702)
+    meaning                    'mscoree.dll'
+  FirstThunk                   0x00002000  (8192)
+  '_CorDllMain'
+
+.NET header
+  cb                           0x00000048  (72)
+  MajorRuntimeVersion          0x0002  (2)
+  MinorRuntimeVersion          0x0005  (5)
+  MetaData                     0x00002380  (9088)
+    size                       0x00000608  (1544)
+    Data                       1544 bytes at 0x00000580
+  Flags                        0x00000001  (1)
+    meaning                    only .NET code
+  EntryPoint                   0x00000000  (0)
+  Resources                    0x00002120  (8480)
+    size                       0x0000025F  (607)
+  StrongNameSignature          0x00000000  (0)
+    size                       0x00000000  (0)
+
+Metadata
+  Signature                    'BSJB'
+  MajorVersion                 0x0001  (1)
+  MinorVersion                 0x0001  (1)
+  Reserved                     0x00000000  (0)
+  Length of the version        0x0000000C  (12)
+  Version                      'v4.0.30319'
+  Flags                        0x0000  (0)
+  Streams                      0x0005  (5)
+    #~                         700 bytes at 0x000005EC
+    #Strings                   532 bytes at 0x000008A8
+    #US                        8 bytes at 0x00000ABC
+    #GUID                      16 bytes at 0x00000AC4
+    #Blob                      180 bytes at 0x00000AD4
+
+Tables
+  Reserved                     0x00000000  (0)
+  MajorVersion                 0x02  (2)
+  MinorVersion                 0x00  (0)
+  HeapSizes                    0x00  (0)
+  Reserved                     0x01  (1)
+  Valid                        0x00000F0915B61F57  (16531693379415)
+  Sorted                       0x000016003325FA00  (24190113937920)
+
+Rows of the tables
+  Module (00)                  1
+  TypeRef (01)                 10
+  TypeDef (02)                 5
+  Field (04)                   7
+  MethodDef (06)               9
+  Param (08)                   5
+  InterfaceImpl (09)           1
+  MemberRef (0A)               9
+  Constant (0B)                3
+  CustomAttribute (0C)         2
+  StandAloneSig (11)           1
+  EventMap (12)                1
+  Event (14)                   1
+  PropertyMap (15)             3
+  Property (17)                3
+  MethodSemantics (18)         5
+  ModuleRef (1A)               1
+  ImplMap (1C)                 1
+  Assembly (20)                1
+  AssemblyRef (23)             1
+  ManifestResource (28)        1
+  NestedClass (29)             1
+  GenericParam (2A)            1
+  MethodSpec (2B)              1
+
+Assembly
+  'exe.net'  version 1.2.3.4
+
+Module
+  'exe.net.bin'
+
+Used assemblies
+  'mscorlib'  version 4.0.0.0
+
+Used libraries (DLL)
+  'kernel32.dll'
+
+Resources in the assembly
+  'demo.res'
+
+Types with their fields and methods
+  '<Module>'
+  'IShape'  in 'Demo.Größe'
+    method 'get_Area'
+  'Color'  in 'Demo.Größe'
+    field 'value__'
+    field 'Red'
+    field 'Green'
+  'Circle'  in 'Demo.Größe'
+    field 'Max'
+    field 'radius'
+    field 'Changed'
+    method 'add_Changed'
+    method 'remove_Changed'
+    method '.ctor'
+    method 'get_Area'
+    method 'GetTickCount'
+    method 'Pick'
+  'Inner'
+    field 'x'
+    method 'get_X'
+    method '.ctor'

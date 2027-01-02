@@ -1,0 +1,168 @@
+inherited LayoutSettings: TLayoutSettings
+  Left = 0
+  Height = 520
+  Top = 0
+  Width = 660
+  ClientHeight = 520
+  ClientWidth = 660
+  Color = clBtnFace
+  ParentColor = False
+  TabOrder = 0
+  object lbHeadRows: TLabel
+    Left = 24
+    Top = 8
+    Caption = 'Rows and columns'
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    Font.Style = []
+    ParentFont = False
+  end
+  object cbFixedRowSize: TCheckBox
+    Left = 24
+    Top = 38
+    Caption = 'Fixed number of bytes per row'
+    Checked = True
+    State = cbChecked
+    TabOrder = 0
+    OnClick = cbFixedRowSizeClick
+  end
+  object edBPR: TTHEdit
+    Left = 260
+    Top = 36
+    Width = 50
+    Height = 23
+    TabOrder = 1
+    Text = '1'
+    OnChange = edBPRChange
+  end
+  object udBPR: TTHUpDown
+    Left = 310
+    Top = 36
+    Width = 17
+    Height = 23
+    TabOrder = 2
+    Min = 1
+    Max = 256
+    Position = 1
+    OnClick = udBPRClick
+    Associate = edBPR
+  end
+  object Label16: TLabel
+    Left = 24
+    Top = 72
+    Caption = 'Bytes per column'
+    FocusControl = edBPC
+  end
+  object edBPC: TTHEdit
+    Left = 24
+    Top = 92
+    Width = 60
+    Height = 23
+    TabOrder = 3
+    Text = '1'
+    OnChange = edBPCChange
+  end
+  object udBPC: TTHUpDown
+    Left = 84
+    Top = 92
+    Width = 17
+    Height = 23
+    TabOrder = 4
+    Min = 1
+    Max = 256
+    Position = 1
+    OnClick = udBPCClick
+    Associate = edBPC
+  end
+  object Label17: TLabel
+    Left = 260
+    Top = 72
+    Caption = 'Bytes per block'
+    FocusControl = edBPB
+  end
+  object edBPB: TTHEdit
+    Left = 260
+    Top = 92
+    Width = 60
+    Height = 23
+    TabOrder = 5
+    Text = '1'
+    OnChange = edBPBChange
+  end
+  object udBPB: TTHUpDown
+    Left = 320
+    Top = 92
+    Width = 17
+    Height = 23
+    TabOrder = 6
+    Min = -1
+    Max = 256
+    Position = 1
+    OnClick = udBPBClick
+    Associate = edBPB
+  end
+  object lbHeadDisplay: TLabel
+    Left = 24
+    Top = 132
+    Caption = 'Display'
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    Font.Style = []
+    ParentFont = False
+  end
+  object cbGridlines: TCheckBox
+    Left = 24
+    Top = 160
+    Caption = 'Show grid lines'
+    TabOrder = 7
+    OnClick = cbGridlinesClick
+  end
+  object cbRulerBar: TCheckBox
+    Left = 260
+    Top = 160
+    Caption = 'Show ruler bar'
+    TabOrder = 8
+    OnClick = cbRulerBarClick
+  end
+  object cb3DGutter: TCheckBox
+    Left = 24
+    Top = 188
+    Caption = 'Gutter with 3D borders'
+    TabOrder = 9
+    OnClick = cb3DGutterClick
+  end
+  object cbSwapNybbles: TCheckBox
+    Left = 260
+    Top = 188
+    Caption = 'Swap half bytes (nibbles)'
+    TabOrder = 10
+    OnClick = cbSwapNybblesClick
+  end
+  object cbFixedFile: TCheckBox
+    Left = 24
+    Top = 216
+    Caption = 'Fixed file size'
+    TabOrder = 11
+  end
+  object btnFont: TTHButton
+    Left = 260
+    Top = 210
+    Width = 110
+    Height = 32
+    Caption = 'Font...'
+    TabOrder = 12
+    OnClick = btnFontClick
+  end
+  object FontDialog1: TFontDialog
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clBlack
+    Font.Height = -11
+    Font.Name = 'MS Sans Serif'
+    Font.Style = []
+    Options = [fdFixedPitchOnly, fdForceFontExist, fdApplyButton]
+    Left = 72
+    Top = 364
+  end
+end

@@ -1,0 +1,91 @@
+object dlgInsertPartialFile: TdlgInsertPartialFile
+  Left = 453
+  Top = 132
+  BorderStyle = bsDialog
+  Caption = 'Insert partial file'
+  ClientHeight = 233
+  ClientWidth = 420
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Position = poOwnerFormCenter
+  PixelsPerInch = 96
+  object Label1: TLabel
+    Left = 20
+    Top = 18
+    Caption = 'Data start'
+    FocusControl = edCStart
+  end
+  object edCStart: TCalcEditWithButton
+    Left = 20
+    Top = 38
+    Width = 380
+    Height = 23
+    TabOrder = 0
+    Prefices = '>'
+  end
+  object lbStartHint: TLabel
+    Left = 20
+    Top = 64
+    Width = 380
+    Height = 17
+    AutoSize = False
+    Caption = '> before the number: relative to the end of the file'
+    WordWrap = True
+    Font.Color = $00707070
+    Font.Height = -12
+    Font.Name = 'Segoe UI'
+    Font.Style = []
+    ParentFont = False
+  end
+  object Label2: TLabel
+    Left = 20
+    Top = 96
+    Caption = 'Data end'
+    FocusControl = edCEnd
+  end
+  object edCEnd: TCalcEditWithButton
+    Left = 20
+    Top = 116
+    Width = 380
+    Height = 23
+    TabOrder = 1
+    Prefices = '+>'
+  end
+  object lbEndHint: TLabel
+    Left = 20
+    Top = 142
+    Width = 380
+    Height = 34
+    AutoSize = False
+    Caption = '+ before the number: number of bytes to insert; >: relative to the end of the file'
+    WordWrap = True
+    Font.Color = $00707070
+    Font.Height = -12
+    Font.Name = 'Segoe UI'
+    Font.Style = []
+    ParentFont = False
+  end
+  object pnFooter: TTHFooter
+    Left = 0
+    Top = 169
+    Width = 420
+    Height = 64
+    TabOrder = 4
+    object btnOK: TTHButton
+      Default = True
+      ModalResult = 1
+      TabOrder = 0
+    end
+    object btnCancel: TTHButton
+      Cancel = True
+      ModalResult = 2
+      TabOrder = 1
+    end
+    object btnHelp: TTHButton
+      TabOrder = 2
+      Tag = 1
+    end
+  end
+end

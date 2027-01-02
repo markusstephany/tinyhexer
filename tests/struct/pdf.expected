@@ -1,0 +1,22 @@
+Tiny Hexer Structure
+
+PDF document:
+
+File: 'pdf.bin'
+Position: 0x00000000
+
+  Header                       '%PDF-1.4'
+  startxref                    9 bytes at 0x00000154
+
+Cross-reference table
+  Table                        4 bytes at 0x00000107
+  Objects 3 to 3
+    object 3                   at 0x000000EF
+  Trailer: '<< /Size 4 /Root 1 0 R /Prev 116 >>'
+
+Cross-reference table
+  Table                        4 bytes at 0x00000074
+  Objects 0 to 2
+    object 1                   at 0x0000000F
+    object 2                   at 0x00000040
+  Trailer: '<< /Size 3 /Root 1 0 R >>'

@@ -1,0 +1,122 @@
+option title, "GPT partition table"
+=
+=	Tiny Hexer script for GUID partition tables
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Drives and file systems"
+option detect, "0: 'EFI PART'"
+option detect, "512: 'EFI PART'"
+option detect, "4096: 'EFI PART'"
+require 'structview.ths'
+
+call sv_open
+
+var bps sigqword hdr sigqword base sigqword ents sigqword cnt sigqword esz sigqword i sigqword p sigqword
+var first sigqword last sigqword used sigqword n text sig text
+= the header is here (sector 1) or behind the protective mbr
+bps = 0
+hdr = start
+call probe
+if bps == 0: hdr = start + 512: call probe: endif
+if bps == 0: hdr = start + 4096: call probe: endif
+if bps == 0
+  error 'This is no GPT (no "EFI PART" here or in the next sector)'
+endif
+call sv_browser, 'GPT partition table'
+call sv_seek, hdr
+filewrite browser "Header\n"
+call sv_text, 'Signature', 8
+call sv_long, 'Revision'
+call sv_long, 'HeaderSize'
+call sv_long, 'HeaderCRC32'
+call sv_long, 'Reserved'
+call sv_quad, 'MyLBA'
+base = hdr - (sv_v * bps)
+call sv_quad, 'AlternateLBA'
+p = sv_v
+call sv_quad, 'FirstUsableLBA'
+call sv_quad, 'LastUsableLBA'
+call sv_guid, 'DiskGUID'
+call sv_quad, 'PartitionEntryLBA'
+ents = base + (sv_v * bps)
+call sv_long, 'NumberOfPartitionEntries'
+cnt = sv_v
+call sv_long, 'SizeOfPartitionEntry'
+esz = sv_v
+call sv_long, 'PartitionEntryArrayCRC32'
+filewrite browser "\n"
+call sv_line, 'Bytes per sector', dec(bps)
+call sv_link, 'Other header', (base + (p * bps)), bps
+call sv_link, 'Partition entries', ents, (cnt * esz)
+if esz < 128
+  error 'The size of a partition entry is invalid'
+endif
+
+used = 0
+i = 0
+while i < cnt
+  p = ents + (i * esz)
+  if (p < 0) or ((p + 128) > loaded)
+    filewrite browser "\nThe entries from number ",dec(i + 1)," are not loaded\n"
+    i = cnt
+  else
+    fileseek editor, p
+    fileread editor sv_q
+    if sv_q != 0
+      used = used + 1
+      fileseek editor, p
+      filewrite browser "\nPartition ",dec(i + 1),"\n"
+      call sv_guid, 'PartitionTypeGUID'
+      call typename
+      call sv_line, '  meaning', n
+      call sv_guid, 'UniquePartitionGUID'
+      call sv_quad, 'StartingLBA'
+      first = sv_v
+      call sv_quad, 'EndingLBA'
+      last = sv_v
+      call sv_quad, 'Attributes'
+      call sv_wide, 'Name', 36
+      call sv_size, 'Size', (((last - first) + 1) * bps)
+      call sv_link, 'First sector', (base + (first * bps)), bps
+    endif
+    i = i + 1
+  endif
+endwhile
+filewrite browser "\n",dec(used)," partition(s)\n"
+call sv_close
+end
+
+@@probe
+if (hdr + 92) <= loaded
+  fileseek editor, hdr
+  fileread editor sig 8
+  if sig == 'EFI PART'
+    bps = 512
+    = 4096 only if the position or the entries say so
+    if hdr == (start + 4096): bps = 4096: endif
+  endif
+endif
+return
+
+@@typename
+n = 'unknown'
+if sv_t == '{C12A7328-F81F-11D2-BA4B-00A0C93EC93B}': n = 'EFI system partition': endif
+if sv_t == '{E3C9E316-0B5C-4DB8-817D-F92DF00215AE}': n = 'Microsoft reserved': endif
+if sv_t == '{EBD0A0A2-B9E5-4433-87C0-68B6B72699C7}': n = 'Windows data': endif
+if sv_t == '{DE94BBA4-06D1-4D40-A16A-BFD50179D6AC}': n = 'Windows recovery': endif
+if sv_t == '{5808C8AA-7E8F-42E0-85D2-E1E90434CFB3}': n = 'Windows dynamic disk, metadata': endif
+if sv_t == '{AF9B60A0-1431-4F62-BC68-3311714A69AD}': n = 'Windows dynamic disk, data': endif
+if sv_t == '{21686148-6449-6E6F-744E-656564454649}': n = 'BIOS boot partition': endif
+if sv_t == '{0FC63DAF-8483-4772-8E79-3D69D8477DE4}': n = 'Linux data': endif
+if sv_t == '{0657FD6D-A4AB-43C4-84E5-0933C84B4F4F}': n = 'Linux swap': endif
+if sv_t == '{E6D6D379-F507-44C2-A23C-238F2A3DF928}': n = 'Linux LVM': endif
+if sv_t == '{A19D880F-05FC-4D3B-A006-743F0F84911E}': n = 'Linux RAID': endif
+if sv_t == '{48465300-0000-11AA-AA11-00306543ECAC}': n = 'macOS HFS+': endif
+if sv_t == '{7C3457EF-0000-11AA-AA11-00306543ECAC}': n = 'macOS APFS': endif
+return

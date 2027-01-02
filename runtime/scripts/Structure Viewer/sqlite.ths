@@ -1,0 +1,99 @@
+option title, "SQLite database (.sqlite, .db)"
+=
+=	Tiny Hexer script for SQLite databases
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+option target, structureviewer
+option group, "Documents and databases"
+option detect, "0: 'SQLite format 3' 00"
+require 'structview.ths'
+
+call sv_open
+
+var n text ps sigqword k word i word p sigqword typ byte
+call sv_need, 100
+fileread editor n 15
+if n != 'SQLite format 3'
+  error 'This is no SQLite database (it does not begin with SQLite format 3)'
+endif
+fileseek editor, start
+call sv_browser, 'SQLite database'
+sv_be = 1
+call sv_text, 'Signature', 16
+call sv_word, 'Page size (1 = 65536)'
+ps = sv_v
+if ps == 1: ps = 65536: endif
+call sv_byte, 'Format for writing'
+call journal
+call sv_byte, 'Format for reading'
+call journal
+call sv_byte, 'Reserved per page'
+call sv_byte, 'Largest payload in a page'
+call sv_byte, 'Smallest payload in a page'
+call sv_byte, 'Payload in a leaf'
+call sv_long, 'Change counter'
+call sv_long, 'Pages'
+call sv_long, 'First free page'
+if sv_v > 0: call sv_link, '  page', (start + ((sv_v - 1) * ps)), ps: endif
+call sv_long, 'Free pages'
+call sv_long, 'Schema version'
+call sv_long, 'Schema format'
+call sv_long, 'Cache size'
+call sv_long, 'Largest root page (vacuum)'
+call sv_long, 'Text encoding'
+n = 'unknown'
+if sv_v == 1: n = 'UTF-8': endif
+if sv_v == 2: n = 'UTF-16, little endian': endif
+if sv_v == 3: n = 'UTF-16, big endian': endif
+call sv_line, '  meaning', n
+call sv_long, 'User version'
+call sv_long, 'Incremental vacuum'
+call sv_long, 'Application id'
+call sv_hex, 'Reserved', 20
+call sv_long, 'Change counter of the version'
+call sv_long, 'SQLite version'
+call sv_line, '  meaning', (dec(sv_v / 1000000) + '.' + dec((sv_v / 1000) mod 1000) + '.' + dec(sv_v mod 1000))
+
+filewrite browser "\nFirst page, root of the schema table\n"
+call sv_has, 12
+if sv_v == 0
+  filewrite browser "  not loaded\n"
+  call sv_close
+  end
+endif
+call sv_byte, 'Page type'
+typ = byte(sv_v)
+n = 'unknown'
+if typ == 2: n = 'inner page of an index': endif
+if typ == 5: n = 'inner page of a table': endif
+if typ == 10: n = 'leaf of an index': endif
+if typ == 13: n = 'leaf of a table': endif
+call sv_line, '  meaning', n
+call sv_word, 'First free block'
+call sv_word, 'Cells'
+k = word(sv_v)
+call sv_word, 'Start of the cells'
+call sv_byte, 'Free bytes in fragments'
+if (typ == 2) or (typ == 5): call sv_long, 'Right page': endif
+i = 1
+while i <= k
+  call sv_word, ('Offset of cell ' + dec(i))
+  p = filepos(editor)
+  call sv_link, '  cell', (start + sv_v), 0
+  fileseek editor, p
+  i = i + 1
+endwhile
+call sv_close
+end
+
+@@journal
+n = 'unknown'
+if sv_v == 1: n = 'rollback journal': endif
+if sv_v == 2: n = 'write-ahead log': endif
+call sv_line, '  meaning', n
+return

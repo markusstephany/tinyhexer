@@ -1,0 +1,65 @@
+option title "Base64"
+option group "Text encodings"
+option opt2 'b64'
+option target, import
+
+=	import base64 text, also a data url or the parts of a pem file
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= line breaks and spaces are skipped, the = at the end may be missing. lines with
+= -----BEGIN and -----END stand around parts that are decoded one after the other
+
+require 'importer.ths'
+
+= text of a part, its first line
+var part text line longword wrong longword p longword found byte whole longword
+
+call im_open
+line = 1
+while not im_end
+  call im_line
+  if not found and (textlower(textcopy(textchop(im_text), 1, 5)) == 'data:')
+    im_text = textchop(im_text)
+    p = textpos(',', im_text)
+    if p == 0:call im_error, 'the head of the data URL has no comma':endif
+    if textlower(textcopy(im_text, p-7, 7)) != ';base64':call im_error, 'the data URL has no Base64 data':endif
+    im_text = textcopy(im_text, p+1)
+  endif
+  if textchop(im_text) != '':found = 1:endif
+  if textcopy(im_text, 1, 5) == '-----'
+    call decode
+    part = ''
+    line = im_lineno
+    im_text = ''
+  endif
+  concat part, im_text+"\n"
+endwhile
+call decode
+call im_write
+end
+
+@@decode
+im_text = base64decode(part, @wrong)
+if wrong > 0
+  p = wrong
+  = behind the end: the last character stands before the line breaks
+  if p > textlen(part):p = textlen(textchop(part, 't')):endif
+  im_lineno = line
+  whole = textlen(part)
+  = the line of the wrong character
+  im_text = textcopy(part, p, 1)
+  part = textcopy(part, 1, p-1)
+  p = textpos("\n", part)
+  while p > 0
+    inc im_lineno
+    part = textcopy(part, p+1)
+    p = textpos("\n", part)
+  endwhile
+  if wrong > whole:call im_error, 'the last character is missing':endif
+  call im_error, 'no Base64 character: '+im_text
+endif
+call im_add, im_text
+return

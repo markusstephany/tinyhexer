@@ -1,0 +1,27 @@
+Tiny Hexer Structure
+
+PLY model:
+
+File: 'ply.items.bin'
+Position: 0x00000000
+
+Header
+
+  'ply'
+  'format binary_little_endian 1.0'
+  'comment made by hand'
+  'element vertex many'
+  'property float x'
+  'property float y'
+  'property float z'
+  'property uchar red'
+  'property double quality'
+  'element face 5'
+  'property list uchar int vertex_indices'
+  'property short flags'
+  'element edge 2'
+  'property int vertex1'
+  'property int vertex2'
+  'end_header'
+
+Error: An element has no valid number of items

@@ -1,0 +1,23 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= process memory without a dialog: error texts
+var o file
+var r text
+errorhandler e1
+!CMD.ProcessReadMemory 'th-no-such-program.exe' 65536
+@@e1
+r = errormessage+"\r\n"
+errorhandler e2
+!CMD.ProcessReadMemory 'svchost.exe' 65536
+@@e2
+r = r+errormessage+"\r\n"
+errorhandler e3
+!CMD.ProcessReadMemory 'th-no-such-program.exe' 65536 'x'
+@@e3
+r = r+errormessage+"\r\n"+dec(file_count)+"\r\n"
+o = fileopen(envparse('%TH_OUT%'),'c')
+filewrite o, r
+fileclose o

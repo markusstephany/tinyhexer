@@ -1,0 +1,327 @@
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= common part of the structure viewer scripts: opens the current editor and the
+= browser, reads values and writes them as lines "name  value (decimal)". each
+= value read is a link to its place. usage:
+=   option title, "..."
+=   option target, structureviewer
+=   require 'structview.ths'
+=   call sv_open
+=   ... (checks)
+=   call sv_browser, 'heading'
+= sv_be = 1 reads big endian. the value read last is in sv_v, a text in sv_t.
+= sv_shift is added to the positions of the links, for an editor that is a memory
+= file with a part of the real one.
+= sv_cs is the character set of texts (TEXTCONVERT_...), 0: utf-8 or ansi
+
+require 'def.ths'
+
+option GlobalVars, 1
+option ReadTags, 1
+
+var editor file browser file
+= position of the structure, bytes loaded, bytes to the end of the file or drive
+var start sigqword loaded sigqword avail sigqword
+var sv_shift sigqword sv_be byte sv_v sigqword sv_t text sv_n text sv_l text sv_l2 text sv_i2 sigqword sv_i longword sv_c sigqword sv_p sigqword
+var svt_n sigqword
+var sv_b byte sv_w word sv_d longword sv_q sigqword sv_o text sv_ch byte sv_sp text sv_cs byte
+sv_sp = '                            '
+sv_be = 0
+sv_cs = 0
+sv_shift = 0
+goto sv_begin
+
+= opens the current editor at the cursor, or at 0 if set in the viewer
+@@sv_open
+editor = fileopen('::current', 'r')
+if ((param_count > 0) and (dword(params(0))==1))
+  fileseek editor, 0
+else
+  fileseek editor, filegetprop(editor, 'selstart')
+endif
+start = filepos(editor)
+loaded = filesize(editor)
+avail = filegetprop(editor, 'absolutesize') - filegetprop(editor, 'absoluteoffset')
+return
+
+= heading: opens the browser, after the checks of the script
+@@sv_browser
+pop sv_t
+browser = fileopen('::browser', 'c')
+filesetprop browser, 'accepttags', 1
+filewrite browser "<font color=",'"',"blue",'"',"><b><u>",sv_t,":</u></b></font>\n\n"
+filesetprop browser, 'accepttags', 0
+filewrite browser "File: '",filegetprop(editor, 'caption'),"'\nPosition: 0x",hex(start, 0, 8),"\n\n"
+return
+
+@@sv_close
+fileclose browser
+fileclose editor
+return
+
+= sv_v = 1 if so many bytes can be read from here
+@@sv_has
+pop sv_c
+sv_v = 0
+if (sv_c >= 0) and ((filepos(editor) + sv_c) <= loaded)
+  sv_v = 1
+endif
+return
+
+= stops with a message if so many bytes are missing
+@@sv_need
+call sv_has
+if sv_v == 0
+  error 'The data ends too early, or the drive window holds too few sectors'
+endif
+return
+
+= go to a position counted from the first byte of the file or the loaded sectors
+@@sv_seek
+pop sv_c
+if (sv_c < 0) or (sv_c > loaded)
+  error 'Position 0x'+hex(sv_c, 0, 8)+' is not loaded or behind the end'
+endif
+fileseek editor, sv_c
+return
+
+@@sv_skip
+pop sv_c
+call sv_seek, (filepos(editor) + sv_c)
+return
+
+= sv_l2 = the blanks behind the name sv_n
+@@sv_pad
+sv_l2 = ''
+if textlen(sv_n) < 200
+  sv_i2 = textlen(textconvert(sv_n, TEXTCONVERT_UTF8, TEXTCONVERT_UTF16LE)) / 2
+  if sv_i2 < 28: sv_l2 = textcopy(sv_sp, 1, 28 - sv_i2): endif
+endif
+return
+
+= name of a line
+@@sv_name
+pop sv_n
+call sv_pad
+filewrite browser '  ',sv_n,sv_l2,' '
+return
+
+= name, text
+@@sv_line
+pop sv_l
+call sv_name
+filewrite browser sv_l,"\n"
+return
+
+= byte, word, longword, sigqword: name
+@@sv_byte
+call sv_name
+call sv_need, 1
+fileread editor sv_b
+if sv_shift != 0: tagvar sv_b, ((filepos(editor) + sv_shift) - 1), 1: endif
+sv_v = sv_b
+filewrite browser sv_b,"  (",dec(sv_v),")\n"
+return
+
+@@sv_word
+call sv_name
+call sv_need, 2
+if sv_be
+  filereadbe editor sv_w
+else
+  fileread editor sv_w
+endif
+if sv_shift != 0: tagvar sv_w, ((filepos(editor) + sv_shift) - 2), 2: endif
+sv_v = sv_w
+filewrite browser sv_w,"  (",dec(sv_v),")\n"
+return
+
+@@sv_long
+call sv_name
+call sv_need, 4
+if sv_be
+  filereadbe editor sv_d
+else
+  fileread editor sv_d
+endif
+if sv_shift != 0: tagvar sv_d, ((filepos(editor) + sv_shift) - 4), 4: endif
+sv_v = sv_d
+filewrite browser sv_d,"  (",dec(sv_v),")\n"
+return
+
+@@sv_quad
+call sv_name
+call sv_need, 8
+if sv_be
+  filereadbe editor sv_q
+else
+  fileread editor sv_q
+endif
+if sv_shift != 0: tagvar sv_q, ((filepos(editor) + sv_shift) - 8), 8: endif
+sv_v = sv_q
+filewrite browser sv_q,"  (",dec(sv_v),")\n"
+return
+
+= name, length: a text without the blanks and zeros at its end, unprintable
+= characters as dots
+@@sv_text
+pop sv_c
+sv_q = sv_c
+call sv_name
+call sv_need, sv_q
+sv_p = filepos(editor)
+sv_t = ''
+if sv_q > 0
+  fileread editor sv_t longword(sv_q)
+endif
+sv_t = textchop(sv_t, 't')
+if sv_cs != 0: sv_t = textconvert(sv_t, sv_cs, TEXTCONVERT_UTF8): endif
+call sv_print
+tagvar sv_o, (sv_p + sv_shift), sv_q
+filewrite browser sv_o,"\n"
+return
+
+= name: a text up to a zero
+@@sv_zero
+pop sv_l
+sv_p = filepos(editor)
+sv_i = 0
+sv_b = 1
+while sv_b != 0
+  call sv_need, 1
+  fileread editor sv_b
+  sv_i = sv_i + 1
+endwhile
+fileseek editor, sv_p
+call sv_text, sv_l, sv_i
+return
+
+= adds a number with at least two digits to sv_t
+@@sv_two
+pop svt_n
+if svt_n < 10: sv_t = sv_t + '0': endif
+sv_t = sv_t + dec(svt_n)
+return
+
+= sv_o = sv_t in quotes, at most 200 bytes and the rest of the last character
+@@sv_print
+sv_o = ''
+sv_i = 1
+while sv_i <= textlen(sv_t)
+  sv_ch = byte(char(textcopy(sv_t, sv_i, 1)))
+  if (sv_i > 200) and ((sv_ch and 0xC0) != 0x80): goto sv_print1: endif
+  if (sv_ch < 32) or (sv_ch == 127)
+    sv_o = sv_o + '.'
+  else
+    sv_o = sv_o + textcopy(sv_t, sv_i, 1)
+  endif
+  sv_i = sv_i + 1
+endwhile
+@@sv_print1
+sv_o = "'" + sv_o + "'"
+if sv_i <= textlen(sv_t)
+  sv_o = sv_o + '...'
+endif
+return
+
+= name, length: bytes in hex
+@@sv_hex
+pop sv_c
+sv_q = sv_c
+call sv_name
+call sv_need, sv_q
+sv_p = filepos(editor)
+sv_o = ''
+sv_i = 0
+while sv_i < sv_q
+  fileread editor sv_b
+  sv_o = sv_o + hex(sv_b, 0, 2)
+  sv_i = sv_i + 1
+endwhile
+tagvar sv_o, (sv_p + sv_shift), sv_q
+filewrite browser sv_o,"\n"
+return
+
+= name: a guid; its text is in sv_t
+@@sv_guid
+call sv_name
+call sv_need, 16
+sv_p = filepos(editor)
+fileread editor sv_t, 16
+sv_t = data2value(sv_t, GUID_VALUE)
+sv_o = sv_t
+tagvar sv_o, (sv_p + sv_shift), 16
+filewrite browser sv_o,"\n"
+return
+
+= a point in time, 8 bytes in sv_v, and its type
+@@sv_time
+pop sv_t
+call sv_line, '  date and time', data2value(data2text(sv_v), sv_t, 'invalid')
+return
+
+= name, number of characters: utf-16 up to the first zero, without the blanks at
+= its end
+@@sv_wide
+pop sv_c
+sv_q = sv_c
+call sv_name
+call sv_need, (sv_q * 2)
+sv_p = filepos(editor)
+sv_i = 0
+sv_w = 1
+while (sv_i < sv_q) and (sv_w != 0)
+  fileread editor sv_w
+  if sv_w != 0: sv_i = sv_i + 1: endif
+endwhile
+fileseek editor, sv_p
+sv_t = ''
+if sv_i > 0: fileread editor sv_t, (sv_i * 2): endif
+fileseek editor, (sv_p + (sv_q * 2))
+call sv_utf16
+tagvar sv_o, (sv_p + sv_shift), (sv_q * 2)
+filewrite browser sv_o,"\n"
+return
+
+= sv_t from utf-16 to text, sv_o = in quotes
+@@sv_utf16
+if sv_be
+  sv_t = textconvert(sv_t, TEXTCONVERT_UTF16BE, TEXTCONVERT_UTF8)
+else
+  sv_t = textconvert(sv_t, TEXTCONVERT_UTF16LE, TEXTCONVERT_UTF8)
+endif
+sv_t = textchop(sv_t, 't')
+call sv_print
+return
+
+= name, bytes: a size in the unit that fits
+@@sv_size
+pop sv_c
+sv_l = dec(sv_c) + ' bytes'
+if sv_c >= 1024: sv_l = dec(sv_c / 1024) + ' KB': endif
+if sv_c >= 1048576: sv_l = dec(sv_c / 1048576) + ' MB': endif
+call sv_name
+filewrite browser sv_l,"\n"
+return
+
+= name, position, length: a link, if the target is within the file or drive
+@@sv_link
+pop sv_c
+pop sv_p
+pop sv_n
+sv_o = sv_n
+if ((sv_p >= 0) and (sv_c >= 0)) and (sv_p <= (avail - sv_c))
+  tagvar sv_o, sv_p, sv_c
+endif
+call sv_pad
+filewrite browser '  ',sv_o,sv_l2,' '
+if sv_c > 0
+  filewrite browser dec(sv_c),' bytes '
+endif
+filewrite browser 'at 0x',hex(sv_p, 0, 8),"\n"
+return
+
+@@sv_begin

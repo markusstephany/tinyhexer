@@ -1,0 +1,115 @@
+object EditingSettings: TEditingSettings
+  Left = 0
+  Height = 440
+  Top = 0
+  Width = 660
+  ClientHeight = 440
+  ClientWidth = 660
+  Color = clBtnFace
+  ParentColor = False
+  TabOrder = 0
+  object lbHeadInput: TLabel
+    Left = 24
+    Top = 8
+    Caption = 'Input'
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    Font.Style = []
+    ParentFont = False
+  end
+  object cbInitialINSMode: TCheckBox
+    Left = 24
+    Top = 36
+    Caption = 'Insert mode when a file is opened'
+    TabOrder = 0
+  end
+  object cbHexLowerCase: TCheckBox
+    Left = 24
+    Top = 64
+    Caption = 'Show hex digits in lower case'
+    TabOrder = 1
+  end
+  object cbOLE: TCheckBox
+    Left = 24
+    Top = 92
+    Caption = 'Support OLE drag and drop'
+    TabOrder = 2
+  end
+  object lbHeadUndo: TLabel
+    Left = 24
+    Top = 132
+    Caption = 'Undo'
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    Font.Style = []
+    ParentFont = False
+  end
+  object cbUndoAfterSave: TCheckBox
+    Left = 24
+    Top = 160
+    Caption = 'Undo after saving'
+    TabOrder = 3
+  end
+  object Label5: TLabel
+    Left = 24
+    Top = 192
+    Caption = 'Maximum size of the undo buffer in KB'
+    FocusControl = edCMaxUndo
+  end
+  object edCMaxUndo: TCalcEditWithButton
+    Left = 24
+    Top = 212
+    Width = 140
+    Height = 23
+    TabOrder = 4
+    Text = '0'
+  end
+  object lbHeadChars: TLabel
+    Left = 24
+    Top = 256
+    Caption = 'Characters'
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    Font.Style = []
+    ParentFont = False
+  end
+  object Label4: TLabel
+    Left = 24
+    Top = 284
+    Caption = 'Replacement for white space characters'
+    FocusControl = edRepl
+  end
+  object edRepl: TTHEdit
+    Left = 24
+    Top = 304
+    Width = 48
+    Height = 23
+    TabOrder = 5
+    MaxLength = 1
+  end
+  object lbHeadClipboard: TLabel
+    Left = 24
+    Top = 348
+    Caption = 'Clipboard'
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI Semibold'
+    Font.Style = []
+    ParentFont = False
+  end
+  object cbCBHexText: TCheckBox
+    Left = 24
+    Top = 376
+    Caption = 'Text in the clipboard is in hex text format'
+    TabOrder = 6
+  end
+  object cbCBPreserve: TCheckBox
+    Left = 24
+    Top = 404
+    Caption = 'Keep the clipboard contents on exit'
+    TabOrder = 7
+  end
+end

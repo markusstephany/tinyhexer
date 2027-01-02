@@ -1,0 +1,60 @@
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+option title, "Split file into fragments"
+
+DEF __SF1__ "Split file"
+DEF __SF2__ "Bytes per part"
+DEF __SF3__ "Split file: Choose filename prefix"
+option undo,0
+
+number_radix = 16
+number_prefix = ''
+number_suffix = ''
+
+= split a file into different pieces
+
+option globalvars, 1
+
+var bytesperpart dword, fname text, nameloop dword
+var curfn text, filein file, filedat file, filetemp file
+var data text sum sigqword blocks sigqword rest dword fsize sigqword
+
+@@start
+filein = fileopen('::current')
+fsize = filesize(filein)
+bytesperpart = dword(input(__SF1__,__SF2__, '65536'))
+fname = asksavefilename(__SF3__):= get part name (append .01, .02...)
+filedat = fileopen(fname+'.dat','c')
+
+nameloop = 1
+sum = filesize(filein)
+blocks = sum / bytesperpart
+rest = sum mod bytesperpart
+
+loop writeblockfile blocks
+if rest != 0
+  bytesperpart = rest
+  call writeblockfile
+endif
+
+fileclose filedat
+fileclose filein
+showprogress 100
+end
+
+
+@@writeblockfile
+fileread filein data bytesperpart
+showprogress fsize, filepos(filein)
+curfn=fname+'.'+text(nameloop)
+filetemp = fileopen(curfn, 'c')
+filewrite filetemp data
+fileclose filetemp
+filewrite filedat, (ExtractName(curfn) + "\n")
+inc nameloop 1
+return
+
+

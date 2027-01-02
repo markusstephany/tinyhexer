@@ -1,0 +1,65 @@
+Tiny Hexer Structure
+
+PNG image:
+
+File: 'png.bin'
+Position: 0x00000000
+
+  Signature                    89504E470D0A1A0A
+
+Chunk 'IHDR'
+  Length                       0x0000000D  (13)
+  Type                         'IHDR'
+  Width                        0x00000080  (128)
+  Height                       0x00000080  (128)
+  Bit depth                    0x08  (8)
+  Colour type                  0x02  (2)
+    meaning                    RGB
+  Compression                  0x00  (0)
+  Filter                       0x00  (0)
+  Interlace                    0x00  (0)
+  CRC                          0x4C5CF69C  (1281160860)
+
+Chunk 'pHYs'
+  Length                       0x00000009  (9)
+  Type                         'pHYs'
+  Data                         9 bytes at 0x00000029
+  Pixels per unit, x           0x00000EC4  (3780)
+  Pixels per unit, y           0x00000EC4  (3780)
+  Unit (1 = metre)             0x01  (1)
+  CRC                          0x952B0E1B  (2502626843)
+
+Chunk 'gAMA'
+  Length                       0x00000004  (4)
+  Type                         'gAMA'
+  Data                         4 bytes at 0x0000003E
+  Gamma * 100000               0x0000B18F  (45455)
+  CRC                          0x0BFC6105  (201089285)
+
+Chunk 'tIME'
+  Length                       0x00000007  (7)
+  Type                         'tIME'
+  Data                         7 bytes at 0x0000004E
+  Year                         0x07EB  (2027)
+  Month day hour min. sec.     01010C0000
+  CRC                          0x3C91F650  (1016198736)
+
+Chunk 'tEXt'
+  Length                       0x0000002B  (43)
+  Type                         'tEXt'
+  Text                         'Comment.LBHNE RYVFG RAVAT GBGVA LURKR EKKKK'
+  CRC                          0xF694C167  (4136943975)
+
+Chunk 'IDAT'
+  Length                       0x00002344  (9028)
+  Type                         'IDAT'
+  Data                         9028 bytes at 0x00000098
+  CRC                          0x686FB042  (1752150082)
+
+Chunk 'IEND'
+  Length                       0x00000000  (0)
+  Type                         'IEND'
+  CRC                          0xAE426082  (2923585666)
+
+7 chunk(s)
+  Data behind the image        4 bytes at 0x000023EC

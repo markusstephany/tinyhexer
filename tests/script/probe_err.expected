@@ -1,0 +1,36 @@
+r01_open_missing ERR 5 L15 Cannot open file "C:\__gibtsnicht__\x.bin"
+r02_bad_mode ERR 10 L22 Invalid file mode q
+r03_unknown_prop ERR 6 L29 Unknown file property "GIBTSNICHT"
+r04_read_closed ERR 5 L38 File "<DIR>\err_a.bin" not open
+r05_write_readonly ERR 3 L46 Cannot write to file "<DIR>\err_a.bin"
+r06_delete_missing ERR 39 L53 Cannot delete file C:\__gibtsnicht__\x.bin
+r07_read_too_much ERR 4 L61 Cannot read from file "<DIR>\err_a.bin"
+r08_seek_closed ERR 5 L70 File "<DIR>\err_a.bin" not open
+r09_char_empty ERR 37 L77 Cannot cast empty text to char
+r11_int_div0 ERR 1 L85 Division by zero
+r12_error_cmd ERR 36 L92 Error: Eigener Fehler
+r13_sqrt_neg ERR 11 L99 Floating point error
+r14_log0 ERR 11 L106 Floating point error
+r15_ed_selstart OK
+r16_ed_selcount ERR 1 L126 Invalid selection end
+r17_ed_bpr0 ERR 1 L135 Invalid bytes per line argument
+r18_ed_bpc3 OK
+r19_ed_unknown ERR 6 L153 Unknown editor property "GIBTSNICHT"
+r20_ed_readonly_prop ERR 6 L162 Unknown editor property "FILENAME"
+r21_hex2num ERR 1 L169 "$XYZ" is an invalid integer
+r22_text2data ERR 7 L176 Type mismatch
+r23_special_unknown ERR 5 L183 Cannot open file "::gibtsnicht"
+r25_shell_missing ERR 41 L190 Error while executing C:\__nicht__.exe:
+r26_longword_text ERR 7 L197 Type mismatch
+r27_ed_bpb OK
+r28_ed_unicode_odd ERR 1 L215 Cannot use UTF-16 mode with odd-sized files
+r29_filesize_closed ERR 5 L224 File "<DIR>\err_a.bin" not open
+r30_browser_read OK
+r31_textline OK
+r32_ibm OK
+r33_chr_big OK
+r34_round_big ERR 11 L259 Floating point error
+r35_filewrite_closed ERR 5 L268 File "<DIR>\err_a.bin" not open
+r36_ed_fixedsize OK
+r37_clipboard_fmt OK
+END

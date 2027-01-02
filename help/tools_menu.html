@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tools menu</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Tools menu</h1>
+
+  <h2><a name="compare" id="compare"></a><a name="k1E9CA4Akw2" id="k1E9CA4Akw2"></a>Compare</h2>
+
+  <ul>
+    <li><a name="k1E9CA4Akw3" id="k1E9CA4Akw3"></a><b>Compare to file</b>, <a name="k1E9CA4Akw4"
+    id="k1E9CA4Akw4"></a><b>Compare selection to file</b>: with a file on the disk</li>
+
+    <li><a name="k1E9CA4Akw5" id="k1E9CA4Akw5"></a><b>Compare</b>, <a name="k1E9CA4Akw6" id="k1E9CA4Akw6"></a><b>Compare
+    selection</b>: with another open window, both scroll together then</li>
+
+    <li><a name="simcmp" id="simcmp"></a><b>Similarity comparison</b>: ignores small deviations, see <a
+    href="similarity_comparison.html">Similarity comparison</a></li>
+
+    <li><a name="k1E9CA4Akw8" id="k1E9CA4Akw8"></a><b>Next</b> (F8), <a name="k1E9CA4Akw7"
+    id="k1E9CA4Akw7"></a><b>Previous</b> (F7): goes to the next or previous difference</li>
+
+    <li><a name="k1E9CA4AkwA" id="k1E9CA4AkwA"></a><b>Highlight differences</b>: colors on or off</li>
+
+    <li><a name="k1E9CA4Akw9" id="k1E9CA4Akw9"></a><b>Reset</b>: ends the comparison</li>
+  </ul>
+
+  <p>The comparison works byte by byte at the same offsets: after inserted or deleted bytes everything counts as different. If one
+  side is longer, its rest is not compared.</p>
+
+  <h2><a name="macro" id="macro"></a><a name="k1E9CA4Akw14" id="k1E9CA4Akw14"></a>Macro</h2>
+
+  <p>Records menu commands and keys as a <a href="script_language.html">script</a>.</p>
+
+  <ul>
+    <li><a name="k1E9CA4Akw15" id="k1E9CA4Akw15"></a><b>Record macro</b>: begins in the window with the same title when it
+    is played</li>
+
+    <li><a name="recordrelative" id="recordrelative"></a><b>Record macro (relative)</b>: begins in the window that is active
+    when it is played</li>
+
+    <li><a name="k1E9CA4Akw17" id="k1E9CA4Akw17"></a><b>Pause</b>: interrupts recording and goes on</li>
+
+    <li><a name="k1E9CA4Akw16" id="k1E9CA4Akw16"></a><b>Stop recording</b>: asks for the file</li>
+  </ul>
+
+  <ul>
+    <li>Play it with Tools/Execute script. Scripts run while recording become one call.</li>
+
+    <li>Dragging data into, out of or between editor windows is off while recording. Use cut, copy and paste.</li>
+
+    <li>What cannot be repeated is in the macro as a comment "not recorded".</li>
+
+    <li>A macro is undone in one step, see <a href="script_directives.html#undo">OPTION UNDO</a>.</li>
+  </ul>
+
+  <h2><a name="scripts" id="scripts"></a><a name="k1E9CA4AkwB" id="k1E9CA4AkwB"></a>Scripts</h2>
+
+  <ul>
+    <li><b>Scripts</b>: the scripts of the scripts folder. They can also have a button, a shortcut and an entry of their own
+    in a menu, see <a href="script_directives.html">Directives</a>.</li>
+
+    <li><b>Scripts/Rescan scripts directory</b>: reads the folder again after you have added or removed scripts</li>
+
+    <li><a name="executescript" id="executescript"></a><a name="k1E9CA4Akw18" id="k1E9CA4Akw18"></a><b>Execute script</b>:
+    runs a script from a file</li>
+  </ul>
+
+  <h2><a name="windows" id="windows"></a>Tool windows</h2>
+
+  <ul>
+    <li><a name="k1E9CA4AkwE" id="k1E9CA4AkwE"></a><b>Structure viewer</b>: see <a href="structure_viewer.html">Structure
+    viewer</a></li>
+
+    <li><a name="filemap" id="filemap"></a><b>File map</b>: see <a href="file_map.html">File map</a></li>
+
+    <li><a name="valueeditor" id="valueeditor"></a><a name="k1E9CA4AkwF" id="k1E9CA4AkwF"></a><b>Value editor</b>: see <a
+    href="value_editor.html">Value editor</a></li>
+
+    <li><a name="statuswindow" id="statuswindow"></a><a name="k1E9CA4Akw10" id="k1E9CA4Akw10"></a><b>Status window</b>: see
+    <a href="status_window.html">Status window</a></li>
+
+    <li><a name="poslist" id="poslist"></a><a name="k1E9CA4Akw12" id="k1E9CA4Akw12"></a><b>Position list</b>: see <a
+    href="position_list.html">Position list</a></li>
+
+    <li><a name="k1E9CA4Akw13" id="k1E9CA4Akw13"></a><b>Calculator</b>: see <a href="calculator.html">Calculator</a></li>
+
+    <li><a name="ads" id="ads"></a><a name="k1E9CA4AkwD" id="k1E9CA4AkwD"></a><b>Alternate data streams</b>: see <a
+    href="alternate_data_streams.html">Alternate data streams</a></li>
+
+    <li><b>Workspaces</b>: see <a href="workspaces.html">Workspaces</a></li>
+  </ul>
+
+  <h2><a name="settingsgroup" id="settingsgroup"></a>Settings</h2>
+
+  <ul>
+    <li><a name="commandpalette" id="commandpalette"></a><b>Command palette</b> (Ctrl+Shift+P): see <a
+    href="command_palette.html">Command palette</a></li>
+
+    <li><a name="settings" id="settings"></a><b>Settings</b> (Ctrl+Shift+O): see <a
+    href="settings.html">Settings</a></li>
+
+    <li><a name="editorsettings" id="editorsettings"></a><b>Editor settings</b> (Ctrl+Alt+O): see <a
+    href="editor_settings.html">Editor settings</a></li>
+
+    <li>External programs in this menu: see <a href="menus_and_tools.html">Menus and tools</a></li>
+  </ul>
+</main>
+</body>
+</html>

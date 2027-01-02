@@ -1,0 +1,36 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= the command FileExportView: text and html export of a part
+= of summen.bin; prints size and begin of the text and the begin of the page
+var o file
+var e file
+var fn text s text sz qword
+o = fileopen(envparse('%TH_OUT%'),'c')
+!CMD.FileOpen envparse('%TH_IN%')
+fn = envparse('%TH_OUT%')+'.txt'
+!CMD.EditSelect '16', '+48'
+!CMD.FileExportView 'text', fn, 1
+e = fileopen(fn, 'r')
+sz = filesize(e)
+fileread e, s, 120
+fileclose e
+fileWrite o, 'plain '+dec(sz)+"\r\n"+s+"\r\n"
+fn = envparse('%TH_OUT%')+'.htm'
+!CMD.FileExportView 'html', fn, 0
+e = fileopen(fn, 'r')
+fileread e, s, 15
+fileclose e
+fileWrite o, 'html '+s+"\r\n"
+fn = envparse('%TH_OUT%')+'.uni'
+!CMD.EditSelect '0', '+32'
+!CMD.FileExportView 'text', fn, 1
+e = fileopen(fn, 'r')
+sz = filesize(e)
+fileclose e
+fileWrite o, 'two rows '+dec(sz)+"\r\n"
+fileWrite o, "END\r\n"
+fileclose o
+end

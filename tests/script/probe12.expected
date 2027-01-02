@@ -1,0 +1,21 @@
+VAR ed_p FILE
+ed_p = FILEOPEN("::editor", "w")
+CURRENTFILE="<OUT>\\cmpB.bin"
+FILESETPROP ed_p "CharacterMode" 1
+FILESETPROP ed_p "InsertMode" 1
+FILESETPROP ed_p "BytesPerRow" 16
+FILESETPROP ed_p "BytesPerColumn" 2
+FILESETPROP ed_p "InCharField" 0
+FILESETPROP ed_p "SelStart" 0
+!CMD.FileInsertPartialFile "<OUT>\\cmpA.bin", "2", "+3"
+!CMD.FileInsertPartialFile "<OUT>\\cmpA.bin", ">4", "+2"
+!CMD.FilePasteOverFile "<OUT>\\target12.bin", "1", 0
+!CMD.FilePasteOverFile "<OUT>\\target12.bin", ">2", 1
+!CMD.FileReload 1
+!CMD.CompareCompareSimilarity "<OUT>\\cmpA.bin", 3, 0.5, 0, 1
+!CMD.ViewSynchronize "<OUT>\\cmpA.bin", 4
+!CMD.ViewSynchronize 0
+!CMD.ToolsCalculator 1
+!CMD.ToolsCalculator 0
+FILECLOSE ed_p
+END

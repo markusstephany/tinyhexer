@@ -1,0 +1,53 @@
+0 0 2
+1 0 2
+2 0 2
+3 0 4
+4 0 2
+5 0 2
+6 1 1
+7 0 2
+8 0 2
+9 11 2
+10 0 1
+11 0 1
+12 57 2
+13 47 1
+14 50 2
+15 0 4
+16 ERR 1 Data not found.
+17 30 5
+18 ERR 1 Data not found.
+19 0 2
+20 ERR 1 Data not found.
+21 0 1
+22 0 2
+23 21 4
+24 120 10
+25 0 5
+26 5 1
+27 66 1
+28 0 1
+29 0 1
+30 ERR 1 Regular expression: empty set
+31 26 3
+32 4 1
+33 63 3
+34 42 1
+35 3 2
+36 68 3
+37 43 4
+38 17 2
+39 0 1
+40 0 2
+41 0 3
+42 0 3
+43 26 3
+44 0 2
+45 17 2
+46 60 2
+47 ERR 1 Regular expression: nothing follows the last backslash
+48 ERR 1 Regular expression: nothing to repeat before "+"
+49 ERR 1 Regular expression: nothing to repeat before "*"
+50 ERR 1 Regular expression: a closing parenthesis is missing
+51 ERR 1 Regular expression: closing parenthesis without an opening one
+END

@@ -1,0 +1,268 @@
+option title, "FAT boot sector"
+=
+=
+=	Tiny Hexer script for the boot sector of FAT12, FAT16 and FAT32 volumes
+=	(field names as in the FAT specification of Microsoft)
+=
+=	Copyright (C) 2001-2027 Markus Stephany
+=	This Source Code Form is subject to the terms of the Mozilla Public
+=	License, v. 2.0. If a copy of the MPL was not distributed with this
+=	file, You can obtain one at https://mozilla.org/MPL/2.0/.
+=
+
+
+option GlobalVars, 1
+option ReadTags, 1
+option target, structureviewer
+option group, "Drives and file systems"
+option detect, "0: E9/EB; 11: 00 02/04/08/10 01/02/04/08/10/20/40/80; 16: 01/02; 21: F0/F8-FF; 510: 55 AA"
+
+= open active editor and goto current position/0
+var editor file
+editor = fileopen('::current')
+if ((param_count > 0) and (dword(params(0))==1))
+  fileseek editor, 0
+else
+  fileseek editor, filegetprop(editor, 'selstart')
+endif
+var start sigqword
+start = filegetprop(editor, 'position')
+= bytes from the first loaded one to the end of the file or drive
+var avail sigqword
+avail = filegetprop(editor, 'absolutesize') - filegetprop(editor, 'absoluteoffset')
+
+var _byte byte _word word _dword dword _text text
+var bps word spc byte rsvd word nfats byte rootent word tot16 word fatsz16 word
+var tot32 dword fatsz32 dword rootclus dword bootsig byte
+var rootsec dword fatsz dword totsec dword fatsec dword rootdirsec dword datasec dword clusters dword
+var fattype text
+
+if filesize(editor)-start < 512
+  error 'The data ends too early, or the drive window holds too few sectors'
+endif
+
+= read jump instruction and oem name, refuse other file systems
+var jmp1 byte jmp2 byte jmp3 byte oem text
+fileread editor jmp1
+fileread editor jmp2
+fileread editor jmp3
+fileread editor oem 8
+if oem == "EXFAT   "
+  error 'This is an exFAT boot sector, its structure is not supported'
+endif
+if oem == "NTFS    "
+  error 'This is a NTFS boot sector, use "NTFS boot sector"'
+endif
+
+= open browser window
+var browser file
+browser = fileopen('::browser', 'c')
+
+filesetprop browser, 'accepttags', 1
+filewrite browser "<font color=",'"',"blue",'"',"><b><u>FAT boot sector:</u></b></font>\n\n"
+filesetprop browser, 'accepttags', 0
+
+filewrite browser "File: '",filegetprop(editor, 'caption'),"'\nPosition: 0x",hex(start, 0, 8),"\n\n"
+
+= common part (BIOS parameter block)
+filewrite browser "Boot sector and BPB {\n"
+filewrite browser "  BYTE   BS_jmpBoot[3]\t\t",jmp1," ",jmp2," ",jmp3,";\n"
+filewrite browser "  CHAR   BS_OEMName[8]\t\t'",oem,"';\n"
+fileread editor bps
+filewrite browser "  WORD   BPB_BytsPerSec\t",bps,"\t("
+call DECOUT @bps
+filewrite browser ");\n"
+fileread editor spc
+filewrite browser "  BYTE   BPB_SecPerClus\t",spc,"\t("
+call DECOUT @spc
+filewrite browser ");\n"
+fileread editor rsvd
+filewrite browser "  WORD   BPB_RsvdSecCnt\t",rsvd,"\t("
+call DECOUT @rsvd
+filewrite browser ");\n"
+fileread editor nfats
+filewrite browser "  BYTE   BPB_NumFATs\t\t",nfats,"\t("
+call DECOUT @nfats
+filewrite browser ");\n"
+fileread editor rootent
+filewrite browser "  WORD   BPB_RootEntCnt\t",rootent,"\t("
+call DECOUT @rootent
+filewrite browser ");\n"
+fileread editor tot16
+filewrite browser "  WORD   BPB_TotSec16\t\t",tot16,"\t("
+call DECOUT @tot16
+filewrite browser ");\n"
+fileread editor _byte
+filewrite browser "  BYTE   BPB_Media\t\t",_byte,";\n"
+fileread editor fatsz16
+filewrite browser "  WORD   BPB_FATSz16\t\t",fatsz16,"\t("
+call DECOUT @fatsz16
+filewrite browser ");\n"
+fileread editor _word
+filewrite browser "  WORD   BPB_SecPerTrk\t\t",_word,"\t("
+call DECOUT @_word
+filewrite browser ");\n"
+fileread editor _word
+filewrite browser "  WORD   BPB_NumHeads\t\t",_word,"\t("
+call DECOUT @_word
+filewrite browser ");\n"
+fileread editor _dword
+filewrite browser "  DWORD  BPB_HiddSec\t\t",_dword,"\t("
+call DECOUT @_dword
+filewrite browser ");\n"
+fileread editor tot32
+filewrite browser "  DWORD  BPB_TotSec32\t\t",tot32,"\t("
+call DECOUT @tot32
+filewrite browser ");\n"
+filewrite browser "}\n\n"
+
+= a FAT32 volume has no 16 bit FAT size; its extended BPB comes first
+if fatsz16 == 0
+  filewrite browser "FAT32 extended BPB {\n"
+  fileread editor fatsz32
+  filewrite browser "  DWORD  BPB_FATSz32\t\t",fatsz32,"\t("
+  call DECOUT @fatsz32
+  filewrite browser ");\n"
+  fileread editor _word
+  filewrite browser "  WORD   BPB_ExtFlags\t\t",_word,";\n"
+  fileread editor _word
+  filewrite browser "  WORD   BPB_FSVer\t\t",_word,";\n"
+  fileread editor rootclus
+  filewrite browser "  DWORD  BPB_RootClus\t\t",rootclus,"\t("
+  call DECOUT @rootclus
+  filewrite browser ");\n"
+  fileread editor _word
+  filewrite browser "  WORD   BPB_FSInfo\t\t",_word,"\t("
+  call DECOUT @_word
+  filewrite browser ");\n"
+  fileread editor _word
+  filewrite browser "  WORD   BPB_BkBootSec\t\t",_word,"\t("
+  call DECOUT @_word
+  filewrite browser ");\n"
+  fileseek editor, (filepos(editor) + 12)
+  filewrite browser "  BYTE   BPB_Reserved[12];\n"
+  filewrite browser "}\n\n"
+endif
+
+= the rest is the same for all FAT types (at offset 36 or 64)
+filewrite browser "Extended boot record {\n"
+fileread editor _byte
+filewrite browser "  BYTE   BS_DrvNum\t\t",_byte,";\n"
+fileread editor _byte
+filewrite browser "  BYTE   BS_Reserved1\t\t",_byte,";\n"
+fileread editor bootsig
+filewrite browser "  BYTE   BS_BootSig\t\t",bootsig,";\n"
+if bootsig != 0x29
+  filewrite browser "  (BS_BootSig is not 0x29, the following fields are not valid)\n"
+endif
+fileread editor _dword
+filewrite browser "  DWORD  BS_VolID\t\t",_dword,";\n"
+fileread editor _text 11
+filewrite browser "  CHAR   BS_VolLab[11]\t\t'",_text,"';\n"
+fileread editor _text 8
+filewrite browser "  CHAR   BS_FilSysType[8]\t'",_text,"';\n"
+filewrite browser "}\n\n"
+
+fileseek editor, (start + 510)
+fileread editor _word
+filewrite browser "Signature\t\t\t",_word
+if _word != 0xAA55
+  filewrite browser "\t(should be 0xAA55)"
+endif
+filewrite browser "\n\n"
+
+= layout of the volume, computed as in the specification
+if (bps == 0) or (spc == 0)
+  filewrite browser "BPB_BytsPerSec or BPB_SecPerClus is 0, this is no valid FAT boot sector.\n"
+  fileclose browser
+  fileclose editor
+  end
+endif
+
+rootsec = rootent
+rootsec = ((rootsec * 32) + (bps - 1)) / bps
+fatsz = fatsz16
+if fatsz16 == 0
+  fatsz = fatsz32
+endif
+totsec = tot16
+if tot16 == 0
+  totsec = tot32
+endif
+fatsec = rsvd
+rootdirsec = nfats
+rootdirsec = fatsec + (rootdirsec * fatsz)
+datasec = rootdirsec + rootsec
+if totsec < datasec
+  filewrite browser "The volume is smaller than its FATs and root directory, this is no valid FAT boot sector.\n"
+  fileclose browser
+  fileclose editor
+  end
+endif
+clusters = (totsec - datasec) / spc
+if clusters < 4085
+  fattype = "FAT12"
+else
+  if clusters < 65525
+    fattype = "FAT16"
+  else
+    fattype = "FAT32"
+  endif
+endif
+
+filewrite browser "Volume layout {\n"
+filewrite browser "  FAT type (by cluster count)\t",fattype,"\n"
+filewrite browser "  Count of clusters\t\t"
+call DECOUT @clusters
+filewrite browser "\n"
+filewrite browser "  Sectors in total\t\t"
+call DECOUT @totsec
+filewrite browser "\n"
+_text = "  First FAT"
+= a link only if the target exists (on a drive the link loads its sectors)
+if ((start + (fatsec * bps)) + (fatsz * bps)) <= avail
+  tagvar _text, (start + (fatsec * bps)), (fatsz * bps)
+endif
+filewrite browser _text,"\t\t\tsector "
+call DECOUT @fatsec
+filewrite browser "\n"
+if fattype != "FAT32"
+  _text = "  Root directory"
+  = a link only if the target exists (on a drive the link loads its sectors)
+  if ((start + (rootdirsec * bps)) + (rootsec * bps)) <= avail
+    tagvar _text, (start + (rootdirsec * bps)), (rootsec * bps)
+  endif
+  filewrite browser _text,"\t\tsector "
+  call DECOUT @rootdirsec
+  filewrite browser ", "
+  call DECOUT @rootsec
+  filewrite browser " sectors\n"
+else
+  filewrite browser "  Root directory\t\tcluster "
+  call DECOUT @rootclus
+  filewrite browser "\n"
+endif
+_text = "  First data sector"
+= a link only if the target exists (on a drive the link loads its sectors)
+if ((start + (datasec * bps)) + (bps)) <= avail
+  tagvar _text, (start + (datasec * bps)), (bps)
+endif
+filewrite browser _text,"\t\tsector "
+call DECOUT @datasec
+filewrite browser " (cluster 2)\n"
+filewrite browser "}\n"
+
+fileclose browser
+fileclose editor
+end
+
+= decimal output
+@@DECOUT
+number_radix = 10
+number_prefix = ''
+var _r1 varref
+pop _r1
+filewrite browser deref(_r1)
+number_prefix = '0x'
+number_radix = 16
+return

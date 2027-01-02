@@ -1,0 +1,158 @@
+= Tiny Hexer script, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= a tool window with the workspaces: a click opens one here, Ctrl+click in a new
+= instance. Workspaces.ths beside it does the work
+= switch it on in the settings, page "Scripts"
+
+OPTION TITLE, "Workspace list"
+OPTION WINDOW, "Workspace list"
+OPTION EVENT, "open, activate"
+OPTION UNDO, 0
+OPTION GLOBALVARS, 1
+OPTION READTAGS, 1
+REQUIRE 'gui.ths'
+
+= filenames cannot contain a colon
+DEF TITLE "Workspace list"
+DEF OPEN_HERE ": open here"
+DEF OPEN_OTHER ": open in another instance"
+DEF VK_RETURN 13
+DEF VK_UP 38
+DEF VK_DOWN 40
+
+var folder text list text old text names text wsname text worker text
+var i longword n longword j sigqword key longword ctrl longword
+
+worker = textcopy(scriptfilename, 1, textlen(scriptfilename) - textlen('Workspace list.ths')) + 'Workspaces.ths'
+
+if PARAMS(0) == "window"
+  guicreate('STATIC', 'window.hint', 'Align', 1, 'WordWrap', 1, 'Visible', 0)
+  guicreate('BUTTON', 'window.new', 'Caption', 'Save as new...', 'Align', 2, 'OnClick', 'new_click')
+  guicreate('BUTTON', 'window.close', 'Caption', 'Close workspace', 'Align', 2, 'OnClick', 'close_click')
+  guicreate('LISTBOX', 'window.list', 'Align', 5, 'OnClick', 'list_click', 'OnKey', 'list_key')
+endif
+if guiexists('window')
+  call fill
+endif
+end
+
+@@fill
+folder = envparse('%SETTINGSPATH%')
+if folder == ''
+  guisetprop('window.hint', 'Caption', 'Workspaces need the settings, but Tiny Hexer runs without them.')
+  guisetprop('window.hint', 'Visible', 1)
+  guisetprop('window.new', 'Enabled', 0)
+  guisetprop('window.close', 'Enabled', 0)
+  return
+endif
+folder = textcopy(folder, 1, textlen(folder) - 1) + " workspaces\\"
+names = filelist(folder + '*.ini')
+list = ''
+n = 0
+if names != ''
+  n = textlinecount(names)
+endif
+i = 0
+j = -1
+while i < n
+  wsname = textline(names, i)
+  wsname = textcopy(wsname, 1, textlen(wsname) - 4)
+  list = list + wsname
+  if textlower(wsname) == textlower(instance_name)
+    j = i
+    list = list + OPEN_HERE
+  else
+    if instance_find(wsname)
+      list = list + OPEN_OTHER
+    endif
+  endif
+  list = list + "\r\n"
+  inc i, 1
+endwhile
+old = guigetprop('window.list', 'Items')
+if old != list
+  guisetprop('window.list', 'Items', list)
+endif
+guisetprop('window.list', 'ItemIndex', j)
+guisetprop('window.close', 'Enabled', j >= 0)
+return
+
+@@list_click
+ctrl = guigetprop('window.list', 'Shift') and GUI_SHIFT_CTRL
+call open_selected
+return
+
+= the arrow keys only move, Enter opens
+@@list_key
+key = guigetprop('window.list', 'Key')
+ctrl = guigetprop('window.list', 'Shift') and GUI_SHIFT_CTRL
+j = guigetprop('window.list', 'ItemIndex')
+if key == VK_RETURN
+  guisetprop('window.list', 'Key', 0)
+  call open_selected
+  return
+endif
+if (key == VK_UP) or (key == VK_DOWN)
+  guisetprop('window.list', 'Key', 0)
+  if key == VK_UP
+    j = j - 1
+  else
+    j = j + 1
+  endif
+  if (j >= 0) and (j < guigetitemcount('window.list'))
+    guisetprop('window.list', 'ItemIndex', j)
+  endif
+endif
+return
+
+@@open_selected
+j = guigetprop('window.list', 'ItemIndex')
+if j < 0
+  return
+endif
+wsname = guigetitem('window.list', j)
+j = textpos(':', wsname)
+if j > 0
+  wsname = textcopy(wsname, 1, j - 1)
+endif
+if textlower(wsname) != textlower(instance_name)
+  if instance_find(wsname, 1) == 0
+    if ctrl
+      if instance_start('/sp "open ' + bin2hex(wsname) + '" /s "' + worker + '"') == 0
+        error 'Tiny Hexer could not be started.'
+      endif
+    else
+      !CMD.ToolsExecuteScript worker, 'open ' + bin2hex(wsname)
+      call keep_window
+    endif
+  endif
+endif
+call fill
+return
+
+= the arrangement of the workspace may be from a time without this window
+@@keep_window
+i = 0
+while i < toolwindow_count
+  if toolwindow(toolwindows(i), 'title') == TITLE
+    if toolwindow(toolwindows(i), 'state') == 'closed'
+      = a script with a window is not run, its window opens
+      !CMD.ToolsExecuteScript scriptfilename
+    endif
+  endif
+  inc i, 1
+endwhile
+return
+
+@@new_click
+!CMD.ToolsExecuteScript worker, 'new'
+call fill
+return
+
+@@close_click
+!CMD.ToolsExecuteScript worker, 'close'
+call fill
+return

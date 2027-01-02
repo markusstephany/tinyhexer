@@ -1,0 +1,51 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+= list and make folders, order of the windows, structure script with an error
+option globalvars, 1
+var o file f file
+var r text d text s text
+var i longword
+d = envparse('%TEMP%') + '\tinyhexer-probe-ordner-' + envparse('%TH_THEME%') + '\'
+r = 'angelegt: ' + dec(foldercreate(d + 'unten')) + ' ' + dec(foldercreate(d + 'unten')) + "\r\n"
+f = fileopen(d + 'zwei.bin', 'c')
+filewrite f, '22'
+fileclose f
+f = fileopen(d + 'eins.bin', 'c')
+filewrite f, '1'
+fileclose f
+f = fileopen(d + 'sv.ths', 'c')
+filewrite f, "option target, structureviewer\r\nerror 'passt nicht'\r\n"
+fileclose f
+s = filelist(d + '*.bin')
+r = r + 'Dateien: ' + dec(textlinecount(s)) + ' ' + textline(s, 0) + ' ' + textline(s, 1) + "\r\n"
+r = r + 'nichts: [' + filelist(d + '*.gibtesnicht') + ']' + "\r\n"
+r = r + 'Lauf: ' + dec(envparse('%RUNID%') != '') + dec(envparse('%RUNID%') == envparse('%RUNID%')) + "\r\n"
+r = r + 'Instanz: ' + dec(longword(envparse('%INSTANCE%')) > 0) + ' [' + instance_name + ']'
+instance_name = "  Erste\tInstanz\r\n "
+r = r + ' [' + instance_name + ']'
+instance_name = ''
+r = r + ' [' + instance_name + "]\r\n"
+r = r + 'offen: ' + dec(file_count) + "\r\n"
+!CMD.FileOpen (d + 'eins.bin')
+!CMD.FileOpen (d + 'zwei.bin')
+f = fileopen('::current', 'r')
+filesetprop f, 'Pinned', 1
+fileclose f
+i = 0
+while i < file_count
+  r = r + extractname(files(i)) + "\r\n"
+  inc i, 1
+endwhile
+!CMD.ToolsExecuteScript (d + 'sv.ths')
+r = r + "geht weiter\r\n"
+!CMD.FileCloseAll
+r = r + 'zu: ' + dec(file_count) + "\r\n"
+filedelete d + 'eins.bin'
+filedelete d + 'zwei.bin'
+filedelete d + 'sv.ths'
+o = fileopen(envparse('%TH_OUT%'),'c')
+filewrite o, r
+fileclose o

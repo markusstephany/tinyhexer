@@ -1,0 +1,29 @@
+Tiny Hexer Structure
+
+RIFF file:
+
+File: 'riff.wav.bin'
+Position: 0x00000000
+
+  Signature                    'RIFF'
+  Size                         0x0001361C  (79388)
+  Form                         'WAVE'
+
+Chunk 'fmt '
+  Type                         'fmt'
+  Length                       0x00000010  (16)
+  Data                         16 bytes at 0x00000014
+  Format                       0x0001  (1)
+    meaning                    PCM
+  Channels                     0x0001  (1)
+  Samples per second           0x00001F40  (8000)
+  Bytes per second             0x00003E80  (16000)
+  Block size                   0x0002  (2)
+  Bits per sample              0x0010  (16)
+
+Chunk 'data'
+  Type                         'data'
+  Length                       0x000135F8  (79352)
+  Data                         79352 bytes at 0x0000002C
+
+2 chunk(s)

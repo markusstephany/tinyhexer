@@ -1,0 +1,20 @@
+= Tiny Hexer script probe, copyright (C) 2001-2027 Markus Stephany
+= This Source Code Form is subject to the terms of the Mozilla Public
+= License, v. 2.0. If a copy of the MPL was not distributed with this
+= file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+var o file
+var t text
+var r text
+t = gettempfilename
+r = 'g1 '+dec(textlen(t) > 0)+"\r\n"
+errorhandler e2
+!CMD.FileOpen 'C:\nix\gibtsnicht.bin'
+r = r+"g2 ok\r\n"
+goto n2
+@@e2
+r = r+'g2 ERR '+dec(errornumber)+' '+errormessage+"\r\n"
+@@n2
+o = fileopen(envparse('%TH_OUT%'),'c')
+fileWrite o, r+"END\r\n"
+fileclose o

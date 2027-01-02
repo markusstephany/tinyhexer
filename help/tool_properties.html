@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tool properties</title>
+  <link rel="stylesheet" href="data/style.css" />
+  <script src="data/nav.js" defer></script>
+  <script src="data/help.js" defer></script>
+</head>
+
+<body>
+<main id="content">
+  <h1><a name="k1E9CA4Akw1" id="k1E9CA4Akw1"></a>Tool properties</h1>
+
+  <p><b>An external program or a script in the Tools menu. Tools/Settings, page <a href="menus_and_tools.html">Menus and
+  tools</a>, "New" or "Edit".</b></p>
+
+  <p><img alt="" border="0" src="data/tool_properties.png" /></p>
+
+  <ul>
+    <li><b>Caption</b>: name in the menu</li>
+
+    <li><b>Program</b>: a program or a script (.ths)</li>
+
+    <li><b>Directory</b>: working folder</li>
+
+    <li><b>Arguments</b>: with the placeholders below; a script reads them with <a
+    href="script_functions.html#params">PARAMS()</a></li>
+
+    <li><b>Icon</b>: for menu and toolbar</li>
+  </ul>
+
+  <h2><a name="placeholders" id="placeholders"></a>Placeholders in the arguments</h2>
+
+  <ul>
+    <li><code>$(FILE)</code>: name of the current file</li>
+
+    <li><code>$(POSITION)</code>: position of the cursor</li>
+
+    <li><code>$(SELSTART)</code>, <code>$(SELCOUNT)</code>: start and length of the selection</li>
+
+    <li><code>$(SIZE)</code>: size of the file</li>
+
+    <li><code>$(INPUT)</code>: asks for a text</li>
+
+    <li><code>$(SAVE)</code>: saves the file before</li>
+
+    <li><code>$(WAIT)</code>: waits until the program has ended</li>
+
+    <li><code>$(SCRIPT)</code>: the program is a Tiny Hexer script</li>
+  </ul>
+</main>
+</body>
+</html>

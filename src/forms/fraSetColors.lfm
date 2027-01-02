@@ -1,0 +1,78 @@
+inherited ColorSettings: TColorSettings
+  Left = 0
+  Height = 520
+  Top = 0
+  Width = 660
+  ClientHeight = 520
+  ClientWidth = 660
+  Color = clBtnFace
+  ParentColor = False
+  TabOrder = 0
+  object lbElement: TLabel
+    Left = 24
+    Top = 8
+    Caption = 'Element'
+    FocusControl = cbColors
+  end
+  object cbColors: TTHComboBox
+    Left = 24
+    Top = 28
+    Width = 240
+    TabOrder = 0
+    Style = csDropDownList
+    ItemIndex = 0
+    Text = 'Offset'
+    OnSelect = cbColorsSelect
+    Items.Strings = (
+      'Offset'
+      'Current Offset'
+      'Characters'
+      'Even Column'
+      'Odd Column'
+      'Modified'
+      'Grid'
+      'Current data in Value editor'
+      'File compare differences'
+      'Synchronize: Inactive cursor'
+      'Active Field Background')
+  end
+  object Label2: TLabel
+    Left = 24
+    Top = 68
+    Caption = 'Text'
+    FocusControl = cbFore
+    Enabled = False
+  end
+  object cbFore: TTHColorPicker
+    Left = 24
+    Top = 88
+    Width = 240
+    Height = 23
+    TabOrder = 1
+    Selected = clNone
+    Style = [cbStandardColors, cbExtendedColors, cbSystemColors, cbCustomColor, cbPrettyNames]
+    Enabled = False
+    OnSelect = cbForeSelect
+  end
+  object Label3: TLabel
+    Left = 300
+    Top = 68
+    Caption = 'Background'
+    FocusControl = cbBack
+    Enabled = False
+  end
+  object cbBack: TTHColorPicker
+    Left = 300
+    Top = 88
+    Width = 240
+    Height = 23
+    TabOrder = 2
+    Selected = clNone
+    Style = [cbStandardColors, cbExtendedColors, cbSystemColors, cbCustomColor, cbPrettyNames]
+    Enabled = False
+    OnSelect = cbForeSelect
+  end
+  inherited pnPreview: TPanel
+    Top = 136
+  end
+end
